@@ -16,12 +16,15 @@ The game is still being built, and learning how to make it is as much a part of 
 
 ## Try the game
 
-The [0.189.0 prototype release](https://github.com/jugglingbear/drain-damage/releases/tag/v0.189.0) includes
-**macOS (Apple Silicon and Intel)** and **Windows x86_64** packages. Play Level 1, its bosses, and the Level 2
-flush, landing and 13-encounter ride showcase. The campaign is still unfinished.
+The [0.299.0 prototype release](https://github.com/jugglingbear/drain-damage/releases/tag/v0.299.0) includes
+**macOS (Apple Silicon and Intel)** and **Windows x86_64** packages.
 
-See the [macOS installation guide](dist/v0.189.0/macos-universal/INSTALL.md) or
-[Windows installation and test guide](dist/v0.189.0/windows-x86_64/INSTALL.md). Windows is exported but has not yet
+Choose START, hero, difficulty and toolbox. Select Continue and play through First Call into Level 2.
+Defeat AYCE to see Drain to Somewhere and Course Complete.
+City is an unfinished development preview available through a separate launch option.
+
+See the [macOS installation guide](dist/v0.299.0/macos-universal/INSTALL.md) or
+[Windows installation and test guide](dist/v0.299.0/windows-x86_64/INSTALL.md). Windows is exported but has not yet
 been tested on native Windows hardware. The Mac app is ad-hoc signed; the Windows executable is unsigned.
 
 Choose Tony or Sean, then fight your way through the job. The in-game Controls screen covers keyboard and controller
