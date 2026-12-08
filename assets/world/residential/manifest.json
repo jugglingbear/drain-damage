@@ -1,0 +1,136 @@
+{
+  "status": "294 packaged sampled visual review passed",
+  "date": "2026-12-08",
+  "files": {
+    "manhole.png": {
+      "size": [
+        192,
+        48
+      ],
+      "sha256": "76dd2bce91512e45baee2437297d399d7b3d36656821febec6c1805d850f6876"
+    },
+    "sidewalk.png": {
+      "size": [
+        1920,
+        200
+      ],
+      "sha256": "dfbd5092735bfe79c6f04d3148e182f02893ba552d946dfa1b1449e68ba3c502"
+    },
+    "backdrop.png": {
+      "size": [
+        1920,
+        880
+      ],
+      "sha256": "2abf0b20906a3e90bfe0e498dc9688905eba6efd1d417718bfa055f90ceca8d2"
+    },
+    "facade-06.png": {
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "f28fd03ecc985df9372dc4e11721ffa4f47ddcf305ed424c5c71e6ef8f20910c"
+    },
+    "lid.png": {
+      "size": [
+        192,
+        48
+      ],
+      "sha256": "d12aea6c561679d698a5774d92558993280df838891da21c5bf4442062894f8f"
+    },
+    "facade-05.png": {
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "ceabb7bc45266398aa54959612e17db2207b1f02be3fb52a8cf39dea3062592d"
+    },
+    "facade-04.png": {
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "d6867634e33fe332d616b07e0e5d808671da1782aae42038a60405cc260c933c"
+    },
+    "facade-01.png": {
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "6f25016edb0db09cdfb8a24b7a1e81bd8906575711c2491892f6afa097279d12"
+    },
+    "facade-03.png": {
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "540a6a11fae664b0aec7087da6e43f252ef59d63193fd8b17dbf4531d1300f55"
+    },
+    "facade-02.png": {
+      "size": [
+        960,
+        704
+      ],
+      "sha256": "821b6453e2ce35399f19e91dc3195143fbddab5fc3cda4162e4e99831f757582"
+    },
+    "spill.png": {
+      "size": [
+        640,
+        200
+      ],
+      "sha256": "1e94a451ac4e2ca1fff3c5e472cfb4c55e743f74cf79096641406e6d0a8c1dbf"
+    }
+  },
+  "facade_contract": {
+    "export": [
+      960,
+      704
+    ],
+    "logical": [
+      480,
+      352
+    ],
+    "world_top": 88,
+    "world_bottom": 440,
+    "door_center_x": 240,
+    "landmark": "facade-06.png",
+    "layer": "behind actors"
+  },
+  "surfaces": {
+    "backdrop": "1920x880 export; horizontal mirrored pairing provides matching boundary",
+    "sidewalk": "1920x200; logical32concrete+6curb+62asphalt,75\u2013100pxslabs; verticaljoints"
+  },
+  "props": {
+    "manhole": "192x48 export centered on floor",
+    "lid": "same full192x48 rect as manhole; closed overlay",
+    "spill": "640x200 export,top-left floor anchor; opaque flooding entire sidewalk height"
+  },
+  "loading_card": "assets/ui/loading-cards/residential-1.webp",
+  "sources": "design/level-three/residential-production-v1",
+  "review": [
+    "All6facades inspected as registered contact sheet.",
+    "Native env7 confirms houses meet sidewalk; first sidewalk/spill rejected and replaced.",
+    "Corrected spill-layout inspected at960x540; native recapture requested."
+  ],
+  "scope": "Artwork only. Engineering owns runtime/build; no claim of gameplay acceptance.",
+  "packaged_review": {
+    "build": 291,
+    "evidence": [
+      "/tmp/dd291/0.jpg",
+      "/tmp/dd291/1.jpg",
+      "/tmp/dd291/art-tony.jpg",
+      "/tmp/dd291/art-sean.jpg"
+    ],
+    "scope": "Ordered sampled frames from both native AVI recordings: entry/landing, pavement repeats, full-height spill, rear jet/body contact, death remains, landmark/end overlay. Both logs END true.",
+    "limits": "Not exhaustive playback, physical controller, audio listening or collision validation."
+  },
+  "review_294": {
+    "evidence": [
+      "/tmp/dd294/cards.jpg",
+      "/tmp/dd294/v294-0.jpg",
+      "/tmp/dd294/v294-1.jpg",
+      "/tmp/dd294/comparison.jpg"
+    ],
+    "verdict": "All4loadingcards and bothNormalhero street sheets pass bounded framing/contact/readability review; no clipping or pavement V seam.",
+    "limits": "Ordered supplied stills, not exhaustive movie/audio/controller review."
+  }
+}

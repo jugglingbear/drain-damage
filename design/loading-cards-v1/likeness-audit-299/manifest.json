@@ -1,0 +1,327 @@
+{
+  "status": "Signed 299 bounded packaged visual review passed",
+  "references": [
+    "assets/portraits/tony-expressions-v3.png",
+    "assets/portraits/sean-expressions-v4.png"
+  ],
+  "scope": "22 loading cards, four randomized startup pictures, title fallback, and generic valve UI. Current runtime pools only; historical retained originals are not runtime variants.",
+  "method": "Built-in imagegen facial-hair corrections, locally composited through feathered lower-face masks. Original decoded pixels outside each crop are unchanged. Lossless WebP preserves local edits without whole-image recompression drift.",
+  "prompt": "Use case: identity-preserve. Edit image 1 only, the close-up loading illustration. Image 2 is Sean's canonical expression sheet, identity reference only. Correct ONLY his facial hair: remove ALL moustache from above upper lip, leave clean bare skin above and beside lips. Replace the gray spherical chin tuft with a short natural gray chin beard matching the reference, and a small separate soul patch below lower lip with a bare skin gap before beard. Keep his bald head, face angle, gaze, expression, nose, ear, lighting, painted arcade comic style, neck, clothing and background exactly as image 1. No text. Output the same square close-up composition.",
+  "changed": [
+    "assets/ui/loading-cards/level1-1.webp",
+    "assets/ui/loading-cards/level1-2.webp",
+    "assets/ui/loading-cards/level1-3.webp",
+    "assets/ui/loading-cards/level1-4.webp",
+    "assets/ui/loading-cards/level1-6.webp"
+  ],
+  "inventory": [
+    {
+      "path": "assets/ui/loading-cards/flush-1.webp",
+      "pool": "loading",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "4bf999f566aaa10df96db2b63f50b898d75e092540fa3356ddacf5dce13e6bd5",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/flush-2.webp",
+      "pool": "loading",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "732757abb363b30c151a4cdb281ae1aa891491412eaa72575d9b79f4d347c1b3",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/flush-3.webp",
+      "pool": "loading",
+      "dimensions": [
+        828,
+        462
+      ],
+      "sha256": "d3c592ab8d8534fc630fe2c026e03de0bcc2bdca82a8172c5d881413c29c3923",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/flush-4.webp",
+      "pool": "loading",
+      "dimensions": [
+        827,
+        462
+      ],
+      "sha256": "a1f2db5d60a13fadf1a7bcaa7f2bd981fc75f6a6b93eba8990fe9231a7c034fa",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/flush-5.webp",
+      "pool": "loading",
+      "dimensions": [
+        828,
+        463
+      ],
+      "sha256": "293ab7791c1fe4b6de2cb921b8b09e829d0dfec84ca8cefd7808a11e859b8ac5",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/flush-6.webp",
+      "pool": "loading",
+      "dimensions": [
+        827,
+        463
+      ],
+      "sha256": "891d8fb02a8928635527719b15bb26c6e6620621573b2541564f127fc7722745",
+      "verdict": "Rear/distant hero presentation; no readable contradictory facial hair. Unchanged; fine facial detail not assessable."
+    },
+    {
+      "path": "assets/ui/loading-cards/level1-1.webp",
+      "pool": "loading",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "22a83cb8853325e8f15d9757ea399d9aefd36cec7e0c5a129d1c0d4fd13ca6ba",
+      "verdict": "Corrected Sean facial hair locally: clean upper lip, short chin beard, separate soul patch."
+    },
+    {
+      "path": "assets/ui/loading-cards/level1-2.webp",
+      "pool": "loading",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "e88e924aacd8e4fd1bd750e09c92b19c60ad6b59735b43fe3f74ed70f5bf1f40",
+      "verdict": "Corrected Sean facial hair locally: clean upper lip, short chin beard, separate soul patch."
+    },
+    {
+      "path": "assets/ui/loading-cards/level1-3.webp",
+      "pool": "loading",
+      "dimensions": [
+        828,
+        462
+      ],
+      "sha256": "341652fb99b851417e40f9619a810954802e9a8f09dbcd36bcb29798628de1a4",
+      "verdict": "Corrected Sean facial hair locally: clean upper lip, short chin beard, separate soul patch."
+    },
+    {
+      "path": "assets/ui/loading-cards/level1-4.webp",
+      "pool": "loading",
+      "dimensions": [
+        827,
+        462
+      ],
+      "sha256": "c39532d419b83bc80c1e276f9b62974a8801a5679d3438c02ef9c7c5e4898845",
+      "verdict": "Corrected Sean facial hair locally: clean upper lip, short chin beard, separate soul patch."
+    },
+    {
+      "path": "assets/ui/loading-cards/level1-5.webp",
+      "pool": "loading",
+      "dimensions": [
+        828,
+        463
+      ],
+      "sha256": "908686194fb1d56ffdccbaae12ea27bc85920159b5286a7fa2e4a7b03df012fc",
+      "verdict": "Rear/distant hero presentation; no readable contradictory facial hair. Unchanged; fine facial detail not assessable."
+    },
+    {
+      "path": "assets/ui/loading-cards/level1-6.webp",
+      "pool": "loading",
+      "dimensions": [
+        827,
+        463
+      ],
+      "sha256": "bf44c129482410bf8d4ed54d4824bf9eae1989a812e13d99dcfece656ab9750d",
+      "verdict": "Corrected Sean facial hair locally: clean upper lip, short chin beard, separate soul patch."
+    },
+    {
+      "path": "assets/ui/loading-cards/residential-1.webp",
+      "pool": "loading",
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "89894eb174eb679da4e4184171826b4249d1714ec2b70e97bccbd9d61dda8fe4",
+      "verdict": "No hero faces; unchanged."
+    },
+    {
+      "path": "assets/ui/loading-cards/residential-2.webp",
+      "pool": "loading",
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "0439f17eab0c0190757f1761efe152ca2a96ac25409175c132414173592bc5e2",
+      "verdict": "No hero faces; unchanged."
+    },
+    {
+      "path": "assets/ui/loading-cards/residential-3.webp",
+      "pool": "loading",
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "e57e86513c98e574512f2dc8ec6b76fe596b5b88107fd771685f7f8a35686b1f",
+      "verdict": "No hero faces; unchanged."
+    },
+    {
+      "path": "assets/ui/loading-cards/residential-4.webp",
+      "pool": "loading",
+      "dimensions": [
+        960,
+        540
+      ],
+      "sha256": "f2cae461123bb87ddd6531fbde774b5f3eff36244cabde6f76b287417d1ee1b8",
+      "verdict": "No hero faces; unchanged."
+    },
+    {
+      "path": "assets/ui/loading-cards/ride-1.webp",
+      "pool": "loading",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "81fe91aa8eef863af76fb1f46abed29ddef6998d27aa15d52bf79a26a8a89ee6",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/ride-2.webp",
+      "pool": "loading",
+      "dimensions": [
+        1600,
+        900
+      ],
+      "sha256": "08a88eca11f40033e1d8146f37d13cd07856a2125afb6a719aa5a174950ebacd",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/ride-3.webp",
+      "pool": "loading",
+      "dimensions": [
+        828,
+        462
+      ],
+      "sha256": "509d83dac82cad3d87a166ac641aaf3efb0e452b82d17cadc2538a65c728a532",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/ride-4.webp",
+      "pool": "loading",
+      "dimensions": [
+        827,
+        462
+      ],
+      "sha256": "3487ced75223ab8783a5041072464031d061e628f9dbef4a19beabecaa552c7f",
+      "verdict": "Rear/distant hero presentation; no readable contradictory facial hair. Unchanged; fine facial detail not assessable."
+    },
+    {
+      "path": "assets/ui/loading-cards/ride-5.webp",
+      "pool": "loading",
+      "dimensions": [
+        828,
+        463
+      ],
+      "sha256": "1fdc381375cc60b7da40f53a9c47e0240b9428f795652d870a9b9f27f598321c",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/loading-cards/ride-6.webp",
+      "pool": "loading",
+      "dimensions": [
+        827,
+        463
+      ],
+      "sha256": "5aa50de1dbca1a7531a5dcde780c6795ac32a72ffe2c51e03d82eb37309f9d1c",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/title/starting-pictures/start-basement-ambush.png",
+      "pool": "startup",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "e6401aba4603943873d216dfb6675d38ec376a40a774774fb11e767ddf4866f6",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/title/starting-pictures/start-catwalk-ambush.png",
+      "pool": "startup",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "a8e11318641eb5731ea1114a673fffce6cf15cf6c9fc2fde02408556f8716463",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/title/starting-pictures/start-clogfather.png",
+      "pool": "startup",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "b4b6a5f845d6988268865494be53fdd5dc6a49177335c1c6f78da2f13f89a874",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/title/starting-pictures/start-skitterling.png",
+      "pool": "startup",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "70fba196f7ffb67a1ec91934df89d1a761f352a9acb9c245c0d89403446dfc55",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/title/drain-damage-v2.png",
+      "pool": "startup",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "sha256": "1206f810c339380959f26b7f7e3d9487eb5319968dd011368a93e4416cd4776a",
+      "verdict": "Visible Tony/Sean likeness checked against canonical expression sheets; no correction required."
+    },
+    {
+      "path": "assets/ui/job-loading-v1/valve-source-v1.png",
+      "pool": "loading-ui",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "sha256": "a4e5ce5c33fe7cb71eb7555c19876c4203ab992c7a72f975750d0453821c735f",
+      "verdict": "No hero faces; unchanged."
+    }
+  ],
+  "checks": [
+    "level1-1: unchanged dimensions and exact decoded pixels outside local face crop",
+    "level1-2: unchanged dimensions and exact decoded pixels outside local face crop",
+    "level1-3: unchanged dimensions and exact decoded pixels outside local face crop",
+    "level1-4: unchanged dimensions and exact decoded pixels outside local face crop",
+    "level1-6: unchanged dimensions and exact decoded pixels outside local face crop"
+  ],
+  "evidence": [
+    "comparison.png",
+    "tony-faces.jpg",
+    "startup-faces.jpg",
+    "loading-faces-before.jpg"
+  ],
+  "limits": "Still-image review; no controller input, animation, or audio assertion. Distant/rear-facing facial details remain unassessable.",
+  "native_review": {
+    "evidence": "design/loading-cards-v1/native-299",
+    "inspected": [
+      "faces.png",
+      "comparison-1.jpg",
+      "comparison-2.jpg",
+      "comparison-3.jpg",
+      "comparison-4.jpg",
+      "comparison-5.jpg",
+      "/tmp/dd299/after/1-level1-3.png"
+    ],
+    "result": "Five corrected Sean faces retain clean upper lips and short chin beards; framing and progress/prompt region clear. All 22 paired render-path illustrations match pixel-for-pixel outside progress-fill region (292,479,667,487). Startup/title framing unchanged apart from version badge.",
+    "limits": "Still-image review; no controller input, animation, or audio assertion. Distant/rear-facing facial details remain unassessable."
+  }
+}

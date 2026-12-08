@@ -52,7 +52,7 @@
     "intent": "Short ranged: beyond all current Tony melee reaches, less than half screen"
   },
   "aiming": {
-    "status": "Implemented in Prototype 28; headless checks pass. Directional hero presentation pending modular art; current hero pose remains horizontal.",
+    "status": "On-foot directional and planted aiming restored in Prototype 255.",
     "mode": "eight_way",
     "grounded_directions": [
       "left",
@@ -78,7 +78,7 @@
     "grounded_down_input": "Down plus left/right aims diagonally down on ground; only straight down requires airborne state. Down alone on ground falls back to horizontal facing.",
     "vector_rule": "Normalize diagonal direction so projectile speed and cumulative travel range match cardinal shots",
     "range_rule": "Keep existing max_travel_distance_pixels in every direction",
-    "input_note": "W/up aims without jumping; Space/controller A jumps. Z/LB and V/RB hold stationary up-left and up-right aim.",
+    "input_note": "WASD or left stick/D-pad steers aim. Z/LB and V/RB hold stationary diagonals. Hold LT for planted left-stick aiming.",
     "stationary_diagonal_controls": {
       "up_left": {
         "keyboard": "Z",
@@ -95,7 +95,7 @@
     },
     "art_note": "Directional held-weapon/hero poses require Bestiary / Art collaboration before new artwork is created",
     "visual_aim": {
-      "status": "Approved correction; Engineering integration pending",
+      "status": "Directional poses while moving and continuous posing while planted.",
       "independent_of_fire": true,
       "rule": "Continuously display current valid aim direction while aiming, whether idle, moving, airborne, firing or between shots.",
       "release_fire": "Keep the aimed pose while directional input remains held; never reset orientation merely because firing/recoil animation ends.",
@@ -104,7 +104,7 @@
       "restrictions": "While holding LT, the stick aims freely, including straight down on the ground. During ordinary movement, straight-down aim requires being airborne and falls back horizontally on landing."
     },
     "movement_animation_requirement": "Use locomotion animation independently of held aim. Every valid aim must preserve moving legs while running and appropriate takeoff/rise/apex/fall/landing poses while jumping.",
-    "direction_revision_status": "Grounded downward diagonals and locomotion audit approved; Engineering integration pending"
+    "direction_revision_status": "Grounded downward diagonals and airborne straight-down shots supported."
   },
   "active_level_profile": {
     "level": "first-call",

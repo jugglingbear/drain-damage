@@ -1,0 +1,88 @@
+{
+  "status": "Signed 299 bounded packaged visual review passed",
+  "selection": "Neighborhood Watch v2 option 2 Traffic Signals",
+  "reference": "design/level-three/neighborhood-watch-v2/2-sean-large.png",
+  "logical_size": [
+    200,
+    56
+  ],
+  "source_scale": 4,
+  "assets": {
+    "housing": "housing.png",
+    "health_active": "active.png",
+    "health_depleted": "depleted.png",
+    "life_window": "window.png"
+  },
+  "registration": {
+    "weapon_visible_ink_rect": [
+      16,
+      16,
+      28,
+      22
+    ],
+    "special_slots": [
+      [
+        19,
+        43,
+        8,
+        8
+      ],
+      [
+        33,
+        43,
+        8,
+        8
+      ]
+    ],
+    "health_row": [
+      65,
+      12,
+      108,
+      13
+    ],
+    "life_row": [
+      57,
+      27.5,
+      129,
+      25
+    ],
+    "window_source_size": [
+      176,
+      100
+    ],
+    "portrait_inset_in_window_source": [
+      36,
+      16,
+      104,
+      80
+    ],
+    "layer_order": [
+      "housing",
+      "life windows",
+      "cropped authentic portraits inside inset",
+      "authentic weapon/specials",
+      "health signals"
+    ]
+  },
+  "variable_counts": "Pack independently within health/life bands. No fixed life dividers in housing. Draw one window per current life; fit portraits by visible alpha bounds inside each inset. Do not stretch portrait aspect ratio.",
+  "provenance": {
+    "housing": "Existing selected housing-06, scaled to selected 800x224; lower fixed arches replaced with existing empty upper-band texture. Original retained.",
+    "window": "First existing arch cropped without redesign. Opaque dark interior intentional; portrait draws above it inside inset.",
+    "health": "Exact selected generated health-2-0 and health-2-1 pixels; no icon redesign."
+  },
+  "review": "Inspected housing, arch, and both-hero previews at 1/3/5 lives and 0/4/6 health, enlarged and 200x56. Weapon centered independently of specials; no fixed phantom windows. Native runtime counts/costumes remain Engineering validation.",
+  "preview": "design/level-three/neighborhood-watch-v2/production/counts-preview.png",
+  "native_review": {
+    "evidence": "design/level-three/neighborhood-watch-v2/native-299",
+    "method": "Both full-frame JPG sheets plus ordered HUD crops extracted at 2fps from Tony11s and Sean17s MP4s.",
+    "observations": [
+      "Active green signals visibly become dark depleted signals on successive damage.",
+      "Three portrait windows become two after life loss; no phantom third frame remains.",
+      "Retry restores four Tony / six Sean health signals while retaining two remaining lives.",
+      "Weapon stays optically centered in its separate square; specials do not displace it.",
+      "No clipping or scene overlap observed."
+    ],
+    "limits": "Sampled ordered-frame and18 staged-state visual acceptance; not every-frame playback, audio listening, physical-controller testing or exhaustive numeric count combinations.",
+    "staged_counts": "Refreshed counts.png inspected: all18 staged states across Tony/Sean Easy/Normal/Hard, three/two/one lives, active/partial/empty health and varying specials. Costume portraits distinct, counts clear, centering and frame fit maintained."
+  }
+}

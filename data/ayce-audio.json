@@ -1,0 +1,325 @@
+{
+  "source_manifest": "audio/sources/ayce-combat-v1/manifest.json",
+  "cues": {
+    "hit": {
+      "event": "hit",
+      "candidate": "DD-S0211.1",
+      "path": "assets/audio/sfx/ayce-combat-v1/hit.wav",
+      "gain_db": -3,
+      "loop": false,
+      "duration_seconds": 0.32,
+      "selected_source": "DD-S0103.21",
+      "source_path": "audio/alternatives/DD-S0103/DD-S0103.21.wav",
+      "source_start_seconds": 0.68,
+      "sha256": "103f6841c1c1f7f0a2ec3d85b8aa8e349003a53984ab5dfdef1da2bc3837d9ba"
+    },
+    "death": {
+      "event": "death",
+      "candidate": "DD-S0212.1",
+      "path": "assets/audio/sfx/ayce-combat-v1/death.wav",
+      "gain_db": 0,
+      "loop": false,
+      "duration_seconds": 3.12403125,
+      "selected_source": "DD-S0103.20",
+      "source_path": "audio/alternatives/DD-S0103/DD-S0103.20.wav",
+      "source_start_seconds": 0.0,
+      "sha256": "643f76d0edf2077e7379ca188c1e2e10939e7732dfc01572960beb8891295428"
+    }
+  },
+  "attacks": {
+    "rear-end-buffet": {
+      "candidate": "DD-S0103.21",
+      "path": "assets/audio/sfx/ayce-combat-v1/attack-growl.wav",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 2.64678125,
+      "trigger": "Once on approach\u2192active, never per projectile or damage tick",
+      "sha256": "eb7d5b21c82fc416114b79812b677010468d1deeb0cac5aad1d22b270ffce06d",
+      "role": "Attack onset vocal accent; not a mechanics-specific foley cue"
+    },
+    "head-on-hunger": {
+      "candidate": "DD-S0103.19",
+      "path": "assets/audio/sfx/ride-boss-entrance/boss-howl.wav",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 3.102375,
+      "trigger": "Once on approach\u2192active, never per projectile or damage tick",
+      "sha256": "c06e9281959aaeaf27c2d354a1eb4b7e01c83199b75da122905eb0e6bac2d301",
+      "role": "Attack onset vocal accent; not a mechanics-specific foley cue"
+    },
+    "shark-attack": {
+      "candidate": "DD-S0103.19",
+      "path": "assets/audio/sfx/ride-boss-entrance/boss-howl.wav",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 3.102375,
+      "trigger": "Once on approach\u2192active, never per projectile or damage tick",
+      "sha256": "c06e9281959aaeaf27c2d354a1eb4b7e01c83199b75da122905eb0e6bac2d301",
+      "role": "Attack onset vocal accent; not a mechanics-specific foley cue"
+    },
+    "taste-your-fear": {
+      "candidate": "DD-S0103.21",
+      "path": "assets/audio/sfx/ayce-combat-v1/attack-growl.wav",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 2.64678125,
+      "trigger": "Once on approach\u2192active, never per projectile or damage tick",
+      "sha256": "eb7d5b21c82fc416114b79812b677010468d1deeb0cac5aad1d22b270ffce06d",
+      "role": "Single attack-onset vocal, complemented by barrage launch/impact cues; not a repeated tongue-strike cue."
+    },
+    "industrial-inhalation": {
+      "candidate": "DD-S0103.21",
+      "path": "assets/audio/sfx/ayce-combat-v1/attack-growl.wav",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 2.64678125,
+      "trigger": "Once on approach\u2192active, never per projectile or damage tick",
+      "sha256": "eb7d5b21c82fc416114b79812b677010468d1deeb0cac5aad1d22b270ffce06d",
+      "role": "Attack onset vocal accent; not a mechanics-specific foley cue"
+    },
+    "tongue-tripwire": {
+      "candidate": "DD-S0103.21",
+      "path": "assets/audio/sfx/ayce-combat-v1/attack-growl.wav",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 2.64678125,
+      "trigger": "Once on approach\u2192active, never per projectile or damage tick",
+      "sha256": "eb7d5b21c82fc416114b79812b677010468d1deeb0cac5aad1d22b270ffce06d",
+      "role": "Attack onset vocal accent; not a mechanics-specific foley cue"
+    }
+  },
+  "action_coverage": {
+    "entrance": ".19 once after3s clear travel, existing+4dB",
+    "head-on-hunger": "Onset howl precedes bite at active4.8s; no separate approved bite cue.",
+    "rear-end-buffet": "Onset growl precedes four material crunches at tooth contact.",
+    "sushi-buffet": "Rotate approved male retches once per volley,1.10s each; suppress onset growl.",
+    "shark-attack": "One onset howl at nose spawn; no repeated steering sound.",
+    "taste-your-fear": "One approved onset growl plus14 barrage volleys at0.70s intervals: short Flush-derived spitDD-S0230.1 at launch; ordinary splashDD-S0088 or heavy crackDD-S0220.2 at column impact+0.65s. Separate voices preserve impact tails across following spit.",
+    "industrial-inhalation": "Approved .21 hungry onset plus provisional5.4s sustained intake; hits coexist; exit/death/reset stop.",
+    "tongue-tripwire": "One onset growl serves warning before tongue spawn at2.4s; no separate lash/retract selected.",
+    "hit": "DD-S0211.1 only on confirmed nonlethal damage,0.32s nonrestart voice",
+    "defeat": "DD-S0212.1 only on lethal confirmed damage; interrupts action/hit; once until reset",
+    "front-hole-fall": "Reuse DD-S0107.1 once at fatal support loss;1.35s fading scream before1.65s popup."
+  },
+  "coverage_gaps": [
+    "Wood/porcelain/metal bite auditions DD-S0104\u20130106 have no recorded approval; do not integrate.",
+    "No approved AYCE-specific sustained suction, tongue lash/retract, or sushi impact.",
+    "Seven attacks share two approved vocal sources; new distinct foley would require separately scoped work."
+  ],
+  "sushi": {
+    "variants": [
+      {
+        "path": "assets/audio/sfx/ayce-sushi-v1/retch-3.wav",
+        "gain_db": -3,
+        "candidate": "DD-S0215.6",
+        "approved_source": "DD-S0215.3",
+        "duration_seconds": 1.1,
+        "filters": "atempo=1.3691609977324262,apad,atrim=duration=1.10,afade=t=out:st=1.06:d=0.04",
+        "sha256": "1285f6d46ee8070c029ce433f03a6a04a77d4941a03f428255fab1b3ec4ce817"
+      },
+      {
+        "path": "assets/audio/sfx/ayce-sushi-v1/retch-4.wav",
+        "gain_db": -3,
+        "candidate": "DD-S0215.7",
+        "approved_source": "DD-S0215.4",
+        "duration_seconds": 1.1,
+        "filters": "atempo=1.3076891362605647,apad,atrim=duration=1.10,afade=t=out:st=1.06:d=0.04",
+        "sha256": "050469bb7bac5f434cb01d17e9602c8c1c5360b05ba37c2eef77d5a88796b6e4"
+      },
+      {
+        "path": "assets/audio/sfx/ayce-sushi-v1/retch-5.wav",
+        "gain_db": -3,
+        "candidate": "DD-S0215.8",
+        "approved_source": "DD-S0215.5",
+        "duration_seconds": 1.1,
+        "filters": "atempo=1.016821273964131,apad,atrim=duration=1.10,afade=t=out:st=1.06:d=0.04",
+        "sha256": "cb08d390d3faed76219f4476b96d92292b5625e1cb6c826b871ca368a9823ff1"
+      }
+    ],
+    "interruption_fade_seconds": 0.06,
+    "trigger": "Once per volley; no generic sushi onset growl; rotation persists across attacks."
+  },
+  "crunch": {
+    "path": "assets/audio/sfx/ayce-combat-v1/crunch.wav",
+    "gain_db": 2.0,
+    "candidate": "DD-S0220.2",
+    "source_candidate": "DD-S0220.1",
+    "duration_seconds": 0.45,
+    "loop": false,
+    "sha256": "5da5866e0ee862541110e853870ffcba41c732639c92b91d2680bfdf3d7364e5",
+    "trigger": "Each actual bite contact: four rear bites0.75s apart and Head-on Hunger contact; dedicated single voice"
+  },
+  "suction": {
+    "path": "assets/audio/sfx/ayce-combat-v1/suction.wav",
+    "candidate": "DD-S0224.1",
+    "gain_db": 2.0,
+    "duration_seconds": 5.4,
+    "loop": false,
+    "sha256": "131c8170c2c045734f9c0b7809428c7be7f4d568f480a8741676c1000816a2a5",
+    "selection_status": "Provisional: playable Inhalation requested; this exact candidate not listening-approved.",
+    "trigger": "Start once on industrial-inhalation active onset with hungry vocal .21; stop on phase exit; ordinary hits do not stop suction."
+  },
+  "approval_audit": {
+    "rear-end-buffet": "Approved .21 vocal; contact crunch .0220.2 implemented under request for audible crunch, exact mix provisional.",
+    "head-on-hunger": "Approved .19 vocal; Engineering reuses current contact crunch .0220.2 at actual bite; exact mix provisional.",
+    "sushi-buffet": "Explicitly approved .0215.3/.4/.5; timing derivatives .6/.7/.8 integrated for volleys.",
+    "shark-attack": "Approved .19 vocal; new wet emergence .0223.1 unapproved and NOT mapped.",
+    "taste-your-fear": "Approved DD-S0103.21 onset vocal; existing Flush splash and material crunch reused. Engineering authorized0.55s excerpt of approved DD-S0205.7 for playable barrage trial; exact shortened-spit mix remains provisional listening. No tongue effect assigned to this attack.",
+    "industrial-inhalation": "Approved .21 onset vocal plus PROVISIONAL .0224.1 sustained intake, authorized playable request; exact listening approval pending.",
+    "tongue-tripwire": "Approved .21 onset vocal; .0221.1 lash/.0222.1 retract remain unapproved and NOT mapped."
+  },
+  "capture": {
+    "panic": {
+      "path": "assets/audio/sfx/ride-human-fall-and-smash-v1/fall-human.wav",
+      "candidate": "DD-S0107.1",
+      "gain_db": -3,
+      "sha256": "dea1608c4de4e3e25ed975f19790127aaf2df9b470cb3c28b16ba646600e12dd",
+      "duration_seconds": 1.35
+    },
+    "clamp": {
+      "path": "assets/audio/sfx/ayce-combat-v1/crunch.wav",
+      "gain_db": 2.0,
+      "candidate": "DD-S0220.2",
+      "source_candidate": "DD-S0220.1",
+      "duration_seconds": 0.45,
+      "loop": false,
+      "sha256": "5da5866e0ee862541110e853870ffcba41c732639c92b91d2680bfdf3d7364e5",
+      "trigger": "Each actual bite contact: four rear bites0.75s apart and Head-on Hunger contact; dedicated single voice"
+    },
+    "swallow": {
+      "path": "assets/audio/sfx/ayce-combat-v1/swallow.wav",
+      "candidate": "DD-S0222.1",
+      "gain_db": 0,
+      "selection_status": "Provisional reuse of recorded wet retract as gulp; not listening-approved.",
+      "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+      "source_path": "audio/alternatives/DD-S0222/DD-S0222.1.wav",
+      "sha256": "9d6d36e63058b88f818d43f5c565f87b3a87a21a102c450502d2985081955806",
+      "duration_seconds": 0.52
+    },
+    "timing_seconds": {
+      "panic": 0,
+      "clamp": 1.15,
+      "swallow": 1.75,
+      "finish": 2.6
+    },
+    "trigger": "Capture timeline only; panic stops at clamp; all capture audio stops at finish. Pause preserves position; reset clears markers."
+  },
+  "music": {
+    "title": "Cathedral",
+    "author": "Umplix",
+    "selected_audition": "DD-S0229.8",
+    "path": "assets/audio/music/ayce-cathedral-v1.ogg",
+    "gain_db": 0,
+    "loop": true,
+    "duration_seconds": 72.0,
+    "sha256": "61f926a36839e731aacd4917842085565e3f33f7270e0243deb21ddde3864a56",
+    "source_manifest": "audio/sources/ayce-music-selected-v1/manifest.json",
+    "loop_offset_seconds": 2.0
+  },
+  "fall": {
+    "event": "fall_panic",
+    "candidate": "DD-S0107.1",
+    "registry_key": "level-two-ride/fall_panic",
+    "path": "assets/audio/sfx/ride-human-fall-and-smash-v1/fall-human.wav",
+    "duration_seconds": 1.35,
+    "gain_db": -3,
+    "loop": false,
+    "sha256": "dea1608c4de4e3e25ed975f19790127aaf2df9b470cb3c28b16ba646600e12dd",
+    "source_manifest": "audio/sources/ride-human-fall-and-smash-v1/manifest.json",
+    "trigger": "Once at confirmed AYCE front-hole fatal support loss, after host stops other sounds. Existing audio.play(fall_panic); no new API.",
+    "lifecycle": "Host stops music and generic death flush before scream; pause preserves voice; retry/menu/reset stop it.",
+    "popup_seconds_after_fall": 1.65,
+    "selection_status": "Reuse current ride pit-fall cue per Engineering; no new recording.",
+    "validation": {
+      "status": "Final corrected build281 recordings verified: both raw camera views and paired preview.",
+      "raw_onset_seconds": 5.80406,
+      "raw_nominal_end_seconds": 7.15406,
+      "preview_onset_seconds": 2.25406,
+      "preview_nominal_end_seconds": 3.60406,
+      "preview": "design/level-two-boss-suit/native-281/fall.mp4",
+      "full_waveform_correlation": 0.98642,
+      "tail_window_correlation_min": 0.99045,
+      "method": "4kHz mono waveform match with fractional-sample alignment against DD-S0107.1; all three sections match and post-tail is effectively silent.",
+      "limits": "Technical identity and completion verified. End0 contact sheet inspected for descent before popup; no subjective loudness judgment or frame-exact popup measurement.",
+      "raw_recordings": [
+        "/tmp/dd281/movie0.avi",
+        "/tmp/dd281/movie1.avi"
+      ],
+      "recording_sha256": {
+        "/tmp/dd281/movie0.avi": "9494433dbeb010de69fc3ee818f1385ff9d5e7a6bad2262ac2daee9a36816503",
+        "/tmp/dd281/movie1.avi": "b9e285bf8a26ef9ae391093200c815e153cbad6034ac3536c2679066f852cb76",
+        "design/level-two-boss-suit/native-281/fall.mp4": "2c365a4c4184ac700f147d6ea9208dda90f1417e019adff66a4c804a7c19ae35"
+      }
+    }
+  },
+  "barrage": {
+    "spit": {
+      "path": "assets/audio/sfx/ayce-barrage-v1/spit.wav",
+      "candidate": "DD-S0230.1",
+      "source_candidate": "DD-S0205.7",
+      "gain_db": -3,
+      "loop": false,
+      "duration_seconds": 0.55,
+      "sha256": "37af20d5b55428458623422ebdfc23b1d3d26b64d2f1c3004096642537216326",
+      "source_manifest": "audio/sources/ayce-barrage-v1/manifest.json",
+      "individual_mixed_peak_dbfs": -9.037
+    },
+    "impact": {
+      "path": "assets/audio/sfx/level-two-flush-v1/debris-impact.wav",
+      "candidate": "DD-S0088",
+      "gain_db": -6,
+      "loop": false,
+      "duration_seconds": 0.32,
+      "source_manifest": "audio/sources/level-two-flush-v1/manifest.json",
+      "sha256": "bea452160138c76b8d95642f9129db7d6a457b2dd1510105abbe8bc0ace3e24f",
+      "individual_mixed_peak_dbfs": -18.0
+    },
+    "heavy": {
+      "path": "assets/audio/sfx/ayce-combat-v1/crunch.wav",
+      "gain_db": 2.0,
+      "candidate": "DD-S0220.2",
+      "source_candidate": "DD-S0220.1",
+      "duration_seconds": 0.45,
+      "loop": false,
+      "sha256": "5da5866e0ee862541110e853870ffcba41c732639c92b91d2680bfdf3d7364e5",
+      "trigger": "Once per heavy barrage impact column; independent of following spit.",
+      "individual_mixed_peak_dbfs": -7.0
+    },
+    "volley_interval_seconds": 0.7,
+    "impact_delay_seconds": 0.65,
+    "trigger": "One spit per volley; one ordinary/heavy impact per column. Separate bounded voices.",
+    "selection_status": "Existing Flush and approved-source reuse; shortened spit/mix provisional.",
+    "lifecycle": "Pause/resume, mute/reset, death/fall/capture cancel. No queued muted cues.",
+    "validation": "PASS14 alternating volleys at0.70s with impacts+0.65s; independent tails, duplicate suppression, pause/mute/death/fall/reset/disposal.",
+    "packaged_mix_review": {
+      "build": 282,
+      "recordings": [
+        "/tmp/dd282/big0.avi",
+        "/tmp/dd282/big1.avi"
+      ],
+      "observed": "Both logs14 spits,7heavy,7light. Source spit timing matches cadence; isolated controller test passed tail coexistence. No demonstrated blocker.",
+      "decoded_stereo": {
+        "0": {
+          "peak": 0.848419189453125,
+          "full_scale_samples": 0,
+          "sha256": "5d2a9791716c38e09f3d412adfbbeb9fdd34c487e3e89e4308efd2a75181956a"
+        },
+        "1": {
+          "peak": 0.848419189453125,
+          "full_scale_samples": 0,
+          "sha256": "dfdfcd6e20246a0763ab98017a6f5c983f38de58e5d221c8e933be96b496b717"
+        }
+      },
+      "limits": "Mixed-track music/spit masking prevents reliable isolation of every impact tail; subjective clarity and exhaustive recorded-tail verification remain unconfirmed."
+    }
+  },
+  "finale": {
+    "path": "assets/audio/sfx/ayce-finale-v1/last-supper-duck.wav",
+    "gain_db": 0,
+    "duration_seconds": 15,
+    "source_manifest": "audio/sources/ayce-finale-v1/manifest.json",
+    "status": "Production reuse mix; subjective approval pending. Original short duck squeak included provisionally.",
+    "timing_authority": "design/level-two-boss-suit/last-supper-v1/manifest.json",
+    "lifecycle": "Once at lethal finale onset, seek on delayed initial tick, pause preserved; mute consumes, reset clears, stop at 15. No hero death scream."
+  }
+}

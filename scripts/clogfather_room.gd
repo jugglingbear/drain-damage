@@ -13,6 +13,7 @@ const FINISH := Route.COMPLETION_X
 const ORIGIN := Vector2(START,0)
 var encounter := Encounter.new()
 var audio := Audio.new()
+var defeat_audio := preload("res://scripts/clogfather_defeat_audio.gd").new()
 var art := Art.new()
 var entered := false
 var kill_recorded := false
@@ -22,6 +23,7 @@ var spawned_wave := -1
 
 func attach(host: Node2D, yield_frame := Callable()) -> void:
 	owner_host = host
+	defeat_audio.attach(host)
 	await audio.attach(host,yield_frame)
 	var art_ready := await art.prepare(yield_frame)
 	assert(art_ready,"Clogfather art preparation failed")
@@ -32,6 +34,7 @@ func reset(seed_value: int) -> void:
 		owner_host.music_director.set_combat_warning(false)
 	spawned_wave = -1
 	encounter.reset(seed_value)
+	defeat_audio.stop()
 	audio.stop()
 	entered = false
 	kill_recorded = false
@@ -54,6 +57,7 @@ func process_audio(host: Node2D, delta: float) -> void:
 		encounter.state in ["volley_warning","acid_warning","pressure_warning"]
 		or (encounter.state == "recovery" and encounter.elapsed >= 4.25))
 	audio.set_paused(frozen(host))
+	if encounter.state == "collapse": defeat_audio.set_paused(frozen(host))
 	audio.tick(delta)
 
 func constrain(position: Vector2, size: Vector2) -> Vector2:
@@ -85,9 +89,26 @@ func advance(host: Node2D, delta: float) -> void:
 	if camera >= 0: host.camera_x = camera
 	if not entered: return
 	host.player = constrain(host.player,host.PLAYER_SIZE)
-	clock += delta
-	encounter.step(delta,Rect2(host.player-ORIGIN,host.PLAYER_SIZE))
-	art.step(encounter.snapshot(),delta)
+	if encounter.state == "collapse":
+		var previous := encounter.elapsed
+		encounter.step(delta,hero)
+		var age: float = encounter.DURATIONS.collapse if encounter.exit_open else encounter.elapsed
+		defeat_audio.advance(previous,age)
+		# Hold the lethal pose briefly, then let an airborne shooter land on the arena floor.
+		var fall := maxf(0,age-maxf(previous,0.45))
+		if fall > 0:
+			host.velocity.x = 0
+			host.velocity.y += host.GRAVITY*fall
+			host.player.y = minf(host.FLOOR_Y-host.PLAYER_SIZE.y,host.player.y+host.velocity.y*fall)
+			host.grounded = host.player.y >= host.FLOOR_Y-host.PLAYER_SIZE.y
+			if host.grounded:
+				host.velocity = Vector2.ZERO
+				host.hurt_time = 0
+			host.update_animation(fall)
+	else:
+		clock += delta
+		encounter.step(delta,Rect2(host.player-ORIGIN,host.PLAYER_SIZE))
+		art.step(encounter.snapshot(),delta)
 	flush_events(host)
 	for region in encounter.hurt_rects():
 		if region.intersects(Rect2(host.player-ORIGIN,host.PLAYER_SIZE)):
@@ -101,7 +122,15 @@ func flush_events(host: Node2D) -> void:
 	var events := encounter.drain_events()
 	art.events(events)
 	sync_music_warning(host)
-	audio.handle_events(events)
+	if events.has("death_started"):
+		audio.stop()
+		audio.defeated = true
+		if host.music_director != null: host.music_director.stop_music()
+		defeat_audio.advance(-1,0)
+		host.boss_hud.end_encounter()
+		host.invulnerable = 0
+	else:
+		audio.handle_events(events)
 	if events.has("death_started") or events.has("boss_defeated"):
 		clear_reinforcements()
 	elif events.has("reinforcements_spawn"):

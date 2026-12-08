@@ -1,6 +1,14 @@
 {
-  "updated": "2026-11-04",
+  "updated": "2026-12-04",
   "creatures": [
+    {
+      "id": "ayce",
+      "name": "AYCE",
+      "status": "Level 2 boss encounter, 12 charged mouth hits",
+      "art": "assets/world/ride-boss-entrance/head.png",
+      "metadata": "bestiary/ayce/monster.json",
+      "renderer": "scripts/ride_ayce_view.gd"
+    },
     {
       "id": "toilet",
       "name": "Flushfiend",
@@ -159,10 +167,11 @@
       "name": "The Clogfather",
       "status": "Prototype96 mode-specific boss pressure; live review pending",
       "metadata": "bestiary/clogfather/monster.json",
-      "art": "assets/bestiary/the-clogfather/rooted-body-v2.png",
+      "art": "assets/bestiary/the-clogfather/unclogging-v1/combat-body.png",
+      "defeat_spec": "assets/bestiary/the-clogfather/unclogging-v1/manifest.json",
       "animation_spec": "assets/bestiary/the-clogfather/runtime-manifest-v3.json",
       "damage_art": {
-        "image": "assets/bestiary/the-clogfather/damage-body-v2.png",
+        "image": "assets/bestiary/the-clogfather/unclogging-v1/combat-body.png",
         "spec": "assets/bestiary/the-clogfather/runtime-manifest-v3.json",
         "status": "Five live damage-stage source compositions reviewed; collapse poses inspected but height/damage continuity and live animation remain unapproved."
       },
@@ -198,7 +207,7 @@
         "source": "bestiary/clogfather/monster.json#audio",
         "hit_variants": 1,
         "death_variants": 1,
-        "runtime_status": "Integrated bounded hit/death/attack cues and boss music; listening review pending",
+        "runtime_status": "The synchronized DD-S0233.1 finale replaces the short death cue. Listening review pending.",
         "listening_review": "pending"
       },
       "prototype86_revision": {
@@ -233,7 +242,7 @@
         },
         "ending": "Defeat reveals impossible opening; chosen hero involuntarily pulled inside while partner remains outside on radio. Level2 gameplay not implemented."
       },
-      "implementation_status": "Integrated in Prototype 86; packaged combat checks passed, live review pending",
+      "implementation_status": "Prototype 286 integrates richer combat stages and Catastrophic Unclogging.",
       "prototype92_pressure": {
         "status": "Integrated in Prototype 92; pressure checks passed, live review pending",
         "warning_seconds": 1.2,

@@ -4,6 +4,8 @@ extends Node
 const TITLE = preload("res://assets/audio/music/it-takes-a-hero-v1.ogg")
 const LEVEL = preload("res://assets/audio/music/hallow-quest-16-bit-v1.ogg")
 const CLOGFATHER = preload("res://assets/audio/music/clogfather-festering-v3.ogg")
+const RESIDENTIAL = preload("res://assets/audio/music/residential-make-funk-v1.ogg")
+const RESIDENTIAL_GAIN_DB := -6.0
 const TITLE_GAIN_DB := -16.0
 const LEVEL_GAIN_DB := -20.0
 const BOSS_GAIN_DB := -4.0
@@ -32,6 +34,7 @@ func _process(delta: float) -> void:
 func apply_volume() -> void:
 	var gain := LEVEL_GAIN_DB if current == "level" else TITLE_GAIN_DB
 	if current == "clogfather": gain = BOSS_GAIN_DB
+	if current == "residential": gain = RESIDENTIAL_GAIN_DB
 	player.volume_db = -80.0 if muted else gain + fade_db + minf(duck_db,warning_duck_db)
 
 func set_combat_warning(value: bool) -> void:
@@ -52,7 +55,7 @@ func set_paused(value: bool) -> void:
 		else: transition.play()
 
 func play_track(id: String, restart := false) -> void:
-	assert(id in ["title", "level", "clogfather"])
+	assert(id in ["title", "level", "clogfather", "residential"])
 	set_paused(false)
 	duck_db = 0
 	if requested == id and not restart: return
@@ -75,9 +78,11 @@ func _switch(id: String) -> void:
 	current = id
 	var source: AudioStreamOggVorbis = LEVEL if id == "level" else TITLE
 	if id == "clogfather": source = CLOGFATHER
+	if id == "residential": source = RESIDENTIAL
 	player.stream = source.duplicate()
 	# Hero has a complete ending, not a seamless loop. Its finished signal starts a fresh playthrough.
 	player.stream.loop = id != "title"
+	if id == "residential": player.stream.loop_offset = 2.0
 	fade_db = -60
 	apply_volume()
 	player.play()

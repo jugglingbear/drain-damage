@@ -14,6 +14,7 @@ var ledger: Array[Dictionary] = []
 var bag: Array = []
 var rng := RandomNumberGenerator.new()
 var next_wave := 0
+var withheld_waves: Array[String] = []
 var safety_failures := 0
 var spawned := 0
 var previous_hero := Vector2.ZERO
@@ -50,6 +51,7 @@ func configure(definition: Dictionary, difficulty: String, seed_value: int, art:
 	ledger.clear()
 	bag.clear()
 	next_wave = 0
+	withheld_waves.clear()
 	safety_failures = 0
 	spawned = 0
 	have_previous_hero = false
@@ -193,7 +195,9 @@ func advance(model: RefCounted, host: Node2D, delta: float) -> void:
 			fail_wave(waves[next_wave],"caller skipped cohort boundary; substep the runtime")
 			return
 		if not spawn_wave(model,waves[next_wave],float(host.invulnerable),float(host.employee.swim_speed)):
-			return
+			# A live swimmer can leave the previous escape route. Withhold this group
+			# atomically and give the next scheduled group its own safety check.
+			withheld_waves.append(str(waves[next_wave].id))
 		next_wave += 1
 
 func fail_wave(wave: Dictionary, reason: String) -> void:
@@ -346,7 +350,6 @@ func spawn_wave(model: RefCounted, wave: Dictionary, immunity: float, hero_speed
 				return true
 	last_failure.candidate_count = candidates.size()
 	last_failure.target_points = targeted_points(model.position,impact,types,target_choices)
-	fail_wave(wave,"no full-count placement avoids a verified old-debris route; no props consumed")
 	return false
 
 func incoming_clear(witness: Dictionary, start: float, incoming: Array[Dictionary]) -> bool:

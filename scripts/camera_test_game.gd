@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 	elif life_state == "alive":
 		if Input.is_action_just_pressed("camera_test_turn"): turn_camera()
 		if not camera_view.turning():
-			camera_model.tick(delta,Input.get_vector("left","right","aim_up","aim_down"),
+			camera_model.tick(delta,movement_input(),
 				Input.is_action_pressed("jump"))
 		if camera_model.dead:
 			health = 1

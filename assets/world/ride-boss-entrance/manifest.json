@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-26",
+  "status": "Canonical head integrated in Prototype 237; native reveal reviewed for both heroes",
+  "owner": "Art",
+  "sources": {
+    "transformation.png": "exec-3a16a257-423c-4b44-9ecd-c63e2914ff98.png",
+    "head.png": "exec-c450c547-7232-4161-9abf-9b039b13e771.png"
+  },
+  "reference": "design/level-two-boss-suit/transformation-v1.png",
+  "packing": {
+    "path": "stages.png",
+    "dimensions": [
+      2048,
+      1024
+    ],
+    "cell": [
+      512,
+      512
+    ],
+    "pivot": [
+      256,
+      460
+    ],
+    "rows": [
+      "tony",
+      "sean"
+    ],
+    "columns": [
+      "panic on board",
+      "partial wrap",
+      "armored alternate",
+      "armored final"
+    ],
+    "method": "Original equal-cell crops, alpha100 bounds; horizontal center and bottom registration, no rescaling",
+    "neutral_board_width_px": {
+      "tony": 353,
+      "sean": 392
+    }
+  },
+  "presentation": {
+    "helper": "scripts/ride_boss_entrance_view.gd",
+    "camera": "scripts/ride_world_view.gd",
+    "phase_seconds": {
+      "clear": 3,
+      "howl": 1.2,
+      "zoom": 1.2,
+      "crawl": 2,
+      "reveal": 3
+    },
+    "runtime_scope": "Entrance and first glimpse only; no attacks or charging behavior"
+  },
+  "limitations": [
+    "Head follows established game-style concept; attack animation and final boss mechanics remain outside entrance scope.",
+    "Normal concept costumes used during cinematic for both heroes; mode-specific suit underlayers not separately authored.",
+    "Single-pass premultiplied key-pose blend preserves overlap opacity; brief double contours visible during transition."
+  ],
+  "review": {
+    "initial_capture": "/tmp/dd236-final",
+    "rejected_frame": "sean-396.png",
+    "reason": "Horizontal wipe severed raised arms and head; replaced with whole-pose blends.",
+    "other_observations": "Tony324 zoom framing and Sean504 reveal framing inspected; head enters right, HUD clear.",
+    "status": "Both heroes/opposite angles reviewed; no remaining severed-limb wipe. Brief double contours during pose dissolves remain.",
+    "final_capture": "/tmp/dd236-lock",
+    "package_sha256": "9f064afd79b7811ae1d8171ee9c048c068fb2bfebb91e487b33eb0a44daa66a0",
+    "inspected": [
+      "tony-384.png",
+      "sean-396.png",
+      "sean-paused.png"
+    ],
+    "cleanup": "Engineering capture log CLEANUP art_hidden=true",
+    "limits": "Not fully articulated continuous crawling; source key poses blend. No boss combat/flight control acceptance."
+  },
+  "head_reference": "design/level-two-depth-concepts-v1/02-track-eating-bite-game-style-v2.png",
+  "head_revision": {
+    "date": "2026-11-26",
+    "direction": "Sean requested existing giant-head boss concept/base art be used.",
+    "method": "Transparent reconstruction from established full-open pose; bald crown, sparse sidehair, full beard/moustache, huge mouth.",
+    "status": "Verified in signed Prototype 237 at both camera angles",
+    "superseded": "head-superseded-unrelated-creature.png in archive",
+    "capture": "/tmp/dd237/{tony,sean}-480.png and -516.png",
+    "package_sha256": "f48271e150cce388c9ea6e70393006cac23b40b88fd8d80c66fd8cb2b5a46622",
+    "qa": "Established bald crown, beard/moustache and oversized mouth retained; left-facing reveal fully framed, HUD clear, both hero views."
+  }
+}

@@ -2,6 +2,8 @@ extends RefCounted
 ## Registered authored layers share arena coordinates and retain stable attachment points.
 const MANIFEST := "res://assets/bestiary/the-clogfather/runtime-manifest-v3.json"
 const GAS_MANIFEST := "res://assets/bestiary/the-clogfather/gas-manifest-v1.json"
+const Unclogging = preload("res://scripts/clogfather_unclogging_view.gd")
+var unclogging := Unclogging.new()
 var definition: Dictionary = {}
 var textures: Dictionary = {}
 var opening := 0.0
@@ -11,7 +13,11 @@ var deflect_flash := 0.0
 var deflect_position := Vector2(700,300)
 
 func prepare(yield_frame := Callable()) -> bool:
+	unclogging.prepare()
 	definition = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
+	for key: String in definition.frames:
+		if key.begins_with("damage_body_"):
+			definition.frames[key].path = "assets/bestiary/the-clogfather/unclogging-v1/combat-body.png"
 	var gas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(GAS_MANIFEST))
 	definition.frames.merge(gas.frames)
 	for frame: Dictionary in definition.frames.values():
@@ -27,6 +33,7 @@ func reset() -> void:
 	deflect_flash = 0
 
 func step(snapshot: Dictionary, delta: float) -> void:
+	if snapshot.hp <= 0: return
 	var high: bool = snapshot.get("weak_point_level","low") == "high"
 	opening = move_toward(opening,1.0 if snapshot.damageable and not high else 0.0,delta/0.25)
 	high_opening = move_toward(high_opening,1.0 if snapshot.damageable and high else 0.0,delta/0.25)
@@ -52,14 +59,8 @@ func frame(canvas: Node2D, id: String, origin: Vector2, offset := Vector2.ZERO,
 	canvas.draw_set_transform(origin)
 
 func draw(canvas: Node2D, snapshot: Dictionary, origin: Vector2, clock: float) -> void:
-	if snapshot.hp <= 0 and definition.frames.has("collapse_0"):
-		var progress := clampf(snapshot.elapsed/1.2,0,1)*5 if snapshot.state == "collapse" else 5.0
-		var current := mini(5,int(progress))
-		var blend := progress-current
-		var remains_alpha: float = snapshot.get("remains_alpha",1.0)
-		frame(canvas,"collapse_%d" % current,origin,Vector2.ZERO,Vector2.ONE,0,(1-blend)*remains_alpha)
-		if current < 5:
-			frame(canvas,"collapse_%d" % (current+1),origin,Vector2.ZERO,Vector2.ONE,0,blend*remains_alpha)
+	if snapshot.hp <= 0:
+		unclogging.draw(canvas,self,snapshot,origin)
 		return
 	var breathing := 0.0 if snapshot.hp <= 0 else sin(clock*2.2)*0.006
 	var fraction: float = float(snapshot.hp)/maxf(1,snapshot.max_hp)
@@ -92,10 +93,10 @@ func draw(canvas: Node2D, snapshot: Dictionary, origin: Vector2, clock: float) -
 		place(canvas,"acid_warning",origin,Vector2(warning.get_center().x,440))
 		if snapshot.state == "acid_warning":
 			place(canvas,"acid_ceiling_warning",origin,Vector2(warning.get_center().x,110))
+	unclogging.combat(canvas,snapshot,origin,clock)
 	for hazard: Dictionary in snapshot.hazards:
-		if hazard.kind == "sludge":
-			var id := "sludge_projectile_a" if int(hazard.age*10)%2 == 0 else "sludge_projectile_b"
-			place(canvas,id,origin,hazard.pos,hazard.velocity.angle()+PI)
+		if hazard.kind == "sludge" or hazard.kind == "acid":
+			continue
 		elif hazard.kind == "gas":
 			place(canvas,"gas_cloud_"+str(["a","b","c","d"][int(hazard.age*8)%4]),
 				origin,hazard.rect.get_center(),0,Color(2,2,2) if hazard.get("flash",0.0) > 0 else Color.WHITE)

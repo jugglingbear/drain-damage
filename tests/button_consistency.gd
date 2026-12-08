@@ -82,6 +82,11 @@ func run_checks() -> void:
 	assert(Rect2(0,0,960,540).encloses(lower))
 	game.update_death_popup_guard(1)
 	game.resume_button.pressed.emit()
+	while not title.toolbox_visible: await process_frame
+	var equip := InputEventKey.new()
+	equip.physical_keycode = KEY_ENTER
+	equip.pressed = true
+	title._unhandled_input(equip)
 	while not title.card_ready: await process_frame
 	title.reveal_game()
 	game = title.game

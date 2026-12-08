@@ -2,6 +2,9 @@ extends RefCounted
 ## Source and exported games share the same implemented-target registry and initialization.
 const REGISTRY_PATH := "res://data/playtest-targets.json"
 
+static func maximize_window(engine_args: PackedStringArray, user_args: PackedStringArray, movie: String) -> bool:
+	return movie.is_empty() and "--agent-test" not in user_args and "--script" not in engine_args and "-s" not in engine_args
+
 static func registry() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string(REGISTRY_PATH))
 
@@ -51,7 +54,9 @@ static func parse(arguments: PackedStringArray) -> Dictionary:
 	var data := registry()
 	var target: Dictionary = {}
 	for candidate in data.targets:
-		if candidate.kind == selectors[0] and candidate.id == values[selectors[0]]: target = candidate
+		var requested: String = values[selectors[0]]
+		if candidate.kind == selectors[0] and (candidate.id == requested or requested in candidate.get("aliases",[])):
+			target = candidate
 	if target.is_empty():
 		return {"error":"Unknown or unimplemented "+selectors[0]+": "+values[selectors[0]]+". Use --list-playtest-targets."}
 	var hero: String = values.get("hero","tony")
@@ -67,7 +72,7 @@ static func listing() -> String:
 	var lines: PackedStringArray = ["Implemented playtest targets:"]
 	for target in registry().targets:
 		lines.append("  --%s=%s  %s" % [target.kind,target.id,target.name])
-	lines.append("No full boss target is implemented. HERO=tony|sean; DIFFICULTY=easy|normal|hard; SEED=0..2147483647.")
+	lines.append("HERO=tony|sean; DIFFICULTY=easy|normal|hard; SEED=0..2147483647.")
 	return "\n".join(lines)
 
 static func initialize(game: Node2D, target: Dictionary) -> void:
@@ -75,21 +80,47 @@ static func initialize(game: Node2D, target: Dictionary) -> void:
 	game.dialogue.release_guard = 0
 	game.dispenser.cancel()
 	game.dispenser.just_finished = false
-	if target.initializer in ["level-two-flush","level-two-landing","ride-continuous","ride-wave-two","ride-checkpoint","ride-wave-three","ride-wave-three-full"]:
+	if target.initializer == "residential":
+		game.residential.start(game)
+		return
+	if target.initializer in ["level-two-flush","level-two-landing","ride-continuous","ride-wave-two","ride-checkpoint","ride-wave-three","ride-wave-three-full","ride-boss-entrance","ride-last-supper"]:
 		game.begin_level_two()
 		if target.initializer == "level-two-landing":
 			game.flush.landing_launch = true
 			game.flush.enter_landing(game)
-		if target.initializer in ["ride-continuous","ride-wave-two","ride-checkpoint","ride-wave-three","ride-wave-three-full"]:
+		if target.initializer in ["ride-continuous","ride-wave-two","ride-checkpoint","ride-wave-three","ride-wave-three-full","ride-boss-entrance","ride-last-supper"]:
 			game.flush.ride.continuous = true
 			game.flush.debug_ride_start = preload("res://scripts/ride_continuous_course.gd").WAVE_TWO_ENTRY if target.initializer == "ride-wave-two" else 0
 			game.flush.enter_ride(game,game.flush.debug_ride_start)
-			if target.initializer in ["ride-wave-three","ride-wave-three-full"]:
+			if target.initializer in ["ride-wave-three","ride-wave-three-full","ride-boss-entrance","ride-last-supper"]:
 				game.flush.wave_three_launch = target.initializer
-				game.flush.ride.start_wave_three(game,0,false,target.initializer == "ride-wave-three-full")
+				start_selected_wave_three(game)
 			if target.initializer == "ride-checkpoint":
 				game.flush.checkpoint_launch = true
 				game.flush.ride.checkpoint.stage(game.flush.ride,game)
+	if target.initializer == "clogfather-final-hit":
+		# Enter through the ordinary room adapter, then stage a low final-hit opening.
+		game.boss_intro.seen["clogfather"] = true
+		game.skitterling.restore_completed()
+		game.checkpoint_active = true
+		game.checkpoint_index = 1
+		game.respawn_point = Vector2(game.ClogfatherRoom.CHECKPOINT,394)
+		game.respawn_origin = int(game.ClogfatherRoom.CHECKPOINT)
+		game.reset_observation()
+		game.dialogue.awaiting_release = false
+		game.player = Vector2(game.ClogfatherRoom.START+480,394)
+		game.velocity = Vector2.ZERO
+		game.grounded = true
+		game.facing = 1
+		game.current_aim = Vector2.RIGHT
+		game.clogfather.advance(game,0)
+		var boss = game.clogfather.encounter
+		boss.hp = 1
+		boss.phase = 3
+		boss.recovery_index = 0
+		boss._enter("recovery")
+		boss.hazards.clear()
+		game.clogfather.flush_events(game)
 	if target.initializer == "skitterling-approach":
 		# Rebuild checkpoint ownership before placing the hero at the real walk-in approach.
 		game.checkpoint_active = true
@@ -108,7 +139,25 @@ static func initialize(game: Node2D, target: Dictionary) -> void:
 	game.dialogue.release_guard = 0
 	game.invulnerable = 1.0
 
+static func start_selected_wave_three(game: Node2D) -> void:
+	var entry: String = game.flush.wave_three_launch
+	var ride: RefCounted = game.flush.ride
+	ride.start_wave_three(game,0,false,entry != "ride-wave-three")
+	if entry in ["ride-boss-entrance","ride-last-supper"]:
+		# Enter on the final safe tick so the shortcut exercises the ordinary course transition.
+		ride.encounter_scroll = float(ride.definition.world_finish)-300
+		ride.encounter_clock = ride.encounter_scroll/ride.scroll_speed
+		ride.clock = ride.encounter_clock
+
 static func summary(game: Node2D, options: Dictionary) -> Dictionary:
+	if options.target.initializer == "residential":
+		return {"target":options.target.id,"kind":"level","hero":game.employee.id,"difficulty":game.difficulty,
+			"seed":game.run_seed,"player":[game.player.x,game.player.y],"health":game.health,"lives":game.lives,
+			"weapon":game.weapon.id,"street_width":game.residential.layout.width}
+	if options.target.initializer == "clogfather-final-hit":
+		return {"target":options.target.id,"kind":"boss","hero":game.employee.id,
+			"difficulty":game.difficulty,"seed":game.run_seed,"boss_state":game.clogfather.encounter.state,
+			"boss_hp":game.clogfather.encounter.hp,"player":[game.player.x,game.player.y]}
 	if options.target.initializer in ["three-screen-trial","section-one-two"]:
 		return {"target":options.target.id,"kind":"level","hero":game.employee.id,
 			"difficulty":game.difficulty,"seed":game.run_seed,"player":[game.player.x,game.player.y],

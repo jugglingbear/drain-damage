@@ -407,6 +407,12 @@ def build() -> dict[str, Any]:
             require(weapon_id in weapons, f"{monster_id}: unknown weapon {weapon_id}")
             require(hits == math.ceil(maximum / weapons[weapon_id]["damage"]),
                     f"{monster_id}: stale hit comparison for {weapon_id}")
+        if monster.get("runtime_support") == "ride_boss":
+            require(monster_id == "ayce" and health["charged_mouth_hits"] == maximum,
+                    "AYCE health must match the number of distinct charged mouth shots")
+            monsters[monster_id] = {"audio": audio, "health": health, "name": monster["name"], "damage_art": None,
+                                    "runtime_support": "ride_boss"}
+            continue
         if monster_id == "devil-spider":
             spec = validate_ceiling_spider(monster)
             monsters[monster_id] = {"audio": audio, "health": health, "name": monster["name"], "damage_art": None,

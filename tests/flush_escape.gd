@@ -6,7 +6,7 @@ const Flow = preload("res://scripts/flush_flow.gd")
 func idle_counterfactual(layout: Dictionary, mode: String, speed: float, ledger: Array) -> Dictionary:
 	var model := Fixtures.Swimmer.new()
 	var host := Fixtures.Host.new()
-	host.employee.move_speed = speed
+	host.employee.swim_speed = speed
 	var debris := Debris.new()
 	debris.configure(layout,mode,0)
 	debris.next_wave = layout.difficulty[mode].waves.size()
@@ -51,7 +51,7 @@ func _initialize() -> void:
 			for seed_value in range(seed_count):
 				var model := Fixtures.Swimmer.new()
 				var host := Fixtures.Host.new()
-				host.employee.move_speed = speed
+				host.employee.swim_speed = speed
 				var debris := Debris.new()
 				debris.configure(layout,mode,seed_value)
 				var observed := {}

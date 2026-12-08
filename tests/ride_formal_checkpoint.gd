@@ -163,7 +163,8 @@ func exercise_unsaved(game: Node2D, target: Dictionary) -> void:
 			require(game.flush.state == "ride" and game.flush.ride.checkpoint.phase == "approach",
 				"Unsaved selector retry did not restart approach")
 		else:
-			require(game.flush.state == "bowl","Unsaved campaign retry skipped bowl")
+			require(game.flush.state == "ride" and game.flush.ride.encounter_scroll == 0,
+				"Death before dispenser save lost the earlier ride-entry checkpoint")
 		cases += 1
 
 func exercise_direct_module(game: Node2D) -> void:

@@ -145,12 +145,15 @@ func run_checks() -> void:
 			game.clogfather.damage(game,10000,"terminal-test")
 			if not check(not boss.exit_open and not game.won and game.clogfather.shell_rect() == Rect2(),
 				"lethal hit must clear shell but wait for collapse before exit"): return
-			game.clogfather.advance(game,1.21)
+			game.clogfather.advance(game,14.99)
+			if not check(not boss.exit_open,"portal opened before fifteen-second defeat"): return
+			game.clogfather.advance(game,.02)
 			if not check(boss.exit_open and game.kills == kills+1,"terminal collapse/kill accounting"): return
 			game.clogfather.advance(game,2)
 			if not check(game.kills == kills+1,"repeated completion granted another kill"): return
 			game.player = Vector2(game.ClogfatherRoom.FINISH,394)
 			game._physics_process(0)
+			game._physics_process(game.ending.SURGE_SECONDS)
 			if not check(game.ending.state == "dialogue" and not game.won,
 				"collapse must start aftermath before completion"): return
 			unlock(game)

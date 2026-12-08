@@ -1,0 +1,52 @@
+{
+  "status": "Design approved by Sean; production textures prepared for279 integration",
+  "reference": "assets/world/ride-boss-entrance/head.png",
+  "method": "Built-in image generation edits",
+  "stages": [
+    {
+      "id": "light",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied canonical AYCE open-mouth game head. Preserve exact left-facing three-quarter pose, head scale, canvas registration, crown/nose/ear silhouette, huge open mouth cavity and original crisp pixel-game shading. Transparent background, single whole head, no text, no extra objects. This is a humorous gross-out boss damage concept, no blood or gore. Brown poop is visibly viscous fecal sludge, distinct from the golden brown hair. Keep central mouth opening unobstructed and recognizable for aiming. LIGHT damage: small sticky brown smear at mouth corner, a few drips soaking lower moustache and chin beard, small dab on nose. One upper front tooth missing with clean dark gap, no bleeding. Slightly queasy strained eyelids but mostly fierce original likeness. Most face and hair remain clean."
+    },
+    {
+      "id": "middle",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied canonical AYCE open-mouth game head. Preserve exact left-facing three-quarter pose, head scale, canvas registration, crown/nose/ear silhouette, huge open mouth cavity and original crisp pixel-game shading. Transparent background, single whole head, no text, no extra objects. This is a humorous gross-out boss damage concept, no blood or gore. Brown poop is visibly viscous fecal sludge, distinct from the golden brown hair. Keep central mouth opening unobstructed and recognizable for aiming. MIDDLE damage: noticeably heavier brown poop dripping around both mouth corners, matted wet moustache and broad patches soaked into beard; distinct nose dab and small splat at outer corner of visible eye, two droplets on bald scalp. Three teeth missing total with clean readable dark gaps, no bleeding. Skin subtly pale yellow-green, eyes tired and queasy; maintain huge open mouth pose and likeness. Mess clearly stronger than light damage but not completely covered."
+    },
+    {
+      "id": "critical",
+      "prompt": "Use case: precise-object-edit. Edit target: supplied canonical AYCE open-mouth game head. Preserve exact left-facing three-quarter pose, head scale, canvas registration, crown/nose/ear silhouette, huge open mouth cavity and original crisp pixel-game shading. Transparent background, single whole head, no text, no extra objects. This is a humorous gross-out boss damage concept, no blood or gore. Brown poop is visibly viscous fecal sludge, distinct from the golden brown hair. Keep central mouth opening unobstructed and recognizable for aiming. CRITICAL damage: heavily coated in dripping brown poop around mouth, saturated clumps and long viscous drips through moustache and beard; poop smeared on nose, drops over eyebrow/part of visible eye and several large splats on bald scalp. Five teeth missing across upper/lower rows with clean dark gaps, no bleeding. Visibly nauseated pale greenish skin, exhausted worried eye and slack brow, still recognizably canonical AYCE and SAME huge open mouth pose. Keep eye partly readable and central dark mouth target open, do not fill cavity with sludge."
+    }
+  ],
+  "constraints": [
+    "Consistent open-mouth pose and scale",
+    "Qualitative HP states only; no gameplay thresholds assigned",
+    "No blood; missing teeth have clean gaps",
+    "Central mouth target stays readable"
+  ],
+  "owner": "Art concepts; PM review; Engineering integration only after approval",
+  "outputs": [
+    "progression-sheet.png",
+    "game-size-comparison.png",
+    "01-full.png",
+    "02-light.png",
+    "03-middle.png",
+    "04-critical.png"
+  ],
+  "dimensions": [
+    1312,
+    1199
+  ],
+  "source_images": {
+    "light": "exec-c9734dd3-b093-46c0-a20e-88cbacebc47c.png",
+    "middle": "exec-4e75e379-677c-4f92-9387-af89d7e8ce79.png",
+    "critical_original": "exec-fcb58bf3-fa04-47d2-b49d-acbc7d95d357.png",
+    "critical_corrected": "exec-b4b234ae-4bc2-4738-b17b-201c9290deb7.png"
+  },
+  "qa": "Inspected all generated images and360px-high comparison: consistent canvas and recognizable pose/identity; increasingly soaked hair, scalp/eye/nose mess, sickliness and missing teeth; central mouth stays readable.",
+  "limitations": [
+    "Concepts only: exact missing-tooth positions are not fully persistent despite one correction; map teeth before production so none regrow.",
+    "Small interior mouth/outline drift requires registration and collision review before runtime use.",
+    "No HP thresholds selected."
+  ],
+  "correction_prompt": "critical-correction-prompt.txt",
+  "production": "assets/world/ride-ayce/damage/manifest.json"
+}

@@ -8,13 +8,15 @@ func _initialize() -> void: call_deferred("checks")
 func checks() -> void:
 	var game := Game.new()
 	root.add_child(game)
+	while not game.startup_complete: await process_frame
 	game.hide()
 	game.set_process(false)
 	game.set_physics_process(false)
 	var director := Director.new()
 	game.add_child(director)
 	game.music_director = director
-	game.begin_level_two()
+	await game.begin_level_two()
+	await game.flush.prepare_ride(game)
 	var ride = game.flush.ride
 	var voice: AudioStreamPlayer = ride.music.voice
 	assert(voice.stream.loop and voice.stream.get_length() > 70)

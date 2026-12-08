@@ -33,6 +33,14 @@ func _initialize() -> void:
 		assert(is_equal_approx(bore_width,minf(960,15200-camera)),"Pipe must cover the extended route viewport")
 		renderer.commands(0, 99)
 		assert(plan == renderer.commands(camera, 10), "Backtracking/frozen-clock determinism")
+	# Fractional mirrored seams previously exposed the pipe for isolated frames.
+	for frame in range(181):
+		var edge := 0.0
+		for part: Dictionary in renderer.commands(0, frame / 60.0):
+			if part.id != "water-a": continue
+			assert(absf(part.rect.position.x - edge) < 0.001, "Gap in opening water at frame %d" % frame)
+			edge = part.rect.end.x
+		assert(absf(edge - 960) < 0.001)
 	var early: Array = renderer.commands(0, 10)
 	assert(early != renderer.commands(0, 11), "Water and debris must animate")
 	assert(renderer.commands(14150, 10) == renderer.commands(14150, 11), "Terminal must be motionless")

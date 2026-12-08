@@ -114,8 +114,6 @@ func draw(host: Node2D) -> void:
 				"one_way": draw_deck(host,rect)
 				"pit":
 					draw_part(host,"pit-depth",rect)
-					draw_part(host,"pit-left-rim",Rect2(rect.position-Vector2(32,0),Vector2(32,32)))
-					draw_part(host,"pit-right-rim",Rect2(rect.end.x,rect.position.y,32,32))
 				"background_opening": draw_part(host,"pipe-back",rect)
 				"ceiling_rail":
 					host.devil_spider_art.draw_support(host,{
@@ -158,6 +156,5 @@ func draw_pit_cutaways(host: Node2D) -> void:
 	# The old continuous wastewater strip must not paint a traversable surface across new pits.
 	for opening: Vector2 in host.campaign.level.pits:
 		draw_part(host,"pit-depth",Rect2(opening.x,440,opening.y-opening.x,100))
-		draw_part(host,"pit-left-rim",Rect2(opening.x-32,440,32,32))
-		draw_part(host,"pit-right-rim",Rect2(opening.y,440,32,32))
+		# The route's yellow fascia already ends at each bank; masonry caps changed its material.
 		pit_water.draw(host,opening)

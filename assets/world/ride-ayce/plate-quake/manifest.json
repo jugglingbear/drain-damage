@@ -1,0 +1,82 @@
+{
+  "status": "Integrated263; bounded native Art title/meter review passed",
+  "selected_source": "bestiary/ayce/title-health-concepts-v2/11-plate-quake.png",
+  "assets": {
+    "title.png": {
+      "size": [
+        1774,
+        740
+      ]
+    },
+    "bar-empty.png": {
+      "size": [
+        2172,
+        390
+      ],
+      "fill_bounds_xywh": [
+        220,
+        183,
+        1660,
+        65
+      ]
+    },
+    "fill.png": {
+      "size": [
+        2048,
+        130
+      ],
+      "usage": "Scale full texture to fill bounds, then clip right edge by health fraction; do not stretch remaining fraction. Draw over empty inset. Bounds avoid sauce drips and food."
+    }
+  },
+  "prompts": {
+    "title": "Background extraction of selected Plate Quake game artwork. Return ONLY the upper AYCE title food pile from reference, preserving exact cream letters, broken blue-white plates, mixed food, sauces and silhouette. REMOVE lower health bar entirely. Remove navy background to TRUE TRANSPARENCY including gaps within letters and between objects. No redesign, no new objects or lettering. Entire upper title intact with transparent margin, landscape canvas.",
+    "bar": "Production extraction of ONLY lower health bar from attached selected Plate Quake artwork. Preserve cracked ivory blue-pattern porcelain frame, messy mixed food decorations and red/brown sauces, original long thin horizontal proportions. Remove upper AYCE title entirely. Outside bar silhouette TRUE TRANSPARENT background. Change interior fill lane to completely EMPTY dark charcoal inset trough from left to right, no red fill or partial progress, no food obstructing lane. Keep inner lane straight horizontal and smooth with rounded ends, long wide landscape asset with transparent margins. No text, no redesign.",
+    "fill": "Generate isolated game UI health fill texture matching the selected Plate Quake reference red health fill: one full straight horizontal rectangular strip of glossy deep red barbecue-sauce color, subtle bright upper sheen and darker lower edge, smooth continuous texture. Entire strip uniformly FULL across width, no empty area, no frame, no food, no text. Aspect ratio 12:1 strip centered on transparent landscape canvas with ample transparent margins. This will be cropped and masked by runtime inside existing healthbar. Preserve red palette from lower health lane of reference."
+  },
+  "sources": {
+    "title": [
+      "67c67be4-bef0-4927-b5ee-f0b052f244fb",
+      [
+        0,
+        50,
+        1774,
+        790
+      ]
+    ],
+    "bar-empty": [
+      "4cd2279f-d424-462d-a2e6-37c087bd2550",
+      [
+        0,
+        160,
+        2172,
+        550
+      ]
+    ],
+    "fill": [
+      "162eb235-6a55-49d7-bc48-aaeedba2af24",
+      [
+        62,
+        295,
+        2110,
+        425
+      ]
+    ]
+  },
+  "sequence": "Standard existing boss timing",
+  "review": "Transparent derivatives preserve chosen theme and silhouette with minor generative detail variation. Preview checks full/60/empty at650px bar width. Native runtime independent review remains required. All alternatives retained.",
+  "native_review": {
+    "captures": "/tmp/dd263/{tony,sean}-{title,fade,hp-3,hp-2,hp-1,hp-0}.png",
+    "result": "Legible title; clean alpha; meter clears HUD; changing fill stays inside trough. Food details reduce to texture at HUD scale. Empty captured beneath course-complete dimming. Still review only."
+  },
+  "enlarged_title_review_265": {
+    "status": "Bounded requested still review passed",
+    "captures": "/tmp/dd265/{tony,sean}-{title,transition-006,transition-015,transition-024,transition-039}.png",
+    "result": "Complete enlarged title; separate head/rider; no HUD collision or sampled clipping. Temporal smoothness not independently established by still review."
+  },
+  "centered_title_review_268": {
+    "status": "Passed bounded six-still independent Art review",
+    "evidence": "/tmp/dd268/{tony,sean}-{title,fade,hp-3}.png",
+    "findings": "Enlarged title centered on full viewport; complete silhouette and readable AYCE. Intentional actor overlap accepted per user direction. Player HUD clear, fade retains center, title absent in hp-3 with separate centered meter.",
+    "limits": "Still review does not certify temporal smoothness."
+  }
+}

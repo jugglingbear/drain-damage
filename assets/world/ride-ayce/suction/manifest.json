@@ -1,0 +1,206 @@
+{
+  "status": "Art self-reviewed on teal; native integration pending",
+  "tool": "built-in imagegen",
+  "debris": {
+    "atlas": "debris-atlas.png",
+    "size": [
+      768,
+      128
+    ],
+    "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-cd3667d1-cdd7-4e77-90a5-dc33dd3f273d.png",
+    "design_authority": "assets/world/wastewater-cutaway/debris-v1.png",
+    "entries": [
+      {
+        "id": "diaper",
+        "cell": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "opaque_bounds": [
+          8,
+          16,
+          120,
+          112
+        ],
+        "source_crop": [
+          88,
+          100,
+          478,
+          434
+        ]
+      },
+      {
+        "id": "boot",
+        "cell": [
+          128,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "opaque_bounds": [
+          8,
+          16,
+          120,
+          112
+        ],
+        "source_crop": [
+          579,
+          82,
+          989,
+          433
+        ]
+      },
+      {
+        "id": "toy-car",
+        "cell": [
+          256,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "opaque_bounds": [
+          8,
+          25,
+          120,
+          102
+        ],
+        "source_crop": [
+          1074,
+          137,
+          1475,
+          412
+        ]
+      },
+      {
+        "id": "phone",
+        "cell": [
+          384,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "opaque_bounds": [
+          15,
+          8,
+          112,
+          120
+        ],
+        "source_crop": [
+          88,
+          551,
+          435,
+          953
+        ]
+      },
+      {
+        "id": "toothbrush",
+        "cell": [
+          512,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "opaque_bounds": [
+          16,
+          8,
+          112,
+          120
+        ],
+        "source_crop": [
+          580,
+          551,
+          920,
+          946
+        ]
+      },
+      {
+        "id": "can",
+        "cell": [
+          640,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "opaque_bounds": [
+          13,
+          8,
+          115,
+          120
+        ],
+        "source_crop": [
+          1098,
+          576,
+          1428,
+          939
+        ]
+      }
+    ],
+    "notes": "Reused existing six designs via generated transparent repack; minor detail variation. Cells preserve alpha; crop uses opaque bounds to exclude ambient fringe."
+  },
+  "current": {
+    "path": "current-streaks.png",
+    "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-60d54326-992f-43ad-bd65-03b5e8af7b40.png",
+    "size": [
+      2172,
+      724
+    ],
+    "direction": "right",
+    "anchor_normalized": [
+      0.5,
+      0.5
+    ],
+    "leading_tip_normalized": [
+      0.94,
+      0.53
+    ],
+    "notes": "Fine tails left; converging curls right. Map right tip toward mouth; animate translation/opacity for suction. Transparent gaps confirmed on teal; use subdued opacity to preserve hazard visibility."
+  },
+  "prompts": {
+    "debris": "Background extraction and sprite repacking of the existing illustrated debris reference. Reuse exact visual designs/style of SIX existing items: dirty white diaper with blue tabs, old brown lace-up boot, broken red toy car, cracked dark smartphone, red toothbrush, crushed yellow can. Arrange only these six in a clean3columns x2rows atlas, each object centered in its own square cell with generous clear margin and similar visible scale. Remove ALL ambient colored haze/shadows/background between and around objects; genuine fully transparent background with clean alpha edges, no text, gridlines, labels or added objects. Preserve detailed pixel-game shading, colors and recognizable silhouettes from reference, not redesign. Omit paper and plastic bag.",
+    "current": "One transparent directional suction-current VFX sprite for an illustrated sewer game. Six slender wispy curved streamlines flow horizontally from LEFT to RIGHT, long fine trailing tails on left, slightly thicker pale turquoise leading curls/tips on right. All lines converge gently toward right center as if drawn into a mouth outside image. Subtle teal-white watery streaks, sparse short bubbles and small tapered dashes, clear rightward motion, no literal arrows. Hand-painted crisp retro game aesthetic. Wide3:1 composition with generous transparent margins, transparent gaps between every streak, no opaque water sheet, no vortex disk, no glow cloud or background, no mouth or objects, no text. Genuine transparent alpha."
+  },
+  "native_review_269": {
+    "status": "Passed bounded seven-attack review after corrected Taste framing",
+    "evidence": [
+      "/tmp/dd269/sheet0.jpg",
+      "/tmp/dd269/sheet1.jpg",
+      "/tmp/dd269/art-intake.jpg",
+      "/tmp/dd269/art-transitions.jpg",
+      "/tmp/dd269/1-126.jpg"
+    ],
+    "findings": "Distinct debris travels into mouth; rightward currents and transparent gaps readable. Other attacks have no new sampled art blocker. Rear narrow strips are viewport-edge exit/reentry.",
+    "blocker": "Closed: corrected final0/final1 and replaced raw1.avi460/470/480/490 retain entire rotated head below HUD.",
+    "limits": "Ordered extracted frames and sheets, not real-time audio audition or physical-controller/collision certification.",
+    "final_evidence": [
+      "/tmp/dd269/final0.jpg",
+      "/tmp/dd269/final1.jpg",
+      "/tmp/dd269/art-final-taste.jpg"
+    ]
+  }
+}

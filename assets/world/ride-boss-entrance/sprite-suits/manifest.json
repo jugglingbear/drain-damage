@@ -1,0 +1,23 @@
+{
+  "version": "0.242.0",
+  "donor": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/sean-hard.png",
+  "hood_donor": "assets/world/ride-boss-entrance/shoulder-jets/hood-open.png",
+  "registration": "design/level-two-boss-suit/sprite-registration.json",
+  "cells": [
+    "empty",
+    "boot and leg wrap",
+    "waist, torso and glove",
+    "open-face hood and arm cannon"
+  ],
+  "cell_size": [
+    256,
+    256
+  ],
+  "pivot": [
+    128,
+    224
+  ],
+  "layout": "Four columns, one row per texture. Each hero and difficulty has a fitted texture.",
+  "base": "Normal uses the original ride animation. Easy and Hard use the original landing composites. The rider stays visible under the armor.",
+  "mask": "../board-regions.png, columns Normal/Easy/Hard and rows Tony/Sean. Only the original board recedes."
+}

@@ -4,6 +4,7 @@ const MANIFEST := "res://assets/world/first-call/portal-manifest-v1.json"
 const DEPARTURE_MANIFEST := "res://assets/world/first-call/portal-departure-manifest-v1.json"
 const PORTAL_PLANE := 14970.0
 const TARGET := Vector2(15050,332)
+const SURGE_SECONDS := 0.85
 const PULL_SECONDS := 2.5
 var state := "idle"
 var clock := 0.0
@@ -48,13 +49,16 @@ func active() -> bool:
 
 func begin(host: Node2D) -> void:
 	if active(): return
-	state = "dialogue"
+	state = "surge"
 	host.velocity = Vector2.ZERO
 	host.shots.clear()
 	for shot: Dictionary in host.hostile_shots: host.trial_state.remove_bullet(shot.id)
 	host.hostile_shots.clear()
 	host.boss_hud.end_encounter()
 	host.camera_x = host.ClogfatherRoom.START
+
+func start_dialogue(host: Node2D) -> void:
+	state = "dialogue"
 	var lines: Array[Dictionary] = host.Story.completion(host.employee.id).duplicate(true)
 	panic_text = str(lines.pop_back().text)
 	host.dialogue.start(lines)
@@ -62,6 +66,10 @@ func begin(host: Node2D) -> void:
 func step(host: Node2D, delta: float) -> void:
 	if not active() or state == "complete" or host.paused: return
 	clock += delta
+	# Give the first rush of water a clear view before the conversation covers the floor.
+	if state == "surge":
+		if clock >= SURGE_SECONDS: start_dialogue(host)
+		return
 	if state == "dialogue":
 		if host.dialogue.active or host.dialogue.awaiting_release or host.dialogue.release_guard > 0: return
 		state = "pull"
@@ -77,7 +85,9 @@ func step(host: Node2D, delta: float) -> void:
 	host.animation_time += delta
 	if pull_clock >= PULL_SECONDS:
 		state = "complete"
-		host.begin_level_two()
+		var menu = host.get_parent()
+		if menu == null or not menu.has_method("offer_campaign_toolbox") or not menu.offer_campaign_toolbox(2):
+			host.begin_level_two()
 		host.dialogue.awaiting_release = true
 		host.dialogue.release_guard = 0.2
 
@@ -107,12 +117,12 @@ func draw_hero(host: Node2D) -> void:
 		host.draw_texture_rect_region(textures[frame.path],visible.target,visible.source)
 
 func draw_surge(host: Node2D, foreground: bool) -> void:
-	if state != "pull": return
+	if state not in ["surge","dialogue","pull"]: return
 	var frames: Array = departure.surge_front if foreground else departure.surge_back
 	if frames.is_empty(): return
-	var position := pull_clock*float(departure.get("fps",12))
+	var position := clock*float(departure.get("fps",12))
 	var index := int(position)%frames.size()
-	var entrance := smoothstep(0,0.18,pull_clock)
+	var entrance := smoothstep(0,0.6,clock)
 	draw_frame(host,frames[index],entrance*(1-fposmod(position,1)))
 	draw_frame(host,frames[(index+1)%frames.size()],entrance*fposmod(position,1))
 
@@ -124,16 +134,22 @@ func draw_shout(host: Node2D) -> void:
 	host.label_at(panic_text,Vector2(x,y),20,Color("fff6d5"))
 
 func draw_portal(host: Node2D) -> void:
-	if not active() or definition.is_empty(): return
+	if definition.is_empty(): return
 	var frames: Array = definition.frames
+	if not active():
+		# Reveal the dormant aperture as the clog drains. Rotation begins after the wipe lands.
+		var boss = host.clogfather.encounter
+		if boss.state == "collapse" and boss.elapsed >= 10:
+			draw_frame(host,frames[0],smoothstep(10,12,boss.elapsed),0.52)
+		return
 	var position := clock*float(definition.get("fps",12))
 	var index := int(position)%frames.size()
 	draw_frame(host,frames[index],1-fposmod(position,1))
 	draw_frame(host,frames[(index+1)%frames.size()],fposmod(position,1))
 
-func draw_frame(host: Node2D, frame: Dictionary, alpha: float) -> void:
+func draw_frame(host: Node2D, frame: Dictionary, alpha: float, brightness := 1.0) -> void:
 	var destination: Array = frame.destination
 	var source: Array = frame.source_rect
 	host.draw_texture_rect_region(textures[frame.path],
 		Rect2(host.ClogfatherRoom.START+destination[0],destination[1],destination[2],destination[3]),
-		Rect2(source[0],source[1],source[2],source[3]),Color(1,1,1,alpha))
+		Rect2(source[0],source[1],source[2],source[3]),Color(brightness,brightness,brightness,alpha))

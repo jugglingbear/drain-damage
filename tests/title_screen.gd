@@ -70,10 +70,12 @@ func run_checks() -> void:
 		title._unhandled_input(key(KEY_ENTER,false))
 		title._unhandled_input(key(KEY_ENTER))
 		await process_frame
+		assert(title.toolbox_visible)
+		title._unhandled_input(key(KEY_ENTER))
 		var deadline := Time.get_ticks_msec()+30000
 		while title.loading_in_progress and Time.get_ticks_msec() < deadline:
 			await process_frame
-		if title.card_ready: title._unhandled_input(key(KEY_B))
+		if title.card_ready: title._unhandled_input(key(KEY_SPACE))
 		assert(title.game != null and not title.loading_in_progress)
 		assert(title.music_director.requested == "level", "Gameplay requests the level track")
 		assert(title.game.employee.id == ["tony", "sean"][index])
@@ -126,10 +128,12 @@ func run_checks() -> void:
 		pad.pressed = true
 		title._unhandled_input(pad)
 		await process_frame
+		assert(title.toolbox_visible)
+		title._unhandled_input(key(KEY_ENTER))
 		var deadline := Time.get_ticks_msec()+30000
 		while title.loading_in_progress and Time.get_ticks_msec() < deadline:
 			await process_frame
-		if title.card_ready: title._unhandled_input(key(KEY_B))
+		if title.card_ready: title._unhandled_input(key(KEY_SPACE))
 		assert(title.game != null)
 		title.return_to_title()
 		await process_frame

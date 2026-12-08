@@ -1,0 +1,81 @@
+{
+  "status": "Textures delivered; runtime native review pending",
+  "charge-ring": {
+    "size": [
+      128,
+      160
+    ],
+    "pivot": [
+      64,
+      80
+    ],
+    "usage": "muzzle center; opacity/scale ramp during charge"
+  },
+  "armed-glow": {
+    "size": [
+      128,
+      160
+    ],
+    "pivot": [
+      64,
+      80
+    ],
+    "usage": "same ring drawing, increased opacity/pulse; no baked hero"
+  },
+  "beam-body": {
+    "size": [
+      512,
+      64
+    ],
+    "pivot": [
+      0,
+      32
+    ],
+    "usage": "horizontal centerline; repeat with16px overlap or modest stretch; not mathematically seamless"
+  },
+  "beam-tip": {
+    "size": [
+      256,
+      134
+    ],
+    "join": [
+      0,
+      74
+    ],
+    "tip": [
+      245,
+      74
+    ],
+    "usage": "right-facing leading cap; left connection thickness~62px; align stream centerline, overlap join"
+  },
+  "puff": {
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "usage": "existing brown gas, short fade/expand"
+  },
+  "sources": "design/level-two-boss-suit/raw/bfp-fx",
+  "timing_owner": "Engineering:3s charge/release/rapid extension/2s sustain/vertical shrink",
+  "muzzle-flare": {
+    "size": [
+      256,
+      64
+    ],
+    "throat": [
+      6,
+      35
+    ],
+    "exit": [
+      255,
+      32
+    ],
+    "exit_core_height": 50,
+    "direction": "right",
+    "usage": "Anchor throat slightly inside cannon; compress horizontal span to approximately2\u20133 beam thicknesses, overlap last15% with beam body. Body opaque core42px versus flare exit50px: align rendered thickness, no raw equal-height assumption. Keep throat fixed during animated flow/pulse."
+  }
+}

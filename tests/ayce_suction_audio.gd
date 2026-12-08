@@ -1,0 +1,48 @@
+extends SceneTree
+const Audio = preload("res://scripts/level_two_ride_audio.gd")
+func _initialize() -> void: call_deferred("checks")
+func checks() -> void:
+	var host := Node.new()
+	root.add_child(host)
+	var audio := Audio.new()
+	audio.attach(host, [])
+	audio.play_ayce_attack("industrial-inhalation")
+	assert(audio.voices.ayce_action.playing and audio.voices.ayce_suction.playing)
+	assert(is_equal_approx(audio.voices.ayce_suction.stream.get_length(), 5.4))
+	assert(audio.voices.ayce_suction.stream.loop_mode == AudioStreamWAV.LOOP_DISABLED)
+	audio.play_ayce_attack("industrial-inhalation")
+	assert(audio.starts.ayce_suction == 1)
+	audio.play_ayce_hit(false)
+	assert(audio.voices.ayce_suction.playing and audio.voices.ayce.playing)
+	audio.advance_entrance(true)
+	assert(audio.voices.ayce_suction.stream_paused)
+	audio.advance_entrance(false)
+	assert(not audio.voices.ayce_suction.stream_paused)
+	audio.stop_ayce_suction()
+	assert(not audio.voices.ayce_suction.playing)
+	audio.stop()
+	audio.play_ayce_attack("industrial-inhalation")
+	var deadline := Time.get_ticks_msec() + 6500
+	while audio.voices.ayce_suction.playing and Time.get_ticks_msec() < deadline:
+		await create_timer(.1).timeout
+	print("Suction end position: ", audio.voices.ayce_suction.get_playback_position())
+	assert(not audio.voices.ayce_suction.playing)
+	audio.play_ayce_attack("industrial-inhalation")
+	audio.play_ayce_hit(true)
+	assert(not audio.voices.ayce_suction.playing)
+	audio.stop()
+	audio.play_ayce_attack("industrial-inhalation")
+	AudioServer.set_bus_mute(0, true)
+	audio.advance_entrance(false)
+	assert(not audio.voices.ayce_suction.playing)
+	AudioServer.set_bus_mute(0, false)
+	audio.advance_entrance(false)
+	assert(not audio.voices.ayce_suction.playing)
+	audio.stop()
+	audio.dispose()
+	audio = null
+	host.queue_free()
+	await process_frame
+	await create_timer(.1).timeout
+	print("PASS: suction onset pair,5.4s duration, nonrestart, hit coexistence, pause/exit/death/mute/reset")
+	quit()

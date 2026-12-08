@@ -1,0 +1,102 @@
+{
+  "tool": "built-in imagegen",
+  "date": "2026-12-08",
+  "status": "Apartment destination artwork updated; packaged review pending",
+  "contract": {
+    "tile_export": [
+      1920,
+      880
+    ],
+    "tile_logical": [
+      960,
+      440
+    ],
+    "world_x": [
+      0,
+      960,
+      1920
+    ],
+    "green_door_x": 2640,
+    "sidewalk_y": 440,
+    "spill_x": 2760,
+    "layer": "opaque rear scenery behind all actors",
+    "runtime_owner": "Engineering"
+  },
+  "source_facades": [
+    "assets/world/residential/facade-01.png",
+    "assets/world/residential/facade-02.png",
+    "assets/world/residential/facade-03.png",
+    "assets/world/residential/facade-04.png",
+    "assets/world/residential/facade-05.png",
+    "assets/world/residential/facade-06.png"
+  ],
+  "prompts": [
+    {
+      "prompt": "Use case: compositing. Edit the provided production street layout into a gritty, believable lived-in residential side-scrolling pixel-art game background. Preserve EXACT image framing, house positions, architecture identities, scale, door positions and blue daylight sky. Houses must remain recognizable. Replace empty blue ground beneath and between houses with physically connected worn paving, steps/access paths meeting the very bottom of the image, weeds in cracks, small rubbish, realistic aging, peeling paint, damp stains and repaired masonry. Small garbage cans beside buildings, not in front of doorway or in gameplay lane. More restrained realistic urban material colors, less pristine dollhouse. Maintain crisp game pixel rendering; not a photograph or soft painting. Bottom edge is BACK edge of separate playable sidewalk, not a road: no road, no foreground sidewalk, no curb, no actors, no monsters, no words or HUD. All ground paths terminate exactly at bottom edge. Keep leftmost and rightmost 40 pixels of sky unchanged for stitching. The houses are at varied depths: fill under their existing foundations with credible ground rather than lower/move them. Output wide exact same aspect as source. Tile1: in gap between brick Victorian and recessed cream bungalow, a narrow overgrown side garden with hose reel, battered garbage cans and bins. Extend bungalow walkway across its setback. At far right, glimpse backyard shed and laundry line continuing beyond edge. Keep architecture close to source; vary weathering.",
+      "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-fe946dc8-661c-40ac-9bba-33e6941e0061.png"
+    },
+    {
+      "prompt": "Use case: compositing. Edit the provided production street layout into a gritty, believable lived-in residential side-scrolling pixel-art game background. Preserve EXACT image framing, house positions, architecture identities, scale, door positions and blue daylight sky. Houses must remain recognizable. Replace empty blue ground beneath and between houses with physically connected worn paving, steps/access paths meeting the very bottom of the image, weeds in cracks, small rubbish, realistic aging, peeling paint, damp stains and repaired masonry. Small garbage cans beside buildings, not in front of doorway or in gameplay lane. More restrained realistic urban material colors, less pristine dollhouse. Maintain crisp game pixel rendering; not a photograph or soft painting. Bottom edge is BACK edge of separate playable sidewalk, not a road: no road, no foreground sidewalk, no curb, no actors, no monsters, no words or HUD. All ground paths terminate exactly at bottom edge. Keep leftmost and rightmost 40 pixels of sky unchanged for stitching. The houses are at varied depths: fill under their existing foundations with credible ground rather than lower/move them. Output wide exact same aspect as source. Tile2: narrow gap between blue porch and brick house must become a deep shadowed SERVICE ALLEY: receding sidewalls, pipes, cables, puddled paving, two dented garbage cans and small dumpster far back, blocked by back wall/gate so not extra gameplay route. Far left glimpse backyard with washing line and shed. Physically anchor both houses. Keep doorway and all house placements.",
+      "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-3b793a5c-086b-4972-b6d6-07bc68b4c105.png"
+    },
+    {
+      "prompt": "Use case: compositing. Edit the provided production street layout into a gritty, believable lived-in residential side-scrolling pixel-art game background. Preserve EXACT image framing, house positions, architecture identities, scale, door positions and blue daylight sky. Houses must remain recognizable. Replace empty blue ground beneath and between houses with physically connected worn paving, steps/access paths meeting the very bottom of the image, weeds in cracks, small rubbish, realistic aging, peeling paint, damp stains and repaired masonry. Small garbage cans beside buildings, not in front of doorway or in gameplay lane. More restrained realistic urban material colors, less pristine dollhouse. Maintain crisp game pixel rendering; not a photograph or soft painting. Bottom edge is BACK edge of separate playable sidewalk, not a road: no road, no foreground sidewalk, no curb, no actors, no monsters, no words or HUD. All ground paths terminate exactly at bottom edge. Keep leftmost and rightmost 40 pixels of sky unchanged for stitching. The houses are at varied depths: fill under their existing foundations with credible ground rather than lower/move them. Output wide exact same aspect as source. Tile3: at left edge show distinct backyard gap with shed, clothesline, mismatched short fence ONLY inside gap and weeds. Middle gap small service utility clutter. Absolutely preserve right green house door open and centered at exactly75% image width, steps reaching bottom. Preserve its whole size and position. No added front sidewalk.",
+      "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-77df3240-e3b8-4077-a010-bf789986e80f.png"
+    }
+  ],
+  "join_prompts": [
+    {
+      "index": 1,
+      "prompt": "Edit this narrow pixel-game streetscape join ONLY to remove the central vertical seam and make one physically coherent continuous space. Keep exact outer house edges, scale, framing, bottom ground height and pixel-art style. Preserve first and last 40 pixel columns exactly. Unify blue sky brightness naturally across center, no symmetrical mirrored cloud impression. Replace duplicate TWO sheds and TWO laundry lines with ONE shared backyard: a single weathered shed at right, one laundry line, leafy tree and stacked terracotta pots at left, small mismatched rear fence, cracked ground continuous across center. Keep garbage cans left.",
+      "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-d12735cf-afd3-4a7f-a27e-219f3c89bff3.png"
+    },
+    {
+      "index": 2,
+      "prompt": "Edit this narrow pixel-game streetscape join ONLY to remove the central vertical seam and make one physically coherent continuous space. Keep exact outer house edges, scale, framing, bottom ground height and pixel-art style. Preserve first and last 40 pixel columns exactly. Unify blue sky brightness naturally across center, no symmetrical mirrored cloud impression. Replace the shed and laundry line with a DISTINCT narrow side garden: weathered brick boundary wall, tall leafy tree, rusty wheelbarrow, compost bin, stacked crates, no laundry or shed. Preserve flanking house edges. Ground must connect seamlessly, no vertical dividing line.",
+      "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-72553921-3abd-44ff-ae74-ea0f8e1d94c1.png"
+    }
+  ],
+  "review": [
+    "Inspected three blocks and both corrected joins at logical size. One laundry backyard, one distinct tree/garden and deep service alley retained.",
+    "No actors baked. Existing facade originals, sidewalk, manhole, lid and spill unchanged."
+  ],
+  "files": {
+    "assets/world/residential/streetscape-v2/street-01.png": {
+      "size": [
+        1920,
+        880
+      ],
+      "sha256": "2c4a2b16b6a97bf24169efb2131752c7d47f94d13dec9afdb690265ee5e8240d"
+    },
+    "assets/world/residential/streetscape-v2/street-02.png": {
+      "size": [
+        1920,
+        880
+      ],
+      "sha256": "82756e6afc6b9d7e3d32c5b9a8e590d298023d70792578fcc4c01a1ce88f843d"
+    },
+    "assets/world/residential/streetscape-v2/street-03.png": {
+      "size": [
+        1920,
+        880
+      ],
+      "sha256": "a3e1211ee559ecc8cbc262b0db7ae3ceb958893dc326248e796dda706435b342"
+    }
+  },
+  "sky_repair": "sky-repair.json; native visible bands corrected; source review passed, packaged recapture pending",
+  "packaged_review": {
+    "build": 296,
+    "evidence": [
+      "/tmp/dd296/street0.png",
+      "/tmp/dd296/street480.png",
+      "/tmp/dd296/street960.png",
+      "/tmp/dd296/street1440.png",
+      "/tmp/dd296/street1920.png",
+      "/tmp/dd296/overview0.jpg",
+      "/tmp/dd296/overview1.jpg"
+    ],
+    "verdict": "Corrected sky joins continuous at native size. Distinct alley, laundry backyard and garden; grounded access paths, doorway and spill retained. Both Normal heroes and Plug Ugly readable against scenery in ordered movement/jump samples. Both capture logs END true.",
+    "limits": "Static and ordered sampled frames only; not full-motion playback, audio or physical-controller verification."
+  },
+  "apartment": "apartment-v1/manifest.json"
+}

@@ -19,7 +19,7 @@ func snapshot(game: Node2D) -> Array:
 func checks() -> void:
 	assert(Launch.parse(["--screenshot-mode=1"]).screenshot_mode)
 	assert(Launch.parse(["--screenshot-mode=0"]).is_empty())
-	assert(Launch.parse(["--level=2-landing","--screenshot-mode=1"]).screenshot_mode)
+	assert(Launch.parse(["--level=2.1","--screenshot-mode=1"]).screenshot_mode)
 	for arguments in [["--screenshot-mode=yes"],["--screenshot-mode=1","--screenshot-mode=0"],
 		["--screenshot-mode=1","--verify-playtest-launch"]]:
 		assert(Launch.parse(PackedStringArray(arguments)).has("error"))
@@ -31,7 +31,7 @@ func checks() -> void:
 	game.add_child(capture)
 	var count := 0
 	for target: Dictionary in Launch.registry().targets:
-		if target.id not in ["1","skitterling","2","2-landing","2-02","2-06","2-10"]: continue
+		if target.id not in ["1","skitterling","2","2.1","2-02","2-06","2-10"]: continue
 		game.flush.reset()
 		game.reset_game()
 		Launch.initialize(game,target)

@@ -15,7 +15,7 @@ class Swimmer extends RefCounted:
 	func project(point: Vector2) -> Vector2: return Vector2(480,300)+Vector2(point.x,point.y*140.0/360)
 
 class Host extends Node2D:
-	var employee := {"move_speed":235.0}
+	var employee := {"move_speed":235.0,"swim_speed":235.0}
 	var health := 100000
 	var invulnerable := 0.0
 	var requests := 0
@@ -112,6 +112,27 @@ func _initialize() -> void:
 	var result := debris.safe_route(model.position,[],12,0,Vector2.ZERO,235)
 	if not require(not result.safe,"No inherited-contact or immunity exemption in route proof"): return
 	if not require(before_bag == debris.peek_props(7),"Failed candidate cannot consume bag"): return
+	# A swimmer on a drain-bound path cannot earn an escape proof. Only that cohort is withheld.
+	debris.configure(layout,"normal",913)
+	var waves: Array = layout.difficulty.normal.waves
+	debris.next_wave = waves.size()-2
+	model.clock = float(waves[-2].at)
+	model.position = Vector2.ZERO
+	var reserved := debris.peek_props(int(waves[-2].count)).duplicate()
+	debris.advance(model,host,Debris.STEP)
+	if not require(debris.withheld_waves == [str(waves[-2].id)] and not debris.blocked
+			and debris.spawned == 0 and debris.bag.slice(0,reserved.size()) == reserved,"Unsafe cohort was not withheld atomically"): return
+	model.clock = float(waves[-1].at)
+	model.position = Vector2(200,0)
+	debris.advance(model,host,Debris.STEP)
+	if not require(debris.ledger.size() == 1 and debris.ledger[0].id == waves[-1].id,"Next safe cohort did not spawn"): return
+	debris.configure(layout,"normal",913)
+	debris.next_wave = waves.size()-1
+	model.position = Vector2.ZERO
+	debris.advance(model,host,Debris.STEP)
+	debris.advance(model,host,Debris.STEP)
+	if not require(debris.withheld_waves == ["flush-v3-normal-12"] and debris.next_wave == waves.size()
+			and debris.safety_failures == 0 and debris.items.is_empty(),"Final rejected cohort must resolve exactly once"): return
 	host.free()
 	var repeat := Debris.new()
 	debris.configure(layout,"hard",913)

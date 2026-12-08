@@ -11,7 +11,7 @@ const PRESSURE_WARNING := 1.2
 const GAS_SPEED := 30.0
 const GAS_SIZE := Vector2(100,64)
 const DURATIONS := {"volley_warning":0.9,"acid_warning":1.2,"acid_fall":0.6,
-	"acid_puddle":0.8,"approach":0.8,"recovery":5.0,"collapse":1.2}
+	"acid_puddle":0.8,"approach":0.8,"recovery":5.0,"collapse":15.0}
 var difficulty := "easy"
 var gas_hp := 60
 var _gas_plans: Array[Dictionary] = []
@@ -372,6 +372,15 @@ func _advance_gas(dt: float) -> void:
 		hazard.rect = next
 
 func _tick(dt: float) -> void:
+	if state == "collapse":
+		# Only the defeat clock runs. No queued emitter may restart during the drain.
+		elapsed += dt
+		if elapsed+0.000001 >= DURATIONS.collapse:
+			active = false
+			exit_open = true
+			_enter("complete")
+			_events.append("boss_defeated")
+		return
 	_advance_gas(dt)
 	_advance_projectiles(dt)
 	_advance_acid(dt)
@@ -439,11 +448,6 @@ func _tick(dt: float) -> void:
 				_enter("acid_cooldown")
 			elif _pattern == "sludge": _begin_pattern()
 			else: _begin_pressure()
-	elif state == "collapse" and elapsed+0.000001 >= DURATIONS.collapse:
-		active = false
-		exit_open = true
-		_enter("complete")
-		_events.append("boss_defeated")
 
 func _begin_acid_warning() -> void:
 	if enraged():

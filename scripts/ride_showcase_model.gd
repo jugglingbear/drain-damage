@@ -853,12 +853,15 @@ static func steer_axis(speed: float, input: float, maximum: float, dt: float) ->
 	distance += (speed+final_speed)*.5*time_to_target+final_speed*(dt-time_to_target)
 	return Vector2(distance,final_speed)
 
+const TRACK_MIN := Vector2(180,260)
+const TRACK_MAX := Vector2(650,400)
+
 func steer_motion(dt: float) -> Vector4:
 	var horizontal := Vector2.ZERO if boosted or ramp_active else steer_axis(steering_velocity.x,steering_input.x,x_speed,dt)
 	var bank := steer_axis(steering_velocity.y,steering_input.y,bank_speed,dt)
-	var end := (position+Vector2(horizontal.x,bank.x)).clamp(Vector2(180,260),Vector2(650,400))
-	if (end.x <= 180 and horizontal.y < 0) or (end.x >= 650 and horizontal.y > 0): horizontal.y = 0
-	if (end.y <= 260 and bank.y < 0) or (end.y >= 400 and bank.y > 0): bank.y = 0
+	var end := (position+Vector2(horizontal.x,bank.x)).clamp(TRACK_MIN,TRACK_MAX)
+	if (end.x <= TRACK_MIN.x and horizontal.y < 0) or (end.x >= TRACK_MAX.x and horizontal.y > 0): horizontal.y = 0
+	if (end.y <= TRACK_MIN.y and bank.y < 0) or (end.y >= TRACK_MAX.y and bank.y > 0): bank.y = 0
 	return Vector4(end.x,end.y,horizontal.y,bank.y)
 
 func tick(host: Node2D, delta: float, steering: Vector2, jumping: bool) -> void:

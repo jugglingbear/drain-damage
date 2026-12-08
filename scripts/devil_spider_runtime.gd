@@ -3,7 +3,7 @@ extends RefCounted
 const State = preload("res://scripts/devil_spider_state.gd")
 const MANIFEST := "res://assets/bestiary/devil-spider-v1/manifest.json"
 const BODY := Rect2(-48,0,96,108)
-const ESCAPE_ACTIONS := ["left","right","aim_up","aim_down","jump","shoot","special",
+const ESCAPE_ACTIONS := ["left","right","move_up","move_down","aim_left","aim_right","aim_up","aim_down","jump","shoot","special",
 	"aim_up_left_stationary","aim_up_right_stationary"]
 var release_immunity := 0.0
 var pending_press := false

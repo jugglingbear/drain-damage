@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "id": "ayce",
+  "slug": "ayce",
+  "name": "AYCE",
+  "creature_type": "Level 2 giant hungry head boss",
+  "implementation_status": "Prototype 283 adds The Last Supper after the final mouth hit. Heavy pits retain rocket failure. Damage stays light through half health. Twelve charged mouth hits win. Human balance remains under review.",
+  "defeat": {
+    "name": "The Last Supper",
+    "status": "integrated in Prototype 283",
+    "sound": "data/ayce-audio.json#finale",
+    "storyboard": "design/level-two-boss-suit/last-supper-v1/manifest.json",
+    "trigger": "Twelfth distinct charged mouth hit",
+    "duration_seconds": 15,
+    "exit": "Drain to Somewhere takes the armor first. The selected hero floats unsupported in the pre-suit outfit from 12.4 to 13.9 seconds, then enters the portal. Black leads to Course Complete."
+  },
+  "front_hole_fall": {
+    "trigger": "Fatal loss of support over the moving Head-on Hunger opening, including recovery.",
+    "outcome": "One life. Jets sputter and fail before the rider drops behind the rim. Continue or Game Over follows at 1.65 seconds.",
+    "sound": "data/ayce-audio.json#fall"
+  },
+  "rider_capture": {
+    "trigger": "Visible head touches the suit, including in flight. Developer invincibility excludes capture.",
+    "priority": "Before ordinary damage or simultaneous pit loss. Noncontact falls retain their own rules.",
+    "outcome": "One life at contact. Continue or Game Over after the 2.6 second sequence.",
+    "sound": "data/ayce-audio.json#capture"
+  },
+  "assets": {
+    "canonical_head": "assets/world/ride-boss-entrance/head.png",
+    "combat_manifest": "assets/world/ride-ayce/manifest.json"
+  },
+  "health": {
+    "max_hp": 12,
+    "spawn_hp": 12,
+    "hits_to_defeat": {},
+    "charged_mouth_hits": 12,
+    "bar": {
+      "enabled": true,
+      "visible_by_default": true,
+      "art": "assets/world/ride-ayce/plate-quake/manifest.json"
+    },
+    "rationale": "Twelve distinct charged mouth hits give the randomized attacks more time to appear. Both heroes use the Shartplate cannon here; on-foot weapons cannot damage AYCE."
+  },
+  "attacks": [
+    {
+      "id": "rear-end-buffet",
+      "behavior": "Four rear chomps remove track at 0.45, 1.20, 1.95 and 2.70 seconds. Each clamp advances the pit edge by 90, ending at 350. Move forward to escape."
+    },
+    {
+      "id": "head-on-hunger",
+      "behavior": "Emerges right, opens mouth for several seconds, then lunges halfway across screen. Landing breaks a 2-column by 3-bank full-width hole requiring jump."
+    },
+    {
+      "id": "sushi-buffet",
+      "behavior": "Head springs up and spits two or three large pieces per volley. The first 0.26 seconds are harmless. Each volley changes lanes. Dodge along a bank or between split pieces. Jump above 31 units of lift for full coverage. Six distinct visuals: salmon nigiri, tuna nigiri, shrimp nigiri, tamago, maki, roe gunkan; shared readable motion families."
+    },
+    {
+      "id": "shark-attack",
+      "behavior": "Nose swims back and forth across screen with randomized movement threatening collisions; player dodges."
+    },
+    {
+      "id": "taste-your-fear",
+      "behavior": "AYCE stays overhead and spits Flush objects. Keys and pennies crack the track. Corn, buttons and tampons splash and drift with the track until passed. Dodge or jump.",
+      "barrage": {
+        "active_seconds": 10,
+        "spacing_seconds": 0.7,
+        "flight_seconds": 0.65,
+        "heavy": "Seven shuffled columns cover all nonempty combinations of far, middle and near lanes. Adjacent holes join. Heavy launch can wait for a committed jump.",
+        "light": "Seven intervening single objects cause ordinary contact damage. Lift above 18 clears them.",
+        "sound": "data/ayce-audio.json#barrage"
+      }
+    },
+    {
+      "id": "industrial-inhalation",
+      "behavior": "Head on right pulls player toward mouth; backward input beats suction at 50% normal backward movement. Six kinds of debris accelerate across banks into the mouth. Dodge or jump before harmless ingestion. Visible currents accompany a hungry voice and provisional vacuum."
+    },
+    {
+      "id": "tongue-tripwire",
+      "behavior": "Low tongue sweep requires bank alignment plus jumping."
+    }
+  ],
+  "audio": {
+    "schema_version": 1,
+    "manifest": "audio/sources/ayce-combat-v1/manifest.json",
+    "entrance": "Approved DD-S0103.19 unchanged",
+    "hit": {
+      "variants": [
+        {
+          "path": "assets/audio/sfx/ayce-combat-v1/hit.wav",
+          "gain_db": -3,
+          "sha256": "103f6841c1c1f7f0a2ec3d85b8aa8e349003a53984ab5dfdef1da2bc3837d9ba"
+        }
+      ],
+      "loop": false,
+      "duration_seconds": 0.32,
+      "candidate": "DD-S0211.1",
+      "max_voices": 1,
+      "cooldown_seconds": 0.32
+    },
+    "death": {
+      "usage": "Retained source cue. The synchronized finale mix owns lethal playback.",
+      "variants": [
+        {
+          "path": "assets/audio/sfx/ayce-combat-v1/death.wav",
+          "gain_db": 0,
+          "sha256": "643f76d0edf2077e7379ca188c1e2e10939e7732dfc01572960beb8891295428"
+        }
+      ],
+      "loop": false,
+      "duration_seconds": 3.12403125,
+      "candidate": "DD-S0212.1",
+      "max_voices": 1,
+      "cooldown_seconds": 0
+    },
+    "status": "runtime_integrated"
+  },
+  "runtime_support": "ride_boss",
+  "damage_art": {
+    "manifest": "assets/world/ride-ayce/damage/manifest.json",
+    "remaining_hp": {
+      "full": [
+        12,
+        12
+      ],
+      "light": [
+        6,
+        11
+      ],
+      "middle": [
+        3,
+        5
+      ],
+      "critical": [
+        0,
+        2
+      ]
+    },
+    "poses": [
+      "open",
+      "pursed",
+      "closed",
+      "nose"
+    ],
+    "collision": "Canonical collision/admission geometry unchanged"
+  }
+}

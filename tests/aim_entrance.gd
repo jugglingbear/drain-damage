@@ -13,14 +13,14 @@ func run_checks() -> void:
 			game.grounded=grounded
 			for x in [-1,0,1]:
 				for y in [-1,0,1]:
-					for action in ["left","right","aim_up","aim_down"]: Input.action_release(action)
+					for action in ["left","right","move_up","move_down"]: Input.action_release(action)
 					if x: Input.action_press("left" if x<0 else "right")
-					if y: Input.action_press("aim_up" if y<0 else "aim_down")
+					if y: Input.action_press("move_up" if y<0 else "move_down")
 					var expected := Vector2(x,y)
-					if expected==Vector2.ZERO or (grounded and y>0 and x==0): expected=Vector2(game.facing,0)
+					if expected==Vector2.ZERO or (grounded and x == 0 and y > 0): expected=Vector2(game.facing,0)
 					assert(game.aim_direction().is_equal_approx(expected.normalized()))
 					assert(not Input.is_action_pressed("jump"))
-		for action in ["left","right","aim_up","aim_down"]: Input.action_release(action)
+		for action in ["left","right","move_up","move_down"]: Input.action_release(action)
 		# Every direction travels the same distance and stops at its path-length cap.
 		for direction in [Vector2.LEFT,Vector2.RIGHT,Vector2.UP,Vector2.DOWN,
 				Vector2(-1,-1),Vector2(1,-1),Vector2(-1,1),Vector2(1,1)]:
@@ -36,9 +36,9 @@ func run_checks() -> void:
 	game.weapon=game.weapon.duplicate(true)
 	game.weapon.aiming.airborne_directions=["left","right"]
 	game.grounded=false
-	Input.action_press("aim_up")
+	Input.action_press("move_up")
 	assert(game.aim_direction()==Vector2(game.facing,0))
-	Input.action_release("aim_up")
+	Input.action_release("move_up")
 	for event in InputMap.action_get_events("jump"):
 		if event is InputEventKey: assert(event.physical_keycode==KEY_SPACE)
 	# Actual vertical projectile damages the first target on its swept path.

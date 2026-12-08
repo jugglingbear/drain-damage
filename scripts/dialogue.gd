@@ -6,7 +6,7 @@ const REVEAL_SPEED := 42.0
 const TEXT_WIDTH := 520.0
 const TEXT_HEIGHT := 96.0
 const TEXT_FONT_SIZE := 21
-var using_controller := false
+const Prompts = preload("res://scripts/input_prompts.gd")
 var active := false
 var lines: Array[Dictionary] = []
 var line_index := 0
@@ -20,15 +20,7 @@ var hard_dialogue := false
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	z_index = 20
-	using_controller = not Input.get_connected_joypads().is_empty()
-
-func _input(event: InputEvent) -> void:
-	if event is InputEventJoypadButton and event.pressed:
-		using_controller = true
-	elif event is InputEventJoypadMotion and absf(event.axis_value) > 0.3:
-		using_controller = true
-	elif event is InputEventKey and event.pressed:
-		using_controller = false
+	Prompts.ensure(self)
 
 func current_text() -> String:
 	var entry: Dictionary = lines[line_index]
@@ -112,7 +104,9 @@ func _draw() -> void:
 	draw_rect(Rect2(22, 519, 916, 3), Color("3c5967"))
 	draw_texture_rect(portrait, Rect2(15, 155, 365, 365), false)
 	var font := ThemeDB.fallback_font
-	if release_guard <= 0: draw_string(font, Vector2(680, 508), skip_hint(), HORIZONTAL_ALIGNMENT_RIGHT, 230, 16, Color("f1eee4"))
+	if release_guard <= 0:
+		Prompts.current().draw_prompt(self,"dialogue_next","Continue",Vector2(390,504))
+		Prompts.current().draw_prompt(self,"dialogue_skip","Skip",Vector2(710,504))
 	draw_string(font, Vector2(389, 365), ("BJ" if is_boss else "Tony" if is_tony else "Sean"), HORIZONTAL_ALIGNMENT_LEFT, -1, 23, accent)
 	if is_boss:
 		draw_string(font, Vector2(390, 385), "YOUR ARTIFICIALLY INTELLIGENT LORD AND MASTER",
@@ -126,4 +120,4 @@ func _draw() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, accent)
 
 func skip_hint() -> String:
-	return "B" if using_controller else "SPACE"
+	return Prompts.current().label("dialogue_skip")

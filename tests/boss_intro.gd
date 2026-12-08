@@ -4,6 +4,13 @@ const Game = preload("res://scripts/integrated_first_call.gd")
 func _initialize() -> void: call_deferred("run_checks")
 
 func run_checks() -> void:
+	var titles = preload("res://scripts/boss_intro.gd").new()
+	var frames: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(titles.MANIFEST)).frames
+	var plate: Rect2 = titles.region(frames.ayce.destination)
+	var source: Rect2 = titles.region(frames.ayce.source_rect)
+	assert(plate.get_center().is_equal_approx(Vector2(480,270)))
+	assert(is_equal_approx(plate.size.y,270) and is_equal_approx(plate.size.aspect(),source.size.aspect()))
+	titles.free()
 	for mode in ["easy","normal","hard"]:
 		for hero in [0,1]:
 			for id in ["cockroach-swarm","clogfather"]:

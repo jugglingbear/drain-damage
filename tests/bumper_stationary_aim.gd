@@ -64,10 +64,25 @@ func run_checks() -> void:
 			for hz in [30,60,120]: check_plant(game,1.0/hz)
 			for direction in [-1.0,1.0]:
 				var id := JOY_BUTTON_LEFT_SHOULDER if direction < 0 else JOY_BUTTON_RIGHT_SHOULDER
+				game.player = Vector2(800,394)
+				game.grounded = true
+				game.velocity = Vector2(180,0)
+				var origin: Vector2 = game.player
 				button(id,true)
-				check(not game.planted_aim() and game.stationary_aim_direction() == 0,
-					"Shoulders no longer select diagonal aim")
+				check(not game.planted_aim() and game.stationary_aim_direction() == direction,
+					"Bumper selects its stationary diagonal")
+				game.step_player(1.0/60)
+				check(game.current_aim.is_equal_approx(Vector2(direction,-1).normalized()),"Bumper aim has correct angle")
+				check(game.player.is_equal_approx(origin) and game.velocity.x == 0,"Bumper stops horizontal motion")
+				game.fire_timer = 0
+				game.shots.clear()
+				button(JOY_BUTTON_X,true)
+				game.step_player(0)
+				check(game.shots.size() == 1 and game.shots[0].dir.is_equal_approx(Vector2(direction,-1).normalized()),"Bumper-fired projectile follows aim")
+				button(JOY_BUTTON_X,false)
 				button(id,false)
+				game.step_player(0)
+				check(game.current_aim == Vector2(direction,0),"Bumper release returns forward")
 				var code := KEY_Z if direction < 0 else KEY_V
 				key(code,true)
 				check(game.aim_direction().is_equal_approx(Vector2(direction,-1).normalized()),
@@ -117,19 +132,20 @@ func check_plant(game: Node2D, dt: float) -> void:
 		game.step_player(dt)
 		check(game.current_aim.is_equal_approx(vector.normalized()),"Centered stick retains last aim")
 	stick(Vector2.ZERO)
-	button(JOY_BUTTON_DPAD_DOWN,true)
+	key(KEY_S,true)
 	game.step_player(dt)
 	check(game.current_aim.is_equal_approx(Vector2.DOWN) and game.grounded,"Grounded straight-down planted aim")
-	button(JOY_BUTTON_DPAD_RIGHT,true)
+	key(KEY_D,true)
 	game.step_player(dt)
-	check(game.current_aim.is_equal_approx(Vector2(1,1).normalized()),"D-pad diagonal selects its sector")
-	button(JOY_BUTTON_DPAD_DOWN,false)
-	button(JOY_BUTTON_DPAD_RIGHT,false)
-	stick(Vector2(0.9,0))
+	check(game.current_aim.is_equal_approx(Vector2(1,1).normalized()),"WASD selects planted diagonal")
+	key(KEY_S,false)
+	key(KEY_D,false)
+	axis(JOY_AXIS_LEFT_X,0.9)
 	axis(JOY_AXIS_TRIGGER_LEFT,0)
 	game.step_player(dt)
 	check(game.velocity.x > 0 and game.player.x > start_x,"LT release restores held stick movement")
 	stick(Vector2.ZERO)
+	axis(JOY_AXIS_LEFT_X,0)
 
 func check_escape_bumper(game: Node2D) -> void:
 	game.create_actor({"id":"bumper-escape","role":"aggressive_flyer","warning_seconds":0.8,

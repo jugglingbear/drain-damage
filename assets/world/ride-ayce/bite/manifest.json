@@ -1,0 +1,143 @@
+{
+  "status": "Integrated267; bounded independent Art frame review passed",
+  "tool": "built-in imagegen",
+  "closed_head": {
+    "path": "head-closed.png",
+    "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-30835ab6-b068-4fe3-82b2-d47c1b16fe73.png",
+    "size": [
+      1312,
+      1199
+    ],
+    "registration": "Same full canvas as canonical open head; never crop-fit alpha bounds",
+    "contact_line": [
+      [
+        195,
+        535
+      ],
+      [
+        635,
+        608
+      ]
+    ],
+    "contact_center": [
+      415,
+      572
+    ],
+    "upper_landmarks": {
+      "crown": [
+        660,
+        30
+      ],
+      "nose_tip": [
+        350,
+        280
+      ],
+      "ear_center": [
+        970,
+        535
+      ]
+    },
+    "limitation": "Generated alternate retains upper landmarks visually; minor texture variation, not pixel-identical upper face. No articulated jaw layer supplied."
+  },
+  "fragments": {
+    "atlas": "fragments-atlas.png",
+    "size": [
+      512,
+      128
+    ],
+    "entries": [
+      {
+        "id": "concrete-chunk",
+        "cell": [
+          0,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "source_crop": [
+          62,
+          135,
+          586,
+          571
+        ]
+      },
+      {
+        "id": "tile-shard",
+        "cell": [
+          128,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "source_crop": [
+          666,
+          209,
+          1150,
+          524
+        ]
+      },
+      {
+        "id": "aggregate-block",
+        "cell": [
+          256,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "source_crop": [
+          95,
+          763,
+          510,
+          1149
+        ]
+      },
+      {
+        "id": "coping-wedge",
+        "cell": [
+          384,
+          0,
+          128,
+          128
+        ],
+        "pivot": [
+          64,
+          64
+        ],
+        "source_crop": [
+          726,
+          842,
+          1071,
+          1104
+        ]
+      }
+    ],
+    "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-4a04d94f-bd6a-4fe1-9dc2-be65e1e7191d.png"
+  },
+  "runtime_contract": "Mirror entire pose and contact coordinates together for rear-facing attack. Use same head rectangle across open/closed. Spawn independent fragments at projected bite contact; Engineering owns timing and collision.",
+  "prompts": {
+    "closed": "Precise pose edit of canonical AYCE game boss head. Produce CLOSED BITING JAW pose registered to exact same1312x1199 canvas. Keep crown, eyes, brows, nose, upper moustache and ear position exactly fixed. Close lower jaw upward naturally until lower teeth meet upper teeth in a clenched crushing bite, no open cavity and no tongue visible. Maintain same large crooked ivory teeth and brown beard, angry identity, pixel-art shading and dark outline. Bottom beard follows raised jaw leaving transparent space beneath; do not stretch closed face to fill former open-jaw silhouette. Left-facing three-quarter head as source; no mirroring, no body, no props, no new details or text. Transparent background. This is a single registered alternate pose, not redesigned character.",
+    "fragments": "Create transparent sprite sheet of FOUR isolated broken sewer-channel masonry fragments, evenly spaced in2x2 square cells with generous margins. Reference screenshot is material/palette authority ONLY: weathered gray-green concrete stone slabs and dark wet teal tiled channel bank. One fragment per cell, no clusters. Top left thick jagged pale gray-green concrete chunk with flat damp top; top right thinner dark teal broken paving tile shard; bottom left irregular concrete block with exposed rough aggregate edge; bottom right small chipped gray-green coping stone wedge. Hand-painted crisp retro pixel-game shading and dark edge matching screenshot environment, three-quarter view, each distinct silhouette. No food, flesh, teeth, characters, metal weapons, text, ground plane, shadows or background. These are debris thrown when giant cartoon boss bites the track. Entire sheet genuine transparent background, four fragments fully separated and contained."
+  },
+  "native_review_267": {
+    "evidence": [
+      "/tmp/dd267/tony.jpg",
+      "/tmp/dd267/sean.jpg",
+      "/tmp/dd267/art-four-clamps.jpg",
+      "/tmp/dd267/art-closure.jpg"
+    ],
+    "findings": "Four clamps both yaws registered; chunk at tooth seam then outward fragments; no duplicate jaw or detached seam; advancing bites and removed track readable; hero and HUD clear.",
+    "limits": "Ordered sampled frames, not realtime MP4 or physical-controller/collision review. Chunk already carried before closure; literal slab tear not established. Debris small at gameplay scale. Left head clipped during entrance."
+  }
+}

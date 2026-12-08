@@ -30,8 +30,23 @@ class PlaytestLaunchTests(unittest.TestCase):
                                                  "DIFFICULTY": "hard", "SEED": "913"}),
                          ["--miniboss=skitterling", "--hero=sean", "--difficulty=hard", "--seed=913"])
 
+    def test_city_preview(self) -> None:
+        for target in ("city", "3", "3-city", "3-residential"):
+            self.assertEqual(launch.launch_arguments({"LEVEL": target})[0], f"--level={target}")
+        self.assertEqual(
+            launch.launch_arguments({"LEVEL": "3-residential", "HERO": "sean", "SEED": "0"}),
+            ["--level=3-residential", "--hero=sean", "--difficulty=normal", "--seed=0"],
+        )
+
+    def test_clogfather_final_hit_shortcut(self) -> None:
+        self.assertEqual(
+            launch.launch_arguments({"BOSS": "clogfather-finale", "HERO": "sean", "DIFFICULTY": "hard"}),
+            ["--boss=clogfather-finale", "--hero=sean", "--difficulty=hard", "--seed=42"],
+        )
+
     def test_distinct_flush_and_landing_entries(self) -> None:
-        for target in ("2", "2.1", "2-course", "2-checkpoint", "2-wave1", "2-wave2", "2-wave3", "2-wave3-ramp"):
+        for target in ("2", "2.1", "2-course", "2-checkpoint", "2-wave1", "2-wave2", "2-wave3",
+                       "2-wave3-ramp", "2-boss-entrance", "2-last-supper"):
             options = {"LEVEL": target, "HERO": "sean", "DIFFICULTY": "hard", "SEED": "42"}
             self.assertEqual(launch.launch_arguments(options),
                              [f"--level={target}", "--hero=sean", "--difficulty=hard", "--seed=42"])
@@ -43,7 +58,7 @@ class PlaytestLaunchTests(unittest.TestCase):
                                  [f"--level={target}", "--hero=tony", "--difficulty=normal", "--seed=42"])
 
     def test_invalid_unimplemented_and_conflicting_selectors(self) -> None:
-        for values in [{"LEVEL": "2-01"}, {"LEVEL": "3"}, {"BOSS": "clogfather"}, {"MINIBOSS": "unknown"},
+        for values in [{"LEVEL": "2-01"}, {"LEVEL": "99"}, {"BOSS": "clogfather"}, {"MINIBOSS": "unknown"},
                        {"LEVEL": "1", "MINIBOSS": "skitterling"}, {"HERO": "sean"},
                        {"LEVEL": "1", "HERO": "someone"}, {"LEVEL": "1", "DIFFICULTY": "extreme"},
                        {"LEVEL": "1", "SEED": "-1"}, {"LEVEL": "1", "SEED": "2147483648"},

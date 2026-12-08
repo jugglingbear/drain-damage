@@ -41,7 +41,10 @@ def launch_arguments(environment: dict[str, str]) -> list[str]:
         raise ValueError("Choose exactly one LEVEL, MINIBOSS or BOSS selector.")
     kind = selected[0]
     target = environment[kind]
-    if not any(item["kind"] == kind.lower() and item["id"] == target for item in REGISTRY["targets"]):
+    if not any(
+        item["kind"] == kind.lower() and (item["id"] == target or target in item.get("aliases", []))
+        for item in REGISTRY["targets"]
+    ):
         raise ValueError(f"Unknown or unimplemented {kind}={target}. Run make run-targets.")
     hero = environment.get("HERO") or "tony"
     difficulty = environment.get("DIFFICULTY") or "normal"

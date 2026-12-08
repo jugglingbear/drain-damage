@@ -99,10 +99,12 @@ func run_checks() -> void:
 			click.position = title.DifficultyScreen.CONFIRM.get_center()
 			title._unhandled_input(click)
 			await process_frame
+			assert(title.toolbox_visible)
+			title._unhandled_input(key(KEY_ENTER))
 			var deadline := Time.get_ticks_msec()+30000
 			while title.loading_in_progress and Time.get_ticks_msec() < deadline:
 				await process_frame
-			if title.card_ready: title._unhandled_input(key(KEY_B))
+			if title.card_ready: title._unhandled_input(key(KEY_SPACE))
 			assert(title.game != null and not title.loading_in_progress)
 			title.game.set_process(false)
 			title.game.set_physics_process(false)

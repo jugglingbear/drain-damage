@@ -41,6 +41,7 @@ func run_checks() -> void:
 			game.player = Vector2(14630,394)
 			game.clogfather.encounter.exit_open = true
 			game.ending.begin(game)
+			game._physics_process(game.ending.SURGE_SECONDS)
 			if not check(game.dialogue.lines.size() == 5 and game.ending.panic_text == "UUAAAAAAAAAA!!",
 				"The selected hero's scream belongs to the moving pull, not a blocking sixth line"): return
 			var frame: Dictionary = game.ending.hero_frame(game)

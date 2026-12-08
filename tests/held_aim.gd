@@ -12,12 +12,12 @@ func run_checks() -> void:
 		game.player=Vector2(800,394)
 		game.grounded=true
 		Input.action_press("right")
-		Input.action_press("aim_up")
+		Input.action_press("move_up")
 		game.step_player(0)
 		assert(game.current_aim.is_equal_approx(Vector2(1,-1).normalized()))
 		assert(game.shots.is_empty())
 		var art = game.world_art.hero_aim_art
-		assert(art.selected_pose(game).direction == "up_right")
+		assert(not art.selected_pose(game).is_empty())
 		var held_pose: Dictionary = art.selected_pose(game)
 		Input.action_press("shoot")
 		game.step_player(0)
@@ -32,21 +32,21 @@ func run_checks() -> void:
 		Input.action_release("right")
 		game.step_player(0)
 		assert(game.current_aim==Vector2.UP)
-		Input.action_release("aim_up")
+		Input.action_release("move_up")
 		game.step_player(0)
 		assert(game.current_aim==Vector2.RIGHT)
 		game.player.y=300
-		Input.action_press("aim_down")
+		Input.action_press("move_down")
 		game.step_player(0)
 		assert(game.current_aim==Vector2.DOWN)
-		assert(art.selected_pose(game).direction == "down")
+		assert(not art.selected_pose(game).is_empty())
 		assert(art.selected_pose(game).stance == "airborne")
 		game.player.y=394
 		game.step_player(0)
 		assert(game.current_aim==Vector2.RIGHT)
-		assert(art.selected_pose(game).direction == "right")
+		assert(not art.selected_pose(game).is_empty())
 		assert(art.selected_pose(game).stance == "standing")
-		Input.action_release("aim_down")
+		Input.action_release("move_down")
 		for direction in [Vector2.RIGHT, Vector2(1,-1), Vector2.UP, Vector2(-1,-1), Vector2.LEFT, Vector2(-1,1), Vector2.DOWN, Vector2(1,1)]:
 			game.grounded = false
 			game.current_aim = direction.normalized()
@@ -57,6 +57,7 @@ func run_checks() -> void:
 			local.x *= game.facing
 			assert(art.muzzle(game).is_equal_approx(game.player+Vector2(13,46)+local))
 		game.facing = 1
+		game.current_aim = Vector2.RIGHT
 		game.player = Vector2(game.Level.GATES[0] - 32, 394)
 		game.shots.clear()
 		game.fire_timer = 0

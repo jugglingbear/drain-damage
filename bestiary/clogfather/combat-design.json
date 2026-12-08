@@ -197,8 +197,8 @@
     "readability": "Mechanical latch and pressure gauge show ready/spent state; both valves share the same charge."
   },
   "defeat_and_retry": {
-    "defeat": "Clear danger immediately, play nonlooping collapse, leave harmless fatberg wreckage, then emit boss_defeated.",
-    "portal": "Optional story listener may reveal portal after collapse; no portal destination or cause encoded in combat.",
+    "defeat": "Clear danger immediately. Play the 15-second catastrophic unclogging once, then emit boss_defeated.",
+    "portal": "Reveal the dormant dimensional portal during drainage. Activate after the FLUSHABLE wipe lands and retain the Level 2 departure.",
     "checkpoint": "Before arena, full selected-character health on retry; restore boss HP, phase, valves, timers and adds.",
     "dialogue": "Opening banter skippable and omitted automatically on repeated attempts; gameplay hazards paused during dialogue."
   },
@@ -253,7 +253,7 @@
     "acid_safety": "Locked columns include splash width. Reserve connected corridor>=180px reachable at235px/s with0.15s reaction margin and actual hero width; at most35% floor marked. If no safe plan, skip pattern into recovery.",
     "projectile_safety": "Existing projectile speed, per-mode spacing, swept collision and finite lifetime retained. Independent enrage warning is visible and audible without resetting acid timing. Death/reset cancel warnings and emissions.",
     "retry": "Preboss checkpoint; full boss and selected hero HP,phase1,empty hazards/timers,normal life debit once. Keep completed Skitterling and earlier segments completed; suppress repeated banter.",
-    "death": "Clear danger immediately,nonlooping1.2s collapse,one boss_defeated event; progression outcome belongs to Storyboarding/Engineering.",
+    "death": "Clear danger immediately. One 15-second defeat ends with one boss_defeated event.",
     "api": "scripts/clogfather_encounter.gd provides reset/start/step/hit/drain_events/hurt_rects/snapshot; Engineering maps world coordinates, rendering, music and actual hero damage.",
     "balance_validation": "Measure both heroes; target40\u201360s is a playtest aim, not guaranteed by HP. Current starters75DPS each; ideal1080HP firing14.24/14.16s before travel/misses.",
     "art": "Existing source sheets need smooth pressure/sludge/acid/lowmouth open-close/hit/death and coherent health-stage compositing. Gross HUD must preserve readable continuous actual HP and existing green/yellow/red thresholds.",

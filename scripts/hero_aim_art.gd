@@ -94,7 +94,7 @@ func fit_layer(layer: Dictionary, anchor: Vector2, target: Vector2, rotation: fl
 func planted_pose(game: Node2D, stance: String) -> Dictionary:
 	var local_aim: Vector2 = Vector2(game.current_aim.x*game.facing,game.current_aim.y).normalized()
 	var angle := local_aim.angle()
-	var prefix: String = game.employee.id+"-"+stance+"-"
+	var prefix: String = str(game.employee.get("aim",game.employee.id))+"-"+stance+"-"
 	var pose: Dictionary = poses[prefix+"right"].duplicate(true)
 	var grip := backpack.vector(pose.grip)
 	var support := backpack.vector(pose.support_hand)
@@ -143,7 +143,7 @@ func selected_pose(game: Node2D) -> Dictionary:
 	if not aim.is_zero_approx() and game.has_method("planted_aim") and game.planted_aim():
 		pose = planted_pose(game,stance)
 	else:
-		pose = poses[game.employee.id + "-" + stance + "-" + direction].duplicate(true)
+		pose = poses[str(game.employee.get("aim",game.employee.id)) + "-" + stance + "-" + direction].duplicate(true)
 	var frame := body_frame(game)
 	if frame.is_empty(): return pose
 	var offset := Vector2(frame.attachment_offset[0], frame.attachment_offset[1])

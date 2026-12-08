@@ -1,0 +1,95 @@
+{
+  "status": "Prototype 251 integrated; bounded native review complete",
+  "cell_size": [
+    256,
+    256
+  ],
+  "registration_pivot": [
+    128,
+    224
+  ],
+  "world_pixel_scale": 0.005,
+  "source": "Existing fitted armR donor from /tmp/dd238/fit.py; current atlas body/hood preserved",
+  "limitation": "Body repair uses torso-wrap layer beneath original arm. Rider mask is candidate and requires native occlusion review. Leftward aiming needs correct foreground order.",
+  "modes": {
+    "tony-normal": {
+      "body": "tony-normal-body.png",
+      "arm": "tony-normal-arm.png",
+      "rider_mask": "tony-normal-rider-mask.png",
+      "pivot": [
+        163,
+        105
+      ],
+      "muzzle": [
+        211,
+        112
+      ]
+    },
+    "tony-easy": {
+      "body": "tony-easy-body.png",
+      "arm": "tony-easy-arm.png",
+      "rider_mask": "tony-easy-rider-mask.png",
+      "pivot": [
+        176,
+        111
+      ],
+      "muzzle": [
+        229,
+        117
+      ]
+    },
+    "tony-hard": {
+      "body": "tony-hard-body.png",
+      "arm": "tony-hard-arm.png",
+      "rider_mask": "tony-hard-rider-mask.png",
+      "pivot": [
+        170,
+        123
+      ],
+      "muzzle": [
+        213,
+        133
+      ]
+    },
+    "sean-normal": {
+      "body": "sean-normal-body.png",
+      "arm": "sean-normal-arm.png",
+      "rider_mask": "sean-normal-rider-mask.png",
+      "pivot": [
+        165,
+        135
+      ],
+      "muzzle": [
+        207,
+        144
+      ]
+    },
+    "sean-easy": {
+      "body": "sean-easy-body.png",
+      "arm": "sean-easy-arm.png",
+      "rider_mask": "sean-easy-rider-mask.png",
+      "pivot": [
+        156,
+        115
+      ],
+      "muzzle": [
+        205,
+        120
+      ]
+    },
+    "sean-hard": {
+      "body": "sean-hard-body.png",
+      "arm": "sean-hard-arm.png",
+      "rider_mask": "sean-hard-rider-mask.png",
+      "pivot": [
+        165,
+        124
+      ],
+      "muzzle": [
+        208,
+        127
+      ]
+    }
+  },
+  "review": "48 source-native directional samples plus packaged Tony Hard left and Sean Easy up-right inspected. Cannon crosses face when aiming left/up-left; full transition motion not independently verified."
+}

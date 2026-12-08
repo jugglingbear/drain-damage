@@ -7,6 +7,8 @@ const Geometry = preload("res://scripts/camera_test_geometry.gd")
 const Hand = preload("res://scripts/ride_world_hand.gd")
 const Props = preload("res://scripts/ride_world_props.gd")
 const FallingStrainer = preload("res://scripts/ride_ceiling_strainer.gd")
+const BfpAim = preload("res://scripts/ride_bfp_view.gd")
+const SuitBlend = preload("res://scripts/ride_boss_stage_blend.gdshader")
 const UNIT := 100.0
 # Preserve the simulation coordinates while matching the proof's four-metre waterway.
 const BANK_SCALE := 2.0
@@ -34,6 +36,12 @@ var manifest: Dictionary = {}
 var configured := false
 var rider_overlay := Node3D.new()
 var hero_key := ""
+var shoulder_jets: Node3D
+var suit: MeshInstance3D
+var suit_ink := ShaderMaterial.new()
+var board_ink := ShaderMaterial.new()
+var suit_base: Sprite3D
+var zoom_entry_frame := 0
 var showing_ride_pose := false
 var animated_rider: Sprite3D
 var animated_overlay: Sprite3D
@@ -96,9 +104,10 @@ func _process(delta: float) -> void:
 	container.visible = showing
 	if not showing: return
 	if not configured: configure()
-	if not host.paused and host.life_state == "alive" and Input.is_action_just_pressed("ride_camera_turn"):
+	var entrance_active: bool = flush.ride.boss_entrance.phase != ""
+	if not host.paused and not entrance_active and host.life_state == "alive" and Input.is_action_just_pressed("ride_camera_turn"):
 		target_yaw = -target_yaw
-	if not host.paused: yaw = move_toward(yaw,target_yaw,delta*30)
+	if not host.paused and not entrance_active: yaw = move_toward(yaw,target_yaw,delta*30)
 	update_world()
 
 static func world(point: Vector2, height := 0.0) -> Vector3:
@@ -121,6 +130,8 @@ func configure(yield_frame := Callable()) -> void:
 	materials["support_iron"] = support
 	water = ShaderMaterial.new()
 	water.shader = preload("res://scripts/ride_world_water.gdshader")
+	water.set_shader_parameter("contact_texture",preload("res://assets/world/ride-ayce/water/contact-shadow.png"))
+	water.set_shader_parameter("ripple_texture",preload("res://assets/world/ride-ayce/water/expanding-ripple.png"))
 	water.set_shader_parameter("water_texture",material_loader.frame_texture(source.materials.water))
 	Geometry.floor_patch(self,Rect2(-12,-2,50,4),0,water,true)
 	waterfall = ShaderMaterial.new()
@@ -171,6 +182,25 @@ func configure(yield_frame := Callable()) -> void:
 	add_child(checkpoint_cabinet)
 	checkpoint_cabinet.configure(host,flush.ride)
 	add_child(rider)
+	suit = MeshInstance3D.new()
+	var suit_plane := QuadMesh.new()
+	# The 256px cell is drawn at .005 world units per pixel, with contact at (128,224).
+	suit_plane.size = Vector2(1.28,1.28)
+	suit_plane.center_offset = Vector3(0,.48,.002)
+	suit.mesh = suit_plane
+	board_ink.shader = preload("res://scripts/ride_boss_board.gdshader")
+	board_ink.set_shader_parameter("hood_trim",preload("res://assets/world/ride-boss-entrance/tony-easy-hood-trim.png"))
+	board_ink.set_shader_parameter("board_regions",preload("res://assets/world/ride-boss-entrance/board-regions.png"))
+	suit_ink.shader = SuitBlend
+	# Composite the fitted armor over the back-mounted pods and their exhaust.
+	suit_ink.render_priority = 4
+	suit.material_override = suit_ink
+	suit.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	suit.visible = false
+	add_child(suit)
+	shoulder_jets = preload("res://scripts/ride_shoulder_jets.gd").new()
+	add_child(shoulder_jets)
+	shoulder_jets.configure()
 	add_child(knocked_hero)
 	add_child(loose_board)
 	knocked_hero.visible = false
@@ -180,6 +210,8 @@ func configure(yield_frame := Callable()) -> void:
 	configured = true
 
 func actor_signature(obstacle: Dictionary) -> String:
+	if obstacle.get("art_id","") == "ayce_hole":
+		return "ayce:%s:%s:%s" % [obstacle.width,obstacle.depth,obstacle.y]
 	if obstacle.get("station",false): return "station:%s:%s:%s:%s" % [obstacle.y,obstacle.width,obstacle.depth,obstacle.art_id]
 	if str(obstacle.get("id","")).ends_with("strainer-side-baffle"):
 		return "baffle:%s:%s:%s:%s" % [obstacle.y,obstacle.width,obstacle.depth,obstacle.art_id]
@@ -326,6 +358,13 @@ func rebuild_rider() -> void:
 			select_rider_pose(animated_rider != null and flush.state == "ride")
 		return
 	hero_key = key
+	BfpAim.prepare()
+	var aim_part := BfpAim.parts(host)
+	suit_ink.set_shader_parameter("aim_body",aim_part.body)
+	board_ink.set_shader_parameter("arm_mask",aim_part.rider_mask)
+	shoulder_jets.attach_sockets(host.employee.id,mode)
+	var suit_path := "res://assets/world/ride-boss-entrance/sprite-suits/%s-%s.png" % [host.employee.id,mode]
+	suit_ink.set_shader_parameter("stages",load(suit_path))
 	rebuild_knockoff(mode)
 	var animated := mode == "normal" and ResourceLoader.exists(atlas_path)
 	if rider_overlay.get_parent() == rider: rider.remove_child(rider_overlay)
@@ -356,6 +395,16 @@ func rebuild_rider() -> void:
 		animated_rider.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
 		animated_rider.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		rider.add_child(animated_rider)
+
+	# The ordinary rider remains the source for every exposed pixel; only board pixels recede.
+	suit_base = animated_rider if animated else rider.get_child(0)
+	board_ink.set_shader_parameter("rider_texture",suit_base.texture)
+	var cell_rect := Vector4(0,0,4,4) # UV for Normal atlas cell zero spans [0,.25] on both axes.
+	if not animated:
+		var dest: Array = flush.art.manifest.landing[host.employee.id][mode].front[0].destination
+		cell_rect = Vector4(128+2*(dest[0]-contact[0]),224+2*(dest[1]-contact[1]),2*dest[2],2*dest[3])/256.0
+	board_ink.set_shader_parameter("cell_rect",cell_rect)
+	board_ink.set_shader_parameter("mask_cell",Vector2(["normal","easy","hard"].find(mode),0 if host.employee.id=="tony" else 1))
 
 	# An aligned translucent copy only shows through foreground machinery during a close pass.
 	for sprite: Sprite3D in rider.get_children():
@@ -436,6 +485,18 @@ func update_rider_pose(model: RefCounted) -> void:
 		else: frame = 4 if intent.y < 0 else 5
 	else:
 		frame = int(model.clock/2.5)%4 if host.employee.id == "sean" else int(model.clock*4)%4
+	# Settle onto the registered neutral pose through existing gameplay frames during the zoom.
+	var entrance: RefCounted = model.boss_entrance
+	if entrance.phase == "howl":
+		zoom_entry_frame = frame
+	elif entrance.phase == "zoom":
+		if zoom_entry_frame >= 8:
+			frame = zoom_entry_frame + int(entrance.age * 16)
+			if frame > 15: frame = 0
+		else:
+			frame = zoom_entry_frame if entrance.age < .18 else 0
+	elif entrance.phase in ["crawl","reveal","ready"]:
+		frame = 0
 	animated_rider.frame = frame
 	animated_overlay.frame = frame
 
@@ -493,6 +554,29 @@ func update_world() -> void:
 	var angle := deg_to_rad(yaw)
 	var tilt := deg_to_rad(35)
 	focus.y -= (point.x/UNIT-focus.x)*sin(angle)*tan(tilt)
+	if riding and model.boss_entrance.phase != "":
+		var entrance: RefCounted = model.boss_entrance
+		var zoom := 0.0
+		if entrance.phase == "zoom": zoom = smoothstep(0,1.2,entrance.age)
+		elif entrance.phase in ["crawl","reveal","ready"]: zoom = 1.0
+		var reveal := smoothstep(0,entrance.REVEAL_SECONDS,entrance.age) if entrance.phase == "reveal" else 0.0
+		if entrance.phase == "ready": reveal = 1.0
+		var close_focus := world(point,height)+Vector3(0,.65,0)
+		# Reveal gives the rider the left of frame while the head enters from the right.
+		var track_center: Vector2 = (model.TRACK_MIN+model.TRACK_MAX)*.5
+		close_focus = close_focus.lerp(world(track_center,0)+Vector3.UP*.64+camera.basis.x*2.05,reveal)
+		focus = focus.lerp(close_focus,zoom)
+		camera.size = lerpf(view_size,lerpf(2.5,6.7,reveal),zoom)
+		if entrance.phase == "ready" and model.ayce != null:
+			# On the rising track the far-bank target would sit behind the overhead jaw.
+			var overhead: float = model.ayce.overhead_weight()*smoothstep(0,18,-yaw)
+			camera.size += .83*overhead
+			focus += camera.basis.y*1.27*overhead
+			var shake: Vector2 = model.ayce.bite_shake()*camera.size/540.0
+			focus -= camera.basis.x*(1.55*model.ayce.rear_weight()+shake.x)
+			focus += camera.basis.y*shake.y
+		if entrance.phase == "howl":
+			focus += Vector3(sin(entrance.age*43),cos(entrance.age*51),0)*.035
 	camera.position = focus+Vector3(sin(angle)*cos(tilt),sin(tilt),cos(angle)*cos(tilt))*16
 	camera.look_at(focus)
 	# Preserve the billboard projection on a constant-bank plane. Camera-facing up vectors otherwise
@@ -523,13 +607,95 @@ func update_world() -> void:
 			height -= pow(maxf(0,minf(float(host.death_time),model.FALL_DURATION)-.1),2)*460
 	rider.position = world(point,height)
 	if checkpoint_cabinet: checkpoint_cabinet.update(self,riding)
-	rider.visible = not riding or model.rider_visible(host)
+	rider.visible = not riding or (model.capture.is_empty() and model.finale.is_empty() and not host.won and model.rider_visible(host))
 	update_knockoff(riding and host.life_state != "alive" and bool(model.get("obstacle_knockoff")),point,height,facing)
 	if riding and model.jump_age < 0 and model.checkpoint_view.body_on_board(model.checkpoint):
 		rider.visible = false
 		loose_board.visible = false
 	update_actors(model if riding else null)
 	fidget_view.update_effects(self,model if riding else null)
+	var suit_phase: RefCounted = model.boss_entrance
+	if riding and suit_phase.phase == "howl":
+		# A short recoil pivots the original sprite around the board contact.
+		rider.rotate_object_local(Vector3.BACK,.06*sin(suit_phase.age*20)*sin(PI*suit_phase.age/suit_phase.HOWL_SECONDS))
+	var shaft: bool = riding and host.life_state != "alive" and model.ayce.front_fall.has_area()
+	# Keep the arm on the depth-tested suit so the shaft rim hides it with the body.
+	var aimed: bool = suit_phase.phase == "ready" and not shaft
+	suit_ink.set_shader_parameter("independent_arm",aimed)
+	board_ink.set_shader_parameter("independent_arm",aimed)
+	suit.visible = riding and rider.visible and suit_phase.phase in ["crawl","reveal","ready"]
+	suit_base.material_override = board_ink if suit.visible else null
+	var powered: bool = suit.visible and suit_phase.phase == "ready"
+	# The directional light otherwise casts a second rider onto the channel wall.
+	suit_base.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if powered else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	water.set_shader_parameter("suit_marker",powered and host.life_state == "alive")
+	if powered:
+		var ground := world(model.position+suit_phase.flight_offset)
+		var landing := world(suit_phase.touchdown-Vector2(model.encounter_scroll,0))
+		water.set_shader_parameter("rider_ground",Vector2(ground.x,ground.z))
+		water.set_shader_parameter("landing_ground",Vector2(landing.x,landing.z))
+		water.set_shader_parameter("landing_fraction",clampf(suit_phase.restart_age/.34,0,1))
+		water.set_shader_parameter("lift_fraction",suit_phase.jump_height/suit_phase.JUMP_APEX)
+		water.set_shader_parameter("hovering",suit_phase.jump_age < 0)
+	shoulder_jets.visible = suit.visible
+	if suit.visible:
+		var coverage := 1.0
+		var powered_age: float = suit_phase.age
+		if suit_phase.phase == "crawl":
+			coverage = smoothstep(0,suit_phase.CRAWL_SECONDS,suit_phase.age)
+			powered_age = -1.0
+		elif suit_phase.phase == "ready":
+			powered_age += suit_phase.REVEAL_SECONDS
+		var intent: Vector2 = suit_phase.hover_intent
+		var lift := smoothstep(0,.42,powered_age)
+		# Settle any frozen jump into a low hover above the board's track plane.
+		var hover_height: float = .25+.025*sin(powered_age*5)+suit_phase.jump_height/UNIT
+		rider.position.y = lerpf(rider.position.y,hover_height,lift)
+		if suit_phase.phase == "ready":
+			rider.position = world(point+suit_phase.flight_offset,0)+Vector3.UP*hover_height
+			# Roll the registered sprite as one rigid plane, around its torso.
+			var pivot := rider.basis.y*.49
+			rider.basis = camera.basis*Basis(Vector3.BACK,-intent.x*.17-intent.y*.055)
+			rider.position += pivot-rider.basis.y*.49
+		if shaft:
+			var age: float = host.death_time
+			var opening: Rect2 = model.ayce.front_fall
+			var start: Vector2 = point+suit_phase.flight_offset
+			var inset := Vector2(85,55).min(opening.size*.5)
+			var inside := start.clamp(opening.position+inset,opening.end-inset)
+			var drop := maxf(0,age-.48)
+			var wobble := sin(age*29)*.13*smoothstep(0,.09,age)*(1-smoothstep(.48,.81,age))
+			var tilt_back := wobble+.53*smoothstep(.45,1.08,age)
+			var bob := .065*sin(age*24)-.13*smoothstep(.08,.51,age)
+			rider.position += world(start.lerp(inside,smoothstep(0,.54,age)))-world(start)
+			rider.position.y += bob-5.6*drop*drop
+			rider.rotate_object_local(Vector3.BACK,tilt_back)
+			powered_age += age
+		shoulder_jets.transform = rider.transform
+		var boost: float = suit_phase.jet_boost
+		var exhaust: float = suit_phase.jet_exhaust
+		if powered and suit_phase.jump_age < 0:
+			boost = .58*(1-smoothstep(0,.19,suit_phase.restart_age))
+		if powered and host.life_state != "alive": exhaust = 0
+		if shaft:
+			var t: float = host.death_time
+			# Two dwindling attempts to recover lift, then a powerless drop.
+			exhaust = 1-smoothstep(.04,.14,t)
+			exhaust += .95*smoothstep(.16,.21,t)*(1-smoothstep(.24,.32,t))
+			exhaust += .63*smoothstep(.36,.40,t)*(1-smoothstep(.43,.52,t))
+			boost = exhaust
+		shoulder_jets.update_formation(coverage,powered_age,intent,boost,exhaust)
+		suit.transform = rider.transform
+		# The modeled shaft ends two metres down. Retire every layer behind the
+		# masonry before the falling billboard can emerge below the finite wall.
+		if shaft and rider.position.y < -2.65:
+			rider.visible = false
+			suit.visible = false
+			shoulder_jets.visible = false
+		suit_ink.set_shader_parameter("progress",coverage)
+		# The hood blends in over the final third of the existing suit crawl.
+		board_ink.set_shader_parameter("hood_coverage",smoothstep(2.0/3.0,1.0,coverage) if hero_key == "tonyeasy" else 0.0)
+		board_ink.set_shader_parameter("progress",smoothstep(0,.65,coverage))
 	waterfall.set_shader_parameter("flow_time",model.clock if riding else flush.landing_clock)
 	# Use the continuous course clock, not encounter-local scroll, so banks do not snap at transitions.
 	course_distance = model.clock*model.scroll_speed/UNIT if riding else flush.landing_clock*5.6
@@ -551,6 +717,15 @@ func update_actors(model: RefCounted) -> void:
 			if model.continuous and point.x-float(obstacle.width)*.5 > 54*UNIT: continue
 			var key := str(obstacle.id)+":"+str(obstacle.get("visual_started",0))
 			live[key] = obstacle
+		if model.boss_entrance.phase == "ready":
+			for hazard: Dictionary in model.ayce.hazards:
+				if hazard.kind != "hole": continue
+				var rect: Rect2 = hazard.rect
+				var center := rect.get_center()
+				# A widening bite needs a matching opening mesh as well as a larger floor cutout.
+				var gap_key := str(hazard.id)+":"+str(rect.size.x)
+				live[gap_key] = {"id":hazard.id,"kind":"gap","art_id":"ayce_hole",
+					"x":center.x+model.encounter_scroll,"y":center.y,"width":rect.size.x,"depth":rect.size.y}
 	# Return old instances before acquiring replacements, including checkpoint retries.
 	for key: String in actors.keys():
 		if not live.has(key): retire_actor(key)

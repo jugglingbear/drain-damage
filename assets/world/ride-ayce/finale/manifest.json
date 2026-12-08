@@ -1,0 +1,74 @@
+{
+  "status": "Production candidate; native review pending",
+  "renderer": "scripts/ayce_finale_view.gd",
+  "timing": "design/level-two-boss-suit/last-supper-v1/manifest.json",
+  "portal": 3,
+  "method": "Built-in image generation; source-preserving atlas crops",
+  "sources": {
+    "bulge": "exec-03a5b5a9-940d-42f8-a3d9-053f3ec22ea5.png",
+    "portal": "exec-d5516c63-ad99-48a1-9a45-34511520cd77.png",
+    "debris": "exec-b2853536-692c-4997-a404-d958d3b9cd49.png"
+  },
+  "prompts": {
+    "bulge": "Production game sprite sheet, transparent background. Exact critical AYCE identity from reference1. FOUR equally sized cells horizontally, one head per cell, same canvas registration and orientation as reference1, left-facing threequarter floating head no body. Progression for comic defeat: cell1 cheeks beginning to bulge, lips clamped, remaining teeth hidden; cell2 cheeks grotesquely ballooned, eyes worried, green sick complexion; cell3 maximum swollen cheeks, brown poop leaking from nose and visible ear, two remaining teeth falling just below chin; cell4 same maximum swelling with lips tiny round pucker, tiny fart puff to left. Preserve bald crown beard ear nose landmarks, existing missing teeth/sludge style, no blood or realistic gore. Thick shaded pixel-game art. Four separated identical-size square cells on one wide sheet, no labels, no decorations. Animate readable bulging cheeks not merely wholehead scaling; actual facial change. This is canonical boss asset, reference2 storyboard shows action mood only. True alpha background.",
+    "portal": "Extract and adapt selected reference #3 Drain to Somewhere into production game portal layers on a transparent sprite sheet, 3 equal square cells horizontally. Preserve EXACT cracked ivory porcelain vertical ring, chrome elbow left, chrome fitting right, lower pedestal and cyan wet vortex identity; do not redesign. Cell1 full portal complete with opaque dark cyan swirling interior, no title/number or surrounding teeth/sushi/hair props. Cell2 ONLY same porcelain/chrome rim and pedestal at exactly same scale/position with interior opening completely transparent, so a hero can be occluded behind rim. Cell3 ONLY circular cyan whirlpool interior matching cell1, no porcelain/hardware, opaque dark center, transparent exterior. Thick detailed game pixel shading. Each cell centered, separated, consistent registration. No labels. Actual alpha transparency.",
+    "debris": "Production transparent game effects atlas, EXACTLY SIX equal square cells in one horizontal row, centered isolated objects with generous margins, NO labels. Match references painted pixel-game shading. Cell1 detached CARTOON eyeball blue iris looking LEFT, no blood, no nerve; cell2 same eyeball looking RIGHT, for comic exchanged glance; cell3 large ragged tuft of AYCE's brown beard, no skin; cell4 one cream cartoon molar tooth, no blood; cell5 glossy brown poop/sludge splash with long tapering stretchy tendril suitable for stretching toward portal; cell6 bright yellow rubber duck with orange beak sideview pointing right. Actual alpha background. No extra objects, no head, no flesh, no text. These are animated debris props for a slapstick boss explosion, clean separated silhouettes."
+  },
+  "ordinary_heroes": "assets/world/first-call/portal-departure-manifest-v1.json: normal/easy/hard Tony and Sean",
+  "qa": [
+    "Inspected generated sheets: swelling stages distinct; no healed exposed teeth in closed-cheek poses.",
+    "Selected porcelain design retained; full/rim/swirl separated.",
+    "Eyes/beard/teeth/sludge/duck isolated alpha props; no blood."
+  ],
+  "limits": [
+    "First native candidate not accepted yet.",
+    "Bulge source tooth-fall marks are authored in cell2; additional dynamic tooth particles must be assessed.",
+    "All six ordinary costumes selected from existing manifest; final pose/scale continuity requires native inspection."
+  ],
+  "native_review": {
+    "status": "Bounded packaged visual acceptance: Normal paired exhaust and peel, six costume progression sheets",
+    "rejected_evidence": "/tmp/dd283/source-{0,1}-normal.avi",
+    "first_candidate_defects": [
+      "Degenerate late peel polygons",
+      "Burst began at a single point",
+      "Jet plumes merged",
+      "Armor and hero too small"
+    ],
+    "revision": [
+      "Frozen actual cannon beam geometry",
+      "Whole detachable pod layers and cannon",
+      "Irregular body fragments with triangulation guard",
+      "Larger staged hero and opaque ordinary outfit",
+      "Burst starts across head silhouette",
+      "Tiny fart puff",
+      "Full black by 14.85 seconds"
+    ],
+    "second_revision": [
+      "Health bar matches runtime geometry",
+      "Three moving puffs per detached shoulder outlet",
+      "Full-size armor translation behind portal rim",
+      "Base face remains until ordinary reveal",
+      "Base skin is not an armor fragment; switches at ordinary reveal",
+      "Hero lifts72px to clear bank during unsupported hold"
+    ],
+    "package_prefix": "2e15bb22",
+    "accepted_evidence": [
+      "/tmp/dd283/peel0.jpg",
+      "/tmp/dd283/peel1.jpg",
+      "/tmp/dd283/{0,1}-{normal,easy,hard}.jpg"
+    ],
+    "findings": [
+      "Both shoulder exhaust origins visible during resistance",
+      "Separate upper and lower detached pod trails visible across peel sequence, then extinguish",
+      "Single face through suit removal",
+      "Armor travels behind portal rim",
+      "Ordinary selected costume floats clear of bank without board or thrust",
+      "Portal occludes hero before black and completion menu"
+    ],
+    "limits": [
+      "Frame-sequence visual inspection, not real-time playback",
+      "No independent subjective audio audition or physical controller claim",
+      "Final build delivery owned by Engineering"
+    ]
+  }
+}

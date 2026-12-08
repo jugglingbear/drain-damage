@@ -7,12 +7,26 @@ const Art = preload("res://scripts/flush_art.gd")
 const Strainer = preload("res://scripts/ride_ceiling_strainer.gd")
 const Hand = preload("res://scripts/ride_maintenance_hand.gd")
 const Water = preload("res://scripts/ride_water.gd")
+const BfpView = preload("res://scripts/ride_bfp_view.gd")
+const CaptureContact = preload("res://scripts/ayce_capture_contact.gd")
+const CaptureView = preload("res://scripts/ayce_capture_view.gd")
+const CAPTURE_DURATION := 2.6
+const FRONT_FALL_DURATION := 1.65
+const FinaleView = preload("res://scripts/ayce_finale_view.gd")
+const FINALE_SECONDS := 15.0
+var finale: Dictionary = {}
+var finale_age := 0.0
+var capture: Dictionary = {}
+
+const AyceView = preload("res://scripts/ride_ayce_view.gd")
+const BossEntranceView = preload("res://scripts/ride_boss_entrance_view.gd")
 const HAND_ART := "res://assets/world/maintenance-hand-poc-v1/manifest.json"
 const SHOWCASE_ART := "res://assets/world/ride-showcase-v1/manifest.json"
 var art := Art.new()
 var obstacle_art := Art.new()
 var audio := Audio.new()
 var music := Music.new()
+var combat_music_origin := 0.0
 var fidget := Fidget.new()
 var super_held := false
 var audio_definition: Dictionary = {}
@@ -21,6 +35,8 @@ var fractured: Dictionary = {}
 var visual_obstacles: Array[Dictionary] = []
 var checkpoint_view := preload("res://scripts/ride_checkpoint_view.gd").new()
 var checkpoint := preload("res://scripts/ride_checkpoint.gd").new()
+var boss_entrance := preload("res://scripts/ride_boss_entrance.gd").new()
+var ayce := preload("res://scripts/ride_ayce.gd").new()
 var obstacle_knockoff := false
 const KNOCKOFF_CONTACT := 0.65
 const KNOCKOFF_FADE := 1.7
@@ -67,6 +83,10 @@ func attach(host: Node2D, yield_frame := Callable(), progress := Callable()) -> 
 		await obstacle_art.configure(manifest,yield_frame,on_frame)
 
 func begin(host: Node2D, index := -1) -> void:
+	boss_entrance.reset()
+	reset_finale()
+	capture = {}
+	ayce = preload("res://scripts/ride_ayce.gd").new()
 	wave_three = false
 	checkpoint = preload("res://scripts/ride_checkpoint.gd").new()
 	obstacle_knockoff = false
@@ -80,6 +100,10 @@ func begin(host: Node2D, index := -1) -> void:
 	mechanism_cycle = -1
 
 func start_wave_three(host: Node2D, origin := 0.0, preserve_motion := false, full := false) -> void:
+	boss_entrance.reset()
+	reset_finale()
+	capture = {}
+	ayce = preload("res://scripts/ride_ayce.gd").new()
 	var carried_clock := clock
 	var carried_position := position
 	var carried_velocity := steering_velocity
@@ -191,6 +215,21 @@ func prune_departed_visuals() -> void:
 
 func tick(host: Node2D, delta: float, steering: Vector2, jumping: bool, firing := false) -> void:
 	if host.paused or host.life_state != "alive" or complete: return
+	if not finale.is_empty():
+		advance_finale(host,delta)
+		return
+	if boss_entrance.phase != "":
+		var previous_ready_age := boss_entrance.age if boss_entrance.phase == "ready" else 0.0
+		boss_entrance.tick(self,host,delta,steering,jumping,firing)
+		if boss_entrance.phase == "ready" and ("boss_intro" not in host or not host.boss_intro.blocking()):
+			if ayce.attack.is_empty():
+				combat_music_origin = clock
+				ayce.begin(host.run_seed)
+				if "flush" in host and host.flush.wave_three_launch == "ride-last-supper":
+					ayce.hits = ayce.max_hits-1
+			var active_time := boss_entrance.age-previous_ready_age
+			if active_time > 0: advance_ayce(host,active_time)
+		return
 	if checkpoint.phase == "runout":
 		var run_time := minf(delta,rest_remaining)
 		checkpoint.age += run_time
@@ -213,6 +252,10 @@ func tick(host: Node2D, delta: float, steering: Vector2, jumping: bool, firing :
 	var previous_encounter := encounter_index
 	var previous_clock := clock
 	super.tick(host,delta,steering,jumping)
+	if continuous and complete and wave_three and full_wave_three:
+		boss_entrance.stage(self,host)
+		sync_hero(host)
+		return
 	if continuous and complete and not wave_three:
 		checkpoint.stage(self,host)
 		return
@@ -244,6 +287,12 @@ func tick(host: Node2D, delta: float, steering: Vector2, jumping: bool, firing :
 	if previous_encounter != encounter_index: mechanism_cycle = -1
 	update_mechanism_audio()
 	sync_hero(host)
+
+func advance_boss_clear(host: Node2D, delta: float, steering: Vector2, jumping: bool, firing: bool) -> void:
+	encounter_scroll += scroll_speed*delta
+	encounter_clock += delta
+	super.tick(host,delta,steering,jumping)
+	if fidget.step(self,firing,delta).triggered: audio.play("board_fart")
 
 func update_fracture_audio(previous_clock: float) -> void:
 	for obstacle: Dictionary in visual_obstacles:
@@ -277,6 +326,18 @@ func sync_hero(host: Node2D) -> void:
 	host.current_aim = Vector2.RIGHT
 
 func process_audio(host: Node2D, delta: float) -> void:
+	if not finale.is_empty() or finale_age >= FINALE_SECONDS:
+		audio.advance_entrance(host.paused)
+		return
+	if boss_entrance.phase not in ["","clear"]:
+		# Attack selection begins at the title fade, or immediately on a same-run retry.
+		var fighting := boss_entrance.phase == "ready" and not ayce.attack.is_empty()
+		music.advance(maxf(0,clock-combat_music_origin),host.paused or host.flush.input_guard,
+			fighting and host.flush.active and not complete and host.life_state == "alive" and not host.won,
+			host.music_director != null and host.music_director.muted,true)
+		audio.advance_entrance(host.paused)
+		sample_super(host,Input.is_action_pressed("special"))
+		return
 	music.advance(clock,host.paused or host.flush.input_guard,
 		host.flush.active and host.flush.state == "ride" and not complete and host.life_state == "alive" and not host.won,
 		host.music_director != null and host.music_director.muted)
@@ -284,13 +345,15 @@ func process_audio(host: Node2D, delta: float) -> void:
 		fidget.step(self,Input.is_action_pressed("shoot"),0,not complete,host.paused,host.life_state == "alive")
 	audio.advance(delta,host.paused,not complete and host.life_state == "alive",
 		host.life_state == "dying" and events.has("fall"))
+	if boss_entrance.phase != "": audio.advance_entrance(host.paused)
 	sample_super(host,Input.is_action_pressed("special"))
 
 func sample_super(host: Node2D, pressed: bool) -> bool:
 	var fresh := pressed and not super_held
 	super_held = pressed
+	if boss_entrance.phase != "" and not boss_entrance.controls_active(): return false
 	if not checkpoint.rider_controls_active(): return false
-	if not fresh or host.paused or host.life_state != "alive" or complete or host.won: return false
+	if not finale.is_empty() or not fresh or host.paused or host.life_state != "alive" or complete or host.won: return false
 	if not host.flush.active or host.flush.state != "ride" or host.flush.input_guard: return false
 	if host.specials.remaining() <= 0: return false
 	var key: String = host.specials.level_key+":"+host.specials.hero_id
@@ -560,15 +623,105 @@ func draw_rider(host: Node2D, flush: RefCounted) -> void:
 		host.draw_set_transform(Vector2.ZERO)
 	if recovery_clock > 0: art.draw_named(host,"splash",position)
 
+func advance_ayce(host: Node2D, dt: float) -> void:
+	if not finale.is_empty() or complete: return
+	var previous_phase := ayce.phase
+	var previous_pulses := ayce.spawned
+	var previous_impacts := ayce.barrage_impacts
+	ayce.advance(self,dt)
+	if previous_phase == "approach" and ayce.phase == "active":
+		audio.play_ayce_attack(ayce.attack)
+	if ayce.attack == "taste-your-fear" and previous_phase == "active" and ayce.spawned > previous_pulses:
+		audio.play_barrage_spit()
+	if ayce.barrage_impacts > previous_impacts:
+		audio.play_barrage_impact(ayce.barrage_heavy)
+	if ayce.attack == "industrial-inhalation" and previous_phase == "active" and ayce.phase != "active":
+		audio.stop_ayce_suction()
+	if ayce.attack in ["rear-end-buffet","head-on-hunger"] and previous_phase == "active" and ayce.spawned > previous_pulses:
+		audio.play_ayce_crunch()
+	if ayce.attack == "sushi-buffet" and previous_phase == "active":
+		if ayce.spawned > previous_pulses: audio.play_ayce_sushi_volley()
+		if ayce.phase != "active": audio.stop_ayce_sushi()
+	if "flush" in host:
+		ayce.align_presentation(host.flush.world_view,position+boss_entrance.flight_offset,boss_entrance.jump_height)
+		# Resolve the current jaw before pit damage, even between rendered frames.
+		if is_instance_valid(host.flush.world_view) and host.flush.world_view.configured:
+			AyceView.draw_head_and_hazards(host,host.flush.world_view,ayce,true)
+	host.invulnerable = maxf(0,host.invulnerable-dt)
+	# A closing jaw and the missing track can arrive on the same simulation step.
+	# Ordinary damage immunity cannot protect a rider already between the teeth.
+	if not ayce.drawn_head.is_empty() and not host.invincible and CaptureContact.touches(host,host.flush.world_view):
+		capture = CaptureView.begin(host,self,host.flush.world_view)
+		host.invulnerable = 0
+		host.begin_damage_death(false)
+		host.flush.radio.clear()
+		host.flush.audio.stop()
+		host.flush.music.stop()
+		music.stop()
+		audio.stop()
+		audio.advance_capture(host,-1,0)
+		return
+	var collision := ayce.contact(position+boss_entrance.flight_offset,boss_entrance.jump_height,boss_entrance.jump_age >= 0)
+	if collision == "fall":
+		host.health = 1
+		host.invulnerable = 0
+		host.hurt_player(true)
+		if ayce.front_fall.has_area() and host.life_state == "dying":
+			audio.play("fall_panic")
+	elif collision == "hit":
+		host.hurt_player()
+	if host.life_state != "alive":
+		audio.stop_ayce_suction()
+		audio.stop_ayce_sushi()
+		audio.bfp_stop()
+		return
+	var gun := boss_entrance.cannon
+	if not ayce.accepts_beam() or gun.effect != "beam" or gun.release_id == ayce.last_release: return
+	if not BfpView.mouth_hit(host,host.flush.world_view,gun,ayce.drawn_head): return
+	if ayce.record_shot(gun.release_id):
+		if ayce.hits == ayce.max_hits:
+			begin_finale(host)
+		else:
+			audio.play_ayce_hit(false)
+
+func reset_finale() -> void:
+	if not finale.is_empty(): audio.stop()
+	finale = {}
+	finale_age = 0.0
+
+func begin_finale(host: Node2D) -> void:
+	if not finale.is_empty() or complete: return
+	# Snapshot the actual lethal beam and selected costume before retiring combat.
+	finale = FinaleView.begin(host,self,host.flush.world_view)
+	finale_age = 0.0
+	music.stop()
+	audio.bfp_stop()
+	audio.advance_entrance(false)
+	audio.advance_finale(host,-1,0)
+
+func advance_finale(host: Node2D, delta: float) -> void:
+	var previous := finale_age
+	finale_age = minf(FINALE_SECONDS,previous+delta)
+	if FINALE_SECONDS-finale_age < .000001: finale_age = FINALE_SECONDS
+	if audio.frozen: audio.advance_entrance(false)
+	audio.advance_finale(host,previous,finale_age)
+	if finale_age < FINALE_SECONDS: return
+	audio.stop()
+	finale = {}
+	complete = true
+	host.won = true
+	host.dialogue.awaiting_release = true
+	host.dialogue.release_guard = .2
+
 func draw(host: Node2D, flush: RefCounted) -> void:
 	host.draw_set_transform(Vector2.ZERO)
-	checkpoint_view.draw(host,flush)
-	if checkpoint.phase == "replacement": host.dispenser.draw_overlay(host,checkpoint.throw_origin_screen,checkpoint_view.SCALE)
-	host.box(0,0,960,64,Color("101d29"))
-	host.draw_vitals(Vector2(host.get_viewport_rect().size.x-164,4),"rubber-ducks")
-	host.BuildVersion.draw(host)
-	if obstacle_knockoff and host.life_state == "dying":
-		host.draw_rect(host.get_viewport_rect(),Color(0,0,0,smoothstep(KNOCKOFF_FADE,KNOCKOFF_DURATION,host.death_time)))
+	if not finale.is_empty():
+		FinaleView.draw(host,self,flush.world_view,finale_age)
+		host.draw_set_transform(Vector2.ZERO)
+	elif host.won and finale_age >= FINALE_SECONDS:
+		host.box(0,0,960,540,Color.BLACK)
+	else:
+		draw_course(host,flush)
 	if host.paused or host.won:
 		host.box(0,0,960,540,Color(0.03,0.07,0.12,0.88))
 		if host.life_state in ["death_popup","game_over"]: host.draw_death_popup()
@@ -576,3 +729,21 @@ func draw(host: Node2D, flush: RefCounted) -> void:
 			host.label_at("COURSE COMPLETE",Vector2(270,195),28,host.GOLD)
 			host.draw_pause_plates()
 		else: host.draw_pause_panel()
+
+func draw_course(host: Node2D, flush: RefCounted) -> void:
+	checkpoint_view.draw(host,flush)
+	if checkpoint.phase == "replacement": host.dispenser.draw_overlay(host,checkpoint.throw_origin_screen,checkpoint_view.SCALE)
+	if not capture.is_empty():
+		CaptureView.draw(host,self,flush.world_view,host.death_time)
+	elif boss_entrance.phase == "ready" and not ayce.attack.is_empty():
+		AyceView.draw(host,self,flush.world_view)
+		if not ayce.front_fall.has_area():
+			BfpView.draw(host,flush.world_view,boss_entrance.cannon,boss_entrance.age)
+		AyceView.draw_foreground(host,self,flush.world_view)
+	else: BossEntranceView.draw_head(host,boss_entrance)
+	host.box(0,0,960,64,Color("101d29"))
+	if boss_entrance.phase == "ready" and not ayce.attack.is_empty(): AyceView.draw_health(host,ayce)
+	host.draw_vitals(Vector2(host.get_viewport_rect().size.x-164,4),"rubber-ducks")
+	host.BuildVersion.draw(host)
+	if obstacle_knockoff and host.life_state == "dying":
+		host.draw_rect(host.get_viewport_rect(),Color(0,0,0,smoothstep(KNOCKOFF_FADE,KNOCKOFF_DURATION,host.death_time)))

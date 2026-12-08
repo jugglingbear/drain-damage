@@ -1,0 +1,141 @@
+{
+  "status": "Enlarged 1.5x and 1.2s warning: bounded packaged 295 visual review passed",
+  "cell_size": [
+    128,
+    128
+  ],
+  "draw_scale": 0.75,
+  "pivot": [
+    64,
+    116
+  ],
+  "nominal_body": [
+    28,
+    32,
+    72,
+    84
+  ],
+  "states": {
+    "idle": {
+      "frames": 2,
+      "fps": 4
+    },
+    "waddle": {
+      "frames": 4,
+      "fps": 8
+    },
+    "brace": {
+      "frames": 2,
+      "duration": 1.2
+    },
+    "burst": {
+      "frames": 2,
+      "fps": 12,
+      "duration": "runtime-owned"
+    },
+    "settle": {
+      "frames": 3,
+      "duration": 0.45
+    },
+    "death": {
+      "frames": 4,
+      "duration": 0.6,
+      "hold_last": true
+    }
+  },
+  "jet": {
+    "path": "jet.png",
+    "frames": 4,
+    "cell_size": [
+      192,
+      64
+    ],
+    "root": [
+      0,
+      32
+    ],
+    "direction": "right; mirror together with body for rightward charge",
+    "harmful": false
+  },
+  "rear_nozzle_source": {
+    "native_measured": [
+      96,
+      76
+    ],
+    "note": "Monsters measured renderer anchor, independently checked in052-burst.png both facings."
+  },
+  "portrait": "portrait.png",
+  "provenance": "design/level-three/plug-ugly-production-v1/prompts.json",
+  "registration": "design/level-three/plug-ugly-production-v1/registration.json",
+  "review": "Inspected all states at source scale and0.5. Stable feet baseline; actual moving transitions pending renderer. Active body contact and vulnerability remain mechanics-owned; no front offensive jet.",
+  "native_review": {
+    "source": ".scratch/plug-review/000-entry.png through144-death.png",
+    "checked": "Ordered representative frames every12ticks plus full052-burst; bothfacings, stable foot registration, rear spray attachment and persistent wreck. Not exhaustive playback or integrated collision acceptance."
+  },
+  "packaged_review": {
+    "build": 291,
+    "evidence": [
+      "/tmp/dd291/0.jpg",
+      "/tmp/dd291/1.jpg",
+      "/tmp/dd291/art-tony.jpg",
+      "/tmp/dd291/art-sean.jpg"
+    ],
+    "scope": "Ordered sampled frames from both native AVI recordings: entry/landing, pavement repeats, full-height spill, rear jet/body contact, death remains, landmark/end overlay. Both logs END true.",
+    "limits": "Not exhaustive playback, physical controller, audio listening or collision validation."
+  },
+  "rendered_registration": {
+    "cell": [
+      96,
+      96
+    ],
+    "feet_pivot": [
+      48,
+      87
+    ],
+    "body_relative_feet": [
+      -27,
+      -63,
+      54,
+      63
+    ],
+    "rear_nozzle_relative_feet": [
+      24,
+      -30
+    ],
+    "jet_cell": [
+      144,
+      48
+    ],
+    "jet_root": [
+      0,
+      24
+    ]
+  },
+  "warning": "Continuous outlined amber exclamation above bonnet; pulse remains visible; runtime-owned",
+  "enlarged_review": {
+    "evidence": ".scratch/plug-review-295/",
+    "scope": "Representative ordered native stills, both facings: entry, brace, burst, settle, waddle, death. Warning readable above bonnet; rear spray attached; stable apparent feet baseline; wreck persists. Street contact and full motion remain pending.",
+    "frames": [
+      0,
+      28,
+      60,
+      96,
+      100,
+      108,
+      116,
+      144,
+      156,
+      172,
+      204
+    ]
+  },
+  "packaged_295_review": {
+    "evidence": [
+      "/tmp/dd295/run0.jpg",
+      "/tmp/dd295/run1.jpg",
+      "/tmp/dd295/run0-warnings.png",
+      "/tmp/dd295/run1-warnings.png"
+    ],
+    "scope": "Both Normal heroes: supplied ordered retreat/jump stills and all supplied warning crops. Warning remains visible against facades, enlarged body grounded, rear spray attached and points opposite charge. Both logs END true. No full-motion, audio or physical-controller claim."
+  }
+}

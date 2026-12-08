@@ -137,7 +137,7 @@ Frame-alignment polish, live fairness and actual gameplay visual review remain p
 <figure><a href="clogfather/marketing-v1.png"><img src="clogfather/marketing-v1.png" width="1254" height="1254"
 alt="The Clogfather, a colossal yellow fatberg with root tendrils, wet wipes and rusty pipe mouths"></a></figure>
 <div class="content"><div class="number">SPECIMEN 003 / ACCUMULATED CONSEQUENCES</div>
-<h2>The Clogfather</h2><p>Prototype 86 revision: recovery alternates between low and high openings; the high target is reachable with an ordinary jump and horizontal shot from either hero, and requires a shot fired while airborne. Defeat exposes an impossible portal that pulls the chosen hero inside while the partner remains outside on radio. Integrated and checked in the packaged build; live review pending. <a href="../assets/world/first-call/portal-manifest-v1.json">Portal animation source</a>.</p><span class="badge pending">Prototype 96 · Rooted first-level boss</span>
+<h2>The Clogfather</h2><p>Prototype 86 revision: recovery alternates between low and high openings; the high target is reachable with an ordinary jump and horizontal shot from either hero, and requires a shot fired while airborne. Defeat exposes an impossible portal that pulls the chosen hero inside while the partner remains outside on radio. Integrated and checked in the packaged build; live review pending. <a href="../assets/world/first-call/portal-manifest-v1.json">Portal animation source</a>.</p><span class="badge pending">Prototype 286 · Rooted first-level boss</span>
 <p>A colossal living fatberg of congealed grease, wet wipes, roots, and things nobody should have flushed. Wedged into the collection chamber beneath headquarters, it heaves against the pipework and spits the accumulated consequences back at anyone approaching.</p>
 <p>Prototype 181 restores recurring warned two-burst projectile groups on all difficulties. Above 20% HP they alternate
 with pressure/acid cycles; at low health they recur independently without delaying acid. Recovery remains free of new
@@ -151,6 +151,12 @@ Human balance and live visual review remain pending.
 <p>Prototype 92 adds warned gas drifts and capped Gnatastrophe groups between the original attack cycles.
 Five-second weak-point windows and 1080 HP remain unchanged; packaged pressure checks passed, live review pending.
 <a href="../assets/bestiary/the-clogfather/gas-manifest-v1.json">Gas animation specification</a>.</p>
+<h3>Catastrophic Unclogging</h3>
+<p>The last hit opens a clean leak. The Clogfather plugs it, springs more leaks and unravels into a tiny outlet.
+A pristine FLUSHABLE wipe lands before the dimensional portal wakes up and the backed-up water rushes in.</p>
+<p><a href="../design/clogfather-unclogging-v1/storyboard.png">Timed storyboard</a> ·
+<a href="../assets/bestiary/the-clogfather/unclogging-v1/manifest.json">Combat and defeat artwork</a> ·
+<a href="../audio/sources/clogfather-defeat-v1/manifest.json">Synchronized sound</a></p>
 <h3>Game sprites &amp; animation</h3><p><a href="clogfather/art-preview.html">Moving-parts and portal playback previews</a> ·
 <a href="../assets/bestiary/the-clogfather/runtime-manifest-v3.json">Registered production animation specification</a> ·
 <a href="clogfather/combat-design.json">Combat design and implementation contract</a></p>
@@ -160,7 +166,7 @@ collapse and boss music are integrated; live visual, listening and gameplay acce
 <h3>Marketing portrait</h3><p><a href="clogfather/marketing-v1.png">Hyperrealistic PNG · 1254 × 1254</a> ·
 <a href="clogfather/art-prompts-v1.json">Exact generation prompts</a></p>
 <h3>Backstory</h3><p><strong>Storyboarding draft — not approved canon.</strong> Billy-Joe classified repeated blockage warnings as duplicate reports and canceled the cleaning crews. Beneath headquarters, grease hardened around wipes, roots, and a buried outflow until the blockage filled the chamber. Then it began moving against the current. The Clogfather grew around something BJ&#x27;s diagrams do not show. Removing it will restore access—but what it has been hiding may be worse than the clog.</p>
-<p><a href="clogfather/monster.json">Creature metadata</a>. Portal cause, destination, and BJ’s prior knowledge remain unresolved.
+<p><a href="clogfather/monster.json">Creature metadata</a>. The portal leads to Level 2. Its cause and BJ’s prior knowledge remain unresolved.
 This draft does not establish intentional summoning.</p></div></article>
 </div>
 <article id="sewer-flies"><div class="content"><span class="badge pending">Prototype 43 · double-size swarm with proximity buzz</span>
@@ -232,6 +238,18 @@ The body remains insects only. All 21 packaged suites and 33 Python tests pass; 
 <a href="../assets/bestiary/cockroach-swarm/runtime-manifest-v1.json">Runtime animation manifest</a> ·
 <a href="../assets/world/skitterling-room/manifest-v1.json">Room artwork</a> ·
 <a href="cockroach-swarm/prompts-v1.json">Exact concept prompt</a></p><p>Prototype 71 adds side-view walk-through tunnels with authored foreground occlusion, visible underwater swimming, three separately targeted upward debris throws, and a snapping charge across the room. Packaged verification passed; live review remains pending.</p>
+</section>
+<section id="ayce">
+<h2>AYCE</h2>
+<img src="../assets/world/ride-boss-entrance/head.png" width="280" alt="AYCE with jaws open">
+<p>The Level 2 boss takes twelve separate charged mouth hits. Each sushi volley sends two or three pieces.
+Watch the shadows for a clear lane and jump when all three lanes fill.</p>
+<p><a href="ayce/monster.json">Attack and health details</a> ·
+<a href="../assets/world/ride-ayce/manifest.json">Sprites and animation</a></p>
+<p>Approved damage artwork adds increasing sludge, missing teeth and a sickly expression across four health stages.
+The open, blowing, closed-jaw and nose poses share the progression. Prototype 279 packaged visual review passed across both camera angles, all seven attacks, the damage transition and critical capture. Human balance remains under review.
+<a href="../assets/world/ride-ayce/damage/production-preview.jpg">Production pose comparison</a> ·
+<a href="../assets/world/ride-ayce/damage/manifest.json">Damage artwork and registration</a>.</p>
 </section>
 </main>
 <p>October 15 runtime update: Flushfiends now enter from beyond the camera after encounter triggers, with immediate movement and persistent proximity pursuit. Finite counts survive checkpoint respawns and reset on restart. Prototype 33 adds 0.35 seconds braking plus 0.65 seconds stopped before reversing pursuit, then 0.20 seconds acceleration. Further crossings do not restart the turn timer; pause freezes it. Headless checks pass; visual review pending.</p>

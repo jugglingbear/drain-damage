@@ -45,7 +45,7 @@ func run_checks() -> void:
 			assert(boss.hp == 0 and boss.state == "collapse")
 			assert(boss.hazards.is_empty() and boss.warnings.is_empty() and boss.hurt_rects().is_empty())
 			assert(boss.drain_events() == ["death_started"])
-			boss.step(1.19,HERO)
+			boss.step(14.99,HERO)
 			assert(not boss.exit_open)
 			boss.step(0.02,HERO)
 			assert(boss.exit_open and not boss.active and boss.drain_events() == ["boss_defeated"])

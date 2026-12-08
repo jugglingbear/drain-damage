@@ -22,6 +22,19 @@ SPEC.loader.exec_module(MODULE)
 class SoundAuditionsTests(unittest.TestCase):
     """Protect identities when the catalog changes."""
 
+    def test_preview_boost_preserves_samples_and_rejects_clipping(self) -> None:
+        """Positive runtime gain is previewed exactly while unsafe levels fail explicitly."""
+        source = io.BytesIO()
+        with wave.open(source, "wb") as output:
+            output.setparams((1, 2, 32000, 0, "NONE", "not compressed"))
+            output.writeframes(struct.pack("<3h", -10000, 0, 10000))
+        payload = MODULE.gain_adjusted_wav(source.getvalue(), 1.5)
+        with wave.open(io.BytesIO(payload), "rb") as result:
+            self.assertEqual(struct.unpack("<3h", result.readframes(3)), (-15000, 0, 15000))
+            self.assertEqual(result.getframerate(), 32000)
+        with self.assertRaisesRegex(ValueError, "clip"):
+            MODULE.gain_adjusted_wav(source.getvalue(), 4.0)
+
     def setUp(self) -> None:
         self.slots = {"hero/jump": dict(section=MODULE.SECTIONS[0], name="Jump", paths=[], source="test")}
         self.registry = {"sounds": []}

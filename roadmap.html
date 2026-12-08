@@ -61,6 +61,304 @@ with reciprocal top navigation from the magazine; its Storybook link sits immedi
 Historical capture gaps remain labeled.
 <a href="https://jugglingbear.github.io/drain-damage/storybook/storybook.html">Browse the storybook</a>.</p>
 <main class="wrap">
+<section class="notes" id="attack-hazard-reference">
+<h2>Attack and hazard reference · December 7</h2>
+<p>Documented current attacks and environmental hazards, contact exceptions, and proposed additions in the
+<a href="docs/attack-and-hazard-mechanics.md">attack and hazard mechanics reference</a>.
+Monsters are described by entrance, movement, targeting, attacks, warnings, recovery, defenses, reactions and aftermath.
+The reference also defines fields for expanding the existing Bestiary with gameplay stats and attack descriptions.
+Documentation delivered; Bestiary expansion remains future work. December 8: added Sean’s future direction for at least
+one permanently invulnerable enemy and a proposed indestructible timed overhead crusher. Species and placement remain
+undecided. Added separate proposed frontal shot absorption and frontal projectile reflection defenses; weapon
+exceptions and reflected-shot behavior remain undecided. No gameplay or balance changes.</p>
+<p>December 8: delivered a concise <a href="design/monster-mechanics-poster-v1/poster.png">illustrated mechanics poster</a>
+with 25 representative examples, existing/proposed markers, and distinct absorption, reflection and targeting diagrams.
+Visual reference only; no runtime changes.</p>
+</section>
+<h2>Level 2 ending release · 0.299.0</h2>
+<p>Start a new game to play First Call and continue into Level 2. Defeating AYCE leads through Last Supper
+to Course Complete and Return to Main Menu. City remains a separate development preview available with
+<code>make run LEVEL=city</code>. It ends at the apartment entrance. Campaign transfer and the interior are pending.</p>
+<p>Mac and Windows release verification is tracked in the
+<a href="handoffs/first-call-integration.json">delivery record</a>. Native Windows testing remains outstanding.</p>
+<h2>Prototype 299 · Loading portraits and City traffic signals</h2>
+<p>Five First Call cards now show Sean with a clean upper lip and short chin beard.
+Art checked both hero profiles across 22 cards, four title pictures and the fallback.
+Both loading paths showed matching illustrations. Rear and distant views limit facial detail.
+<a href="design/loading-cards-v1/native-299/faces.png">Packaged comparisons</a> ·
+<a href="design/loading-cards-v1/likeness-audit-299/manifest.json">Inventory and originals</a></p>
+<p>City uses Neighborhood Watch revision 2, option 2. Green signals show remaining health.
+Each life has its own portrait window. The equipped icon stays centered above the two separate special indicators.
+City still disables specials. The counter tests stage charged states and cover 432 combinations.
+Both Normal routes show contact damage, a lost life and restored health on retry.</p>
+<p><a href="design/level-three/neighborhood-watch-v2/native-299/counts.png">Costumes and staged counts</a> ·
+<a href="design/level-three/neighborhood-watch-v2/native-299/tony.mp4">Tony</a> ·
+<a href="design/level-three/neighborhood-watch-v2/native-299/sean.mp4">Sean</a> ·
+<a href="design/level-three/neighborhood-watch-v2/comparison.png">Original alternatives</a></p>
+<p>Six text-free City HUD options compare municipal signs, traffic equipment, a van dashboard, utility meters,
+construction gear and neighborhood architecture. Each uses authentic Sean portraits and weapon/status icons,
+showing two spent specials, four of six health markers and three lives at the current HUD footprint.
+<a href="design/level-three/city-hud-concepts-v1/comparison.png">Numbered comparison</a> ·
+<a href="design/level-three/city-hud-concepts-v1/manifest.json">Sources and constraints</a>.
+These earlier concepts remain available for comparison.</p>
+<h2>Prototype 298 · Work truck toolbox</h2>
+<p>Choose a tool after hero and difficulty selection or when launching City directly.
+Each hero currently has one eligible starter. The grid supports additional approved choices.
+Retries retain equipment and level tuning. Even levels normally skip selection, and the shared BFP stays unchanged.
+The catalog supports level exceptions. Multiple choices were exercised with temporary test entries.</p>
+<p><a href="design/weapon-selection/native-298/tony.png">Tony in First Call</a> ·
+<a href="design/weapon-selection/native-298/sean.png">Sean in City</a> ·
+<a href="docs/toolbox.md">Adding choices and levels</a></p>
+<h2>Prototype 297 · City apartment entrance</h2>
+<p>A tall brick apartment building replaces the last cottage. A lit entrance, intercom, mailboxes and fire
+escape mark the destination before the spill. The objective, loading illustration and completion message
+now match the building. Run <code>make run LEVEL=city</code> to reach the entrance.</p>
+<p>The apartment is the first required indoor detour in the
+<a href="design/level-three/route-proposal.json">City plan</a>. The preview ends on the sidewalk.
+The interior and exit beyond the spill remain future work. No new creatures were selected.</p>
+<p><a href="design/level-three/streetscape-v2/native-297/before-after.jpg">Before and after</a> ·
+<a href="design/level-three/streetscape-v2/native-297/tony.mp4">Tony approaches</a> ·
+<a href="design/level-three/streetscape-v2/native-297/sean.mp4">Sean approaches</a> ·
+<a href="design/level-three/streetscape-v2/native-297/loading.png">Loading card</a> ·
+<a href="design/level-three/streetscape-v2/apartment-v1/manifest.json">Artwork sources</a></p>
+<h2>Prototype 296 · City neighborhood</h2>
+<p>The six houses now vary in width, spacing and distance from the sidewalk. Between them are a laundry yard,
+a wet service alley with bins and overhead cables, and a walled garden with a wheelbarrow. Worn paving,
+weeds and stained masonry connect the houses to the street. These gaps show scenery only. The same green
+door still ends the preview before the spill.</p>
+<p>Scenery filtering keeps fine details steady as the camera moves. Eight overlapping views matched pixel
+for pixel at 960 × 540. The narrow sidewalk and encounter remain in place.
+<a href="design/level-three/streetscape-v2/native-296/before-after.jpg">Before and after</a> ·
+<a href="design/level-three/streetscape-v2/native-296/street.jpg">Stitched street without actors</a> ·
+<a href="design/level-three/streetscape-v2/native-296/tony.mp4">Tony</a> ·
+<a href="design/level-three/streetscape-v2/native-296/sean.mp4">Sean</a> ·
+<a href="design/level-three/streetscape-v2/manifest.json">Artwork sources</a>.</p>
+<h2>Prototype 295 · Plug Ugly charge warning</h2>
+<p>Plug Ugly and the rear spray are 50% larger. The iron body now measures 54 by 63 pixels for contact and shots.
+An outlined amber exclamation mark stays above the bracing hydrant for 1.2 seconds, up from a 0.35-second
+brace. Losing sight of the warning cancels the windup. A new attempt needs the full warning again.
+Charge speed and health are unchanged. Clear the body through the skid. The spray remains harmless.</p>
+<p><a href="design/level-three/residential-production-v1/native-295/comparison.png">Before and after</a> ·
+<a href="design/level-three/residential-production-v1/native-295/tony.mp4">Tony dodges twice</a> ·
+<a href="design/level-three/residential-production-v1/native-295/sean.mp4">Sean dodges twice</a>.
+Both automated Normal runs finish unharmed. Each of four warnings spans 24 frames at 20 fps.
+Across both heroes, three difficulties and three update rates, 54 checks covered retreat, jumping and standing still.
+Physical controller feel remains open.</p>
+<h2>Prototype 294 · City sidewalk and loading illustrations</h2>
+<p>The foreground now has 32 pixels of concrete, a 6-pixel curb and 62 pixels of asphalt.
+Smaller slabs meet the house steps. The manhole and arriving hero line up on the pavement.
+Walking height, enemy contact, doorway and spill boundaries are unchanged.
+<a href="design/level-three/residential-production-v1/native-294/comparison.jpg">Previous and revised street</a> ·
+<a href="design/level-three/residential-production-v1/native-294/tony.mp4">Tony</a> ·
+<a href="design/level-three/residential-production-v1/native-294/sean.mp4">Sean</a>.</p>
+<p>City randomly selects one of <a href="design/level-three/residential-production-v1/native-294/cards.jpg">four loading illustrations</a>.
+The updated original joins Quiet Block, Something Below and Bad Hydrant. Repeats are possible.</p>
+<h2>Prototype 293 · Level 3 — City</h2>
+<p>City names the whole level. Residential is the opening sector. Commercial and Industrial are likely
+later sectors, with their final scope still open. This naming change leaves the playable route unchanged.</p>
+<p>Use <code>make run LEVEL=city</code>. The previous <code>3</code>, <code>3-city</code> and
+<code>3-residential</code> shortcuts open the same preview.</p>
+<h2>Prototype 291 · Residential opening preview</h2>
+<p><strong>December 8 dialogue review.</strong> Existing campaign lines already use symbols for hard curses.
+No character invokes Jesus as an exclamation. Dialogue has no spoken line track beneath those captions.
+Keep BJ controlled and operational even when impatient. The proposed Level 3 exchanges remain outside the game.</p>
+<p>Run <code>make run LEVEL=city HERO=tony</code> or substitute <code>sean</code>.
+In this earlier build, the route ended at the green house. Prototype 297 replaces it with the apartment.
+The preview uses the selected costume and starter weapon with specials disabled. The campaign ending is unchanged.</p>
+<p>Recorded Normal runs took 10.75 seconds for
+<a href="design/level-three/residential-production-v1/native-291/tony.mp4">Tony</a> and 14.16 seconds for
+<a href="design/level-three/residential-production-v1/native-291/sean.mp4">Sean</a>.
+The full route still calls for roughly a minute per outdoor section and two indoor detours.</p>
+<p>Art and Level Design reviewed both recorded approaches. The packaged launch registry passed across both
+heroes and all difficulties after correcting a test that treated later ride shortcuts as Level 1 starts.
+Some automated runs still report leftover objects at shutdown. Controller feel and the music mix await playtesting.</p>
+<h2>Prototype 290 · Grounded Clogfather finale</h2>
+<p>The roots stay on the chamber floor as the Clogfather plugs the leak and comes apart.
+The small outlet overlaps his base. The unraveling tail passes behind its lower lip.
+The 15-second sequence, combat and dimensional portal timing are unchanged.</p>
+<p>Watch the final hit with <a href="design/clogfather-unclogging-v1/native-290/tony.mp4">Tony</a>
+or <a href="design/clogfather-unclogging-v1/native-290/sean.mp4">Sean</a>.</p>
+<h2>Prototype 289 · Clean shutdown after loading</h2>
+<p>A dedicated worker loads the game script while the menu continues updating. The title collects the worker
+when loading finishes or the window closes. The loading card still waits for Jump. The reported Last Supper
+launch now exits without the earlier leftover-object warning. Diagnostics remain enabled. In a native timing sample the menu updated 112 times during script loading,
+with a longest gap of 16 ms. A separate roughly 1.2-second pause later in level preparation remains.</p>
+<h2>Prototype 288 · Opening water, pit edges and startup</h2>
+<p>Moving water now continues across fractional tile boundaries without dropping strips. The yellow floor
+ends at the pit without green masonry overlays. Pit boundaries and collision are unchanged.
+The menu has a valid picture before the first window resize, then uses the selected session picture as usual.
+The separate shutdown warning from this build is addressed in Prototype 289.</p>
+<p>Earlier footage appears above the correction in the
+<a href="handoffs/native-288/water.mp4">water comparison</a> and
+<a href="handoffs/native-288/floor.mp4">first pit comparison</a>.</p>
+<h2>Prototype 287 · Level 2 checkpoint retries</h2>
+<p>Finishing Flush saves the landing. An interrupted landing conversation replays. Once it finishes,
+Continue at Checkpoint puts the rider directly back on the board at the start of 2.1.
+The later dispenser takes priority. Fresh launches, explicit restarts and direct shortcuts retain their entry points.</p>
+<h2>Prototype 286 · Catastrophic Unclogging</h2>
+<p>The Clogfather plugs a clean leak, springs more leaks and unravels into a tiny outlet. The chamber drains,
+a FLUSHABLE wipe lands and the dimensional portal activates. The incoming wave is visible before the radio conversation.
+The fight retains its original targets, health and difficulty settings.</p>
+<p><a href="design/clogfather-unclogging-v1/storyboard.png">Illustrated timing</a> ·
+<a href="design/clogfather-unclogging-v1/native-286/before-after.png">Matched combat poses</a> ·
+<a href="design/clogfather-unclogging-v1/native-286/tony.mp4">Tony with game audio</a> ·
+<a href="design/clogfather-unclogging-v1/native-286/sean.mp4">Sean with game audio</a>.</p>
+<p>Run <code>make run BOSS=clogfather-finale HERO=tony</code> or substitute <code>sean</code>.
+Fire straight ahead at the open target. The shortcut sets one remaining HP. Both Normal recordings reach Level 2
+with automatic dialogue advancement. Pause, reset and progression checks cover all six hero and difficulty combinations.
+Listening feedback and hands-on play remain open.</p>
+<h2>Prototype 285 · Drain to Somewhere</h2>
+<p>The portal takes the armor first. The hero stays visible above the entire vortex at full size until
+overlapping the rim, then spins and shrinks into the center before the fade to Course Complete.
+This replaces the crossing shown in the older finale videos.</p>
+<p><a href="design/level-two-boss-suit/native-285/tony.mp4">Tony’s exit</a> ·
+<a href="design/level-two-boss-suit/native-285/sean.mp4">Sean’s exit</a></p>
+<h2>Prototype 284 · Small test windows</h2>
+<p>Recordings and scripted checks start windowed at 960 × 540. Normal play maximizes at menu startup.
+A packaged 40-frame recording kept the game and window sizes matched. macOS reported a compact window.</p>
+<h2>Prototype 283 · The Last Supper</h2>
+<p>AYCE’s final mouth hit starts a 15-second defeat sequence. AYCE swells, bursts and reveals Drain to Somewhere. The portal takes the armor first, then the hero.
+Course Complete follows the fade to black.</p>
+<p><a href="design/level-two-boss-suit/native-283/tony.mp4">Watch Tony</a> ·
+<a href="design/level-two-boss-suit/native-283/sean.mp4">Watch Sean</a> ·
+<a href="design/level-two-boss-suit/native-283/outfits.jpg">Compare all six outfits</a>.</p>
+<p>Try <code>make run LEVEL=2-last-supper HERO=sean SEED=0</code> and land one charged mouth hit.
+Both normal-length fights passed with scripted input on Normal. Pause, reset and return-to-menu checks passed.
+The finale mix, including the duck squeak, awaits listening feedback.</p>
+<p>Every boss gets a unique defeat sequence with an illustrated, timed storyboard for review.
+Prototype 286 delivers the Clogfather’s catastrophic unclogging and richer combat artwork.</p>
+<h2>Prototype 282 · Overhead Flush barrage</h2>
+<p>AYCE replaces the overhead tongue strike with 14 spits in about ten seconds. AYCE looms at upper right. Shadows show where each object
+will land. Keys and pennies crack the track in all seven shuffled lane patterns. Corn, buttons and tampons
+splash down and remain hazards as they float past. Heavy launches can wait for an airborne rider.</p>
+<p><a href="design/level-two-boss-suit/native-282/barrage.mp4">Watch both Normal camera angles with game audio</a>.
+Both automated riders finished the attack at full health and won separate full fights. The crown crops behind the HUD by design. Try <code>make run LEVEL=2-boss-entrance HERO=sean SEED=1</code>.
+Controller difficulty and the shortened spit sound need player feedback.</p>
+<h2>Prototype 281 · Rocket failure over the Head-on Hunger pit</h2>
+<p>When the rider loses support over the large front bite, the shoulder jets sputter twice and cut out.
+The suit tips back and drops behind the shaft wall as the earlier ride scream fades.
+Continue or Game Over appears after 1.65 seconds. The 65% overlap rule, jump clearance and single life cost
+are unchanged. Direct head contact still takes priority. Other pits keep their previous behavior.</p>
+<p><a href="design/level-two-boss-suit/native-281/fall.mp4">Watch and hear both camera views</a> ·
+<a href="design/level-two-boss-suit/native-281/fall.jpg">Fall sequence</a>. The paired clip uses Tony’s soundtrack.</p>
+<h2>Prototype 280 · AYCE looks sick later in the fight</h2>
+<p>AYCE starts healthy at 12 HP and shows light damage from 11 through 6 HP. The sickly look appears at
+5 HP and the critical look at 2 HP. Only the artwork timing changed. Both heroes still need twelve hits.</p>
+<p><a href="design/level-two-boss-suit/native-280/stages.jpg">Compare staged health levels from both angles</a> ·
+<a href="design/level-two-boss-suit/native-280/hit-seven.mp4">Watch a live hit take AYCE from six HP to five</a>.
+The clip starts with six hits already credited.</p>
+<h2>Prototype 279 · AYCE damage and faster charging</h2>
+<p>Hold Fire for two seconds, then release. The rising sound and glow reach full charge together.
+Holding longer keeps the high pulse. Earlier releases still fizzle. Controller feel and the mix await playtesting.</p>
+<p>In 279, hits 1, 4 and 8 added progressively more drips, missing teeth and sickly coloring.
+The final look lasts through defeat. The original contact shapes remain in use, including around missing teeth.
+Twelve separate charged mouth hits still win.</p>
+<p><a href="design/level-two-boss-suit/native-279/shot.mp4">Watch hit eight from both angles</a> ·
+<a href="design/level-two-boss-suit/native-279/entry.mp4">Critical capture</a> ·
+<a href="design/level-two-boss-suit/native-279/stages.jpg">Tony’s view</a> ·
+<a href="design/level-two-boss-suit/native-279/stages-sean.jpg">Sean’s view</a> ·
+<a href="assets/world/ride-ayce/damage/manifest.json">Production artwork</a>.
+The comparison stages were set for inspection. The hit clip starts after seven credited hits and uses a live shot.</p>
+<h2>Prototype 278 · Straight shots count</h2>
+<p><a href="design/level-two-boss-suit/native-278/straight.mp4">Both heroes firing straight</a> ·
+<a href="design/level-two-boss-suit/native-278/straight.jpg">Health before and after contact</a>.
+The displayed open mouth now governs scoring through approach and recovery. A charged beam entering
+the opening scores once per discharge, with or without steering. Closed jaws and face hits still block it.
+This supersedes earlier timing descriptions. Both scripted fights passed. Physical controller feel remains untested.</p>
+<h2>Prototype 277 · Fly into the open jaws</h2>
+<p><a href="design/level-two-boss-suit/native-277/entry.mp4">Watch both heroes fly into Head-on Hunger</a>.
+Holding forward can carry the rider past the former stop during Head-on Hunger, Industrial Inhalation
+and Tongue Tripwire when the right-side mouth is visible. Solid contact or entering the open cavity triggers
+capture. Suction alone and the rear escape retain the usual limit. Bank boundaries and scoring timing are unchanged.
+The open wait gives time to charge. There is no separate idle phase before the lunge.</p>
+<h2>Prototype 276 · Cathedral joins the AYCE fight</h2>
+<p><a href="design/level-two-boss-suit/native-276/cathedral.mp4">Hear the transition into combat</a>.
+Umplix’s full 72-second track starts when the title begins fading, or immediately when combat resumes on retry.
+The ending blends into the opening and repeats from second two. Music mute leaves the attack sounds audible.</p>
+<h2>Prototype 275 · Five-second Shartplate transformation</h2>
+<p><a href="design/level-two-boss-suit/native-275/transformation.mp4">Watch and hear both transformations</a>.
+The gearbox plays as the armor assembles. Two seconds in, the shoulder jets ignite and the camera pulls back
+over three seconds. The AYCE title waits until the sound finishes. The preceding howl and zoom keep their timing.</p>
+<h2>Prototype 274 · AYCE eats the rider</h2>
+<p><a href="design/level-two-boss-suit/native-274/capture.mp4">Watch both approaches with sound</a>.
+Touching the visible head costs one life even in midair or during ordinary damage immunity.
+The rider struggles, the jaws close and AYCE swallows before the usual retry or Game Over screen.
+A simultaneous bite takes priority over falling. Developer invincibility prevents capture.
+The submerged portion of the beard, exhaust and beam do not count as contact.
+The gulp uses a provisional wet sound. Controller feel and listening approval remain open.</p>
+<h2>Prototype 273 · AYCE jump and landing</h2>
+<p><a href="design/level-two-boss-suit/native-273/jump.mp4">Watch both heroes dodge sushi and cross the gap</a>.
+The water shadow has an amber edge in flight. A white wake returns on landing. Missing track shows neither.
+A fresh press in the final 120 ms queues one jump after support is checked. Short taps get 180 ms of thrust.
+Sushi clearance takes 138 ms, down from 207 ms. Full jumps retain their range.
+After Sean tests, ask whether jumping should stay forgiving or become harder.</p>
+<h2>Prototype 272 · AYCE title once per run</h2>
+<p>The first encounter shows Plate Quake, including a direct boss launch. After a death, checkpoint return
+or same-run Level 2 restart, the suit still forms and combat begins with full boss health as soon as it is ready.
+A fresh game shows the title again.
+<a href="design/level-two-boss-suit/native-272/title-retry.jpg">Compare first encounter, death retry,
+same-run restart and fresh game in reading order</a>.</p>
+<h2>Prototype 271 · Sushi lanes and a longer AYCE fight</h2>
+<p>In 270 the boss chose one bank for the whole attack. All three volleys sent three pieces to that side.
+Now each volley has equal odds of two or three pieces. The spread changes every time.
+Steer to the open bank, slip between a split pair or jump a full-width triple.
+Two full-width volleys cannot occur back to back. Each volley still plays one heave.</p>
+<p>The rider stays visible over overlapping food, including during jumps. AYCE now takes twelve separate
+charged mouth hits. Attack selection remains random, so a fight can still end before every attack appears.</p>
+<p><a href="design/level-two-boss-suit/native-271/sushi.mp4">Both angles and a half-speed overlap replay</a> ·
+<a href="design/level-two-boss-suit/native-271/tony-overlap.png">Airborne Tony</a>.
+Use <code>make run LEVEL=2-boss-entrance HERO=tony SEED=158</code> for a full spread, split pair and bank volley.
+Art cleared sampled overlap at both angles. The staged camera checks used invulnerability and Tony audio. Both Normal heroes separately won at hit twelve
+without invulnerability on seed 42. Scripted routes use hazard positions. Human timing and fight length need playtesting.</p>
+<h2>Prototype 270 · AYCE mouth contact</h2>
+<p><a href="design/level-two-boss-suit/native-270/previous-pass-through.jpg">Reproduced in 269</a> ·
+<a href="design/level-two-boss-suit/native-270/mouth.mp4">Both cameras in 270</a>.
+Solid face contact stops the stream harmlessly. Clear shots can enter more of the visible gap, including
+at close range. The stream ends inside while aimed into the mouth. A red flash confirms one hit per release.
+The health fill brightens during Head-on Hunger preparation, Industrial Inhalation and Tongue Tripwire.
+Outside those windows the fill dims and contact costs no health. No automatic aim or tracking.</p>
+<p>Both Normal heroes won separately. The staged clip uses invulnerability and Tony audio.
+101 mouth checks and 3,748 encounter checks passed. Physical controller feel and exhaustive pose coverage remain open.</p>
+<h2>Prototype 269 · AYCE attack review</h2>
+<p><a href="design/level-two-boss-suit/native-269/inhalation.mp4">Industrial Inhalation</a> ·
+<a href="design/level-two-boss-suit/native-269/seven-attacks.mp4">All seven attacks</a>.
+Staged invulnerable footage pairs both cameras with Tony’s captured game audio.
+Both Normal heroes won separately. Art checked both views including corrected overhead framing. The 3,748 scripted checks use hazard positions.
+Human reaction timing, controller feel and listening during sustained firing remain open.</p>
+<ul>
+<li>0:00 Industrial Inhalation draws six kinds of trash along visible currents into the mouth.
+Steer across banks or jump. Backward input counters the pull at half speed. The final swallow is harmless.</li>
+<li>0:08 Head-on Hunger closes its jaws and crunches when the pit opens. Jump the gap.</li>
+<li>0:16 Shark dives and surfaces with a larger nose and wake. Dodge its path until it submerges.</li>
+<li>0:22 Taste Your Fear turns down and reaches before each puncture. Steer away from the holes.</li>
+<li>0:27 Tongue Tripwire extends and retracts. Jump the low segment. The connecting bend is decorative.</li>
+<li>0:35 Rear-End Buffet retains four timed bites. Move ahead of the advancing pit.</li>
+<li>0:41 Sushi Buffet retains alternating heaves and bank or jump escapes. Completed fades now clear cleanly.</li>
+</ul>
+<p><strong>Prototype 267 · Rear-End Buffet.</strong> Four chomps replace the sliding pit.
+Each clamp breaks a section, plays a crunch and briefly shakes the track while the HUD stays fixed.
+The opening advances only on contact. Move forward to escape.
+<a href="design/level-two-boss-suit/native-267/rear-bites.mp4">Both camera views with isolated growl and crunch cues</a>.</p>
+<p><strong>Prototype 266 · Sushi Buffet and water contact.</strong>
+AYCE compresses, springs up and spits larger sushi from the puckered mouth. The beard dips behind a curved
+waterline with a moving crest and ripples. Follow the shadows to steer to the opposite bank or jump over the food.
+The first 0.26 seconds of emergence are harmless. Once on the track, lifting more than 31 units clears the food.
+Both Normal heroes cleared the packaged fight. Controller feel and listening in the full mix remain open.
+<a href="design/level-two-boss-suit/native-266/sushi.mp4">Both views with the isolated volley sounds</a>.</p>
+<p><strong>Prototype 264 · Sushi Buffet audio.</strong> Each volley plays one of Sean’s three
+approved retches in rotation. The 1.10-second clips fit the 1.15-second volley spacing; an interrupted volley fades
+over 60 milliseconds. Both heroes’ packaged runs verified the sequence across successive Sushi Buffet attacks.
+Sean’s in-game listening review and selection of the other attack effects remain open.
+<a href="audio/sources/ayce-sushi-runtime-v1/manifest.json">Selected recordings and playback details</a>.</p>
+<p>Prototype 257 holds completed loading cards for a fresh Jump press, including preloaded title starts and screenshot-mode level launches.</p>
+<p>Prototype 256 lists gameplay bindings in the controls guide. Conversation prompts appear inside dialogue.</p>
+<p>Prototype 255 restores on-foot bumper aiming. Releasing the bumper returns the weapon to facing-forward aim when movement is neutral. Independent right-stick aiming is available during the Level 2 boss encounter.</p>
+<p>Prototype 254 shows each bound button once beside its action. Dialogue uses Continue and Skip.</p>
+<p><strong>December 1 — BFP charge sound auditions:</strong> Three low-to-high generator treatments
+(DD-S0210.4–.6) matched the original three-second charge threshold. Sean selected DD-S0210.6; its audio controller
+now rises once then holds a pulse/warble at 90–100% of peak pitch until release. DD-S0210.7 previews that hold.
+Prototype 249 plays the selected charge during suit flight. Prototype 250 adds a tapered muzzle flare and flowing beam strands. Earlier studies remain preserved.
+<a href="audio/drain-damage-sound-auditions.html">Audio auditions</a>.</p>
 <p><strong>November 25 — Flush button audio auditions:</strong> Revised recorded-mouth and water treatments are ready
 for Sean: DD-S0205.7 is his preferred normal-button candidate. DD-S0206.9–.10 were rejected as raspy and artificial.
 DD-S0206.11–.12 use a newly sourced CC0 performance of screaming into water, with native-speed excerpts and
@@ -172,6 +470,232 @@ Exit flanges at 26210 and 37040 preserve early jump input after dropping to wate
 Art cleared the sampled revised exit separation in signed Prototype 204 (commit <code>be38c17</code>).
 The build is ready for human difficulty playtesting.
 The earlier 324-case matrix covers the shorter chain.</p>
+<p id="controller-prompts"><strong>December 2 — controller-aware controls and prompts:</strong>
+Prototype 252 uses the connected controller family in the early controls menu and follows the last
+controller with deliberate input when several are connected. Stick hysteresis prevents small drift or a held
+stick from switching the displayed family. PlayStation, Xbox, generic position and keyboard prompts share live
+binding lookup; remaps are preserved, and keyboard conversation skip correctly shows Tab. A session-only
+Button style override corrects detection without changing controls. Art delivered 61 inline glyphs, a neutral
+position diagram and twelve preserved DualSense concepts. Sean selected <strong>#09 The Porcelain Throne</strong>
+for the PlayStation menu. Prototype 253 integrates the selected illustration with proportional transparent artwork and live binding labels;
+the other eleven options remain preserved. Build 252 is preserved with the earlier provisional diagram.
+Signed export, packaged controls checks and native menu capture pass; Art independently approved the final
+PlayStation menu proportions, transparent edges and prompt readability.
+<a href="assets/controls/dualsense-concepts-v2/contact-sheet.jpg">Review additional designs 07–12</a>.
+Source checks pass for 35 device/remap/skip cases, 52 flush-dialogue cases, aiming and normal title-to-game flow.
+Independent Art review cleared source-rendered labels and glyph spacing across all four input families.
+Signed macOS export, packaged prompt checks and eight native packaged menu/dialogue captures pass.
+Physical controller detection, real hot-plug and Windows remain unverified.</p>
+<p id="ayce-combat-262"><strong>Prototype 262 · AYCE combat playtest</strong>
+Finishing Wave 3 or launching <code>make run LEVEL=2-boss-entrance</code> leads into the same fight.
+Seven randomized attacks include sushi volleys, suction, a tongue sweep with two heights, and bites that open the track.
+Holding Jump sustains thrust for up to 0.8 seconds; releasing it cuts the jets. A charged beam entering the open mouth
+scores once per shot. Three successful shots won that earlier playtest (now twelve). The first signed macOS encounter passed scripted
+victories for both heroes across Easy, Normal and Hard. The final package includes the connected tongue sweep and
+the individual boot used for suction debris. Human controller feel, jump difficulty and the final mix await playtesting.
+<a href="handoffs/first-call-integration.json">Build and test evidence</a>.</p>
+<p id="bfp-rocket-jump"><strong>December 2 — suit rocket jump in Prototype 260:</strong>
+The existing Jump button now boosts the armored hero for 1.5 seconds, reaching 120 world units above the normal hover.
+Prototype 261 strengthens the shoulder exhaust and sustains its full flare throughout the entire airborne interval,
+returning to the normal hover plume on landing; movement, aim and fire remain available.
+Track travel resumes after the reveal. At 560 units/second, neutral travel is 840 units: enough for a two-block
+640-unit gap with whole-footprint margins. Forward steering from rear/middle positions can clear three blocks
+(960 units); the front movement limit cannot provide that extra reach. Backward steering reduces range.
+Both heroes pass 48 model combinations across four frame rates; virtual gap checks include the 65% overlap rule.
+The 261 sustained-flare assertions pass 11290 source/package checks. Independent Art review confirms
+large plumes through late descent and shorter ordinary-hover plumes after landing for both heroes.
+Independent Art review cleared sampled takeoff/apex/landing and forward-assisted landing views for both heroes:
+attached jets/cannon, readable height and restored hover. Boss-created holes and attacks remain future work; physical controller feel
+and Windows are unverified.</p>
+<p id="bfp-aim-momentum"><strong>December 2 — BFP aim momentum in Prototype 259:</strong>
+The cannon accelerates and brakes at 720 degrees/second squared, capped at 120 degrees/second;
+a full-cone sweep takes roughly one second. Neutral input gradually returns to horizontal.
+The forward cone, Level 1 controls and firing timings remain unchanged. Source and packaged checks pass:
+2868 motion checks across four frame rates, 55 integrated aim checks and existing weapon timings.
+Both heroes have packaged native reversal sequences; independent Art sampled the direction changes and found
+one connected ray with no attachment blocker. Physical-display afterimage perception remains unverified.
+Normal title exit now allows audio cleanup; the reproduced 31-object loaded-game exit warning remains unresolved.
+Engineering isolated similar remnants to initial threaded script loading, with no increase across three start/return cycles;
+background loading is preserved pending a fix that avoids startup freezes.
+Sean reports the controller continued working after the SDL disconnect warning; its hardware cause is unconfirmed.
+Physical controller feel and Windows remain unverified.</p>
+<p id="bfp-forward-cone"><strong>December 2 — BFP forward aiming cone in Prototype 258:</strong>
+Sean requested forward-only fire. The cannon and beam now aim continuously within 45 degrees above or below
+horizontal toward the boss. Centered input defaults to horizontal; vertical and backward-diagonal input stop
+at the cone edge, and directly backward input also points forward. Both heroes retain independent movement
+while charging and firing. Level 1 controls and weapon timings are unchanged. A 361-direction sweep,
+30/60/120 Hz weapon timing checks and 51 integrated movement/aim checks pass in source and the signed package.
+Final native views of both heroes at the upper, horizontal and lower limits passed independent Art review:
+registered cannon/beam joins and readable faces. Physical controller feel and Windows remain unverified.</p>
+<p id="independent-aim"><strong>December 1 — independent aiming trial in Prototype 251:</strong>
+In 251 the right stick aimed the BFP ray and both Level 1 weapons independently of left-stick movement. Sean ended the on-foot trial in 255. Keyboard WASD moves
+and arrows aim; neutral aim input retains the last direction. The controls screen uses Move/Aim labels.
+The BFP cannon and muzzle rotate together, retaining the existing charge/release timing and flowing beam.
+Signed macOS export, 65 input/ray checks, 1464 pose registrations, 174 planted/escape checks and existing
+weapon/menu checks pass. Native samples cover both heroes, all costumes and eight BFP directions; Art found no
+blocking attachment defects. Leftward BFP poses can obscure the face. Physical-controller feel, extended playtesting
+and Windows verification remain open; this is the requested trial, not a final balance decision.</p>
+<p id="level-two-boss-suit"><strong>Prototype 270 — mouth collision corrected:</strong> Reproduced 269 beam pass-through is fixed.
+Solid face stops the ray harmlessly; widened mouth entry (source x300, y590–850) respects opaque alpha blockers
+and close muzzle entry. The aimed beam ends inside at the throat without auto-lock. The same three opportunities
+remain, with bright/dim eligibility meter and one red flash per successful release. Engineering reports 101 mouth
+and 3,748 audit checks passed, both heroes won, and Art cleared both Normal angles.
+<a href="design/level-two-boss-suit/native-270/mouth.mp4">Native mouth preview</a>.
+Physical-controller and all-pose coverage remain open; existing exit warnings remain.
+<strong>AYCE combat — Prototype 262 playtest:</strong>
+Engineering reports packaged victories for both heroes in all three modes at seed 42, using three distinct charged
+releases. Packaged retry, mouth-only damage and mapped-input checks passed. The earlier 262 build registers the since-replaced downward tongue strike to its track opening at both camera angles.
+Art verified the strike enters the visible opening in six Normal frames across both camera angles.
+The upper edge crops part of the crown in some overhead views; the mouth and strike remain visible.
+These checks do not establish exhaustive seed coverage or human balance approval.
+<strong>Current encounter:</strong> Seven randomized attacks combine with Wave 1-level track hazards and six sushi
+visuals. Only the charged BFP ray directly entering AYCE's mouth damages him; face hits, glow and early puffs do not.
+Prototype 271 requires twelve distinct hits to win. Tripwire jump/low-bank success and wrong-bank negatives
+passed. Suction produces 170 px/s backward movement (half speed) at 30/60/120/144 Hz with stable boundaries.
+<strong>AYCE music (December 4)</strong> Sean selected
+<a href="audio/sources/ayce-music-selected-v1/manifest.json">Cathedral by Umplix, DD-S0229.8</a>.
+Packaged playback and repeat timing passed. Listening feedback on the mix is open.
+The <a href="audio/SOUND-AUDITIONS.md">four reserve choices</a> remain available for future bosses.
+<a href="audio/drain-damage-sound-auditions.html">Hear the auditions</a>.
+<strong>Shartplate transformation audio (December 4):</strong> Sean approved Siege gearbox with long fart
+DD-S0228.14 and requested five-second sequence alignment and integration. Audio delivered DD-S0228.15: unchanged
+two-second assembly plus three-second pitch-preserving fart finish. Prototype 275 plays it once at assembly onset.
+Both packaged views and the entrance lifecycle checks passed.
+<a href="audio/sources/shartplate-transform-selected-v1/manifest.json">Selected asset, timing contract and provenance</a>;
+<a href="audio/drain-damage-sound-auditions.html">Shartplate audition playback</a>. Earlier sources remain preserved.
+<strong>Shartplate and BFP:</strong> The suit preserves the actual gameplay heroes and forms shoulder jets during the
+single board-to-armor morph. Brown shoulder exhaust, open-face hood and directional hover are integrated.
+Steering and jumping remain available while charging. Prototype 279 reaches full charge at two seconds and fires on release.
+Variable thrust replaces the earlier fixed-duration rocket-jump prototype; earlier 640/960 px virtual-gap evidence
+must not be treated as proof of every current boss layout.
+<strong>Audio:</strong> Approved boss vocals are mapped in <code>data/ayce-audio.json</code> to attack onsets,
+hits and death. Seven mappings, voice priority/lifecycle and eight catalog tests passed, alongside packaged encounter
+checks. Final listening acceptance remains open. Both bites use the material crunch. Industrial Inhalation pairs an approved hungry voice with
+a provisional 5.4-second vacuum. The crunch mix also awaits listening feedback.
+Separate lash, retraction and emergence auditions remain unused.
+<strong>Required playtest follow-up:</strong> After Sean tries simultaneous steering, charging and variable jumping,
+explicitly ask whether jumping should become harder or retain forgiving timing.
+<strong>The Last Supper · integrated with revised exit (December 5).</strong>
+After AYCE bursts, suction strips Shartplate away in chunks that stretch into sludge. Detached jets sputter out.
+The armor enters first. Tony or Sean then floats unsupported for 1.5 seconds (12.4–13.9s), alone in the selected
+pre-suit outfit: no board return, sitting, surfing or attached thrust. Only after that pause does the portal pull
+the hero through (13.9–15.0s). Historical storyboard timing labels remain preserved; the manifest governs this revision. Preserve that outfit on arrival in the next level. Keep the selected difficulty.
+Both Normal hero alternatives are illustrated for review in the revised 15-second ending. Sean selected <a href="design/level-two-boss-suit/last-supper-v1/03-drain-to-somewhere.png">#3, Drain to Somewhere</a>, as the return portal. Earth destination remains open. Production ends at black and returns to Course Complete.
+The original storyboard below preserves beats 1–9; its ending is superseded by the revised sheet.
+<a href="design/level-two-boss-suit/last-supper-v1/revised-exit-both-heroes.png">Revised suit-removal ending, Tony and Sean alternatives</a> ·
+<a href="design/level-two-boss-suit/last-supper-v1/storyboard.png">Timed storyboard</a> ·
+<a href="design/level-two-boss-suit/last-supper-v1/portal-options.png">Four portal concepts</a> ·
+<a href="design/level-two-boss-suit/last-supper-v1/manifest.json">Prompts, continuity and review limits</a>.
+<strong>Plate Quake title and health bar (Prototypes 263–268).</strong> Sean selected
+<a href="bestiary/ayce/title-health-concepts-v2/11-plate-quake.png">option 11, Plate Quake</a>, for both.
+On the first encounter the title fades in for 0.4 seconds and holds for 3 seconds. Combat and the health bar start as the title
+fades out over 0.25 seconds. Each distinct mouth hit now removes one twelfth of the red fill.
+Prototype 268 centers the enlarged title on the full viewport. The title may overlap AYCE.
+The camera, rider and head keep their normal framing. Timing and health display are unchanged.
+<a href="design/level-two-boss-suit/native-268/tony-title.png">Tony’s view</a> ·
+<a href="design/level-two-boss-suit/native-268/sean-title.png">Sean’s view</a> ·
+<a href="bestiary/ayce/native-263/sean-hp-2.png">Two-thirds health</a> ·
+<a href="bestiary/ayce/title-health-concepts-v2/slop-heap-six-options.png">Options 07–12</a> ·
+<a href="bestiary/ayce/title-health-concepts-v2/six-mixed-buffet-concepts.png">Options 01–06</a>.
+<strong>References:</strong> The <a href="design/level-two-boss-suit/brief.json">canonical boss brief</a> records
+approved mechanics, validation limits and prior concept iterations. The existing
+<a href="design/level-two-depth-concepts-v1/">giant-head studies</a> govern AYCE's appearance.
+Concept approval never authorizes replacing gameplay heroes with painted illustrations.
+The entrance retains three seconds of clear travel, the approved howl, panic, paused zoom, unified morph and head reveal.
+</p>
+<p>The direct Residential preview spans three screen widths with one Plug Ugly encounter. The campaign still ends
+after The Last Supper. The apartment interior and full outdoor pacing remain future work.</p>
+<p id="level-three-exploration"><strong>December 8 — Level 3 — City. Residential opens the level. Later sectors remain proposed.</strong>
+The selected solo hero returns to Earth through a manhole after The Last Supper, exhausted and in the same
+pre-suit outfit and difficulty. BJ shows the wrecked fleet and sends the hero toward the last usable truck.
+The broader outbreak cause remains open. Level 1-style side-scrolling run-and-gun moves from residential to commercial streets,
+with impassable sewage requiring building routes that rejoin beyond each blockage. Sean likes the layout and
+requires the apartment as the first interior. A laundromat is the tentative second interior, with a salon as an alternative.
+He explicitly likes blocked-street views through windows: matching exterior landmarks and spill edges will
+show progress toward the rejoin while keeping indoor combat and landing surfaces clear. Sean also requires
+residential house fronts, porches and steps directly against the playable sidewalk, without a continuous fence,
+lawn or setback barrier. Level Design owns preserving direct building access and background entrances;
+the v3 sprite scenes are spatial references, not final-art approval or a requirement for identical houses.
+Readable playable doors,
+safe transition landings, formal checkpoints after detours and a pre-boss retry point are proposed.
+Audio delivered six individual Plug Ugly auditions across warning, movement, charge, hit and death roles
+(DD-S0234–DD-S0238); selection and phase-length fitting remain pending, with no SFX integration.
+All enemies are new. Sean keeps Plug Ugly and approves the rooted erupting cobra Joint Viper, mobile rolling
+Hose Beast, buried bomb-lobbing Septic Tank and Pop-Up Punk as concepts. The old Viper loop/cinch and waiting-pocket
+proposal is superseded. Lawn Enforcement Officer remains provisional; Post Haste is out.
+<a href="design/level-three/monster-concepts/backflow-bandit-gameplay-v1.png">Bandit’s review concept</a>
+is delivered; the creature remains undecided. Downspout, Sally and Bibbler also remain undecided. Natural variation in familiar and new attack directions
+is desired; no placement, route length, miniboss rank or runtime approval is inferred. Sean provisionally selected <strong>The Main Event</strong>, a giant rooted municipal pipe network
+carrying BJ’s wrecked vans. The opening photo shows those vans around apparently ordinary mains; matching
+wrecks and pipe contacts reveal the culprit when the network erupts in the service yard. Earlier boss alternatives
+remain preserved. The proposed three-phase fight introduces pipe sweeps and pressure blasts, then van throws
+and pavement buckling, before ordered combinations. Reconfiguration exposes joints to ordinary hero weapons;
+finite wrecks are thrown only once, safe landing routes persist and the last truck stays outside all attack bounds.
+A unique pressure-loss collapse that clears truck access is proposed, awaiting an illustrated finale review
+before production. No boss attack, timing, dialogue or ending is approved by the provisional concept selection.
+Storyboarding rewrote both Tony/Sean openings after Sean rejected the earlier drafts; the replacements await
+his review. Sean’s December 8 direction adds blood spatter and small pools around the wrecks to imply critical
+injuries, without bodies or an explicit death count. Tony starts “Oh no. BJ, how many—” before BJ redirects to
+the vehicle count. BJ remains robotically controlled and callous, rather than humanly enraged. The revised
+dialogue is proposed, not integrated. The partner remains radio-only and the truck is off-site.
+The truck location and return-to-shop instruction must agree. A large commercial job may be the closing hook;
+Level 4's fantastical destination remains open. Sean selected DD-S0232.2, <em>Make Funk</em> by Holizna, for Level 3 background music.
+All six auditions are retained. Audio prepared the full 163-second track and residential music playback,
+with loop, pause, mute and retry checks passing. Packaged playback works. The mix awaits listening feedback.
+<strong>Monster concept sheets:</strong> All 28 candidate concepts, including alternatives, are delivered for
+Sean’s review: <a href="design/level-three/monster-concepts/overview.jpg">original concept overview</a> and
+<a href="design/level-three/monster-concepts/manifest.json">concept manifest</a>. Sean rejected whole sheets 2
+(house) and 3 (apartment); the reason is unknown and originals remain preserved. The apartment route decision does not approve either rejected sheet or any creatures.
+Earlier text proposals for the house and apartment remain unselected. No replacement artwork is authorized. The Main Event currently has
+generic lettering and one attached wreck; these remain pending refinement. Concept delivery does not approve
+the roster or authorize production sprites, gameplay integration or publication.
+<strong>2D suitability review:</strong> Sean raised concerns about how the creature ideas work in side-scrolling
+play. Monsters supplied six new text-only candidates: Ringer, Off Balance and Standpipe Stilt for the laundromat;
+Bangs, Rat Tail and Double Dip for the salon alternate. Ringer and Bangs are recommended first tests, not selected
+creatures. Earlier options remain preserved, without new artwork or roster approval. Favor clear flat lanes, jump or retreat counters and weak points reachable by
+both heroes’ standing forward shots. Existing directional aiming remains available; proposals must not assume
+depth circling, Shartplate flight or a single fixed muzzle height. Room geometry and timing still need validation.
+<strong>Residential sprite-context mockups:</strong> Eight mockups using the existing hero sprites are
+<a href="design/level-three/monster-concepts/residential-real-sprites-v1/overview.jpg">delivered for review</a>.
+These are concept mockups, not running-game captures; creature approvals and runtime status are unchanged.
+<strong>December 8 — airborne concept styles:</strong> Eight review sheets are delivered as separate
+<a href="design/level-three/monster-concepts/airborne-styles-v3/illustrated/">pure illustrations</a> and
+<a href="design/level-three/monster-concepts/airborne-styles-v3/game/">sprite-context versions</a>, using the new
+prototype street and existing hero sprites for the game views. See the
+<a href="design/level-three/monster-concepts/airborne-styles-v3/manifest.json">source and review manifest</a>.
+Version 3 places houses directly against the sidewalk in all four sprite scenes, following Sean’s preference,
+and corrects illustrated Mosquitoad to Sean’s model sheet. Version 2 and earlier mixed sheets remain preserved.
+These are review concepts; gameplay and approval statuses are unchanged.
+<strong>Rainsnake review:</strong>
+<a href="design/level-three/monster-concepts/rainsnake-five-frames-v1/sequence.png">Five-frame concept sequence</a>
+shows a larger branch wrap and camera-facing attack. These are five static review frames, not a runtime animation
+or gameplay validation.
+<strong>Residential length and production:</strong> Sean wants a substantial neighborhood rather than a
+20–30-second section, but clarified that 3–5 minutes for Residential alone is too long. Target roughly one minute
+of active play for each of three outdoor sections, with two indoor detours paced separately. The earlier eight-screen
+Residential recommendation is withdrawn; geometry and encounters will be sized through playtests. Dialogue,
+retries and the boss are outside these outdoor targets. The initial street/encounter/apartment-doorway proof remains interim.
+Sean requests varied real-game houses resembling the supplied concepts, not one repeated facade. Art owns house
+assets and monster animation sheets, starting with the current Plug Ugly specification; Engineering supplies
+asset contracts and integrates, Mechanics adapts scheduling, Monsters owns creature behavior and Audio proposes
+sounds. Later districts, boss production and unselected sounds are not authorized by this first slice.
+<strong>Residential production art — source delivery complete:</strong> The original set contains six distinct facades,
+including the green/copper entrance landmark, backdrop, corrected sidewalk joints, open manhole and closed lid,
+and full-height sewage spill. The <a href="assets/world/residential/manifest.json">environment manifest</a>
+records their provenance. Prototype 296 uses the continuous street artwork above. Four City loading cards and Plug Ugly’s 17 body frames, four jet frames,
+portrait and asset manifest are also delivered; originals remain archived. Native staging exposed pavement and
+spill-size defects. The packaged preview shows the corrected sidewalk joints and a spill spanning the walking surface.
+Only the near edge of the spill appears before completion.
+<strong>Plug Ugly gameplay delivery:</strong> The revised scheduler passed 181 checks. Street tests cover both
+heroes and all difficulties. Some automated runs retain a shutdown warning. Approved hit and death audio
+remains pending for canonical profile, catalog and combat registration.
+<strong>Next:</strong> Review the concept sheets alongside the route, creature roles, story and boss alternatives. The Clogfather finale is a separate Level 1 production.
+<a href="design/level-three/route-proposal.json">Route, pacing, doors, checkpoints and arena proposal</a> ·
+<a href="design/level-three-monsters.md">New creature and boss alternatives</a> ·
+<a href="design/level-three/main-event-proposal.json">The Main Event phases, counters and finale proposal</a> ·
+<a href="design/level-three-story-proposal.md">Story and continuity proposal</a> ·
+<a href="audio/sources/level-three-music-auditions-v1/manifest.json">Six music auditions and source records</a>.
+</p>
 <p id="level-two-wave-three"><strong>November 25 — 50% extension authorized:</strong>
 Sean approved Prototype 234's stress level. Extend Wave 3 from 25,200 to 37,800 px (45 to 67.5 seconds
 at neutral speed), preserving that balance. Added weaving, a six-hop chain with middle landings and a mixed finish
@@ -468,7 +992,7 @@ and causal transitions; return defects to Art and inspect corrections before acc
 November 22 session audit: Comic approved the neutral lineup and ten movement poses per hero. Sean approved a cut from the cup-up back baldric to the tool in hand.
 Check tool length and empty carrier in the panel pass. Release and restow studies are closed. The tooth-height check is closed. The <a href="design/comic-issue-01/opening-review.json">issue review</a>
 tracks remaining panel corrections, reference pack completion and publication checks.
-Reception revision: vows precede the hotel call; dinner service sets the deadline. Pages 7–8: eleven pencil panels delivered; sink/towel staging and elbow corrected. Lettered pencil proofs are under Sean’s review. November 24 lettering pass joins balloon/tail outlines, adjusts head clearance, and removes the empty first-panel area. Finished art remains pending rough-page approval. November 24 revised pencil proofs address dialogue reading order, manager complaint clarity, stairwell speaker attribution and valve rotation mechanics; Tony’s pressure-drop line says “go down”; Sean recognizes an odd reading before explaining the stale timestamp. Revised proofs are ready for Sean’s review. Reusable lessons are consolidated in the comic production guide. Continuation outline revised November 24: shared supply with kitchen upstream of the blue upstairs-branch valve, residual trench flood, hair-creature encounter, real pipe repair and verification of both branches. Stale replay and duplicate-shutoff beats removed. Sean accepted the expanded Big Bad fight progression: six fight pages (13–18), with rescue, costly reversal and shared victory; provisional issue length 22 story pages. Pages 9–12 now have panel-by-panel dialogue drafts awaiting Sean’s review: kitchen recovery, leak-water route, blocked drain and creature reveal. Page 9 dialogue clarified November 25: bride’s mother identified, restored kitchen water explicit, manager grateful and available. Pages 13–22 remain outline beats. Scene/creature references and jetter supply verification are still required before later artwork; no new art commissioned.
+Reception revision: vows precede the hotel call; dinner service sets the deadline. Pages 7–8: eleven pencil panels delivered; sink/towel staging and elbow corrected. Lettered pencil proofs are under Sean’s review. November 24 lettering pass joins balloon/tail outlines, adjusts head clearance, and removes the empty first-panel area. Finished art remains pending rough-page approval. November 24 revised pencil proofs address dialogue reading order, manager complaint clarity, stairwell speaker attribution and valve rotation mechanics; Tony’s pressure-drop line says “go down”; Sean recognizes an odd reading before explaining the stale timestamp. Revised proofs are ready for Sean’s review. Reusable lessons are consolidated in the comic production guide. Continuation outline revised November 24: shared supply with kitchen upstream of the blue upstairs-branch valve, residual trench flood, hair-creature encounter, real pipe repair and verification of both branches. Stale replay and duplicate-shutoff beats removed. Sean accepted the expanded Big Bad fight progression: six fight pages (13–18), with rescue, costly reversal and shared victory; provisional issue length 22 story pages. Pages 9–12 now have panel-by-panel dialogue drafts awaiting Sean’s review: kitchen recovery, leak-water route, blocked drain and creature reveal. Page 9 dialogue clarified November 25: bride’s mother identified, restored kitchen water explicit, manager grateful and available, with natural wording about informing front-desk staff and getting dinner out. Page 10 revised November 25: Sean requests fault logging, BJ classifies it as existing workload and declares support unnecessary; impersonal dialogue under review. Physical verification and later corporate closeout preserved. Page 11 revised November 26: accurate blockage wording, subtle Ethernet hint and natural movement reaction; page 12 design direction aligned. Page 12 revised November 26: serpentine hair-clog creature; Sean visibly afraid but determined in action. Later fight shape aligned. Pages 13–22 remain outline beats. Scene/creature references and jetter supply verification are still required before later artwork; November 26: Art commissioned for serpentine creature and scene references first, then pages 9–12 rough layouts; finished pages 9–12 await review. Pages 7–8 finishing underway. Five page 7 candidates inspected November 26; duplicate nozzle, tap contact and doorway/obsolete flashlight corrections requested before assembly acceptance. Page 8 repairs delivered. Pages 7–8 assembled as internal finished-art proof November 26; all dialogue verified. Page 7 layout rejected in November 26 review: opening improvement squeezed lower scenes; artificial lettering bands must be removed through whole-page re-layout. Existing artwork retained. Full-art re-layout rendered with restored staircase; Tony’s P7P4 balloons connected per review. Further lettering refinement remains. November 26 manager identity/costume drift flagged; Sean approved manager model sheet November 26; Manager model corrections integrated across selected issue panels November 26; isolated P3P1 wired and opening pages visually checked. Ten-page internal review PDF rebuilt; P3P1 duct-tape gag revised to a thick roll tucked inside opened jacket after rejected exterior-pocket version; assembled page checked, awaiting Sean review. No publication yet. Remaining lettering bands/tails, equipment labels and final palette review remain before presentation/publication. November 26: Sean approved serpentine creature and service-room references; Art commissioned for 16 independent pencil panels for pages 9–12. Lettered rough review precedes finished production. Sixteen roughs delivered; Comic rejected initial lettering/crop trial for lost story content. Second layout trial restores kitchen/tee and flooded-room content; phone, reaction-scale and plunger corrections integrated; final likeness remains; failed pipe pass rejected. Corrected P9P2 junction integrated; four lettered rough pages ready for Sean composition/pacing review, all dialogue verified. Sean P9 review: phone audio cues, conversation screen-side continuity and manager tail corrections integrated and full-page checked; revised rough under review; P9P3 visible chest-height cellphone correction integrated and full-page inspected; Sean approved the corrected page. P9P5 tail refined toward manager’s mouth, stopping outside his face. P10 opening balloons repositioned with shorter speaker-specific tails after Sean review. Sean approved moving the monitor report/BJ dismissal/sigh to page 8; page 10 now follows drainage discovery continuously. Scripts/treatment and scoped art integrated; revised eight-panel page 8 and continuous-investigation page 10 proofs rendered and text-verified for review. Sean approved pages 8–12 layout/dialogue, including Page 9 after its visible-phone correction. Remaining rough panels require finished art and independent assembled-page QA. New panels remain rough; P8 BJ tail corrected to clean bottom pointer; Tony’s green-status question tail aligned with him and kept clear of hair. No publication. Final likeness, palette, lettering and prop checks remain before finished production. December 1: Sean commissioned the remaining 18 finished panels (P8P7–P8P8 and pages 9–12). All 18 candidates delivered and integrated into internal proofs; independent review returned manager framing and Page 11 clue/movement details to Art. Page 11 repairs and localized manager correction integrated; Comic inspected assembled pages and verified all 29 dialogue strings. Finished pages 8–12 are under Sean review. December 1: larger left-facing translucent remote BJ portrait requested for Page 8; Art cutout and Comic integration pending. Page 8 conduit/background continuity correction also commissioned after Sean identified a concealed endpoint and inconsistent wall runs. Page 9 caterer dialogue now opens with surprised relief; matching expression correction pending. Page 11 final-panel pose also returned to Art: Sean must visibly bend down rather than appear prone, preserving the strand-motion comparison. Both Page 11 motion closeups also require warm brown hair/muck palette matching to neighboring panels. Page 12 urgent stairs warning updated and proof rebuilt. All current December 1 review edits integrated and visually checked; updated pages 8–12 and combined PDF ready for Sean review. Page 8 monitor/gauge exchange revised with Sean-approved natural flow and timestamp transition; proof refreshed. BJ dialogue now uses Courier Bold throughout current opening/Page 8 proofs and shared production rules. Page 9 supply explanation explicitly names the kitchen staff; proof updated. Approved valve-history question and evidence-based stale-monitor explanation integrated in pages 8–9. Latest pages 7–12 assembled into a six-page internal review PDF for Sean. Page 7 manager tape admission revised to approved minimizing/defensive wording; review PDFs refreshed. Page 8 timestamp lettering fitted inside screen and changed to green. Persistent controller UI correction now pending: same frozen bars/status/timestamps across P8–9 instead of bar/text/blank switching. Page 9 manager’s tape callback revised to Sean’s hesitant wording. No publication. No publication. Comic owns assembly and independent QA.
 Finished orchestra cutaways and the catering-staff corridor correction are assembled for review. Comic checked the percussionist’s hand behind the cymbal in the source art and final page.
 Sean approved story pages 5–6 for the eight-page comic-store preview, including the final broken-teeth continuity pass.
 Current page 4 direction: Sean and Tony hold the closed entrance together. The chair sequence is retired.
@@ -1162,7 +1686,7 @@ pending; baseline dialogue-test failures and the shared swimming ripple are reco
 <p><a href="design/game-design-glossary.html">Game design glossary</a> — our shared terms for enemy roles, fair combat, level flow and balance.</p>
 <p class="intro">A solo plumbing action game starring Sean and Tony.
 Bright retro pixels. Adult humor. Forgiving action. One playable milestone at a time.</p>
-<p>Prototype 235 extends Wave 3 by 22.5 seconds with six more middle gates and a second platform chain. Launch it with <code>make run LEVEL=2-wave3</code>.</p>
+<p>Wave 3 now leads into the Hungry Head entrance. Ride the full wave with <code>make run LEVEL=2-wave3</code> or preview the transformation with <code>make run LEVEL=2-boss-entrance</code>.</p>
 <p>Prototype 234 adds seven middle gates that require steering and jumping, plus four middle landings in the nine-jump chain.</p>
 <p>Prototype 233 makes <code>make run LEVEL=2-wave3</code> start the full 45-second course, including nine platform jumps and the airborne lane change. The S.E.D. checkpoint also leads into this course.</p>
 <p>Start Wave 2 directly with <code>make run LEVEL=2-wave2</code>.</p>
@@ -1172,7 +1696,7 @@ Bright retro pixels. Adult humor. Forgiving action. One playable milestone at a 
 <p>Prototype 228 keeps both S.E.D. blood trails visible through waiting and inspection, fading as the skis submerge.</p>
 <p>Prototype 227 animates Life Lost and Game Over with dripping menu plates and a red cross drawn over the latest lost life.</p>
 <p>Prototype 226 shows SPACE or B at the bottom right of skippable dialogue according to the last input device. Direct Level 2.1 runs return to the landing after a lost life.</p>
-<p class="meta">Updated November 25, 2026 · Current build: Prototype 235 / 0.235.0 · Primary target: Apple Silicon macOS</p>
+<p class="meta">Updated December 8, 2026 · Current build: Prototype 299 / 0.299.0 · Primary target: Apple Silicon macOS</p>
 <p><strong>Prototype 135 — faster fidget and smoother ride transitions:</strong> Fresh fidget presses work
 at half-second intervals, including audio retriggers. Jumping fidgets leave a brown cloud anchored above its release
 point until fully offscreen. Encounter graphics are prepared and rendered offscreen during startup, then reused;
@@ -2213,5 +2737,7 @@ filters.forEach(button => button.addEventListener('click', () => {
 <section><h2>Dispenser glass-front art — October 16</h2><p>Delivered separate Tony-stocked and Sean-stocked vending-machine illustrations, each showing two sleeping clones, plus reusable sleeping sprite frames. <a href="handoffs/spare-employee-dispenser-glass-front-art.json">Artwork handoff</a>. Art-only revision; gameplay and magazine integration are pending, and magazine PDF generation remains on hold.</p></section>
 <section><h2>Tony magazine reaction art — October 16</h2><p>Transparent Tony horror cutout delivered for the Clogfather page, looking up/right toward the existing portrait. <a href="handoffs/tony-clogfather-reaction-art.json">Marketing handoff</a>. Magazine placement and PDF regeneration remain on hold; no gameplay change.</p></section>
 <section><h2>App icon concepts — October 16</h2><p>Art consulted Storyboarding and delivered <a href="marketing/app-icon/concepts-v1.png">twelve numbered icon concepts</a>. Sean selected #1, Plunger vs. Porcelain Jaw. Standalone artwork integrated and macOS ICNS packaging verified in Prototype 55; Finder/Dock visual review remains pending. <a href="marketing/app-icon/concepts-v1.json">Concept names and generation prompt</a>.</p></section>
+<!-- Comic dialogue update Dec 1 -->
+<p>Comic review: Page 9 Tony kitchen-status/upstairs-tap and Page 10 chase/drainage dialogue and Sean drain-discovery speaker corrected; Page 11 connected Ethernet exchange and Sean movement reaction applied and balloon fit checked; Tony’s inclusive dignity dialogue is applied and the later teaching-scene commitment removed; Sean’s thought-cloud revision to one snake plus two panic marks is integrated and reviewed; monitor integration and manager relief review remain in progress; P8/P9 fixture audit complete: scoped P8P1 Tony staging and P8P4/P6 fixture-anchor corrections are integrated; P8–9 pipe tendrils: Sean approved sample density; eleven-panel propagation assembled and reviewed for readability, with minor wrap-placement variation noted; story pages1–12 published December1 (commit bc8d440), live PDF checksum verified; page13 revised December2 to an authorized fourth-wall interruption: generic digital notice, shared reader stare and magical wood/metal sword reveal with rubber-cup pommel; six-panel script drafted, sword and generic AI references approved by Sean, six pencil panels corrected and assembled; Comic visually reviewed the page and verified exact notice text; satire rough delivered for Sean review; sword straightening and larger proportionate folding knife integrated; Sean requested a three-panel thoughtful-to-aha opening with separate bayonet/lightbulb thought icon, replacement roughs underway; interruption panel revised with translucent notice and ongoing defense; tail clearance corrected against rendered heads; final reveal split into glowing plunger and sword held aloft, eight-panel rough assembled and visually checked; exact copy verified, corrected two-hand reveal and dry footing integrated; opening reordered to show all props before idea, rifle-and-bayonet thought icon pending; Sean startled-drop reaction commissioned for interruption panel; narrow serpentine reaction-pair repair and disappointed droop pending, external sigh and revised Fine lettering prepared; sword grip corrected and visually reviewed; generic AI snowflake styling, startled drop, reordered idea beat, narrower drooping creature and external sigh integrated in full-page review proof; larger popup snowflakes integrated; falling-prop scale and rail-to-body continuity repair integrated, full-page PDF rendered and independently reviewed with exact copy verified; subsequent user review identified broad creature heads in final glow/reveal panels; paired tapered-head corrections integrated in glow/reveal, complete page visually reviewed and PDF copy verified; requested rifle-bayonet icon was blocked; Sean approved separate plunger-plus-folding-knife thought icons, integrated and reviewed in full-page proof, Sean approved Page13 content; all eight color finishes integrated and independently reviewed in complete page, exact PDF dialogue verified, Page9 tape setup assembled; intentional-looking hand release replaced by visible accidental pocket slip; revised crop and lettering reviewed, PDF verified; helpful tape-return gesture replaced pocketing; Sean-selected Wait expression3 and larger roll integrated in closing panel; departure pocket roll enlarged and both speech tails corrected against actual crop; complete page visually reviewed and PDF dialogue verified; six-panel silent Page14 action script drafted with Storyboarding review, awaiting Sean review; later combat pagination pending; published pages retained; P8P7 cellphone replacement integrated and visually reviewed; P8P2 water sound effect moved clear of Tony’s arm; approved P8 monitor dialogue (Tony: Yeah) and manager valve identification updated; full-page lettering reviewed. December 2 publication complete: approved color Page 13 and revised six-panel Page 9 are live; 13 story pages plus cover and indicia, 15 PDF pages. Release 2a240cf deployed successfully; live PDF matches the inspected export byte for byte. Page 14 script remains for future review.</p>
 </body>
 </html>

@@ -114,8 +114,8 @@ func draw_view(view: Dictionary) -> void:
 	draw_string(ThemeDB.fallback_font,destination+Vector2(90,23),speaker,HORIZONTAL_ALIGNMENT_LEFT,-1,17,
 		Color("ffcf7e"))
 	if view.progress >= 1.0 and advance_hint.is_valid():
-		draw_string(ThemeDB.fallback_font,destination+Vector2(510,75),advance_hint.call(),
-			HORIZONTAL_ALIGNMENT_RIGHT,216,16,Color("f1eee4"))
+		var prompts = preload("res://scripts/input_prompts.gd").current()
+		if prompts: prompts.draw_prompt(self,"dialogue_skip","Continue",destination+Vector2(490,75))
 	var text := str(view.text)
 	if hard_mode: text = text.to_upper()
 	draw_multiline_string(text_font(),destination+Vector2(90,45),text,

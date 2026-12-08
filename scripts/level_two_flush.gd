@@ -45,6 +45,8 @@ var shots_fired := 0
 var input_guard := true
 var landing_launch := false
 var checkpoint_launch := false
+var ride_entry_saved := false
+var landing_entry_saved := false
 var wave_three_launch := ""
 var bowl_prepared := false
 var ride_prepared := false
@@ -77,9 +79,13 @@ func prepare_ride(host: Node2D, yield_frame := Callable(), progress := Callable(
 	ride_prepared = true
 
 func reset() -> void:
+	ride.reset_finale()
+	ride.boss_entrance.reset()
 	landing_launch = false
 	wave_three_launch = ""
 	checkpoint_launch = false
+	ride_entry_saved = false
+	landing_entry_saved = false
 	ride.audio.stop()
 	ride.music.stop()
 	ride.checkpoint_index = 0
@@ -212,6 +218,7 @@ func begin(host: Node2D, retry := false) -> void:
 	sync_hero(host)
 
 func enter_landing(host: Node2D) -> void:
+	landing_entry_saved = true
 	ride.music.stop()
 	# Shared by survival completion and the direct post-flush playtest entry.
 	state = "landing"
@@ -237,6 +244,8 @@ func enter_landing(host: Node2D) -> void:
 func enter_ride(host: Node2D, encounter_index := -1) -> void:
 	if encounter_index < 0:
 		ride.continuous = true
+		# Completing the landing commits the ride entry independently of launch shortcuts.
+		ride_entry_saved = true
 	state = "ride"
 	radio.clear()
 	audio.stop()

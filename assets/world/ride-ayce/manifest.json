@@ -1,0 +1,115 @@
+{
+  "status": "integration_candidate_native_review_pending",
+  "sushi": {
+    "source": "exec-f5ecc4f7-b6e5-477c-97d3-584458eea939.png",
+    "original": "exec-f93f2dbd-f879-4b1c-ab13-d51c08516539.png",
+    "prompt": "Create one production sprite atlas, transparent background, 3 columns by 2 rows of equally spaced square cells. Exactly SIX distinct bite-sized sushi sprites, one centered per cell, consistent three-quarter overhead perspective, thick readable silhouette, crisp illustrated pixel-game shading matching a warm richly shaded cartoon game, no text or gridlines. Top row left salmon nigiri orange salmon with pale stripes over white rice; middle tuna nigiri deep red tuna over rice; right shrimp nigiri curled coral-white shrimp with visible tail over rice. Bottom left tamago nigiri golden rectangular egg with dark nori belt on rice; middle maki short round nori cylinder with white rice ring and small green/orange center facing viewer; right roe gunkan oval dark nori boat brim full of bright orange round roe. Every food recognizably different at24px. Isolated sprites, no dishes/chopsticks/garnishes/background/shadows outside food, no faces. Large transparent margins between all cells for clean atlas extraction, each object contained within central75percent of its cell.",
+    "atlas": "sushi-atlas.png",
+    "cell": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "order": [
+      "salmon-nigiri",
+      "tuna-nigiri",
+      "shrimp-nigiri",
+      "tamago",
+      "maki",
+      "roe-gunkan"
+    ],
+    "qa": "Six distinguishable at24px; alpha-preserving crop/packing."
+  },
+  "pursed": {
+    "source": "exec-8ac058f1-fbc9-4e1b-b59e-d0f37ad4d2e2.png",
+    "prompt": "Edit canonical game boss head reference, preserve exact canvas/registration, all head silhouette hair eyes nose identity pixel shading. Change ONLY mouth pose to pursed lips for blowing sushi: jaw closes upward naturally, lips rounded in small O blowing opening at existing mouth's upper-left area. No food or new props. Same warm cartoon pixel game art, transparent background, no glow. Keep crown/nose/eyes/ear landmarks fixed, preserve beard silhouette as closely as jaw closure permits. One head only."
+  },
+  "tongue": {
+    "source": "exec-7b1bd7ec-b6c7-4aae-8dc4-bfa682b1e264.png",
+    "prompt": "Create isolated game sprite: a long fleshy pink cartoon tongue, seen three-quarter overhead, extending horizontally left from broad root at right to rounded tip at left. Match reference boss mouth/tongue dark pink palette, crisp pixel shading and dark outline. Tongue only, no face/teeth/head. Flexible organic tapered strip with subtle center groove and a few wet highlights. Suitable for horizontal sweep hazard, stretch-compatible middle with no detached pieces. Transparent background, no glow/shadow. Reference is material/style only."
+  },
+  "nose": {
+    "source": "exec-7cd08dc6-dc28-4794-844d-54f67c8d9def.png",
+    "operation": "canonical nose isolated using imagegen then alpha-bounds cropped"
+  },
+  "mouth": {
+    "native": [
+      1312,
+      1199
+    ],
+    "portal": [
+      [
+        300,
+        650
+      ],
+      [
+        300,
+        800
+      ]
+    ],
+    "stop_x": 650,
+    "collision_authority": "scripts/ayce_mouth.gd",
+    "foreground": "canonical texture regions, native review required"
+  },
+  "mouth_review_270": {
+    "status": "Bounded independent visual review passed",
+    "evidence": [
+      "/tmp/dd270/0.jpg",
+      "/tmp/dd270/1.jpg",
+      "/tmp/dd270/art-tony.jpg",
+      "/tmp/dd270/art-sean.jpg"
+    ],
+    "frames": [
+      74,
+      81,
+      99
+    ],
+    "findings": "Both views: facial shot stops outside silhouette with full visible HP; cavity shot ends internally with red flash and one visible meter decrement; later sample retains same HP and internal endpoint with flash cleared. No through-head ray.",
+    "limits": "Sampled sequence supports visible behavior, not exhaustive damage/collision or physical-controller verification."
+  },
+  "sushi_overlap_review_271": {
+    "status": "Passed bounded independent Art review",
+    "evidence": [
+      "/tmp/dd271/over0.jpg",
+      "/tmp/dd271/over1.jpg",
+      "/tmp/dd271/art-tony.jpg",
+      "/tmp/dd271/art-sean.jpg",
+      "/tmp/dd271/art-overlap-close.jpg"
+    ],
+    "findings": "Both yaws: staged sushi crossing remains behind hero body/arm; face, hood and cannon silhouette intact. Normal launch/spread and water framing retained.",
+    "limits": "Ordered sampled frames, no collision or physical-controller certification. Food may remain adjacent behind shoulder/crown without covering face."
+  },
+  "capture_presentation": {
+    "status": "Corrected native Normal samples passed Art self-review; Engineering final acceptance owns delivery",
+    "renderer": "scripts/ayce_capture_view.gd",
+    "owner": "Art owns capture renderer; Engineering owns lifecycle, integration, build and roadmap",
+    "assets": "Actual registered source textures: masked base/face, shoulder pods, suit body, articulated cannon; canonical head/jaw",
+    "api": [
+      "begin(host,ride,view) -> Dictionary stored in ride.capture",
+      "draw(host,ride,view,elapsed)"
+    ],
+    "timing_seconds": {
+      "panic_until": 0.55,
+      "clamp": 1.15,
+      "swallow": 1.75,
+      "finish": 2.6
+    },
+    "validation": "Godot check-only passed; Mechanics reports700 registration/contact checks. Fresh native ordered frames reviewed for both heroes and both approaches.",
+    "remaining": [
+      "Engineering independent final acceptance and build delivery",
+      "No actual audio listening, real-time playback, physical controller or Easy/Hard native claim from this review"
+    ],
+    "rejected": "Initial viewport sampled water. Second source-layer attempt exposed Sprite3D vertical offset sign error: original base/face displaced192px in Normal. Both rejected /tmp/dd274 capture sets.",
+    "correction": "Mechanics owns shared Contact.layers vertical-offset fix and regression. Capture renderer consumes corrected transform and fully hides victim at closed clamp.",
+    "evidence": [
+      "/tmp/dd274/0.jpg",
+      "/tmp/dd274/1.jpg",
+      "/tmp/dd274/art-final-tony.jpg",
+      "/tmp/dd274/art-final-sean.jpg"
+    ],
+    "visual_limits": "Initial front contact can be near upper lip/nose before guided pull; panic uses existing face with body/cannon struggle, not new expression artwork."
+  }
+}

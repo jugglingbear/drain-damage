@@ -75,7 +75,7 @@ func _initialize() -> void:
 		check(boss.hazards == snapshot.hazards,"Pause freezes hazards")
 		boss.step(0,HERO,false)
 		check(boss.hit(999999,"kill",true) > 0,"Can kill during acid loop")
-		boss.step(3,HERO)
+		boss.step(boss.DURATIONS.collapse,HERO)
 		check(boss.hazards.is_empty() and boss.exit_open,"Death clears hazards and stops attacks")
 	print("Clogfather burst/acid: ",checks," checks, ",failures," failures")
 	quit(0 if failures == 0 else 1)

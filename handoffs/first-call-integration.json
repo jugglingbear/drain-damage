@@ -1,12 +1,222 @@
 {
   "schema_version": 1,
-  "build": "Prototype 235 / 0.235.0",
-  "status": "Signed Mac build extending Wave 3 to 67.5 seconds.",
-  "app": "builds/Prototype-235/Drain Damage.app",
+  "build": "Prototype 299 / 0.299.0",
+  "status": "Level 3 is City. Residential remains its first sector. Later sectors are tentative.",
+  "app": "builds/Prototype-299/Drain Damage.app",
+  "city_299": {
+    "sha256": "71510911c1b6818ab7b379d6486c759c3e8a07db3bc37d5f9660a41a8f49db57",
+    "loading": "design/loading-cards-v1/native-299",
+    "hud": "design/level-three/neighborhood-watch-v2/native-299",
+    "checks": "22 shared illustrations through both paths, five startup images, 432 staged City counter states, both Normal damage and retry routes, 71058 existing vitals checks and 342 special checks. City specials remain disabled."
+  },
+  "toolbox_298": {
+    "sha256": "60c66b9299aea9241986cabf445f2f73e59565b6db3242f8b540657c37d948f2",
+    "guide": "docs/toolbox.md",
+    "evidence": "design/weapon-selection/native-298",
+    "scope": "One eligible starter per hero. Multiple choices tested with in-memory fixtures."
+  },
+  "city_297": {
+    "checks": "Six endpoint cases and eight scrolling checks passed. Both automated Normal routes matched 296. Art and Level Design cleared sampled views. Physical input untested.",
+    "sha256": "af4eb80775ede3ffb9a9e69d332959ecc2f837da85ccc62bf5e232168938b93b",
+    "replay": "make run LEVEL=city",
+    "evidence": "design/level-three/streetscape-v2/native-297",
+    "scope": "Apartment exterior, loading card and objective. Grounded arrival at x2640 ends the preview. The required first interior remains planned."
+  },
+  "city_296": {
+    "sha256": "04c631061afc405e1970e87236b19c378aa3f247e1ceb9369067e9cd3d8265a9",
+    "replay": "make run LEVEL=city",
+    "evidence": "design/level-three/streetscape-v2/native-296",
+    "scope": "Continuous weathered neighborhood with varied setbacks, alley and backyard views. Geometry unchanged.",
+    "checks": "Both automated Normal seed 42 runs matched 295 movement, charge timing and health at every recorded frame. Art cleared sampled views. All eight scroll comparisons passed. Physical input was not tested.",
+    "scroll": "tests/residential_scroll.gd compares shared scenery pixels at nine camera positions in a 960x540 window."
+  },
+  "city_295": {
+    "sha256": "731d3d794229c226030570613dbc0a44969285df2416c3ce03296af33c2c1e98",
+    "replay": "make run LEVEL=city",
+    "evidence": "design/level-three/residential-production-v1/native-295",
+    "scope": "Plug Ugly at 150% scale, 1.2 seconds of continuous visible warning. Narrow sidewalk retained.",
+    "checks": "54 dodge/contact cases, 181 scheduler checks, both Normal recordings at full health."
+  },
+  "city_294": {
+    "sha256": "dabbe753d0137493b8e3dff566567c58f294c190fd259ed2076863fa4b8dc1ea",
+    "replay": "make run LEVEL=city",
+    "evidence": "design/level-three/residential-production-v1/native-294",
+    "scope": "Narrower sidewalk, curb and asphalt, facade and arrival registration, four random City loading cards."
+  },
+  "city_293": {
+    "sha256": "76b223dd845ed99a7fd1477c126dad2e9acd2a4e1f01dc80d85ad96cb3498b92",
+    "replay": "make run LEVEL=city",
+    "aliases": ["3", "3-city", "3-residential"]
+  },
+  "city_292": {
+    "sha256": "0c58896dd60e481fab4f5a751280c229caff8fb68a7dcee5439012488be1853f",
+    "replay": "make run LEVEL=3",
+    "aliases": ["3-city", "3-residential"],
+    "scope": "Launch listing, street objective and preview completion labels. Same route as 291."
+  },
+  "residential_291": {
+    "sha256": "f39b7f14a7b88dc9a8698afc2b722aa6d037a7f86924e04ead34179d6b60ee4e",
+    "replay": "make run LEVEL=3-residential HERO=tony",
+    "evidence": "design/level-three/residential-production-v1/native-291",
+    "checks": "Both heroes across three difficulties in host tests. Recorded Normal runs reach the doorway.",
+    "limits": "Short direct preview. No interiors, specials or campaign transfer. Creature sounds await selection."
+  },
+  "grounding_290": {
+    "sha256": "f5ab075e9dfec24811845b66e9e161bf5fbfa51232bbbb49f4fa11b9171eb31b",
+    "replay": "make run BOSS=clogfather-finale HERO=tony",
+    "evidence": "design/clogfather-unclogging-v1/native-290",
+    "checks": "Painted root baselines, ribbon contact and existing finale lifecycle. Both Normal previews use the one-hit shortcut."
+  },
+  "loading_289": {
+    "sha256": "221e1dc392759cd5dc30ad2d73d59fd98203de15c42b7193adb12d3a33b44fc2",
+    "replay": "make run LEVEL=2-last-supper HERO=sean SEED=0",
+    "checks": "Dedicated joined worker replaces the threaded script request. See title_loading_exit, title_startup_picture and job_loading. The failure fixture now uses normal Quit to release menu audio."
+  },
+  "opening_288": {
+    "sha256": "b5eb4b18f8a3a0cba572929d81399c3e37ac593a28093090c36afcb3fe47a67d",
+    "checks": "tests/wastewater_art.gd checks continuous coverage. tests/title_startup_picture.gd covers early resize readiness and session selection.",
+    "remaining": "Threaded game script loading independently reproduces similar ObjectDB warnings on exit. Reported launch addressed in 289."
+  },
+  "post_flush_287": {
+    "sha256": "41dc015c98b7d700a0ad72a90fae5547b82edfd14e9930e578eaef30d5076ba0",
+    "replay": "make run LEVEL=2",
+    "verification": "Landing saves before dialogue, board entry after dialogue. Later dispenser wins. See tests/level_two_checkpoint_retry.gd and tests/ride_formal_checkpoint.gd."
+  },
+  "unclogging_286": {
+    "sha256": "c1bdc1b85de54cc24c32b8b9d1f04db975e62b2ba8f19a7d2067676dc08892d4",
+    "replay": "make run BOSS=clogfather-finale HERO=tony",
+    "evidence": "design/clogfather-unclogging-v1/native-286",
+    "verification": "Both Normal recordings reach Level 2 from the one-hit shortcut with actual game audio. All six lifecycle cases pass. Physical controls and subjective mix remain unverified."
+  },
+  "portal_285": {
+    "sha256": "c0c7f2caea30afdb4a307c4da0a8c3f94770b4734165962ed6e0377cbc421283",
+    "previews": ["design/level-two-boss-suit/native-285/tony.mp4", "design/level-two-boss-suit/native-285/sean.mp4"],
+    "verification": "Both Normal recordings reach Course Complete. Packaged finale checks passed across six outfits."
+  },
+  "test_windows_284": {
+    "sha256": "04136423eca250af26470bb99ec7dba91b1303d8d1d6be84e3b848686dc59cfc",
+    "verification": "Packaged MovieWriter stayed windowed at 960x540 for 40 frames. macOS settled at 480x302 points including the title bar. Recorded menu inspected. Original flashing and maximized play deliberately not recreated."
+  },
+  "last_supper_283": {
+    "sha256": "2e15bb22693fb8fac0c7b4f09f7f701d1a333522df0cba92b1e0a8e03fa2cb72",
+    "replay": "make run LEVEL=2-last-supper HERO=sean SEED=0",
+    "shortcut": "Starts at the entrance with eleven prior hits credited when combat begins. Land one charged mouth hit.",
+    "previews": [
+      "design/level-two-boss-suit/native-283/tony.mp4",
+      "design/level-two-boss-suit/native-283/sean.mp4",
+      "design/level-two-boss-suit/native-283/outfits.jpg"
+    ],
+    "continuity": "Drain to Somewhere takes armor first. Solo pre-suit costume from 12.4 to 13.9 seconds. Preserve this costume on future arrival. No destination scene.",
+    "checks": "Signed launch, 11825 lifecycle checks, reset during peel, six costume recordings and both complete Normal fights at seed 42. Accelerated full-fight harness waits for real hit voice before checking sushi audio.",
+    "limits": "Scripted input and sampled native frames. Physical controls and subjective sound mix unverified. Existing shutdown resource diagnostics remain."
+  },
+  "ayce_barrage_282": {
+    "sha256": "91a7072cc1a5429750d7ea8792b48a3c24c2bd58588796c564fff36f4c7ff04d",
+    "preview": "design/level-two-boss-suit/native-282/barrage.mp4",
+    "replay": "make run LEVEL=2-boss-entrance HERO=sean SEED=1",
+    "checks": "Signed launch, 5132 barrage checks and 4612 attack audit checks passed. Both Normal heroes won seed 42. An earlier accelerated sushi audio assertion failed once and passed unchanged on final rerun.",
+    "coverage": "Both Normal views, scripted steering and jumps, 14 spits and 7 impacts of each weight, full HP (Tony 4/4 and Sean 6/6). Physical controller difficulty and subjective mix remain open."
+  },
+  "ayce_fall_281": {
+    "sha256": "8138f6a70a49b76f21fafa334c35f1415c7e60a59828d13dc5837f636f1725d3",
+    "preview": "design/level-two-boss-suit/native-281/fall.mp4",
+    "replay": "Normal, seed 20, hold left through the first bite without jumping. Both heroes reach the real moving hole during recovery.",
+    "checks": "Both camera views, pause and resume, one life, Tony retry and Sean final life. Independent review confirmed both riders stay behind the rim through the popup. Recorded scream and fade verified in both originals and preview (data/ayce-audio.json#fall). Existing ride fall recording DD-S0107.1. No physical controller test."
+  },
+  "ayce_timing_280": {
+    "sha256": "4809feab8ec6ae9d6091f66f5630867f27e46482de44bdf301a7d84ae2cb4f85",
+    "comparison": "design/level-two-boss-suit/native-280/stages.jpg",
+    "preview": "design/level-two-boss-suit/native-280/hit-seven.mp4",
+    "checks": "All 13 health states, both automated Normal victories, contact, charge boundary and signed launch passed. Staged comparison and live seventh hit after six credited hits, both camera angles. No physical controller test."
+  },
+  "ayce_damage_279": {
+    "sha256": "b1761c6192edef720ba74f6219a60c96a272ac1ea87b2f889d08d81fa7351982",
+    "preview": "design/level-two-boss-suit/native-279/shot.mp4",
+    "comparison": "design/level-two-boss-suit/native-279/stages.jpg",
+    "capture": "design/level-two-boss-suit/native-279/entry.mp4",
+    "checks": "All 13 health states, charge boundary, audio hold, mouth contact, capture and both automated Normal victories. Both camera views sampled. Staged health comparisons and critical capture. Hit eight uses a real release from seven credited hits. Tony audio in paired previews. Physical controller and listening feedback pending."
+  },
+  "ayce_contact_278": {
+    "sha256": "aa3eb56add8516004d0f9fdafc5ccb74b39530071970b6324987194760fa1024",
+    "preview": "design/level-two-boss-suit/native-278/straight.mp4",
+    "checks": "Seed 0 Industrial Inhalation recovery, both heroes with damage immunity for stable alignment. Neutral missed in 277 and scored in 278. Slight upward steering also scored in 278. Both automated full fights passed."
+  },
+  "ayce_entry_277": {
+    "sha256": "394f6c98469814796ded3afa438bda1cd2582492b2aed8e7a78e024c99b2ebbc",
+    "preview": "design/level-two-boss-suit/native-277/entry.mp4",
+    "still": "design/level-two-boss-suit/native-277/entry.jpg",
+    "replay": "Seed 20, Normal. Hold forward once Head-on Hunger opens.",
+    "checks": "Both heroes, stop-short and rear escape controls, capture lifecycle, mouth scoring and automated victories. Physical controller feel untested."
+  },
+  "ayce_music_276": {
+    "sha256": "09a2e62b763794bac94e1424c115ef3f0944f71f6817448ed3259af66b645b19",
+    "preview": "design/level-two-boss-suit/native-276/cathedral.mp4",
+    "checks": "Packaged title and retry timing, real loop wrap, mute, pause, capture and both Normal victories. Listening feedback pending. Existing exit warnings remain."
+  },
+  "shartplate_275": {
+    "sha256": "b38b45d0abeb3f53fe0bece57f1b2f6fbe4e8f08d17e7d4379fb776fd80f57c0",
+    "preview": "design/level-two-boss-suit/native-275/transformation.mp4",
+    "checks": "Both Normal captures at 20 fps. Assembly frame 107, jets 147, title 207. Recorded cue matches at 5.356 s. Entrance, retry, audio and launch checks passed. Existing exit warnings remain."
+  },
+  "ayce_274": {
+    "sha256": "fa7bb9ce57353ed0a4aa78557b5e20746959faff3bf0894f8ff538c99284524a",
+    "preview": "design/level-two-boss-suit/native-274/capture.mp4",
+    "replay": "Normal, 2-boss-entrance. Seed 11 rear, seed 20 front.",
+    "checks": "Both heroes, both approaches, pause, retry, final life, airborne, override and simultaneous pit. Both Normal automated victories. Contact tests cover six costumes.",
+    "limits": "Native captures use Normal. Gulp provisional. Physical controller feel untested. Existing shutdown warnings remain."
+  },
+  "ayce_273": {
+    "sha256": "fc9ef7d679f234c75e7404757e585e4d162cb886e70cc2e96b566da3e24a0388",
+    "preview": "design/level-two-boss-suit/native-273/jump.mp4",
+    "checks": "72 gap crossings, 24 negative controls, both Normal victories. Paired staged captures use Tony audio. Controller feel pending. Ask about difficulty after playtest. Existing exit warnings remain."
+  },
+  "ayce_272": {
+    "sha256": "b9a32a8adee6f64c808f51c31d25ce517b55900e31e0be760911d1093358084b",
+    "preview": "design/level-two-boss-suit/native-272/title-retry.jpg",
+    "checks": "Both heroes passed packaged lifecycle checks. Checkpoint test advances to the final course tick after restoration. Tony captures show first, death, restart and fresh states. Existing shutdown warnings remain."
+  },
+  "ayce_271": {
+    "sha256": "fc14972006354cba57f7b9fac675f5e646e4f9343ff4467fe6801ad3c8f706e0",
+    "preview": "design/level-two-boss-suit/native-271/sushi.mp4",
+    "checks": "Seed 158 staged both Normal angles including overlap. Seed 42 both Normal heroes won at hit twelve without protection. Packaged sushi 382674 and audit 4612 checks passed. Controller feel and human endurance pending. Existing shutdown warnings remain."
+  },
+  "ayce_270": {
+    "sha256": "78d0f552ba281c0e2add587ab397979d65b7bbe610cc9604c24639936e7cab87",
+    "preview": "design/level-two-boss-suit/native-270/mouth.mp4",
+    "checks": "Reproduced face pass-through in 269. Both Normal views block the face and score once on mouth entry. Both won separately. Existing exit resource warnings remain."
+  },
+  "ayce_269": {
+    "sha256": "3c80a075b93f700a31bff716f358f0159472141e511ad7b575818de017129e31",
+    "preview": "design/level-two-boss-suit/native-269/seven-attacks.mp4",
+    "checks": "Both Normal heroes won separately. Filming used invulnerability and Tony audio. Human balance and vacuum mix pending."
+  },
+  "plate_quake_268": {
+    "sha256": "6935dcd1a09d7e4879dceda2d6bc02bdd192e5d9a88fa5c5863813e58facab34",
+    "evidence": "design/level-two-boss-suit/native-268/",
+    "checks": "Both Normal heroes won in hidden packaged runs. Art reviewed title, fade and full meter at both angles. Intro, lifecycle, rear bite and water checks passed. Existing shutdown warnings remain.",
+    "layout": "Center (480,270), height 270, original aspect. Overlap intentional. Removed title-only rider, head and camera offsets."
+  },
+  "ayce_267": {
+    "sha256": "2f056455197ce64fa9c78624bf26536886c72f8bdf4a289113bfac3929fb064b",
+    "preview": "design/level-two-boss-suit/native-267/rear-bites.mp4",
+    "timing": "Active seconds 0.45, 1.20, 1.95 and 2.70 advance the full-width opening to 80, 170, 260 and 350. It scrolls away in recovery.",
+    "checks": "Seed 11, both heroes. Rear contact, escape, pause, retry reset and audio lifecycle tests. All eight contact pairs showed unchanged HUD pixels and moving track. Preview uses isolated shipped growl and crunch cues synchronized to the paired footage.",
+    "limits": "No physical controller, full mix or exhaustive seed review. The stone slab represents the removed strip. Head-on Hunger is unchanged. Shutdown warnings remain (44 objects in lifecycle, 7 and one resource in launch check)."
+  },
+  "ayce_266": {
+    "sha256": "8d984209137626260181df92c79042c4bd75c883f3046ce9313adada1acf7ba3",
+    "preview": "design/level-two-boss-suit/native-266/sushi.mp4",
+    "capture": "Paired Normal views at 20 fps with protection for filming. Isolated shipped sounds added at volley times.",
+    "checks": "Separate unprotected seed 42 wins for both heroes. Verified each volley against the rotating PCM. Packaged sushi, mouth, variable jump, water projection, entrance lifecycle and audio checks passed.",
+    "limits": "No physical controller or full mix review. Lifecycle test reports 42 objects at shutdown. The victory harness also reported 5 objects and one resource on exit. Title framing and rotated downward strikes use separate poses."
+  },
+  "bfp": "During suit flight, holding X plays the selected three-second turbine rise followed by a looping high warble. Release X early for a one-second puff. Hold three seconds and release for a beam with a 0.15-second extension, two-second sustain and 0.25-second vertical collapse. The beam flares from the barrel and its strands flow toward the tip. During AYCE combat, a charged release entering the open mouth can score once.",
+  "aiming_255_verification": "Packaged bumper controls: 206 checks. Boss/on-foot input split: 45 checks. Planted poses: 1464 checks. Sampled native poses and PlayStation guide reviewed. Sean scripted-route and Clogfather high-mouth failures also reproduce on pre-trial Prototype 250.",
+  "flush_scheduler": "A rejected placement withholds only that cohort. Later waves still require their own verified escape route.",
   "elbow_breach": "One to three seeded follow-up holes. Unused slots become valves. Respawn preserves the layout.",
   "release_records": null,
   "native_windows_tested": false,
-  "previous_build_preserved": "builds/Prototype-234/Drain Damage.app",
+  "previous_build_preserved": "builds/Prototype-276/Drain Damage.app",
   "entry": {
     "campaign": "make run LEVEL=1",
     "flush": "make run LEVEL=2",
@@ -20,7 +230,8 @@
     "ride_checkpoint": "make run LEVEL=2-checkpoint",
     "wave_1": "make run LEVEL=2-wave1",
     "wave_2": "make run LEVEL=2-wave2",
-    "wave_3": "make run LEVEL=2-wave3"
+    "wave_3": "make run LEVEL=2-wave3",
+    "boss_entrance": "make run LEVEL=2-boss-entrance"
   },
   "ramp_and_strainers_224": {
     "captures": "storybook/224-ramp-and-falling-strainers/captures.json",
@@ -164,7 +375,7 @@
   },
   "source_content_commit": "a0634ef",
   "source_dirty_at_build": true,
-  "source_commit_at_build": "07fad0d0cb810b772f913b1bc9ea82cce652fb08",
+  "source_commit_at_build": "bc8d44086bb6085ecf0dfe479763aa08c766fdc7",
   "changes": [
     "80 finite authored campaign opportunities replace legacy opening/waves/density/additive swarms; all living arrivals and ordinary swarms share caps",
     "Normal two purple shooters/two flyers, seeded 1–3 bolt volleys and 2.2-second recovery",
@@ -209,7 +420,10 @@
       "audio_slots": 117
     },
     "continuous_source": "18 mode/hero/seed runs through 9450; four Normal seed42 runs from9450 through13710, real movement/fire/jumps without health topup in late test",
-    "warnings": "macOS sandbox log/certificate/editor-settings warnings and ObjectDB/resource shutdown warnings retained; no script errors in final passing gates"
+    "warnings": "macOS sandbox log/certificate/editor-settings warnings and ObjectDB/resource shutdown warnings retained; no script errors in final passing gates",
+    "independent_aim_251": "See independent_aim_251; export and codesign passed /tmp/dd251/build-final.log",
+    "controller_prompts_252": "See controller_prompts_252; signed export /tmp/dd252/build-final.log",
+    "porcelain_controller_253": "See porcelain_controller_253; /tmp/dd253/build.log and controls.log"
   },
   "publication_verification": "dist/v0.138.0/publication-verification.json",
   "dialogue_verification_138_resume": {
@@ -243,7 +457,7 @@
       "Native Windows, Intel execution, controllers, full uninterrupted survival and subjective audio mix unverified"
     ]
   },
-  "pck_sha256": "1c667f149b160e30980b6cd169b3d0fbc57bf57ec5a758c92f6bd5c3763b88ba",
+  "pck_sha256": "9816f998de11cdaeadfdacbbb071f415c375117fb6039810746543b4ec39a424",
   "followup_164": {
     "build": "Prototype 164 / 0.164.0",
     "status": "Signed candidate preserved; source spider death stills partially reviewed; packaged visual acceptance incomplete. Campaign conversion and Sean DPS parity follow in a later build.",
@@ -421,7 +635,7 @@
       "Cosmetic super114/0 /tmp/bugs-ride-super-verified.log",
       "HUD342pass /tmp/167-special-hud.log",
       "Fidget model/integration/view pass",
-      "Flush reading-time and retry bothheroes/allmodes pass",
+      "Flush reading-time and retry both heroes/allmodes pass",
       "Devil capture1980/0 and runtime82/0",
       "Pit water4655/0",
       "Packaged staged screenshots in builds/Prototype-167/evidence; owned test windows closed"
@@ -1144,11 +1358,11 @@
     "presentation": "Prewarm60 actors; no runtime allocation during four captured routes. Extended existing fixed strainer rail/cantilever supports early recognition; independent Art proposed reuse and accepted corrected sampled support/flange views.",
     "pck_sha256": "e542921833aa5d430ca30c0c2e48fda2622f2ef84d3e4a733d1d48fe4ef4cb17",
     "validation": [
-      "Final isolated PCK390routes,0failures: bothheroes/allmodes/30,60,120Hz; rear,neutral,front anchors; fixed inputs±50ms, mixed inputs±25ms, retries, alternate strainerjump and±0.1cap drift.",
+      "Final isolated PCK390routes,0failures: both heroes/allmodes/30,60,120Hz; rear,neutral,front anchors; fixed inputs±50ms, mixed inputs±25ms, retries, alternate strainerjump and±0.1cap drift.",
       "54sampled straight/repeated-hop demand checks; conservative strainer recognition-to-frontcontact2.026785714s in allmodes. Not an exhaustive exploit proof.",
       "Final PCK actual game lifecycle6hero/modecases: pause,3checkpoint retries, bothpitfalls during immunity, gameoverretry, ordinarydamage, explicitfinish, fresh isolatedmode restoration.",
       "Existing54showcase routes702encounters pass;7Python launch tests pass; Mac export/ad-hoc strict signature and diff hygiene pass.",
-      "Final native4complete routes1000frames at10fps: bothheroes, Normal+18degree and Hard-18degree views, neutral/front anchors; nohit,60prewarmedactors. Engineering inspected keyframes and sampled motion sequences; Art independently passed32timed frames across allfourroutes,24consecutive cap/strainer poses and full-resolution support/flange views. This is not real-time smoothness/audio/input approval."
+      "Final native4complete routes1000frames at10fps: both heroes, Normal+18degree and Hard-18degree views, neutral/front anchors; nohit,60prewarmedactors. Engineering inspected keyframes and sampled motion sequences; Art independently passed32timed frames across allfourroutes,24consecutive cap/strainer poses and full-resolution support/flange views. This is not real-time smoothness/audio/input approval."
     ],
     "evidence": {
       "mechanics": "/private/tmp/190-final-package-mechanics.log",
@@ -1271,5 +1485,240 @@
     "checkpoint": "Both heroes completed the extended course after dying and replaying from the saved checkpoint.",
     "visual": "Signed Normal full courses at opposite camera angles completed alive, with all 441 actors allocated before traversal. Sean playtested and approved the extension for release.",
     "validation": "Signed package: 162 complete routes, 576 extension checks, 272 middle landing cases, three pacing cases, 19 formal checkpoint cases and two actual saved retries through the new finish. Grounded completion and full-board clearance verified at all three tested horizontal positions."
+  },
+  "boss_entrance_236": {
+    "sequence": "3.0s clear travel, one howl and 1.2s panic, gameplay freeze, 1.2s zoom, 2.0s suit assembly, 1.0s head reveal and hold.",
+    "audio": "DD-S0103.19, 3.102375s at +4dB. Mixer output and pause/resume verified.",
+    "checks": "19 timing cases, 2 title and retry cases, 19 formal checkpoint cases and both heroes completing Wave 3 from a saved checkpoint.",
+    "scope": "Entrance only. Boss combat follows in a future build."
+  },
+  "boss_entrance_237": {
+    "art_reference": "design/level-two-depth-concepts-v1/02-track-eating-bite-game-style-v2.png",
+    "verification": "Both heroes reached the head reveal in the signed package at opposite camera angles."
+  },
+  "boss_entrance_238": {
+    "registration": "design/level-two-boss-suit/sprite-registration.json",
+    "sprites": "assets/world/ride-boss-entrance/sprite-suits",
+    "entry": "make run LEVEL=2-boss-entrance",
+    "change": "The world-space rider remains visible during panic, freeze, zoom, suit assembly, and reveal. Board pixels recede as fitted armor layers grow.",
+    "checks": "19 timing cases, 2 packaged retry/selector cases.",
+    "capture": "/tmp/dd238/lock"
+  },
+  "shoulder_jets_239": {
+    "preview": "storybook/236-boss-entrance/239-shoulder-jets.gif",
+    "checks": "19 timing and hover-input cases, 2 packaged lifecycle cases, native hover capture for both heroes on all three difficulties.",
+    "behavior": "Two illustrated nozzles emit overlapping brown puffs on the ready-phase clock. Directional input changes hover height, tilt and plume drift. Gameplay remains in the entrance preview."
+  },
+  "unified_morph_240": {
+    "preview": "storybook/236-boss-entrance/240-board-to-shoulder-jets.gif",
+    "change": "Shoulder sockets expand into pods during the original two-second crawl. Power-up begins on the first reveal tick and runs continuously through player-directed hover.",
+    "checks": "19 packaged timing/input cases and 2 title/retry cases passed.",
+    "native_capture": "/tmp/dd240/"
+  },
+  "independent_aim_251": {
+    "date": "2026-12-01",
+    "input": "Right stick/arrow keys aim; left stick/D-pad/WASD move; neutral retains aim; LT remains optional on-foot plant",
+    "scope": "Both starter weapons and BFP; no damage, charge or duration rebalance",
+    "checks": {
+      "input_ray": 65,
+      "pose_registration": 1464,
+      "planted_escape": 174,
+      "weapon_timings": "30/60/120 Hz pass",
+      "other": "Held aim, projectile permissions/range, controls layout/navigation pass",
+      "package": "Matching Godot runner reads signed PCK for external tests; actual export binary verifies Level1 Tony and boss-entrance Sean"
+    },
+    "visual": "18 Level1 source poses plus48 BFP source sectors;48 packaged BFP sectors; Art cleared source BFP attachments and inspected two packaged samples and both menus",
+    "remaining": [
+      "Human physical-controller feel and extended playtest",
+      "Left/up-left BFP arm can obscure face, especially Tony Hard",
+      "Windows not tested"
+    ],
+    "warnings": "Small ObjectDB shutdown warnings in some host tests; sandbox editor-settings save warnings during import. No script errors in passing checks.",
+    "evidence": "/tmp/dd251; controls and Art evidence in design/level-two-boss-suit/native-251-controls",
+    "storybook": "Complete: storybook/251-independent-aiming; final packaged captures and runtime timestamp manifests archived"
+  },
+  "controller_prompts_252": {
+    "date": "2026-12-02",
+    "owner": "Game Mechanics",
+    "app": "builds/Prototype-252/Drain Damage.app",
+    "scope": [
+      "Single pad opens its detected family; multiple pads follow last deliberate input.",
+      "Axis hysteresis uses 0.65 activation and 0.25 rearm; keyboard/mouse presses change prompt source.",
+      "Live InputMap lookup preserves remaps and unbound actions; gameplay bindings unchanged.",
+      "PlayStation/Xbox/neutral/keyboard icons with names; Tab correctly shown for keyboard skip.",
+      "Session-only Button style override changes glyph family, never mappings.",
+      "Neutral diagram used for PlayStation pending decorative layout selection; six concepts excluded from export."
+    ],
+    "checks": {
+      "device_remap_skip_source_and_package": 35,
+      "flush_dialogue": 52,
+      "aim_regression": 65,
+      "controls": "passed source and package",
+      "dialogue": "passed",
+      "title_to_game": "passed for both heroes",
+      "export_signature": "passed",
+      "actual_app": "headless normal menu and Level 1 launch passed"
+    },
+    "evidence": "/tmp/dd252/",
+    "visual": {
+      "capture_manifest": "/tmp/dd252/capture-times.json",
+      "count": 8,
+      "method": "Native Godot matching runner against signed PCK; simulated device identities; 960x540 automated window closed normally.",
+      "independent_art": "Four-family source readability approved; final packaged keyboard and neutral controls independently approved. Storyboarding inspected final PlayStation controls and Xbox dialogue."
+    },
+    "art": "assets/controls/input-glyphs-v1/manifest.json",
+    "options": "assets/controls/dualsense-concepts-v1/contact-sheet.jpg",
+    "storybook": "Complete: storybook/252-controller-prompts; final captures, package hash and runtime timestamps preserved",
+    "remaining": [
+      "Real PS/Xbox/unknown controller detection and physical hot-plug/multi-pad verification",
+      "Human controller playtest",
+      "Windows verification",
+      "Sean selection of one of six decorative DualSense concepts"
+    ],
+    "warnings": "macOS CA/editor-settings warnings; headless harness/app shutdown reports ObjectDB/resources still in use (4–31 objects depending on test). No script errors; native capture exited cleanly."
+  },
+  "porcelain_controller_253": {
+    "date": "2026-12-02",
+    "owner": "Game Mechanics",
+    "selection": "Sean selected09 The Porcelain Throne; all12 originals retained",
+    "app": "builds/Prototype-253/Drain Damage.app",
+    "asset": "assets/controls/porcelain-throne-v1/manifest.json",
+    "changes": "PlayStation illustration only; live binding labels and other input families unchanged",
+    "checks": "Signed export and packaged controls test pass; native 960x540 automated window exited0 with no errors",
+    "evidence": "/tmp/dd253/controls-playstation.png",
+    "capture_times": "/tmp/dd253/capture-times.json",
+    "art_review": "Approved final packaged PlayStation menu: proportions, transparent outline and readable binding labels; one-screen review, no hardware claim.",
+    "storybook": "Complete: storybook/252-controller-prompts/20261202-095756-253-porcelain-throne.png with runtime timestamp and signed-package provenance; earlier captures retained",
+    "remaining": "Physical controller and Windows verification remain unperformed; selection approved, no further concept approval required"
+  },
+  "bfp_forward_cone_258": {
+    "date": "2026-12-02",
+    "owner": "Game Mechanics",
+    "app": "builds/Prototype-258/Drain Damage.app",
+    "behavior": "Forward screen-right ±45 degrees; input within cone remains continuous. Neutral and pure backward default horizontal; vertical/backward-diagonal input clamps to edge. Movement and charge/release timing unchanged.",
+    "checks": [
+      "361-direction sweep and explicit vertical/backward/neutral boundaries",
+      "BFP charge/puff/beam timing at30/60/120Hz",
+      "51 Level1/boss integration checks, including both heroes moving while charging/firing and live neutral recentering",
+      "Source and signed-package checks pass",
+      "Controls help fits all three controller families (longest886px in896px available)",
+      "Actual exported app launched boss-entrance selector successfully; /tmp/dd258/app.log"
+    ],
+    "evidence": "/tmp/dd258/",
+    "native": "Six final packaged Normal samples: both heroes at -45,0,+45 degrees while moving; each asserted against cannon direction. Exit0 clean. Art inspected full frames and muzzle joins: no blocker; still-image review, not new motion/hardware acceptance.",
+    "capture_limitation": "Effects isolated at sustained beam for screenshots; actual charging/firing verified separately in model. First Tony upper frame was neutralized by window focus; rejected original preserved, corrected capture asserts direction.",
+    "remaining": [
+      "Human controller feel",
+      "Windows verification"
+    ],
+    "storybook": "Routine aiming restriction; no new milestone entry required.",
+    "capture_times": "/tmp/dd258/bfp-capture-times.json"
+  },
+  "bfp_aim_motion_259": {
+    "date": "2026-12-02",
+    "owner": "Game Mechanics",
+    "maximum_degrees_per_second": 120,
+    "acceleration_degrees_per_second_squared": 720,
+    "behavior": "Gradual acceleration and braking toward requested angle, including reversals and neutral return to horizontal. Existing forward ±45-degree cone, Level 1 controls and weapon timings preserved.",
+    "checks": [
+      "2868 motion checks at 30/60/120/144 Hz",
+      "55 integrated movement/aim checks for both heroes",
+      "Existing weapon timing suite at 30/60/120 Hz",
+      "Source and final signed package suites pass; actual exported app selector launch passes",
+      "240 native rendered frames across both heroes and opposite yaws; reversal step and cone assertions pass; process exit0",
+      "Final packaged settled-title quit exits0 without ObjectDB warning; /tmp/dd259/quit.log"
+    ],
+    "native": "240 packaged sustained-beam frames at60Hz, both heroes moving and reversing every36frames at opposite yaws. Beam isolated for capture; charge/fire lifecycle tested separately. Owner inspected reversal samples. Art independently inspected35/36/40/45 and71/72/76/81 for both heroes: one connected ray, registered progressive angles, no attachment blocker. Sampled-frame review cannot certify absence of perceptual afterimage on physical display.",
+    "evidence": "/tmp/dd259/",
+    "capture_times": "/tmp/dd259/bfp-capture-times.json",
+    "shutdown": "Engineering graceful exit queues title/game scene deletion and waits0.5s. Settled title audio warning clears; synthetic immediate title quit can still report4 audio objects. Loaded-game exit reproduces31 plain RefCounted objects with reference count0, unresolved.",
+    "controller_warning": "SDL reported a device disconnected while opening enumeration slot4; identity/cause unknown. Sean reports controller continued working normally. No SDL change or physical hotplug reproduction.",
+    "remaining": [
+      "Real controller feel and hardware disconnect cause",
+      "31-object loaded-game shutdown cleanup",
+      "Windows verification"
+    ],
+    "storybook": "Routine tuning; no new milestone entry.",
+    "shutdown_followup": "Engineering isolated remnants to initial threaded gameplay-script/dependency loading: one and three start-return cycles both leave31; minimal threaded-load-only program leaves38 depending on preloaded dependencies. Identical staged startup with job_script synchronously preloaded exits without warning. No runtime loading change; replacing background loading requires startup profiling."
+  },
+  "bfp_rocket_jump_260": {
+    "date": "2026-12-02",
+    "owner": "Game Mechanics",
+    "duration_seconds": 1.5,
+    "apex_above_hover_px": 120,
+    "recovery_seconds": 0.12,
+    "planning_cell_px": 320,
+    "track_speed_px_s": 560,
+    "neutral_world_travel_px": 840,
+    "forward_world_travel_from_anchors": {
+      "180": 1310,
+      "300": 1190,
+      "650": 840
+    },
+    "recommended_gap": "640px/two blocks at neutral;960px/three blocks optional with forward steering from rear/middle, not front anchor. Backward steering reduces reach.",
+    "scope": "Existing Jump binding launches from low hover and returns to it. No midair restart; aiming and firing remain active. Ready resumes track travel after cinematic freeze. Existing board jump unchanged. No boss destruction or authored boss-hole course added.",
+    "geometry_proof": "48 actual ride-model hero/Hz/anchor/forward cases; virtual640/960px openings with90px footprint,30px takeoff margin and≥20px whole-footprint landing margin.65% pit overlap requiresheight>5px throughout sampled crossing. Not a completed boss collision implementation.",
+    "checks": [
+      "4966 rocket-jump checks at 30/60/120/144Hz",
+      "19 entrance lifecycle cases including frozen/restarted travel",
+      "55 independent aim integration checks",
+      "2868 aim-momentum checks",
+      "All four pass against signed package",
+      "Actual exported app entry passes; /tmp/dd260/app.log",
+      "252 rendered neutral jump frames, both heroes/opposite yaws: measured840px track travel,120px apex,0px landing; exit0",
+      "Forward-assisted actual native sequence exits0; front-anchor landing remains visible beside AYCE in owner review"
+    ],
+    "visual": "252 neutral-jump rendered frames plus forward-assisted landing samples, both heroes/opposite yaws. Art inspected15/51/95/120 and forward095: stronger gas readable, stable proportions, attached cannon/ray/jets, shadow separation and restored low hover; forward landing stays separate from boss. No framing/HUD blocker. Sampled-frame review, not physical-controller or authored-hole clearance acceptance.",
+    "evidence": "/tmp/dd260/",
+    "remaining": [
+      "Real-controller jump feel",
+      "Future authored boss holes and damage/collision integration",
+      "Windows verification"
+    ],
+    "capture_times": "/tmp/dd260/jump-capture-times.json"
+  },
+  "rocket_flare_261": {
+    "date": "2026-12-02",
+    "owner": "Game Mechanics",
+    "behavior": "Full jet boost throughout 1.5s airborne interval; existing gas at 1.65x hover size and 2x downward travel. Ordinary hover plume returns on landing. Jump physics and aiming unchanged.",
+    "checks": "11290 source and final packaged checks pass, including every airborne frame at 30/60/120/144Hz for both heroes. Actual exported app entry passes.252 rendered frame states confirm sustained boost and normal landing; native process exits0.",
+    "evidence": "/tmp/dd261/",
+    "visual": "Art inspected both heroes at 015/051/075/090/095/120: larger paired plumes remain visible at apex and late descent, visibly shorter ordinary hover returns at landing; arm/beam/shoulder attachments coherent. Sampled-frame clearance, not hardware or obstacle testing.",
+    "remaining": [
+      "Physical-controller/display perception",
+      "Windows verification"
+    ],
+    "storybook": "Routine visual tuning; no new milestone entry required.",
+    "capture_times": "/tmp/dd261/jump-capture-times.json"
+  },
+  "ayce_combat_262": {
+    "selector": "make run LEVEL=2-boss-entrance",
+    "campaign": "Completing Wave 3 enters the same encounter.",
+    "pck_sha256": "11ee5121ec02dd3b09d410b1fb95b1bb7a239b3191cbb102bce61209353d10eb",
+    "evidence": "/tmp/dd262/ship/ (signed build captures, controller and retry checks, and six victory routes)",
+    "mechanics": "Seven randomized attacks; up to two intervening attacks without an open-mouth damage opportunity. Three distinct charged releases required. Full thrust lasts 0.8 seconds, apex 120, fall gravity 500. Jet exhaust cuts during descent and restarts on supported landing.",
+    "checks": "24 seeds; actual exported entry; six victory routes, seed 42, without invincibility; both heroes at opposite camera angles; mapped controller events; mouth gate and release deduplication; audio, charge, gap and suction checks.",
+    "captures": "42 packaged native attack frames and eight sustained mouth-hit frames. Art verified six Normal strike frames at opposite yaws. The upper edge crops part of the crown in some Sean overhead views; the mouth, tongue and opening remain readable.",
+    "limits": "Synthetic input and a scripted seed do not establish physical controller feel or human balance. Native Windows and full-mix listening unverified.",
+    "followup": "After Sean plays, ask whether jumping should become more demanding or retain forgiving release timing. Keep pending until he answers.",
+    "future_title": "Plate Quake option 11 selected and integrated in Prototype 263 using the existing boss title timing."
+  },
+  "plate_quake_263": {
+    "pck_sha256": "406750ce283d776f982564a4a8fcc06c29b1b760333728a1ccb8f6529ec8da86",
+    "evidence": "bestiary/ayce/native-263/",
+    "checks": "Packaged Normal fights, both heroes, full title and fade, full health and three distinct damage steps. A hidden macOS launch captured 12 frames.",
+    "review": "Art reviewed 12 Normal captures at opposite camera angles. Full, partial and empty fill stay inside the trough. Zero health is seen through the course-complete dimmer."
+  },
+  "sushi_audio_264": {
+    "pck_sha256": "7b0f114430171a9f066a0c311ca918a79eaf995787ae4786c40a8943bf994d6c",
+    "evidence": "/tmp/dd264/volley.log and /tmp/dd264/mix.out",
+    "scope": "One heave per three-projectile volley. Confirmed distinct recorded PCM in the game mixer, 3-4-5 rotation, pause, mute, fade, priority, and reset. Human listening review pending."
+  },
+  "plate_quake_265": {
+    "pck_sha256": "e3b623629117d21559784a5ff2ef43813b765d94fae8eeb051d39c63fa4f012e",
+    "evidence": "design/level-two-boss-suit/native-265/",
+    "layout": "647.27 × 270 at (18,252). The reveal frames the rider above the title and the head to its right. Normal framing returns 0.65 seconds into the first 1.2-second approach, before any mouth window. Retries that skip the title also skip its framing.",
+    "checks": "Opposite camera angles, title hold and return to play, seed 42 Normal victories with three mouth hits each. Packaged mouth, encounter, entrance and retry checks passed. Existing shutdown warning in lifecycle test.",
+    "art": "Art cleared title and sampled transition frames at both yaws. Continuous playback smoothness remains for playtesting."
   }
 }

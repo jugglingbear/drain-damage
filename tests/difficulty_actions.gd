@@ -32,7 +32,7 @@ func prepare(menu: Node, hero: int, mode: int) -> void:
 	menu.selection_guard = 0
 	menu.confirm_blocked = false
 	menu.stick_latched = false
-	menu.difficulty_stick = Vector2.ZERO
+	menu.navigation_stick = Vector2.ZERO
 
 func run_checks() -> void:
 	var menu = Menu.new()
@@ -58,6 +58,8 @@ func run_checks() -> void:
 				press(menu,JOY_BUTTON_DPAD_RIGHT if controller else KEY_RIGHT,controller)
 				press(menu,JOY_BUTTON_A if controller else KEY_ENTER,controller)
 				await process_frame
+				assert(menu.toolbox_visible and menu.launches.is_empty())
+				press(menu,JOY_BUTTON_A if controller else KEY_ENTER,controller)
 				assert(menu.launches == [[hero,mode]])
 				menu.launches.clear()
 	prepare(menu,0,1)
@@ -96,6 +98,11 @@ func run_checks() -> void:
 			click.pressed = false
 			menu._unhandled_input(click)
 			await process_frame
+			if control == 4:
+				assert(menu.toolbox_visible)
+				click.position = menu.toolbox.slot(0).get_center()
+				click.pressed = true
+				menu._unhandled_input(click)
 			assert(not menu.choosing_difficulty if control == 3 else menu.launches == [[1,2]])
 			menu.launches.clear()
 	menu.queue_free()

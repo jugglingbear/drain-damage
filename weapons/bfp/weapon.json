@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "bfp",
+  "name": "B.F.P. arm cannon",
+  "owner": "shartplate",
+  "heroes": [
+    "tony",
+    "sean"
+  ],
+  "input": "Hold shoot during powered flight, release to discharge.",
+  "aiming": {
+    "input": "Right stick or arrow keys; independent of movement.",
+    "forward": "Screen-right toward the boss, independent of movement direction.",
+    "maximum_up_degrees": 45,
+    "maximum_down_degrees": 45,
+    "neutral": "Horizontal forward.",
+    "outside_cone": "Vertical and backward-diagonal input clamp to the forward cone edge; pure backward input aims horizontally forward.",
+    "maximum_turn_speed_degrees_per_second": 120,
+    "acceleration_degrees_per_second_squared": 720,
+    "motion": "Accelerates and brakes toward the target, including direction reversals and neutral recentering; never leaves the forward cone."
+  },
+  "charge_seconds": 2.0,
+  "early_release": {
+    "effect": "nozzle fart",
+    "duration_seconds": 1.0,
+    "damage": 0
+  },
+  "charged_release": {
+    "extend_seconds": 0.15,
+    "full_reach_seconds": 2.0,
+    "vertical_collapse_seconds": 0.25,
+    "damage": null,
+    "damage_status": "AYCE encounter owns damage opportunities and deduplicates release_id. AYCE takes twelve distinct successful charged shots. Human balance remains under review.",
+    "hit_rule": "A charged centerline entering the visible frontal mouth scores once per release, including approach and recovery. A red flash confirms damage. Solid face contact, outer glow and early puffs do not count."
+  },
+  "charge_comparison": {
+    "live_seconds": 2.0,
+    "candidate_seconds": 2.0,
+    "status": "Two-second playtest requested by Sean. Controller feel remains under review.",
+    "evidence": "tests/ayce_charge_comparison.gd runs actual seeded attack timing at four frame rates with synthetic fixed muzzle and perfect tracking.",
+    "finding": "The two-second charge reached all 660 sampled openings with perfect tracking. The smallest timing margin was about 0.77 seconds.",
+    "limitation": "Does not establish native dodge/aim/controller acceptance; actual fight playtest still required."
+  }
+}

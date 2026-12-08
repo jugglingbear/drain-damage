@@ -24,7 +24,7 @@ func run_checks() -> void:
 	motion.axis_value = 1
 	title._unhandled_input(motion)
 	var echo := InputEventKey.new()
-	echo.physical_keycode = KEY_E
+	echo.physical_keycode = KEY_SPACE
 	echo.pressed = true
 	echo.echo = true
 	title._unhandled_input(echo)
@@ -32,6 +32,9 @@ func run_checks() -> void:
 	var pad := InputEventJoypadButton.new()
 	pad.button_index = JOY_BUTTON_Y
 	pad.pressed = true
+	title._unhandled_input(pad)
+	assert(title.card_ready,"Unrelated buttons leave the illustration visible")
+	pad.button_index = JOY_BUTTON_A
 	title._unhandled_input(pad)
 	assert(not title.loading_in_progress and title.game != null)
 	assert(title.loading_frames > 10,"Preparation must yield instead of freezing the menu")
@@ -55,7 +58,8 @@ func run_checks() -> void:
 		await process_frame
 	title.starting = true
 	title.start_game()
-	assert(title.game != null and not title.card_visible and not title.card_ready,"Warm start bypasses the card")
+	assert(title.game == null and title.card_visible and title.card_ready,"Prepared jobs still wait for Jump")
+	title._unhandled_input(pad)
 	assert(title.game.employee.id == "sean" and title.game.difficulty == "hard")
 	assert(title.game.dispenser.costume == "hard" and title.game.health == title.game.employee.max_health)
 	title.queue_free()
@@ -67,7 +71,6 @@ func run_checks() -> void:
 	assert(missing.game == null and missing.pending_game == null)
 	assert(not missing.starting and not missing.loading_in_progress and not missing.loading_error.is_empty())
 	assert(missing.music_director.requested == "title", "Failed loading must retain menu music")
-	missing.queue_free()
-	await process_frame
 	print("PASS: failed preparation returns control to the menu")
-	quit()
+	# Exercise normal shutdown so the mixer can release the active menu track.
+	missing.request_quit()

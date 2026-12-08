@@ -8,7 +8,9 @@ const FirstLevelEnding = preload("res://scripts/first_level_ending.gd")
 var ending := FirstLevelEnding.new()
 const Flush = preload("res://scripts/level_two_flush.gd")
 var flush := Flush.new()
-const RIDE_LOAD_TARGETS := ["level-two-landing","ride-continuous","ride-wave-two","ride-checkpoint","ride-wave-three","ride-wave-three-full"]
+var city_hud := preload("res://scripts/city_vitals.gd").new()
+var residential: RefCounted
+const RIDE_LOAD_TARGETS := ["level-two-landing","ride-continuous","ride-wave-two","ride-checkpoint","ride-wave-three","ride-wave-three-full","ride-boss-entrance","ride-last-supper"]
 const LevelLoadingOverlay = preload("res://scripts/level_loading_overlay.gd")
 var level_loading_overlay: LevelLoadingOverlay
 var defer_level_two_loading := false
@@ -75,11 +77,15 @@ func _ready() -> void:
 
 func reset_game() -> void:
 	var retry_flush := flush.active
+	var retry_entry := flush.wave_three_launch
 	var completed_intro := flush.intro_complete
 	var replay_bowl_intro := flush.state in ["ride","landing","drain_death"]
 	flush.reset()
 	flush.intro_complete = retry_flush and completed_intro
-	boss_intro.reset(true)
+	# A Level 2 restart stays in the current run, even when the direct
+	# selector rebuilds the ride. Dismiss the overlay but keep seen cards.
+	boss_intro.reset(not retry_flush)
+	if retry_flush: flush.wave_three_launch = retry_entry
 	intro_input_release = false
 	dialogue.hard_portraits = difficulty == "hard"
 	dialogue.costume = difficulty
@@ -92,10 +98,20 @@ func reset_game() -> void:
 	post_skitterling_checkpoint = false
 	respawn_origin = 85.0
 	# Hidden preparation must retain menu music until the opening is revealed.
-	if startup_complete and music_director != null: music_director.play_track("level")
+	if startup_complete and music_director != null:
+		music_director.play_track("residential" if residential != null else "level")
 	super.reset_game()
-	if retry_flush:
+	if residential != null:
+		residential.start(self)
+	elif retry_flush:
 		restart_level_two(replay_bowl_intro)
+
+func prepare_residential(yield_frame := Callable()) -> bool:
+	# Keep street textures and encounter assets out of ordinary campaign startup.
+	var street = load("res://scripts/residential_street.gd").new()
+	if not await street.prepare(self,yield_frame): return false
+	residential = street
+	return true
 
 func reset_observation() -> void:
 	if rebuilding_respawn: return
@@ -145,15 +161,38 @@ func restart_level_two(replay_bowl_intro: bool) -> void:
 		flush.enter_ride(self,flush.debug_ride_start)
 		if flush.checkpoint_launch: flush.ride.checkpoint.stage(flush.ride,self)
 		elif not flush.wave_three_launch.is_empty():
-			flush.ride.start_wave_three(self,0,false,flush.wave_three_launch == "ride-wave-three-full")
+			preload("res://scripts/playtest_launch.gd").start_selected_wave_three(self)
+
+func resume_or_retry() -> void:
+	if residential != null and life_state == "game_over" and not death_popup_locked:
+		reset_game()
+		set_paused(false)
+		return
+	super.resume_or_retry()
 
 func respawn_after_death() -> void:
+	if residential != null:
+		residential.start(self,true)
+		return
 	if flush.active:
 		if lives <= 0: return
+		boss_intro.reset()
 		health = employee.max_health
 		invulnerable = 3.0
 		if flush.state == "ride" and flush.ride.checkpoint.saved:
 			flush.ride.checkpoint.restore(flush.ride,self)
+			return
+		if flush.ride_entry_saved:
+			life_state = "alive"
+			hero_death_audio.stop()
+			specials.refill_level(employee.id,"level-two")
+			flush.enter_ride(self)
+			return
+		if flush.landing_entry_saved:
+			life_state = "alive"
+			hero_death_audio.stop()
+			specials.refill_level(employee.id,"level-two")
+			flush.enter_landing(self)
 			return
 		restart_level_two(flush.state in ["ride","landing","drain_death"])
 		return
@@ -189,6 +228,7 @@ func activate_checkpoint(index: int = 0) -> void:
 		camera_x = clogfather.camera_position(player.x)
 
 func move_player_body(position: Vector2, motion: Vector2, size: Vector2, delta: float) -> Dictionary:
+	if residential != null: return residential.move(position,motion,size,delta)
 	if size == PLAYER_SIZE and devil_spiders.locked() and devil_spiders.captured_actor().devil.capture_kind == "snare":
 		return {"pos":position,"velocity":Vector2.ZERO,"grounded":true,"falling":false}
 	var result := devil_spiders.move_body(self,position,motion,size,delta)
@@ -218,6 +258,7 @@ func actor_solids() -> Array[Rect2]:
 	return solids
 
 func player_shot_solids() -> Array[Rect2]:
+	if residential != null: return []
 	var solids := trial_level.projectile_solids()
 	solids.append_array(campaign.level.floor_solids())
 	return solids
@@ -330,7 +371,8 @@ func step_player(delta: float) -> void:
 	dispenser.actions_locked = locked
 
 func specials_allowed(ignore_active := false) -> bool:
-	return not flush.active and not boss_intro.blocking() and not ending.active() \
+	if residential != null: return false
+	return clogfather.encounter.state != "collapse" and not flush.active and not boss_intro.blocking() and not ending.active() \
 		and not intro_input_release and super.specials_allowed(ignore_active)
 
 func main_break_rain_targets(activation: int, tick: int) -> Array[Dictionary]:
@@ -367,6 +409,9 @@ func special_damage(segments: Array[Dictionary], amount: float, activation: int,
 	return applied
 
 func _physics_process(delta: float) -> void:
+	if residential != null:
+		residential.tick(self,delta)
+		return
 	if cinematic.active or cinematic_resume_frame == Engine.get_process_frames(): return
 	if flush.active:
 		if paused or won or life_state in ["death_popup","game_over"]: return
@@ -383,7 +428,7 @@ func _physics_process(delta: float) -> void:
 		if flush.state == "bowl" and not level_load_active() and not dismiss_radio:
 			if Input.is_action_just_pressed("special"): flush.audio.play("button_gag")
 			elif Input.is_action_just_pressed("shoot"): flush.audio.play("button_fire")
-		var steering := Input.get_vector("left","right","aim_up","aim_down")
+		var steering := movement_input()
 		var count := maxi(1,ceili(delta*120))
 		for index in range(count):
 			flush.tick(self,delta/count,steering,Input.is_action_just_pressed("jump") and index == 0,
@@ -407,6 +452,22 @@ func _physics_process(delta: float) -> void:
 	var count := maxi(1,ceili(delta*120))
 	for index in range(count):
 		var dt := delta/count
+		if clogfather.encounter.state == "collapse":
+			if clogfather.encounter.elapsed == 0:
+				# Both projectiles and specials can land the final hit. Clean up after either finishes iterating.
+				for shot in shots:
+					if shot.has("trial_id"): trial_state.resolve_shot(shot.trial_id,false)
+				shots.clear()
+				for shot in hostile_shots: trial_state.remove_bullet(shot.id)
+				hostile_shots.clear()
+				particles.clear()
+				specials.cancel("boss defeated")
+				special_audio.stop()
+			clogfather.advance(self,dt)
+			if clogfather.encounter.exit_open:
+				ending.begin(self)
+				return
+			continue
 		trial_clock += dt
 		if campaign.level.platforms.advance(dt): campaign.level.refresh_platforms()
 		trial_state.advance(dt)
@@ -414,6 +475,7 @@ func _physics_process(delta: float) -> void:
 		var old_count := shots.size()
 		var was_grounded := grounded
 		step_player(dt)
+		if clogfather.encounter.state == "collapse": continue
 		update_crossing(was_grounded)
 		if pit_falling:
 			begin_pit_fall()
@@ -439,6 +501,7 @@ func _physics_process(delta: float) -> void:
 		clogfather.contain_prior(self)
 		shots = saved
 		step_trial_shots(dt)
+		if clogfather.encounter.state == "collapse": continue
 		clogfather.contain_prior(self)
 		if life_state == "alive": step_campaign_swarms(dt)
 		if life_state != "alive": break
@@ -559,13 +622,23 @@ func step_trial_shots(delta: float) -> void:
 				var actor: Dictionary = actors[actor_target]
 				damage_trial_actor(actor,shot.damage)
 			shots.remove_at(index)
+			if clogfather.encounter.state == "collapse": return
 	# Reuse the role projectile update without advancing friendly shots a second time.
 	var saved: Array[Dictionary] = shots
 	shots = []
 	step_hostile_projectiles(delta)
 	shots = saved
 
+func draw_vitals(origin := Vector2(630,8), theme := "dispenser") -> void:
+	if residential != null and theme == "dispenser":
+		city_hud.draw(self,origin-Vector2(40,0))
+	else:
+		super.draw_vitals(origin,theme)
+
 func draw_progress() -> void:
+	if residential != null:
+		label_at("LEVEL 3 · CITY PREVIEW   ·   REACH THE APARTMENT ENTRANCE",Vector2(29,73),12,GOLD)
+		return
 	label_at("KILLS  %d" % kills,Vector2(800,30),16,MINT)
 	label_at("SERVICE ENTRANCE" if player.x < OPENING_END else "FOLLOW THE SERVICE ROUTE →",
 		Vector2(29,73),12,GOLD)
@@ -588,6 +661,9 @@ func sync_boss_presentation() -> void:
 	transform = Transform2D.IDENTITY
 
 func _draw() -> void:
+	if residential != null:
+		residential.draw(self)
+		return
 	if flush.active:
 		flush.draw(self)
 		return
@@ -674,6 +750,11 @@ func draw_pause_panel() -> void:
 	label_at(message,Vector2((960-width)/2,229),18,Color("fff2cf"))
 	draw_pause_plates()
 
+func begin_damage_death(play_voice: bool) -> void:
+	# The front shaft has its own scream. Keep the ordinary fatal-fall accounting.
+	var shaft: bool = flush.active and flush.state == "ride" and flush.ride.ayce.front_fall.has_area()
+	super.begin_damage_death(play_voice and not shaft)
+
 func hurt_player(fatal_fall := false) -> void:
 	super.hurt_player(fatal_fall)
 	if flush.active:
@@ -682,6 +763,7 @@ func hurt_player(fatal_fall := false) -> void:
 			flush.radio.clear()
 			flush.audio.stop()
 			flush.music.stop()
+			flush.ride.music.stop()
 			flush.ride.audio.stop()
 		return
 	player = skitterling.constrain(player,PLAYER_SIZE)
@@ -692,6 +774,8 @@ func set_paused(value: bool) -> void:
 	campaign.level.platforms.set_paused(value)
 	if flush.active: flush.process_audio(self,0.0)
 	skitterling.audio.set_paused(value or life_state != "alive")
+	if clogfather.encounter.state == "collapse":
+		clogfather.defeat_audio.set_paused(clogfather.frozen(self))
 	clogfather.audio.set_paused(value or life_state != "alive")
 	if cinematic.active: freeze_special_world_audio(true)
 
@@ -700,6 +784,7 @@ func request_title() -> void:
 	campaign.level.platforms.stop_audio()
 	flush.reset()
 	skitterling.audio.stop()
+	clogfather.defeat_audio.stop()
 	clogfather.audio.stop()
 	super.request_title()
 
@@ -707,6 +792,7 @@ func _exit_tree() -> void:
 	campaign.level.platforms.dispose()
 	flush.dispose()
 	skitterling.audio.dispose()
+	clogfather.defeat_audio.dispose()
 	clogfather.audio.dispose()
 	super._exit_tree()
 
@@ -772,6 +858,7 @@ func step_death(delta: float) -> void:
 	if not flush.active:
 		if pit_falling: death_ground_time = 0.5 if death_time > 0.9 else 0.0
 		super.step_death(delta)
+		if residential != null and life_state == "game_over": resume_button.text = "Restart Preview"
 		return
 	if paused or life_state != "dying": return
 	var previous_time := death_time
@@ -782,7 +869,13 @@ func step_death(delta: float) -> void:
 		flush.sink_depth = progress
 		flush.sync_hero(self)
 	var duration: float = flush.ride.FALL_DURATION if flush.state == "ride" and flush.ride.events.has("fall") else 1.0
-	if flush.state == "ride" and flush.ride.obstacle_knockoff:
+	if flush.state == "ride" and not flush.ride.capture.is_empty():
+		duration = flush.ride.CAPTURE_DURATION
+		flush.ride.audio.advance_entrance(false)
+		flush.ride.audio.advance_capture(self,previous_time,death_time)
+	elif flush.state == "ride" and flush.ride.ayce.front_fall.has_area():
+		duration = flush.ride.FRONT_FALL_DURATION
+	elif flush.state == "ride" and flush.ride.obstacle_knockoff:
 		duration = flush.ride.KNOCKOFF_DURATION
 		if previous_time < flush.ride.KNOCKOFF_CONTACT and death_time >= flush.ride.KNOCKOFF_CONTACT:
 			flush.audio.play("button_gag")
@@ -795,6 +888,8 @@ func step_death(delta: float) -> void:
 	if lives == 0:
 		resume_button.text = "Restart Game"
 	elif flush.state == "ride" and flush.ride.checkpoint.saved:
+		resume_button.text = "Continue at Checkpoint"
+	elif flush.ride_entry_saved or flush.landing_entry_saved:
 		resume_button.text = "Continue at Checkpoint"
 	elif flush.debug_ride_start >= 0:
 		resume_button.text = "Restart Course"
@@ -1278,3 +1373,6 @@ func freeze_special_world_audio(value: bool) -> void:
 	campaign.level.platforms.set_paused(value or paused)
 	skitterling.audio.set_paused(value or paused or boss_intro.blocking())
 	clogfather.audio.set_paused(value or paused or boss_intro.blocking())
+
+func rocket_jump_held() -> bool:
+	return Input.is_action_pressed("jump")

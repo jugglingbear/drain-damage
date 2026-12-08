@@ -111,7 +111,7 @@ func run_checks() -> void:
 			assert(boss.hit(10000,"terminal",true) > 0)
 			assert(boss.drain_events() == ["death_started"])
 			assert(boss.hazards.is_empty() and boss.reinforcement_requests.is_empty())
-			boss.step(2,hero)
+			boss.step(boss.DURATIONS.collapse,hero)
 			assert(boss.exit_open and boss.drain_events() == ["boss_defeated"])
 			boss.reset(42)
 			boss.start(hero)

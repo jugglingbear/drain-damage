@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "id": "residential-first-slice",
+  "status": "Interim first playable slice; not full proposed Residential length.",
+  "width": 2880,
+  "floor_y": 440,
+  "spawn_x": 180,
+  "door_x": 2640,
+  "spill_x": 2760,
+  "street_panels": [
+    "streetscape-v2/street-01",
+    "streetscape-v2/street-02",
+    "streetscape-v2/street-03"
+  ],
+  "geometry": {
+    "solids": [],
+    "one_way": [],
+    "pits": []
+  },
+  "geometry_contract": "Continuous sidewalk at floor_y up to the impassable spill. Alley and yard views are scenery. The apartment entrance at door_x ends the preview. The apartment is the first required interior in the route plan.",
+  "checkpoints": [
+    {
+      "id": "residential-start",
+      "x": 180,
+      "order": 0
+    }
+  ],
+  "quiet_ranges": [
+    [
+      0,
+      520
+    ],
+    [
+      2320,
+      2880
+    ]
+  ],
+  "difficulty_caps": {
+    "easy": {
+      "actors": 1
+    },
+    "normal": {
+      "actors": 1
+    },
+    "hard": {
+      "actors": 1
+    }
+  },
+  "encounters": [
+    {
+      "id": "residential-plug-ugly-01",
+      "section_id": "residential-street-01",
+      "trigger": 600,
+      "end": 2180,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          1320,
+          440
+        ],
+        "home": [
+          1200,
+          440
+        ],
+        "duration": 2.0
+      },
+      "patrol": [
+        1080,
+        1920
+      ],
+      "count": 1,
+      "design_note": "Introduce Plug Ugly alone. Prototype295 enlarges actor1.5x: feet-relative body[-27,-63,54,63], with unchanged authored anchors and movement speed. At trigger600 camera right1240, source1320 has53px collision margin or32px margin using\u00b148 visual extent. Home1200 plus48 reaches1248, so full-visibility admission may defer; Mechanics must verify. Require1.2s continuously visible locked brace, cancel/rearm on visibility loss. No teleport fallback or timeout removal of a live visible enemy."
+    }
+  ],
+  "endpoint": "Reach the apartment entrance on foot. The preview stops outside before the planned interior.",
+  "validation_pending": [
+    "Actual Art footprint and source/home route at camera bounds.",
+    "Charge reach and both-hero retreat/shot windows.",
+    "Quiet doorway must remain outside attack/patrol reach, including charge overshoot.",
+    "Normal gameplay collision support and checkpoint retry."
+  ],
+  "scope_note": "Interim proof only. Target roughly one minute active play for complete Residential outdoor section; exact length determined through playtest. Two indoor detours and other outdoor sections are separate.",
+  "arrival_validation": {
+    "source": "Game Mechanics report",
+    "checks_passed": 175,
+    "scope": "Revised1320\u21921200 route with actual actor; offscreen body source and visible home, harmless wait at home until45px clearance, backtracking no respawn, retry stability and cap accounting for arrivals.",
+    "limits": "Historical175-check evidence for36\u00d742 body only; not validation of Prototype295 enlarged footprint or visible-brace contract. Revised scheduler/native review pending."
+  },
+  "native_layout_review": {
+    "build": 291,
+    "reviewer": "Level Design",
+    "evidence": [
+      "/tmp/dd291/0.jpg",
+      "/tmp/dd291/1.jpg",
+      "/tmp/dd291/0.avi",
+      "/tmp/dd291/1.avi"
+    ],
+    "scope": "Both route sheets plus Tony3\u20136s at2Hz and Sean13.6s sampled frames; not exhaustive real-time animation review.",
+    "result": "No sampled layout blocker for interim proof. Distinct houses adjoin sidewalk, vertical pavement seams align, full visible sidewalk-depth spill lies beyond green open landmark doorway. Sampled feet/contact plane and rear-jet attachment readable.",
+    "limits": "Only120px spill visible; no interior route or complete~60s Residential claim. Full animation/nozzle review and final packaged acceptance remain Engineering/Art responsibilities."
+  },
+  "prototype_295_notes": {
+    "source": "Engineering request and Monsters body contract",
+    "scale_multiplier": 1.5,
+    "body_rect_relative_to_feet": [
+      -27,
+      -63,
+      54,
+      63
+    ],
+    "visual_entry_half_width": 48,
+    "visible_brace_seconds": 1.2,
+    "brace_rule": "Entire warning rectangle must remain visible continuously for the locked1.2s brace. Clipping cancels and rearms the full brace; outlined amber exclamation remains visible.",
+    "unchanged": "Authored source/home/trigger/end, patrol and layout; Monsters reports no HP or speed change.",
+    "ownership": "Monsters owns actor/body/view; Mechanics scheduler; Engineering roadmap/build. LD notes only.",
+    "validation": "Actual hero jump/retreat matrix awaits host renderer integration; packaged native visibility/contact acceptance remains pending. Scheduler181-check evidence does not establish those gates.",
+    "entry_rect_relative_to_feet": [
+      -48,
+      -87,
+      96,
+      96
+    ],
+    "warning_rect_relative_to_feet": [
+      -48,
+      -116,
+      96,
+      125
+    ],
+    "actor_validation": "Monsters reports both edge and repeat tests passing at30/60/120Hz. This is actor test evidence, not packaged native acceptance.",
+    "scheduler_validation": {
+      "source": "Game Mechanics report",
+      "checks_passed": 181,
+      "body": [
+        54,
+        63
+      ],
+      "visual_rect": [
+        -48,
+        -87,
+        96,
+        96
+      ],
+      "admission": "At trigger600 full home extends8px outside view; admission defers until hero center608/camera288, with24px source visual offscreen margin. Test center620 passes.",
+      "coverage": "Full visible home, fully offscreen source, retry, cap and warning rearm.",
+      "layout": "No authored anchor change required geometrically."
+    }
+  }
+}

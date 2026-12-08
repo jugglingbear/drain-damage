@@ -157,43 +157,8 @@ func _ready() -> void:
 	assert(wastewater_art.configure(Data.bundle.wastewater))
 	add_child(boss_hud)
 	RenderingServer.set_default_clear_color(INK)
-	add_action("left", [KEY_A, KEY_LEFT])
-	add_action("right", [KEY_D, KEY_RIGHT])
-	add_action("jump", [KEY_SPACE])
-	add_action("aim_up", [KEY_W, KEY_UP])
-	add_action("aim_down", [KEY_S, KEY_DOWN])
-	add_action("shoot", [KEY_ENTER, KEY_KP_ENTER, KEY_J, KEY_X])
-	add_action("special", [KEY_K])
-	add_action("aim_up_left_stationary", [KEY_Z])
-	add_action("aim_up_right_stationary", [KEY_V])
-	add_action("dialogue_next", [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE])
-	add_action("dialogue_skip", [KEY_TAB])
-	if InputMap.has_action("restart"): InputMap.erase_action("restart")
-	add_action("return_title", [KEY_Q])
-	add_action("pause_game", [KEY_ESCAPE])
-	add_pad_button("left", JOY_BUTTON_DPAD_LEFT)
-	add_pad_button("right", JOY_BUTTON_DPAD_RIGHT)
-	add_pad_button("jump", JOY_BUTTON_A)
-	add_pad_button("aim_up", JOY_BUTTON_DPAD_UP)
-	add_pad_button("aim_down", JOY_BUTTON_DPAD_DOWN)
-	add_pad_button("shoot", JOY_BUTTON_X)
-	add_pad_button("special", JOY_BUTTON_B)
-	add_action("plant_aim", [])
-	add_pad_axis("plant_aim", JOY_AXIS_TRIGGER_LEFT, 1.0)
-	InputMap.action_set_deadzone("plant_aim", 0.25)
-	add_pad_button("pause_game", JOY_BUTTON_START)
-	add_pad_button("dialogue_next", JOY_BUTTON_A)
-	add_pad_button("dialogue_skip", JOY_BUTTON_B)
-	add_pad_axis("left", JOY_AXIS_LEFT_X, -1.0)
-	add_pad_axis("right", JOY_AXIS_LEFT_X, 1.0)
-	add_pad_axis("shoot", JOY_AXIS_TRIGGER_RIGHT, 1.0)
-	add_pad_axis("aim_up", JOY_AXIS_LEFT_Y, -1.0)
-	add_pad_axis("aim_down", JOY_AXIS_LEFT_Y, 1.0)
-	InputMap.action_set_deadzone("aim_up", 0.25)
-	InputMap.action_set_deadzone("aim_down", 0.25)
-	InputMap.action_set_deadzone("left", 0.25)
-	InputMap.action_set_deadzone("right", 0.25)
-	InputMap.action_set_deadzone("shoot", 0.25)
+	preload("res://scripts/input_bindings.gd").ensure()
+	preload("res://scripts/input_prompts.gd").ensure(self)
 	Input.joy_connection_changed.connect(_on_joy_connection_changed)
 	audio_player = AudioStreamPlayer.new()
 	var stream := AudioStreamGenerator.new()
@@ -752,8 +717,7 @@ func step_player(delta: float) -> void:
 	var target_speed := specials.movement_speed(direction,float(employee.move_speed),aim_direction())
 	velocity.x = move_toward(velocity.x, target_speed, 1900.0 * delta)
 	if specials.rooted() or ((planted or stationary_aim != 0) and not specials.active): velocity.x = 0
-	if direction != 0:
-		facing = signf(direction)
+	if direction != 0: facing = signf(direction)
 	if jump_buffer > 0 and coyote > 0 and not specials.rooted():
 		# With unchanged gravity, jump height scales with the square of launch speed.
 		velocity.y = JUMP_SPEED*sqrt(float(employee.jump_height_multiplier))
@@ -938,13 +902,19 @@ func stationary_aim_direction() -> float:
 func planted_aim() -> bool:
 	return Input.is_action_pressed("plant_aim")
 
+func independent_aim_input() -> Vector2:
+	return Input.get_vector("aim_left","aim_right","aim_up","aim_down",0.25)
+
+func movement_input() -> Vector2:
+	return Input.get_vector("left","right","move_up","move_down",0.25)
+
 func aim_direction() -> Vector2:
 	if planted_aim():
-		var stick := Input.get_vector("left","right","aim_up","aim_down",0.25)
+		var stick := Input.get_vector("left","right","move_up","move_down",0.25)
 		if stick != Vector2.ZERO: return stick.normalized()
 		return current_aim if current_aim != Vector2.ZERO else Vector2(facing,0)
 	var x := signf(Input.get_axis("left", "right"))
-	var y := signf(Input.get_axis("aim_up", "aim_down"))
+	var y := signf(Input.get_axis("move_up", "move_down"))
 	var stationary := stationary_aim_direction()
 	if stationary != 0:
 		x = stationary
@@ -1020,22 +990,24 @@ func hurt_player(fatal_fall := false) -> void:
 	# Hit displacement must use the same solid/one-way rules as ordinary movement.
 	player = move_player_body(player,Vector2(-45,0),PLAYER_SIZE,1.0).pos
 	if health > 0: play_tone(65.0, 0.15)
-	if health <= 0:
-		health = 0
-		lives -= 1
-		life_state = "dying"
-		specials.clear_transients()
-		special_audio.stop()
-		starter_weapon_audio.stop()
-		tone_time = 0
-		hero_death_audio.play_death()
-		death_message = Story.choose_death_line()
-		death_time = 0
-		death_ground_time = 0
-		animation_state = "death"
-		animation_time = 0
-		shots.clear()
-		velocity.x = 0
+	if health <= 0: begin_damage_death(true)
+
+func begin_damage_death(play_voice: bool) -> void:
+	health = 0
+	lives -= 1
+	life_state = "dying"
+	specials.clear_transients()
+	special_audio.stop()
+	starter_weapon_audio.stop()
+	tone_time = 0
+	if play_voice: hero_death_audio.play_death()
+	death_message = Story.choose_death_line()
+	death_time = 0
+	death_ground_time = 0
+	animation_state = "death"
+	animation_time = 0
+	shots.clear()
+	velocity.x = 0
 
 func step_death(delta: float) -> void:
 	if paused or life_state != "dying": return

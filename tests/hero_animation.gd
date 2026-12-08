@@ -58,14 +58,14 @@ func run_checks() -> void:
 		# Verify grounded diagonal aiming survives actual collision/landing resolution.
 		game.player = Vector2(800,394)
 		Input.action_press("right")
-		Input.action_press("aim_down")
+		Input.action_press("move_down")
 		game.step_player(0)
 		assert(game.grounded and game.current_aim.is_equal_approx(Vector2(1,1).normalized()))
 		assert(art.selected_pose(game).direction == "down_right")
 		Input.action_release("right")
 		game.step_player(0)
 		assert(game.current_aim == Vector2.RIGHT)
-		Input.action_release("aim_down")
+		Input.action_release("move_down")
 	game.queue_free()
 	await process_frame
 	print("PASS: ", cases, " hero/phase/aim/fire combinations, six run frames, muzzles, death stages, head icons and landing")

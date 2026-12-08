@@ -127,12 +127,18 @@ func _exclude_water(plan: Array[Dictionary], intervals: Array[Vector2]) -> Array
 func _tiled(output: Array[Dictionary], id: String, left: float, right: float,
 		y: float, height: float, phase: float, alpha := 1.0) -> void:
 	if height <= 0 or alpha <= 0: return
+	# Advance the tile index explicitly. Recomputing modulo at a fractional seam can
+	# return almost TILE and discard the entire remaining strip for one frame.
+	var tile := floori((left - phase) / TILE)
 	var x := left
 	while x < right:
-		var tile := int(floor((x - phase) / TILE))
-		var local := fposmod(x - phase, TILE)
-		var span := minf(right - x, TILE - local)
-		if span < 0.00001: break
+		var origin := phase + tile * TILE
+		var boundary := minf(right, origin + TILE)
+		if boundary <= x:
+			tile += 1
+			continue
+		var local := maxf(0, x - origin)
+		var span := boundary - x
 		var mirrored := posmod(tile, 2) == 1
 		var source: Rect2 = assets[id].source
 		var unit: float = source.size.x / TILE
@@ -140,7 +146,8 @@ func _tiled(output: Array[Dictionary], id: String, left: float, right: float,
 		source.size.x = span * unit
 		output.append({"id":id, "rect":Rect2(x, y, span, height), "source":source,
 			"flip":mirrored, "alpha":alpha})
-		x += span
+		x = boundary
+		tile += 1
 
 func _add_debris(output: Array[Dictionary], left: float, right: float, clock: float, trial: bool) -> void:
 	# Stable world cells, not camera-relative RNG. Fade at wrap boundaries prevents popping.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "Approved direction; clean art inspected; Engineering integration/native layout review pending",
+  "status": "251 Move/Aim labels and callouts rendered and inspected; input integration owned by Mechanics",
   "viewport": [
     960,
     540
@@ -29,7 +29,7 @@
   "layout_note": "Reproduce approved single-view callouts. All labels/lines runtime UI; do not use whole mockup as functional screen. Reserve footer below450 for context/navigation/toggles. Adapt typography to prevent collisions.",
   "callouts": [
     {
-      "label": "MOVE / AIM",
+      "label": "MOVE",
       "button_points": [
         [
           543,
@@ -89,7 +89,7 @@
       "side": "right"
     },
     {
-      "label": "SPECIAL · 2 USES",
+      "label": "SPECIAL \u00b7 2 USES",
       "button_points": [
         [
           1201,
@@ -129,6 +129,20 @@
         117
       ],
       "side": "top"
+    },
+    {
+      "label": "AIM",
+      "button_points": [
+        [
+          985,
+          520
+        ]
+      ],
+      "label_position": [
+        785,
+        370
+      ],
+      "side": "right"
     }
   ],
   "point_space": "Button points are in full source texture pixels. worldUI=destination.xy+sourcePoint*.36. Line bends freely routed through margins; no crossed lines.",
@@ -140,5 +154,10 @@
     "Menu/dialogue-specific A/B explanations",
     "Back/resume behavior"
   ],
-  "prompt": "Use case: background-extraction. Extract ONLY the central tilted plumbing controller from this approved UI mockup. Remove ALL background, header, border, labels, callout lines and endpoint dots including lines over controller; reconstruct underlyingcontroller surface where lines were. Preserve exact controller design, angle and proportions: olivebody,copperstraps,bluePVCleftgrip,blackribbedrightgrip,topLT RT/LB RB,faceYXBA,Menu/View,two lowsticks,dpadupperleft. Real zeroalpha background, opaque controller. Do not invent extra buttons or change layout. Entirecontroller fullyinside canvas withmargin, no shadowsglowhaze. Highresolution transparentPNG."
+  "prompt": "Use case: background-extraction. Extract ONLY the central tilted plumbing controller from this approved UI mockup. Remove ALL background, header, border, labels, callout lines and endpoint dots including lines over controller; reconstruct underlyingcontroller surface where lines were. Preserve exact controller design, angle and proportions: olivebody,copperstraps,bluePVCleftgrip,blackribbedrightgrip,topLT RT/LB RB,faceYXBA,Menu/View,two lowsticks,dpadupperleft. Real zeroalpha background, opaque controller. Do not invent extra buttons or change layout. Entirecontroller fullyinside canvas withmargin, no shadowsglowhaze. Highresolution transparentPNG.",
+  "review_251": {
+    "keyboard": "WASD Move, arrow keys Aim; six action rows fit",
+    "gamepad": "Move to left stick/D-pad, Aim to right stick; no label collisions",
+    "evidence": "design/level-two-boss-suit/native-251-controls"
+  }
 }

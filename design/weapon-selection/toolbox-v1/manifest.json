@@ -1,0 +1,47 @@
+{
+  "status": "Signed 298 bounded native visual review passed",
+  "prompt": "Create a production 960x540 landscape game menu background, no text anywhere. Interior rear work area of a gritty plumber service van, believable worn steel tool cabinet with muted teal paint, brushed metal, orange worklight, hints of van ribs and hanging hose at outer margins. Straight-on fixed camera. CENTRAL EMPTY OPEN TOOLBOX TRAY spans x90..870 y125..410 (81% width,53% height): one broad dark charcoal felt/rubber surface, uncluttered and unpartitioned, flat enough to overlay a 4-column by2-row selection grid. NO objects, no weapons, no slots or icons inside tray. Quiet dark header top0..124 and footer411..539 reserved for runtime labels. Small mechanical latches and wear only on outside perimeter. Crisp richly shaded retro game pixel-art matching Drain Damage's gritty City scenery. Restrained contrast so selection icons readable. No people, letters, symbols, badges, logos, writing, bright warning strips, baked cursor or highlight. Full opaque backdrop, exact16:9.",
+  "source": "/Users/sfoley/.codex/generated_images/01a14b9d-7a07-7a62-9628-04f20542ab75/exec-3abf0c60-e7ea-4e85-8b3a-528e3de9c28b.png",
+  "tool": "built-in imagegen",
+  "background": "assets/ui/toolbox/background.webp",
+  "size": [
+    960,
+    540
+  ],
+  "tray": [
+    90,
+    125,
+    780,
+    285
+  ],
+  "header": [
+    0,
+    0,
+    960,
+    125
+  ],
+  "footer": [
+    0,
+    411,
+    960,
+    129
+  ],
+  "portraits": [
+    "assets/ui/toolbox/pressure-gun.png",
+    "assets/ui/toolbox/heavy-plunger-launcher.png"
+  ],
+  "portrait_size": [
+    256,
+    256
+  ],
+  "portrait_source": "assets/ui/specials-module-v1/manifest.json weapons exact source crops, alpha haze below240 removed, visible bounds centered with16px minimum padding",
+  "review": "960px backdrop and two128px portrait compositing preview inspected. Clear tray, no baked labels or highlight. Engineering owns runtime grid, selection, bindings and roadmap.",
+  "packaged_review": {
+    "evidence": [
+      "/tmp/dd298/tony.png",
+      "/tmp/dd298/sean.png"
+    ],
+    "verdict": "Both selected weapon portraits centered and recognizable; gold selection border, header, item name/count and footer readable without clipping. Tray and work-truck framing intact.",
+    "scope": "Two supplied native stills only; input behavior, controller-family switching and motion not verified."
+  }
+}

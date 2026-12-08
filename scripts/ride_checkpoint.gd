@@ -23,6 +23,8 @@ func enter_phase(next: String) -> void:
 	age = 0
 
 func stage(ride: RefCounted, host: Node2D) -> void:
+	if not ride.boss_entrance.phase.is_empty(): ride.audio.stop()
+	ride.boss_entrance.reset()
 	if course_finish == 0: course_finish = float(ride.definition.world_finish)
 	ride.wave_three = false
 	if not saved: host.dispenser.spent_checkpoints.erase(DISPENSER_ID)
@@ -47,6 +49,7 @@ func stage(ride: RefCounted, host: Node2D) -> void:
 	enter_phase("approach")
 
 func restore(ride: RefCounted, host: Node2D) -> void:
+	ride.capture = {}
 	stage(ride,host)
 	restored = true
 	host.specials.refill_level(host.employee.id,"level-two")

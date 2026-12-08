@@ -1,0 +1,418 @@
+{
+  "schema_version": 1,
+  "status": "Prototype252 integrated; bounded packaged controls layout acceptance",
+  "source_canvas": [
+    96,
+    96
+  ],
+  "png_canvas": [
+    64,
+    64
+  ],
+  "display_size": [
+    24,
+    32
+  ],
+  "usage": {
+    "baseline": "Vertically center in text line; 6px gap before action text at 960x540.",
+    "minimum": "Prefer32px for multi-letter controls and keyboard labels;24px only where readable. Scale with UI text.",
+    "contrast": "Opaque dark key face and cream markings; transparent outer margin. Do not multiply tint or rely on color.",
+    "binding": "Resolve current InputMap event, then family/control glyph; never assign action from artwork. Neutral positions are not Xbox letters.",
+    "unknown_keys": "Use keyboard/blank with runtime key name or plain text; do not truncate names to fit.",
+    "native_review": "Not launched. Preview is asset-level only.",
+    "svg_text": "Editable SVG source includes font text. Runtime must use supplied PNGs: Godot SVG import omits text nodes."
+  },
+  "verified_bindings": {
+    "confirm": "Enter/keypad Enter/Space; south or Start",
+    "back": "Esc; east",
+    "continue": "Enter/keypad Enter/Space; south",
+    "skip": "Tab; east",
+    "source": "Game Mechanics confirmation December2,2026"
+  },
+  "references": [
+    "https://controller.dl.playstation.net/controller/lang/gb/2100002.html",
+    "https://partner.steamgames.com/doc/features/steam_controller/getting_started_for_devs",
+    "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/101",
+    "https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/121"
+  ],
+  "reference_notes": "Hardware layout checked against Sony; Steam origin lookup informed family separation; Xbox examples informed icon+verb spacing and scalable contrast. No third-party art copied.",
+  "glyphs": {
+    "playstation/south": {
+      "path": "assets/controls/input-glyphs-v1/playstation/south.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/south.svg",
+      "display_name": "Cross"
+    },
+    "playstation/east": {
+      "path": "assets/controls/input-glyphs-v1/playstation/east.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/east.svg",
+      "display_name": "Circle"
+    },
+    "playstation/west": {
+      "path": "assets/controls/input-glyphs-v1/playstation/west.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/west.svg",
+      "display_name": "Square"
+    },
+    "playstation/north": {
+      "path": "assets/controls/input-glyphs-v1/playstation/north.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/north.svg",
+      "display_name": "Triangle"
+    },
+    "xbox/south": {
+      "path": "assets/controls/input-glyphs-v1/xbox/south.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/south.svg",
+      "display_name": "A"
+    },
+    "xbox/east": {
+      "path": "assets/controls/input-glyphs-v1/xbox/east.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/east.svg",
+      "display_name": "B"
+    },
+    "xbox/west": {
+      "path": "assets/controls/input-glyphs-v1/xbox/west.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/west.svg",
+      "display_name": "X"
+    },
+    "xbox/north": {
+      "path": "assets/controls/input-glyphs-v1/xbox/north.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/north.svg",
+      "display_name": "Y"
+    },
+    "neutral/south": {
+      "path": "assets/controls/input-glyphs-v1/neutral/south.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/south.svg",
+      "display_name": "South"
+    },
+    "neutral/east": {
+      "path": "assets/controls/input-glyphs-v1/neutral/east.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/east.svg",
+      "display_name": "East"
+    },
+    "neutral/west": {
+      "path": "assets/controls/input-glyphs-v1/neutral/west.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/west.svg",
+      "display_name": "West"
+    },
+    "neutral/north": {
+      "path": "assets/controls/input-glyphs-v1/neutral/north.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/north.svg",
+      "display_name": "North"
+    },
+    "playstation/left-shoulder": {
+      "path": "assets/controls/input-glyphs-v1/playstation/left-shoulder.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/left-shoulder.svg",
+      "display_name": "L1"
+    },
+    "playstation/right-shoulder": {
+      "path": "assets/controls/input-glyphs-v1/playstation/right-shoulder.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/right-shoulder.svg",
+      "display_name": "R1"
+    },
+    "playstation/left-trigger": {
+      "path": "assets/controls/input-glyphs-v1/playstation/left-trigger.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/left-trigger.svg",
+      "display_name": "L2"
+    },
+    "playstation/right-trigger": {
+      "path": "assets/controls/input-glyphs-v1/playstation/right-trigger.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/right-trigger.svg",
+      "display_name": "R2"
+    },
+    "playstation/left-stick": {
+      "path": "assets/controls/input-glyphs-v1/playstation/left-stick.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/left-stick.svg",
+      "display_name": "L stick"
+    },
+    "playstation/right-stick": {
+      "path": "assets/controls/input-glyphs-v1/playstation/right-stick.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/right-stick.svg",
+      "display_name": "R stick"
+    },
+    "playstation/dpad": {
+      "path": "assets/controls/input-glyphs-v1/playstation/dpad.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/dpad.svg",
+      "display_name": "D-pad"
+    },
+    "playstation/start": {
+      "path": "assets/controls/input-glyphs-v1/playstation/start.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/start.svg",
+      "display_name": "Options"
+    },
+    "playstation/back": {
+      "path": "assets/controls/input-glyphs-v1/playstation/back.png",
+      "source": "assets/controls/input-glyphs-v1/playstation/back.svg",
+      "display_name": "Create"
+    },
+    "xbox/left-shoulder": {
+      "path": "assets/controls/input-glyphs-v1/xbox/left-shoulder.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/left-shoulder.svg",
+      "display_name": "LB"
+    },
+    "xbox/right-shoulder": {
+      "path": "assets/controls/input-glyphs-v1/xbox/right-shoulder.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/right-shoulder.svg",
+      "display_name": "RB"
+    },
+    "xbox/left-trigger": {
+      "path": "assets/controls/input-glyphs-v1/xbox/left-trigger.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/left-trigger.svg",
+      "display_name": "LT"
+    },
+    "xbox/right-trigger": {
+      "path": "assets/controls/input-glyphs-v1/xbox/right-trigger.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/right-trigger.svg",
+      "display_name": "RT"
+    },
+    "xbox/left-stick": {
+      "path": "assets/controls/input-glyphs-v1/xbox/left-stick.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/left-stick.svg",
+      "display_name": "L stick"
+    },
+    "xbox/right-stick": {
+      "path": "assets/controls/input-glyphs-v1/xbox/right-stick.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/right-stick.svg",
+      "display_name": "R stick"
+    },
+    "xbox/dpad": {
+      "path": "assets/controls/input-glyphs-v1/xbox/dpad.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/dpad.svg",
+      "display_name": "D-pad"
+    },
+    "xbox/start": {
+      "path": "assets/controls/input-glyphs-v1/xbox/start.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/start.svg",
+      "display_name": "Menu"
+    },
+    "xbox/back": {
+      "path": "assets/controls/input-glyphs-v1/xbox/back.png",
+      "source": "assets/controls/input-glyphs-v1/xbox/back.svg",
+      "display_name": "View"
+    },
+    "neutral/left-shoulder": {
+      "path": "assets/controls/input-glyphs-v1/neutral/left-shoulder.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/left-shoulder.svg",
+      "display_name": "Left Shoulder"
+    },
+    "neutral/right-shoulder": {
+      "path": "assets/controls/input-glyphs-v1/neutral/right-shoulder.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/right-shoulder.svg",
+      "display_name": "Right Shoulder"
+    },
+    "neutral/left-trigger": {
+      "path": "assets/controls/input-glyphs-v1/neutral/left-trigger.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/left-trigger.svg",
+      "display_name": "Left Trigger"
+    },
+    "neutral/right-trigger": {
+      "path": "assets/controls/input-glyphs-v1/neutral/right-trigger.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/right-trigger.svg",
+      "display_name": "Right Trigger"
+    },
+    "neutral/left-stick": {
+      "path": "assets/controls/input-glyphs-v1/neutral/left-stick.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/left-stick.svg",
+      "display_name": "L stick"
+    },
+    "neutral/right-stick": {
+      "path": "assets/controls/input-glyphs-v1/neutral/right-stick.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/right-stick.svg",
+      "display_name": "R stick"
+    },
+    "neutral/dpad": {
+      "path": "assets/controls/input-glyphs-v1/neutral/dpad.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/dpad.svg",
+      "display_name": "D-pad"
+    },
+    "neutral/start": {
+      "path": "assets/controls/input-glyphs-v1/neutral/start.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/start.svg",
+      "display_name": "Center-right"
+    },
+    "neutral/back": {
+      "path": "assets/controls/input-glyphs-v1/neutral/back.png",
+      "source": "assets/controls/input-glyphs-v1/neutral/back.svg",
+      "display_name": "Center-left"
+    },
+    "keyboard/w": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/w.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/w.svg",
+      "display_name": "W"
+    },
+    "keyboard/a": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/a.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/a.svg",
+      "display_name": "A"
+    },
+    "keyboard/s": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/s.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/s.svg",
+      "display_name": "S"
+    },
+    "keyboard/d": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/d.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/d.svg",
+      "display_name": "D"
+    },
+    "keyboard/j": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/j.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/j.svg",
+      "display_name": "J"
+    },
+    "keyboard/x": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/x.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/x.svg",
+      "display_name": "X"
+    },
+    "keyboard/k": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/k.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/k.svg",
+      "display_name": "K"
+    },
+    "keyboard/m": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/m.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/m.svg",
+      "display_name": "M"
+    },
+    "keyboard/h": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/h.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/h.svg",
+      "display_name": "H"
+    },
+    "keyboard/q": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/q.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/q.svg",
+      "display_name": "Q"
+    },
+    "keyboard/z": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/z.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/z.svg",
+      "display_name": "Z"
+    },
+    "keyboard/v": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/v.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/v.svg",
+      "display_name": "V"
+    },
+    "keyboard/enter": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/enter.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/enter.svg",
+      "display_name": "Enter"
+    },
+    "keyboard/keypad-enter": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/keypad-enter.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/keypad-enter.svg",
+      "display_name": "Keypad Enter"
+    },
+    "keyboard/space": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/space.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/space.svg",
+      "display_name": "Space"
+    },
+    "keyboard/tab": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/tab.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/tab.svg",
+      "display_name": "Tab"
+    },
+    "keyboard/escape": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/escape.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/escape.svg",
+      "display_name": "Esc"
+    },
+    "keyboard/blank": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/blank.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/blank.svg",
+      "display_name": "Key"
+    },
+    "keyboard/up": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/up.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/up.svg",
+      "display_name": "Up arrow"
+    },
+    "keyboard/down": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/down.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/down.svg",
+      "display_name": "Down arrow"
+    },
+    "keyboard/left": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/left.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/left.svg",
+      "display_name": "Left arrow"
+    },
+    "keyboard/right": {
+      "path": "assets/controls/input-glyphs-v1/keyboard/right.png",
+      "source": "assets/controls/input-glyphs-v1/keyboard/right.svg",
+      "display_name": "Right arrow"
+    }
+  },
+  "neutral_diagram": {
+    "source": "assets/controls/input-glyphs-v1/neutral-diagram.svg",
+    "path": "assets/controls/input-glyphs-v1/neutral-diagram.png",
+    "size": [
+      640,
+      360
+    ],
+    "note": "Schematic physical positions, not a specific hardware silhouette. Blank controls; use runtime family glyphs/actions.",
+    "anchors": {
+      "dpad": [
+        186,
+        143
+      ],
+      "north": [
+        455,
+        111
+      ],
+      "east": [
+        487,
+        143
+      ],
+      "south": [
+        455,
+        175
+      ],
+      "west": [
+        423,
+        143
+      ],
+      "left-stick": [
+        259,
+        218
+      ],
+      "right-stick": [
+        381,
+        218
+      ],
+      "start": [
+        350,
+        138
+      ],
+      "back": [
+        290,
+        138
+      ],
+      "left-shoulder": [
+        185,
+        54
+      ],
+      "right-shoulder": [
+        455,
+        54
+      ]
+    }
+  },
+  "native_review": {
+    "date": "2026-12-02",
+    "coverage": "Controls and dialogue captures for PlayStation, Xbox, neutral and keyboard",
+    "result": "No observed label/icon overlap or clipping. Neutral long names fit. Keyboard Tab Skip correct.",
+    "limitation": "Harness focus highlight on controller pages is known artifact, not actual opening-state acceptance. No hardware/input behavior tested by Art.",
+    "evidence": "assets/controls/input-glyphs-v1/review-252"
+  },
+  "packaged_review": {
+    "version": "0.252.0",
+    "pck_sha256": "a63beec4225a9bd6d3bb9c99669640935f3846b42cac1713c6f223813aa9d27d",
+    "inspected": [
+      "controls-neutral.png",
+      "controls-keyboard.png"
+    ],
+    "result": "Correct tab focus; added neutral footer and long keyboard Fire row fit without overlap or clipping.",
+    "limits": "Packaged spot review only; earlier four-family controls/dialogue review was source-native. No physical controller testing claimed."
+  }
+}

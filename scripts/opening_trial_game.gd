@@ -102,9 +102,13 @@ func reset_observation() -> void:
 	shots.clear()
 	result_shown = false
 	shot_serial = 0
+	equip_employee_tool()
+
+func equip_employee_tool() -> void:
 	weapon = Data.weapon(employee.weapon_id,employee.id).duplicate(true)
+	var tuning: Dictionary = trial_data.balance.weapons.get(employee.weapon_id,{})
 	for key in ["damage","attack_interval_seconds"]:
-		weapon[key] = trial_data.balance.weapons[employee.weapon_id][key]
+		if tuning.has(key): weapon[key] = tuning[key]
 
 func respawn_after_death() -> void:
 	if lives > 0: reset_observation()

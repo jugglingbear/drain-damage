@@ -80,7 +80,8 @@ func run_checks() -> void:
 	assert(director.player.playing and director.player.get_playback_position() < 0.7)
 	game.clogfather.encounter.state = "recovery"
 	game.clogfather.damage(game,10000,"music-terminal",true)
-	game.clogfather.advance(game,1.21)
+	assert(director.current == "")
+	game.clogfather.advance(game,15.01)
 	await create_timer(0.7).timeout
 	assert(director.current == "level" and director.transition == null)
 	title.return_to_title()

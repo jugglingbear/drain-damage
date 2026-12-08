@@ -39,11 +39,11 @@ func run_checks() -> void:
 			Input.action_release("right")
 			if not fight: Input.action_press("right")
 			else: game.facing=int(direction)
-			Input.action_release("aim_down")
+			Input.action_release("move_down")
 			if fight and absf(target_distance) < 135 and game.grounded:
 				game.jump_buffer = 0.14
 			if fight and not game.grounded and target_height > 40:
-				Input.action_press("aim_down")
+				Input.action_press("move_down")
 				if absf(target_distance) > 30:
 					Input.action_press("right" if direction > 0 else "left")
 			if game.grounded and not fight:
@@ -60,7 +60,7 @@ func run_checks() -> void:
 		Input.action_release("shoot")
 		Input.action_release("right")
 		Input.action_release("left")
-		Input.action_release("aim_down")
+		Input.action_release("move_down")
 		game.queue_free()
 		await process_frame
 	if not failures.is_empty():

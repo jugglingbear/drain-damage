@@ -15,7 +15,7 @@ func dismiss(game: Node2D, use_pad: bool) -> void:
 	var overlay = game.level_loading_overlay
 	expect(overlay != null,"Cold entry shows a card")
 	var key := InputEventKey.new()
-	key.keycode = KEY_SPACE
+	key.physical_keycode = KEY_SPACE
 	key.pressed = true
 	root.push_input(key)
 	while not overlay.waiting_for_button: await process_frame
@@ -31,6 +31,9 @@ func dismiss(game: Node2D, use_pad: bool) -> void:
 		var button := InputEventJoypadButton.new()
 		button.button_index = JOY_BUTTON_B
 		button.pressed = true
+		root.push_input(button)
+		expect(game.level_load_active(),"Other buttons cannot dismiss the card")
+		button.button_index = JOY_BUTTON_A
 		root.push_input(button)
 	else:
 		key.pressed = true
