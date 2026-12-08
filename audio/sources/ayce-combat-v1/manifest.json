@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "status": "Engineering-authorized action assignment; integration and mix review pending",
+  "source_manifest": "audio/sources/hungry-head-low-growls-v2/manifest.json",
+  "author": "StarNinjas",
+  "license": "CC0-1.0",
+  "outputs": [
+    {
+      "event": "hit",
+      "candidate": "DD-S0211.1",
+      "path": "assets/audio/sfx/ayce-combat-v1/hit.wav",
+      "gain_db": -3,
+      "loop": false,
+      "duration_seconds": 0.32,
+      "selected_source": "DD-S0103.21",
+      "source_path": "audio/alternatives/DD-S0103/DD-S0103.21.wav",
+      "source_start_seconds": 0.68,
+      "sha256": "103f6841c1c1f7f0a2ec3d85b8aa8e349003a53984ab5dfdef1da2bc3837d9ba"
+    },
+    {
+      "event": "death",
+      "candidate": "DD-S0212.1",
+      "path": "assets/audio/sfx/ayce-combat-v1/death.wav",
+      "gain_db": 0,
+      "loop": false,
+      "duration_seconds": 3.12403125,
+      "selected_source": "DD-S0103.20",
+      "source_path": "audio/alternatives/DD-S0103/DD-S0103.20.wav",
+      "source_start_seconds": 0.0,
+      "sha256": "643f76d0edf2077e7379ca188c1e2e10939e7732dfc01572960beb8891295428"
+    }
+  ],
+  "recipe": "audio/sources/ayce-combat-v1/render.py",
+  "processing": "Hit: strongest320ms segment with8ms attack and60ms release. Death: byte-identical approved B.",
+  "provenance": "Approved performed growls retain -9semitone pitch. No changes to entrance .19.",
+  "attack_delivery": {
+    "mapping": "data/ayce-audio.json#/attacks",
+    "approved_sources": [
+      "DD-S0103.19",
+      "DD-S0103.21"
+    ],
+    "copy": "assets/audio/sfx/ayce-combat-v1/attack-growl.wav",
+    "processing": "Byte-identical approved growl; no new generation",
+    "gaps": [
+      "Wood/porcelain/metal bite auditions DD-S0104\u20130106 have no recorded approval; do not integrate.",
+      "No approved AYCE-specific sustained suction, tongue lash/retract, sushi spit/impact, or bite/contact crunch.",
+      "Seven attacks share two approved vocal sources; new distinct foley would require separately scoped work."
+    ]
+  }
+}
