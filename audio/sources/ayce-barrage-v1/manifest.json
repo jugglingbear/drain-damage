@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-04",
+  "brief": "Reuse recognizable approved Flush mouth-water audio for a short AYCE barrage spit, once per0.70s volley. Separate impact voice at+0.65s; ordinary Flush splash or louder material crunch. Provisional listening fit; Engineering authorized trim/fade, no new voice recording.",
+  "source": "assets/audio/sfx/flush-buttons-v1/DD-S0205.7.wav",
+  "source_sha256": "2c9e60dab6827cf16860279190bfcc0143c5846626ea447f3294bea253ce36a1",
+  "source_start_seconds": 0.03,
+  "source_manifest": "audio/sources/flush-button-v3/manifest.json",
+  "processing": "atrim=start=0.03:duration=0.55,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st=0.50:d=0.05",
+  "runtime": {
+    "path": "assets/audio/sfx/ayce-barrage-v1/spit.wav",
+    "candidate": "DD-S0230.1",
+    "source_candidate": "DD-S0205.7",
+    "gain_db": -3,
+    "loop": false,
+    "duration_seconds": 0.55,
+    "sha256": "37af20d5b55428458623422ebdfc23b1d3d26b64d2f1c3004096642537216326",
+    "source_manifest": "audio/sources/ayce-barrage-v1/manifest.json"
+  },
+  "audition": "audio/alternatives/DD-S0230/DD-S0230.1.wav",
+  "recipe": "audio/sources/ayce-barrage-v1/render.py",
+  "status": "Audio controller delivery; host integration/build owned by Engineering."
+}

@@ -17,7 +17,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "audio/sound-registry.json"
 OUTPUT = ROOT / "audio" / "drain-damage-sound-auditions.html"
-SECTIONS = ["Hero sounds — Sean and Tony", "Weapon sounds", "Level 1", "Level 2", "Menus and shared sounds"]
+SECTIONS = ["Hero sounds — Sean and Tony", "Weapon sounds", "Level 1", "Level 2", "Menus and shared sounds", "Level 3"]
 
 
 def discover() -> dict[str, dict[str, Any]]:
@@ -51,6 +51,9 @@ def discover() -> dict[str, dict[str, Any]]:
                 add(f"skitterling/{name}", "Level 1", f"Skitterling — {name}",
                     [constants["V1"] + name + ".wav"], source)
 
+    add("clogfather/defeat-cinematic", "Level 1", "Clogfather — synchronized defeat (provisional mix)",
+        ["assets/audio/sfx/clogfather-defeat-v1/defeat.wav"], "scripts/clogfather_defeat_audio.gd")
+
     simple = {
         "hero_death_audio.gd": (SECTIONS[0], "Sean and Tony — death flush"),
         "three_screen_arrival_audio.gd": ("Level 1", "Three-screen trial — depth arrival warning"),
@@ -63,6 +66,9 @@ def discover() -> dict[str, dict[str, Any]]:
     for filename, (section, owner) in simple.items():
         source = f"scripts/{filename}"
         for index, path in enumerate(re.findall(r'"res://([^"\n]+\.(?:wav|ogg))"', (ROOT / source).read_text())):
+            if filename == "music_director.gd" and path.endswith("residential-make-funk-v1.ogg"):
+                add("proposed-level-three/music", "Level 3", "Residential — Make Funk", [path], source)
+                continue
             group = SECTIONS[4] if filename == "music_director.gd" and index == 0 else section
             add(f"{filename}/{index}", group, f"{owner} — {Path(path).stem}", [path], source)
 
@@ -121,12 +127,122 @@ def discover() -> dict[str, dict[str, Any]]:
                 slots[f"level-two-ride/{cue['event']}"]["trigger"] = cue["trigger"]
     source = "scripts/level_two_ride_audio.gd"
     ride_audio = (ROOT / source).read_text()
+    ayce_path = ROOT / "data/ayce-audio.json"
+    if ayce_path.exists():
+        ayce_data = json.loads(ayce_path.read_text())
+        if "finale" in ayce_data:
+            cue = ayce_data["finale"]
+            add("ayce/finale", "Level 2", "AYCE — The Last Supper (provisional mix)", [cue["path"]],
+                "data/ayce-audio.json#/finale")
+            slots["ayce/finale"]["group"] = "AYCE"
+        if "barrage" in ayce_data:
+            cue = ayce_data["barrage"]["spit"]
+            add("ayce/barrage/spit", "Level 2", "AYCE barrage — short wet spit", [cue["path"]],
+                "data/ayce-audio.json#/barrage/spit")
+            slots["ayce/barrage/spit"]["group"] = "AYCE"
+            slots["level-two-flush/debris_impact"]["trigger"] = (
+                "Flush debris landing; also AYCE barrage ordinary column impact, once per column.")
+        if "fall" in ayce_data:
+            cue = ayce_data["fall"]
+            key = cue["registry_key"]
+            add(key, "Level 2", "Ride / AYCE — pit-fall panic", [cue["path"]],
+                "data/level-two-ride.json#/audio; data/ayce-audio.json#/fall")
+            slots[key]["trigger"] = "Once at ride or AYCE front-hole fatal support loss; never per frame."
+        if "music" in ayce_data:
+            cue = ayce_data["music"]
+            key = "proposed-ayce/boss-music"
+            add(key, "Level 2", "AYCE boss music — Cathedral (selected)", [cue["path"]],
+                "data/ayce-audio.json#/music")
+            slots[key]["group"] = "AYCE boss music"
+            slots[key]["runtime_gain_db"] = float(cue["gain_db"])
+            slots[key]["runtime_gain_linear"] = 10 ** (float(cue["gain_db"]) / 20)
+        for event, cue in ayce_data.get("capture", {}).items():
+            if not isinstance(cue, dict) or "path" not in cue:
+                continue
+            key = f"ayce/capture/{event}"
+            add(key, "Level 2", f"AYCE — eaten death {event} (provisional mapping)", [cue["path"]],
+                f"data/ayce-audio.json#/capture/{event}")
+            slots[key]["group"] = "AYCE"
+            slots[key]["runtime_gain_db"] = float(cue["gain_db"])
+            slots[key]["runtime_gain_linear"] = 10 ** (float(cue["gain_db"]) / 20)
+        if "suction" in ayce_data:
+            cue = ayce_data["suction"]
+            key = "proposed-ayce/suction"
+            add(key, "Level 2", "AYCE — sustained intake (provisional)", [cue["path"]],
+                "data/ayce-audio.json#/suction")
+            slots[key]["group"] = "AYCE"
+            slots[key]["runtime_gain_db"] = float(cue["gain_db"])
+            slots[key]["runtime_gain_linear"] = 10 ** (float(cue["gain_db"]) / 20)
+        if "crunch" in ayce_data:
+            cue = ayce_data["crunch"]
+            key = "proposed-ayce/track-bite"
+            add(key, "Level 2", "AYCE — bite contact crunch", [cue["path"]], "data/ayce-audio.json#/crunch")
+            slots[key]["group"] = "AYCE"
+            slots[key]["runtime_gain_db"] = float(cue["gain_db"])
+            slots[key]["runtime_gain_linear"] = 10 ** (float(cue["gain_db"]) / 20)
+        if "sushi" in ayce_data:
+            key = "ayce/attack/sushi-buffet"
+            add(key, "Level 2", "AYCE — sushi volley retch rotation",
+                [v["path"] for v in ayce_data["sushi"]["variants"]], "data/ayce-audio.json#/sushi")
+            slots[key]["group"] = "AYCE"
+        for event, cue in ayce_data["cues"].items():
+            key = f"creature/ayce/{event}"
+            add(key, "Level 2", f"AYCE — {event}", [cue["path"]], "data/ayce-audio.json#/cues")
+            slots[key]["group"] = "AYCE"
+        for event, cue in ayce_data.get("attacks", {}).items():
+            key = f"ayce/attack/{event}"
+            add(key, "Level 2", f"AYCE — {event}", [cue["path"]], "data/ayce-audio.json#/attacks")
+            slots[key]["group"] = "AYCE"
+            slots[key]["runtime_gain_db"] = float(cue["gain_db"])
+            slots[key]["runtime_gain_linear"] = 10 ** (float(cue["gain_db"]) / 20)
+    charge = re.search(r'const BFP_CHARGE := "res://([^"\n]+)"', ride_audio)
+    if charge is not None:
+        gain_match = re.search(r'const BFP_CHARGE_GAIN := ([-\d.]+)', ride_audio)
+        if gain_match is None:
+            raise ValueError("Missing BFP charge gain")
+        key = "proposed-bfp/charge"
+        add(key, "Level 2", "BFP — charging and full-charge hold", [charge[1]], source + ": BFP_CHARGE")
+        slots[key]["group"] = "BFP discharge"
+        slots[key]["runtime_gain_db"] = float(gain_match[1])
+        slots[key]["runtime_gain_linear"] = 10 ** (float(gain_match[1]) / 20)
+    if "const BFP_CUES := {" in ride_audio:
+        block = ride_audio.split("const BFP_CUES := {", 1)[1].split("\n}", 1)[0]
+        matches = re.findall(r'"(ray|poop|fart)":\s*\["res://([^"\n]+)",\s*([-\d.]+),', block)
+        if len(matches) != 3:
+            raise ValueError("BFP runtime mapping changed; update its discovery adapter.")
+        for event, path, gain in matches:
+            key = f"level-two-bfp/{event}"
+            add(key, "Level 2", f"BFP — {event}", [path], source + ": BFP_CUES")
+            slots[key]["group"] = "BFP discharge"
+            slots[key]["runtime_gain_db"] = float(gain)
+            slots[key]["runtime_gain_linear"] = 10 ** (float(gain) / 20)
     super_fart = re.search(
         r'cues\["board_super_fart"\]\s*=\s*\{[^\n]*?"stream":load\("res://([^"\n]+)"\)', ride_audio)
     if super_fart is None:
         raise ValueError("Board-super runtime mapping changed; update its discovery adapter.")
     add("proposed-board-super/fart", "Level 2", "Board super — huge cosmetic fart",
         [super_fart[1]], source + ": board_super_fart")
+    boss_howl = re.search(
+        r'cues\["boss_howl"\]\s*=\s*\{\s*"stream"\s*:\s*load\("res://([^"\n]+)"\),'
+        r'\s*"gain"\s*:\s*([-\d.]+)\s*\}', ride_audio)
+    if 'cues["boss_howl"]' in ride_audio and boss_howl is None:
+        raise ValueError("Boss-howl runtime mapping changed; update its discovery adapter.")
+    if boss_howl is not None:
+        key = "proposed-hungry-head/vocal"
+        add(key, "Level 2", "Hungry Head — entrance howl", [boss_howl[1]], source + ": boss_howl")
+        slots[key]["group"] = "Hungry Head boss"
+        slots[key]["runtime_gain_db"] = float(boss_howl[2])
+        slots[key]["runtime_gain_linear"] = 10 ** (float(boss_howl[2]) / 20)
+    transformation = re.search(
+        r'cues\.transformation\s*=\s*\{\s*"stream":load\("res://([^"\n]+)"\),\s*"gain":([-\d.]+)', ride_audio)
+    if transformation is None:
+        raise ValueError("Shartplate runtime mapping changed. Update its discovery adapter.")
+    key = "proposed-shartplate/transformation"
+    add(key, "Level 2", "Shartplate — powered board-to-suit transformation",
+        [transformation[1]], source + ": transformation")
+    slots[key]["group"] = "Shartplate"
+    slots[key]["runtime_gain_db"] = float(transformation[2])
+    slots[key]["runtime_gain_linear"] = 10 ** (float(transformation[2]) / 20)
     special_path = ROOT / "data/starter-special-audio.json"
     if special_path.exists():
         for cue in json.loads(special_path.read_text())["cues"].values():
@@ -227,15 +343,18 @@ def gain_adjusted_wav(payload: bytes, gain: float) -> bytes:
     """Scale an embedded PCM16 preview without modifying its source asset."""
     if gain == 1.0:
         return payload
-    if not 0 <= gain <= 1:
-        raise ValueError("Preview attenuation must be between zero and one")
+    if not math.isfinite(gain) or gain < 0:
+        raise ValueError("Preview gain must be finite and nonnegative")
     with wave.open(io.BytesIO(payload), "rb") as source:
         if source.getsampwidth() != 2 or source.getcomptype() != "NONE":
             raise ValueError("Runtime gain preview requires uncompressed PCM16")
         params = source.getparams()
         raw = source.readframes(source.getnframes())
     samples = struct.unpack("<" + "h" * (len(raw) // 2), raw)
-    scaled = struct.pack("<" + "h" * len(samples), *(round(value * gain) for value in samples))
+    adjusted = [round(value * gain) for value in samples]
+    if any(value < -32768 or value > 32767 for value in adjusted):
+        raise ValueError("Runtime gain would clip the PCM16 audition preview")
+    scaled = struct.pack("<" + "h" * len(samples), *adjusted)
     output = io.BytesIO()
     with wave.open(output, "wb") as target:
         target.setparams(params)
@@ -244,7 +363,7 @@ def gain_adjusted_wav(payload: bytes, gain: float) -> bytes:
 
 
 def render(registry: dict[str, Any]) -> str:
-    """Embed audio, applying known runtime attenuation only to current playback rows."""
+    """Embed audio, applying known runtime gain only to current playback rows."""
     esc = html.escape
     style = (ROOT / "audio/sources/starter-weapons-audition-v1/index.html").read_text()
     style = style.split("<style>")[1].split("</style>")[0]

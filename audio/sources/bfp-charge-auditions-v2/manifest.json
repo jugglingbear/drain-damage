@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-01",
+  "brief": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over three seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+  "status": "Audition only; selection before runtime integration",
+  "outputs": [
+    {
+      "id": "DD-S0210.4",
+      "description": "A \u2014 Heavy generator spin-up",
+      "start_hz": 65,
+      "end_hz": 650,
+      "pitch_curve_exponent": 1.35,
+      "path": "audio/alternatives/DD-S0210/DD-S0210.4.wav",
+      "duration_seconds": 3.0,
+      "peak_dbfs": -8.0,
+      "sha256": "bfba793ac2e276b75928342263a92d5016b91a1ab7b9604b7ea9afb125a76ce1"
+    },
+    {
+      "id": "DD-S0210.5",
+      "description": "B \u2014 Smooth rising energy whine",
+      "start_hz": 110,
+      "end_hz": 1200,
+      "pitch_curve_exponent": 1.0,
+      "path": "audio/alternatives/DD-S0210/DD-S0210.5.wav",
+      "duration_seconds": 3.0,
+      "peak_dbfs": -8.0,
+      "sha256": "5a5d3bf4181bc14c3f51cbd50eedd37182e16e9af596b1aa952a2653be55f8db"
+    },
+    {
+      "id": "DD-S0210.6",
+      "description": "C \u2014 Accelerating turbine pulse",
+      "start_hz": 80,
+      "end_hz": 880,
+      "pitch_curve_exponent": 0.85,
+      "path": "audio/alternatives/DD-S0210/DD-S0210.6.wav",
+      "duration_seconds": 3.0,
+      "peak_dbfs": -8.0,
+      "sha256": "d2ecf209d63ef37eb199c9a13d4fe0293d112a0d08bd18ebba56afb3ab3349f0"
+    }
+  ],
+  "recipe": "audio/sources/bfp-charge-auditions-v2/render.py",
+  "provenance": "Original sample-free synthesis; continuous phase, no clipping or bit reduction.",
+  "timing": "Three-second ramp only; full-charge hold behavior to be synchronized with host after selection."
+}

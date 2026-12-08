@@ -1917,7 +1917,8 @@
         "assets/audio/sfx/level-two-flush-v1/debris-impact.wav"
       ],
       "source": "data/level-two-flush.json#/audio",
-      "status": "current"
+      "status": "current",
+      "trigger": "Flush debris landing; also AYCE barrage ordinary column impact, once per column."
     },
     {
       "key": "level-two-flush/debris_break",
@@ -2332,11 +2333,13 @@
       "key": "proposed-hungry-head/vocal",
       "uuid": "3f12a493-6008-4e2b-bc38-a6f1330f7c5a",
       "section": "Level 2",
-      "group": "Hungry head boss proposals \u2014 NOT IN GAME",
-      "name": "Hunger vocals",
-      "paths": [],
-      "source": "audio/sources/hungry-head-auditions-v1/manifest.json",
-      "status": "proposed",
+      "group": "Hungry Head boss",
+      "name": "Hungry Head \u2014 entrance howl",
+      "paths": [
+        "assets/audio/sfx/ride-boss-entrance/boss-howl.wav"
+      ],
+      "source": "scripts/level_two_ride_audio.gd: boss_howl",
+      "status": "current",
       "alternatives": [
         {
           "id": "DD-S0103.19",
@@ -2533,7 +2536,9 @@
           "reason": "Sean approved .19\u2013.21 and discarded other growls on 2026-10-28."
         }
       ],
-      "next_candidate_suffix": 22
+      "next_candidate_suffix": 22,
+      "runtime_gain_db": 4.0,
+      "runtime_gain_linear": 1.5848931924611136
     },
     {
       "id": "DD-S0104",
@@ -2643,13 +2648,13 @@
         }
       ],
       "section": "Level 2",
-      "name": "Log ride \u2014 fall panic",
+      "name": "Ride / AYCE \u2014 pit-fall panic",
       "paths": [
         "assets/audio/sfx/ride-human-fall-and-smash-v1/fall-human.wav"
       ],
-      "source": "data/level-two-ride.json#/audio",
+      "source": "data/level-two-ride.json#/audio; data/ayce-audio.json#/fall",
       "status": "current",
-      "trigger": "Once at fatal support loss."
+      "trigger": "Once at ride or AYCE front-hole fatal support loss; never per frame."
     },
     {
       "id": "DD-S0108",
@@ -6465,6 +6470,1069 @@
           "review_status": "Selected by Sean for flush special button: seems ok. Awaiting runtime integration."
         }
       ]
+    },
+    {
+      "id": "DD-S0207",
+      "uuid": "b29ae3c9-0003-4d17-afcd-5356ee908c66",
+      "key": "level-two-bfp/ray",
+      "section": "Level 2",
+      "group": "BFP discharge",
+      "name": "BFP \u2014 ray",
+      "paths": [
+        "assets/audio/sfx/bfp-discharge-v1/ray.wav"
+      ],
+      "source": "scripts/level_two_ride_audio.gd: BFP_CUES",
+      "status": "current",
+      "alternatives": [
+        {
+          "id": "DD-S0207.1",
+          "path": "audio/alternatives/DD-S0207/DD-S0207.1.wav",
+          "name": "BFP ray",
+          "source_manifest": "audio/sources/bfp-discharge-v1/manifest.json",
+          "generation_prompt": "BFP charged discharge layers a smooth raygun tone and sustained wet performed foley until host stop. Undercharged release gives a brief harmless fart. No damage or duration controlled by audio.",
+          "provenance": "Original smooth FM ray; LFA CC0 mouth/hand foley."
+        }
+      ],
+      "runtime_gain_db": -8.0,
+      "runtime_gain_linear": 0.3981071705534972
+    },
+    {
+      "id": "DD-S0208",
+      "uuid": "d8e31ff8-cb65-486c-8d06-06d1a836d59c",
+      "key": "level-two-bfp/poop",
+      "section": "Level 2",
+      "group": "BFP discharge",
+      "name": "BFP \u2014 poop",
+      "paths": [
+        "assets/audio/sfx/bfp-discharge-v1/poop.wav"
+      ],
+      "source": "scripts/level_two_ride_audio.gd: BFP_CUES",
+      "status": "current",
+      "alternatives": [
+        {
+          "id": "DD-S0208.1",
+          "path": "audio/alternatives/DD-S0208/DD-S0208.1.wav",
+          "name": "BFP poop",
+          "source_manifest": "audio/sources/bfp-discharge-v1/manifest.json",
+          "generation_prompt": "BFP charged discharge layers a smooth raygun tone and sustained wet performed foley until host stop. Undercharged release gives a brief harmless fart. No damage or duration controlled by audio.",
+          "provenance": "Original smooth FM ray; LFA CC0 mouth/hand foley."
+        }
+      ],
+      "runtime_gain_db": -5.0,
+      "runtime_gain_linear": 0.5623413251903491
+    },
+    {
+      "id": "DD-S0209",
+      "uuid": "beb12556-8327-4160-b13e-9b1955d43c9d",
+      "key": "level-two-bfp/fart",
+      "section": "Level 2",
+      "group": "BFP discharge",
+      "name": "BFP \u2014 fart",
+      "paths": [
+        "assets/audio/sfx/bfp-discharge-v1/fart.wav"
+      ],
+      "source": "scripts/level_two_ride_audio.gd: BFP_CUES",
+      "status": "current",
+      "alternatives": [
+        {
+          "id": "DD-S0209.1",
+          "path": "audio/alternatives/DD-S0209/DD-S0209.1.wav",
+          "name": "BFP fart",
+          "source_manifest": "audio/sources/bfp-discharge-v1/manifest.json",
+          "generation_prompt": "BFP charged discharge layers a smooth raygun tone and sustained wet performed foley until host stop. Undercharged release gives a brief harmless fart. No damage or duration controlled by audio.",
+          "provenance": "Original smooth FM ray; LFA CC0 mouth/hand foley."
+        }
+      ],
+      "runtime_gain_db": -5.0,
+      "runtime_gain_linear": 0.5623413251903491
+    },
+    {
+      "id": "DD-S0210",
+      "uuid": "b61f3819-a668-4830-bf08-97ae3c3e0196",
+      "key": "proposed-bfp/charge",
+      "section": "Level 2",
+      "group": "BFP discharge",
+      "name": "BFP \u2014 charging and full-charge hold",
+      "status": "current",
+      "paths": [
+        "assets/audio/sfx/bfp-charge-v2/charge-hold.wav"
+      ],
+      "source": "scripts/level_two_ride_audio.gd: BFP_CHARGE",
+      "alternatives": [
+        {
+          "id": "DD-S0210.1",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.1.wav",
+          "name": "A \u2014 Heavy generator spin-up",
+          "source_manifest": "audio/sources/bfp-charge-auditions-v1/manifest.json",
+          "generation_prompt": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over two seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+          "provenance": "Original smooth oscillator synthesis; no third-party samples."
+        },
+        {
+          "id": "DD-S0210.2",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.2.wav",
+          "name": "B \u2014 Smooth rising energy whine",
+          "source_manifest": "audio/sources/bfp-charge-auditions-v1/manifest.json",
+          "generation_prompt": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over two seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+          "provenance": "Original smooth oscillator synthesis; no third-party samples."
+        },
+        {
+          "id": "DD-S0210.3",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.3.wav",
+          "name": "C \u2014 Accelerating turbine pulse",
+          "source_manifest": "audio/sources/bfp-charge-auditions-v1/manifest.json",
+          "generation_prompt": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over two seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+          "provenance": "Original smooth oscillator synthesis; no third-party samples."
+        },
+        {
+          "id": "DD-S0210.4",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.4.wav",
+          "name": "A \u2014 Heavy generator spin-up",
+          "source_manifest": "audio/sources/bfp-charge-auditions-v2/manifest.json",
+          "generation_prompt": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over three seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+          "provenance": "Original smooth oscillator synthesis; no third-party samples."
+        },
+        {
+          "id": "DD-S0210.5",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.5.wav",
+          "name": "B \u2014 Smooth rising energy whine",
+          "source_manifest": "audio/sources/bfp-charge-auditions-v2/manifest.json",
+          "generation_prompt": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over three seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+          "provenance": "Original smooth oscillator synthesis; no third-party samples."
+        },
+        {
+          "id": "DD-S0210.6",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.6.wav",
+          "name": "C \u2014 Accelerating turbine pulse",
+          "source_manifest": "audio/sources/bfp-charge-auditions-v2/manifest.json",
+          "generation_prompt": "BFP charging feedback while fire held: starts low and grows in pitch and intensity over three seconds, like a generator warming quickly. Three smooth distinct choices. Audition only before Sean selects.",
+          "provenance": "Original smooth oscillator synthesis; no third-party samples.",
+          "review_status": "Selected by Sean; charge shortened to2sec for build279, retain90\u2013100% hold."
+        },
+        {
+          "id": "DD-S0210.7",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.7.wav",
+          "name": "Selected turbine \u2014 3s rise + 4s high warble demonstration",
+          "source_manifest": "audio/sources/bfp-charge-selected-v1/manifest.json",
+          "provenance": "Original synthesis extending selected DD-S0210.6."
+        },
+        {
+          "id": "DD-S0210.8",
+          "path": "audio/alternatives/DD-S0210/DD-S0210.8.wav",
+          "name": "Selected turbine \u2014 2s rise + 4s high warble demonstration",
+          "source_manifest": "audio/sources/bfp-charge-selected-v2/manifest.json",
+          "provenance": "Original synthesis extending selected DD-S0210.6."
+        }
+      ],
+      "runtime_gain_db": -5.0,
+      "runtime_gain_linear": 0.5623413251903491
+    },
+    {
+      "id": "DD-S0211",
+      "uuid": "e778a3dc-16dd-46fd-babd-160534d177d6",
+      "key": "creature/ayce/hit",
+      "name": "AYCE \u2014 hit",
+      "section": "Level 2",
+      "group": "AYCE",
+      "status": "current",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/hit.wav"
+      ],
+      "source": "data/ayce-audio.json#/cues",
+      "alternatives": [
+        {
+          "id": "DD-S0211.1",
+          "path": "audio/alternatives/DD-S0211/DD-S0211.1.wav",
+          "name": "AYCE hit \u2014 approved huge vocal",
+          "source_manifest": "audio/sources/ayce-combat-v1/manifest.json",
+          "provenance": "StarNinjas CC0; approved DD-S0103.21, -9semitones retained."
+        }
+      ]
+    },
+    {
+      "id": "DD-S0212",
+      "uuid": "be6975af-0bf1-4fd4-9698-cefdc93e91eb",
+      "key": "creature/ayce/death",
+      "name": "AYCE \u2014 death",
+      "section": "Level 2",
+      "group": "AYCE",
+      "status": "current",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/death.wav"
+      ],
+      "source": "data/ayce-audio.json#/cues",
+      "alternatives": [
+        {
+          "id": "DD-S0212.1",
+          "path": "audio/alternatives/DD-S0212/DD-S0212.1.wav",
+          "name": "AYCE death \u2014 approved huge vocal",
+          "source_manifest": "audio/sources/ayce-combat-v1/manifest.json",
+          "provenance": "StarNinjas CC0; approved DD-S0103.20, -9semitones retained."
+        }
+      ]
+    },
+    {
+      "key": "ayce/attack/rear-end-buffet",
+      "id": "DD-S0213",
+      "uuid": "c522838b-4d8a-4ec7-9e88-c2d0b6077ae0",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 rear-end-buffet",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/attack-growl.wav"
+      ],
+      "source": "data/ayce-audio.json#/attacks",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "key": "ayce/attack/head-on-hunger",
+      "id": "DD-S0214",
+      "uuid": "2f9e7f3d-bab8-4570-b623-1fff74eb6b9a",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 head-on-hunger",
+      "paths": [
+        "assets/audio/sfx/ride-boss-entrance/boss-howl.wav"
+      ],
+      "source": "data/ayce-audio.json#/attacks",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "key": "ayce/attack/sushi-buffet",
+      "id": "DD-S0215",
+      "uuid": "7c175501-9469-43d4-afee-aaded5044a21",
+      "alternatives": [
+        {
+          "id": "DD-S0215.1",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.1.wav",
+          "name": "Sushi A \u2014 Low yelling heave",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "Rejected: needs gross heaving yelling male puking; growl/bubble blend misses intent."
+        },
+        {
+          "id": "DD-S0215.2",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.2.wav",
+          "name": "Sushi B \u2014 Deeper churning retch",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "New audition; awaiting Sean approval."
+        },
+        {
+          "id": "DD-S0215.3",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.3.wav",
+          "name": "C \u2014 Male retch, longer heave",
+          "source_manifest": "audio/sources/ayce-sushi-v2/manifest.json",
+          "generation_prompt": "Sean rejected sushi .1: wants a really gross heaving yelling male puking performance, not low growl plus bubbling. Use new male performance sources, modest pitch lowering, no layered growl.",
+          "provenance": "CC0 source 117605; actual male performance, edited preview.",
+          "review_status": "Approved by Sean: rotate all three with sushi volleys; Engineering integration authorized; review in-game."
+        },
+        {
+          "id": "DD-S0215.4",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.4.wav",
+          "name": "D \u2014 Male retch, deeper short heave",
+          "source_manifest": "audio/sources/ayce-sushi-v2/manifest.json",
+          "generation_prompt": "Sean rejected sushi .1: wants a really gross heaving yelling male puking performance, not low growl plus bubbling. Use new male performance sources, modest pitch lowering, no layered growl.",
+          "provenance": "CC0 source 117605; actual male performance, edited preview.",
+          "review_status": "Approved by Sean: rotate all three with sushi volleys; Engineering integration authorized; review in-game."
+        },
+        {
+          "id": "DD-S0215.5",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.5.wav",
+          "name": "E \u2014 Acted male heave / pained yell",
+          "source_manifest": "audio/sources/ayce-sushi-v2/manifest.json",
+          "generation_prompt": "Sean rejected sushi .1: wants a really gross heaving yelling male puking performance, not low growl plus bubbling. Use new male performance sources, modest pitch lowering, no layered growl.",
+          "provenance": "CC0 source 772689; actual male performance, edited preview.",
+          "review_status": "Approved by Sean: rotate all three with sushi volleys; Engineering integration authorized; review in-game."
+        },
+        {
+          "id": "DD-S0215.6",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.6.wav",
+          "name": "Volley-fit approved .3 \u2014 1.10s",
+          "source_manifest": "audio/sources/ayce-sushi-runtime-v1/manifest.json",
+          "provenance": "Pitch-preserving timing derivative of approved DD-S0215.3."
+        },
+        {
+          "id": "DD-S0215.7",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.7.wav",
+          "name": "Volley-fit approved .4 \u2014 1.10s",
+          "source_manifest": "audio/sources/ayce-sushi-runtime-v1/manifest.json",
+          "provenance": "Pitch-preserving timing derivative of approved DD-S0215.4."
+        },
+        {
+          "id": "DD-S0215.8",
+          "path": "audio/alternatives/DD-S0215/DD-S0215.8.wav",
+          "name": "Volley-fit approved .5 \u2014 1.10s",
+          "source_manifest": "audio/sources/ayce-sushi-runtime-v1/manifest.json",
+          "provenance": "Pitch-preserving timing derivative of approved DD-S0215.5."
+        }
+      ],
+      "section": "Level 2",
+      "name": "AYCE \u2014 sushi volley retch rotation",
+      "paths": [
+        "assets/audio/sfx/ayce-sushi-v1/retch-3.wav",
+        "assets/audio/sfx/ayce-sushi-v1/retch-4.wav",
+        "assets/audio/sfx/ayce-sushi-v1/retch-5.wav"
+      ],
+      "source": "data/ayce-audio.json#/sushi",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "key": "ayce/attack/shark-attack",
+      "id": "DD-S0216",
+      "uuid": "80a795a4-06ab-4c03-b9ca-e44900699c21",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 shark-attack",
+      "paths": [
+        "assets/audio/sfx/ride-boss-entrance/boss-howl.wav"
+      ],
+      "source": "data/ayce-audio.json#/attacks",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "key": "ayce/attack/taste-your-fear",
+      "id": "DD-S0217",
+      "uuid": "75706585-f79d-4b50-8614-1b5ff0967ca5",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 taste-your-fear",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/attack-growl.wav"
+      ],
+      "source": "data/ayce-audio.json#/attacks",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "key": "ayce/attack/industrial-inhalation",
+      "id": "DD-S0218",
+      "uuid": "82446a72-d374-4c6b-8c75-3444b540f35b",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 industrial-inhalation",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/attack-growl.wav"
+      ],
+      "source": "data/ayce-audio.json#/attacks",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "key": "ayce/attack/tongue-tripwire",
+      "id": "DD-S0219",
+      "uuid": "fcc07b68-a24f-44dd-9958-98a7b6f2ffb4",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 tongue-tripwire",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/attack-growl.wav"
+      ],
+      "source": "data/ayce-audio.json#/attacks",
+      "group": "AYCE",
+      "runtime_gain_db": -6.0,
+      "runtime_gain_linear": 0.5011872336272722,
+      "status": "current"
+    },
+    {
+      "id": "DD-S0220",
+      "uuid": "f15e46bb-254f-4c40-b567-a651bbd67390",
+      "key": "proposed-ayce/track-bite",
+      "section": "Level 2",
+      "group": "AYCE",
+      "name": "AYCE \u2014 bite contact crunch",
+      "status": "current",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/crunch.wav"
+      ],
+      "source": "data/ayce-audio.json#/crunch",
+      "alternatives": [
+        {
+          "id": "DD-S0220.1",
+          "path": "audio/alternatives/DD-S0220/DD-S0220.1.wav",
+          "name": "Track bite \u2014 Jaw crunch and wet debris",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "New audition; awaiting Sean approval."
+        },
+        {
+          "id": "DD-S0220.2",
+          "path": "audio/alternatives/DD-S0220/DD-S0220.2.wav",
+          "name": "Contact crunch \u2014 short0.45s",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "provenance": "Derivative of recorded stone/mouth/water DD-S0220.1; first0.45sec,60ms end fade.",
+          "review_status": "Engineering integration requested for audible contact crunch; in-game listening pending."
+        }
+      ],
+      "runtime_gain_db": 2.0,
+      "runtime_gain_linear": 1.2589254117941673
+    },
+    {
+      "id": "DD-S0221",
+      "uuid": "a564f724-b5c7-4382-a489-a81993cedc1d",
+      "key": "proposed-ayce/tongue-lash",
+      "section": "Level 2",
+      "group": "AYCE new action auditions",
+      "name": "Tongue lash \u2014 Thick wet whip",
+      "status": "proposed",
+      "paths": [],
+      "source": "audio/sources/ayce-action-auditions-v1/manifest.json",
+      "alternatives": [
+        {
+          "id": "DD-S0221.1",
+          "path": "audio/alternatives/DD-S0221/DD-S0221.1.wav",
+          "name": "Tongue lash \u2014 Thick wet whip",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "New audition; awaiting Sean approval."
+        }
+      ]
+    },
+    {
+      "id": "DD-S0222",
+      "uuid": "53d24855-5cee-4f99-89e6-48a5bd4c9dd5",
+      "key": "proposed-ayce/tongue-retract",
+      "section": "Level 2",
+      "group": "AYCE new action auditions",
+      "name": "Tongue retract \u2014 Sticky gulp",
+      "status": "proposed",
+      "paths": [],
+      "source": "audio/sources/ayce-action-auditions-v1/manifest.json",
+      "alternatives": [
+        {
+          "id": "DD-S0222.1",
+          "path": "audio/alternatives/DD-S0222/DD-S0222.1.wav",
+          "name": "Tongue retract \u2014 Sticky gulp",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "New audition; awaiting Sean approval."
+        }
+      ]
+    },
+    {
+      "id": "DD-S0223",
+      "uuid": "27e3ef04-14b9-4c16-a4af-ddba37528135",
+      "key": "proposed-ayce/shark-emerge",
+      "section": "Level 2",
+      "group": "AYCE new action auditions",
+      "name": "Shark Attack \u2014 Heavy wet emergence",
+      "status": "proposed",
+      "paths": [],
+      "source": "audio/sources/ayce-action-auditions-v1/manifest.json",
+      "alternatives": [
+        {
+          "id": "DD-S0223.1",
+          "path": "audio/alternatives/DD-S0223/DD-S0223.1.wav",
+          "name": "Shark Attack \u2014 Heavy wet emergence",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "New audition; awaiting Sean approval."
+        }
+      ]
+    },
+    {
+      "id": "DD-S0224",
+      "uuid": "507c54c9-c7fa-4f5b-8cd3-b446056840b9",
+      "key": "proposed-ayce/suction",
+      "section": "Level 2",
+      "group": "AYCE",
+      "name": "AYCE \u2014 sustained intake (provisional)",
+      "status": "current",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/suction.wav"
+      ],
+      "source": "data/ayce-audio.json#/suction",
+      "alternatives": [
+        {
+          "id": "DD-S0224.1",
+          "path": "audio/alternatives/DD-S0224/DD-S0224.1.wav",
+          "name": "Industrial Inhalation \u2014 Continuous hungry intake",
+          "source_manifest": "audio/sources/ayce-action-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE Sushi Buffet: deep yelling/puking in the approved DD-S0103.19 huge grumbling voice. Fill other action gaps with brief recorded wet foley, substantial track bite, tongue lash/retraction, suction and emergence. All new sounds audition-only for Sean approval. No harsh distortion or beep synthesis.",
+          "provenance": "Approved StarNinjas low vocals and retained rubberduck CC0 foley.",
+          "review_status": "New audition; awaiting Sean approval."
+        }
+      ],
+      "runtime_gain_db": 2.0,
+      "runtime_gain_linear": 1.2589254117941673
+    },
+    {
+      "key": "ayce/capture/panic",
+      "id": "DD-S0225",
+      "uuid": "e5325140-b271-4913-8696-18aaabe48850",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 eaten death panic (provisional mapping)",
+      "paths": [
+        "assets/audio/sfx/ride-human-fall-and-smash-v1/fall-human.wav"
+      ],
+      "source": "data/ayce-audio.json#/capture/panic",
+      "group": "AYCE",
+      "runtime_gain_db": -3.0,
+      "runtime_gain_linear": 0.7079457843841379,
+      "status": "current"
+    },
+    {
+      "key": "ayce/capture/clamp",
+      "id": "DD-S0226",
+      "uuid": "a1972d87-c6c5-4b62-a078-3dd9422caded",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 eaten death clamp (provisional mapping)",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/crunch.wav"
+      ],
+      "source": "data/ayce-audio.json#/capture/clamp",
+      "group": "AYCE",
+      "runtime_gain_db": 2.0,
+      "runtime_gain_linear": 1.2589254117941673,
+      "status": "current"
+    },
+    {
+      "key": "ayce/capture/swallow",
+      "id": "DD-S0227",
+      "uuid": "25a7f4a0-2a3a-402c-8744-011dec70d70c",
+      "alternatives": [],
+      "section": "Level 2",
+      "name": "AYCE \u2014 eaten death swallow (provisional mapping)",
+      "paths": [
+        "assets/audio/sfx/ayce-combat-v1/swallow.wav"
+      ],
+      "source": "data/ayce-audio.json#/capture/swallow",
+      "group": "AYCE",
+      "runtime_gain_db": 0.0,
+      "runtime_gain_linear": 1.0,
+      "status": "current"
+    },
+    {
+      "id": "DD-S0228",
+      "uuid": "06f2dd6a-bb8f-4000-87c7-792d877fb5f5",
+      "key": "proposed-shartplate/transformation",
+      "section": "Level 2",
+      "group": "Shartplate",
+      "name": "Shartplate \u2014 powered board-to-suit transformation",
+      "paths": [
+        "assets/audio/sfx/shartplate-transform-v1/transformation.wav"
+      ],
+      "source": "scripts/level_two_ride_audio.gd: transformation",
+      "status": "current",
+      "alternatives": [
+        {
+          "id": "DD-S0228.1",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.1.wav",
+          "name": "Ratchet assembly",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v1/manifest.json",
+          "generation_prompt": "Six substantially different poop plus mechanical transforming armor sounds for Shartplate. Recorded bodily foley and physical metal, cinematic mechanical movement, no chiptune. Auditions only; selection and animation timing remain pending.",
+          "review_status": "Awaiting Sean selection; audition only",
+          "provenance": "CC0 LFA bodily foley, rubberduck mouth/metal and Kenney impacts."
+        },
+        {
+          "id": "DD-S0228.2",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.2.wav",
+          "name": "Hydraulic sludge press",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v1/manifest.json",
+          "generation_prompt": "Six substantially different poop plus mechanical transforming armor sounds for Shartplate. Recorded bodily foley and physical metal, cinematic mechanical movement, no chiptune. Auditions only; selection and animation timing remain pending.",
+          "review_status": "Awaiting Sean selection; audition only",
+          "provenance": "CC0 LFA bodily foley, rubberduck mouth/metal and Kenney impacts."
+        },
+        {
+          "id": "DD-S0228.3",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.3.wav",
+          "name": "Wet snap-on plates",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v1/manifest.json",
+          "generation_prompt": "Six substantially different poop plus mechanical transforming armor sounds for Shartplate. Recorded bodily foley and physical metal, cinematic mechanical movement, no chiptune. Auditions only; selection and animation timing remain pending.",
+          "review_status": "Awaiting Sean selection; audition only",
+          "provenance": "CC0 LFA bodily foley, rubberduck mouth/metal and Kenney impacts."
+        },
+        {
+          "id": "DD-S0228.4",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.4.wav",
+          "name": "Organic armor growth",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v1/manifest.json",
+          "generation_prompt": "Six substantially different poop plus mechanical transforming armor sounds for Shartplate. Recorded bodily foley and physical metal, cinematic mechanical movement, no chiptune. Auditions only; selection and animation timing remain pending.",
+          "review_status": "Awaiting Sean selection; audition only",
+          "provenance": "CC0 LFA bodily foley, rubberduck mouth/metal and Kenney impacts."
+        },
+        {
+          "id": "DD-S0228.5",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.5.wav",
+          "name": "Rotor-powered deployment",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v1/manifest.json",
+          "generation_prompt": "Six substantially different poop plus mechanical transforming armor sounds for Shartplate. Recorded bodily foley and physical metal, cinematic mechanical movement, no chiptune. Auditions only; selection and animation timing remain pending.",
+          "review_status": "Awaiting Sean selection; audition only",
+          "provenance": "CC0 LFA bodily foley, rubberduck mouth/metal and Kenney impacts."
+        },
+        {
+          "id": "DD-S0228.6",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.6.wav",
+          "name": "Three-stage industrial stomp",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v1/manifest.json",
+          "generation_prompt": "Six substantially different poop plus mechanical transforming armor sounds for Shartplate. Recorded bodily foley and physical metal, cinematic mechanical movement, no chiptune. Auditions only; selection and animation timing remain pending.",
+          "review_status": "Awaiting Sean selection; audition only",
+          "provenance": "CC0 LFA bodily foley, rubberduck mouth/metal and Kenney impacts."
+        },
+        {
+          "id": "DD-S0228.7",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.7.wav",
+          "name": "Geared combat deployment",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v2/manifest.json",
+          "generation_prompt": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+          "review_status": "Accepted direction by Sean; Audio chose .10 for requested longer fart revision.",
+          "provenance": "CC0 recorded mechanisms, designed servo library and bodily foley."
+        },
+        {
+          "id": "DD-S0228.8",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.8.wav",
+          "name": "Precision servo shell",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v2/manifest.json",
+          "generation_prompt": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+          "review_status": "Accepted direction by Sean; Audio chose .10 for requested longer fart revision.",
+          "provenance": "CC0 recorded mechanisms, designed servo library and bodily foley."
+        },
+        {
+          "id": "DD-S0228.9",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.9.wav",
+          "name": "Hydraulic compactor",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v2/manifest.json",
+          "generation_prompt": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+          "review_status": "Accepted direction by Sean; Audio chose .10 for requested longer fart revision.",
+          "provenance": "CC0 recorded mechanisms, designed servo library and bodily foley."
+        },
+        {
+          "id": "DD-S0228.10",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.10.wav",
+          "name": "Siege gearbox",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v2/manifest.json",
+          "generation_prompt": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+          "review_status": "Accepted direction by Sean; Audio chose .10 for requested longer fart revision.",
+          "provenance": "CC0 recorded mechanisms, designed servo library and bodily foley."
+        },
+        {
+          "id": "DD-S0228.11",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.11.wav",
+          "name": "Pneumatic piston suit",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v2/manifest.json",
+          "generation_prompt": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+          "review_status": "Accepted direction by Sean; Audio chose .10 for requested longer fart revision.",
+          "provenance": "CC0 recorded mechanisms, designed servo library and bodily foley."
+        },
+        {
+          "id": "DD-S0228.12",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.12.wav",
+          "name": "Heavy folding war machine",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v2/manifest.json",
+          "generation_prompt": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+          "review_status": "Accepted direction by Sean; Audio chose .10 for requested longer fart revision.",
+          "provenance": "CC0 recorded mechanisms, designed servo library and bodily foley."
+        },
+        {
+          "id": "DD-S0228.13",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.13.wav",
+          "name": "Siege gearbox \u2014 long fart ignition",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v3/manifest.json",
+          "generation_prompt": "Sean accepted all six mechanical directions and asked Audio to choose one, replacing the tiny ignition with a big long fart. Choose Siege gearbox DD-S0228.10. Preserve two-second morph; follow with 3.6 seconds of sustained low wet fart propulsion and a tapered sputtering finish. Audition revision only.",
+          "provenance": "Approved mechanical audition plus LFA CC0 recorded mouth/hand fart foley.",
+          "review_status": "Mechanical direction accepted; extended fart revision awaiting listening."
+        },
+        {
+          "id": "DD-S0228.14",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.14.wav",
+          "name": "Siege gearbox \u2014 long fart ignition",
+          "source_manifest": "audio/sources/shartplate-transform-auditions-v3/manifest-final.json",
+          "generation_prompt": "Sean accepted all six mechanical directions and asked Audio to choose one, replacing the tiny ignition with a big long fart. Choose Siege gearbox DD-S0228.10. Preserve two-second morph; follow with 3.6 seconds of sustained low wet fart propulsion and a tapered sputtering finish. Audition revision only.",
+          "provenance": "Approved mechanical audition plus LFA CC0 recorded mouth/hand fart foley.",
+          "review_status": "Accepted by Sean; five-second timing alignment and integration authorized."
+        },
+        {
+          "id": "DD-S0228.15",
+          "path": "audio/alternatives/DD-S0228/DD-S0228.15.wav",
+          "name": "Selected Siege gearbox \u2014 five-second transformation and long fart",
+          "source_manifest": "audio/sources/shartplate-transform-selected-v1/manifest.json",
+          "generation_prompt": "Sean approved the Siege gearbox with long fart and requested a matching five-second transformation sequence and Engineering integration. Preserve the two-second mechanical assembly; fit the approved 3.6-second fart tail into three seconds with pitch-preserving tempo adjustment. Crawl2s plus powered reveal3s; no change to prior clear travel, howl or zoom.",
+          "review_status": "Approved timing alignment; Engineering integration authorized",
+          "provenance": "Timing derivative of approved DD-S0228.14; original CC0 sources retained."
+        }
+      ],
+      "runtime_gain_db": 0.0,
+      "runtime_gain_linear": 1.0
+    },
+    {
+      "id": "DD-S0229",
+      "uuid": "525acdd5-78f4-4a58-9324-9fa500ecbb13",
+      "key": "proposed-ayce/boss-music",
+      "section": "Level 2",
+      "group": "AYCE boss music",
+      "name": "AYCE boss music \u2014 Cathedral (selected)",
+      "paths": [
+        "assets/audio/music/ayce-cathedral-v1.ogg"
+      ],
+      "status": "current",
+      "source": "data/ayce-audio.json#/music",
+      "alternatives": [
+        {
+          "id": "DD-S0229.1",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.1.mp3",
+          "name": "System Overload \u2014 Alexander Ehlers / tricksntraps",
+          "source_manifest": "audio/sources/ayce-music-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE is a giant insatiably hungry head eating and vomiting food/debris. Sean chose ravenous eating machine that has lost control. Explore industrial electronic, synth-rock hybrid and fast heavy metal; menacing momentum rather than comedy restaurant music. Audition existing composer tracks before integration.",
+          "provenance": "Alexander Ehlers / tricksntraps; CC0-1.0; https://opengameart.org/content/t-t-free-cyberpunk-pack-2",
+          "review_status": "Audition only; awaiting Sean selection."
+        },
+        {
+          "id": "DD-S0229.2",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.2.mp3",
+          "name": "Glutton \u2014 Kistol",
+          "source_manifest": "audio/sources/ayce-music-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE is a giant insatiably hungry head eating and vomiting food/debris. Sean chose ravenous eating machine that has lost control. Explore industrial electronic, synth-rock hybrid and fast heavy metal; menacing momentum rather than comedy restaurant music. Audition existing composer tracks before integration.",
+          "provenance": "Kistol; CC0-1.0; https://opengameart.org/content/glutton",
+          "review_status": "Audition only; awaiting Sean selection."
+        },
+        {
+          "id": "DD-S0229.3",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.3.mp3",
+          "name": "Electric Stream \u2014 Alexander Ehlers / tricksntraps",
+          "source_manifest": "audio/sources/ayce-music-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE is a giant insatiably hungry head eating and vomiting food/debris. Sean chose ravenous eating machine that has lost control. Explore industrial electronic, synth-rock hybrid and fast heavy metal; menacing momentum rather than comedy restaurant music. Audition existing composer tracks before integration.",
+          "provenance": "Alexander Ehlers / tricksntraps; CC0-1.0; https://opengameart.org/content/t-t-free-cyberpunk-pack-2",
+          "review_status": "Audition only; awaiting Sean selection."
+        },
+        {
+          "id": "DD-S0229.4",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.4.mp3",
+          "name": "Heavy Boss Battle 1 \u2014 MintoDog",
+          "source_manifest": "audio/sources/ayce-music-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE is a giant insatiably hungry head eating and vomiting food/debris. Sean chose ravenous eating machine that has lost control. Explore industrial electronic, synth-rock hybrid and fast heavy metal; menacing momentum rather than comedy restaurant music. Audition existing composer tracks before integration.",
+          "provenance": "MintoDog; CC0-1.0; https://opengameart.org/content/heavy-boss-battle-1",
+          "review_status": "Audition only; awaiting Sean selection."
+        },
+        {
+          "id": "DD-S0229.5",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.5.mp3",
+          "name": "Boss Battle #9 \u2014 Metal \u2014 nene",
+          "source_manifest": "audio/sources/ayce-music-auditions-v1/manifest.json",
+          "generation_prompt": "AYCE is a giant insatiably hungry head eating and vomiting food/debris. Sean chose ravenous eating machine that has lost control. Explore industrial electronic, synth-rock hybrid and fast heavy metal; menacing momentum rather than comedy restaurant music. Audition existing composer tracks before integration.",
+          "provenance": "nene; CC0-1.0; https://opengameart.org/content/boss-battle-9-metal",
+          "review_status": "Liked by Sean; proactively suggest next time he requests boss music. Reserved, not assigned."
+        },
+        {
+          "id": "DD-S0229.6",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.6.mp3",
+          "name": "Eerie Choir \u2014 TheFrenchDodo",
+          "source_manifest": "audio/sources/ayce-music-auditions-v2/manifest.json",
+          "generation_prompt": "Sean prefers DD-S0229.5 so far, but requests eerie gospel/choir music: haunting, weird and melodic, creating an odd contrast with AYCE speed and grotesque visuals. Explore choir, church organ and orchestral voices; these are choral/cathedral directions rather than traditional gospel performances. Preserve current favorite and all earlier auditions. No integration authorized by this exploration.",
+          "provenance": "TheFrenchDodo; CC0-1.0; https://opengameart.org/content/retro-tunes",
+          "review_status": "Liked by Sean; proactively suggest next time he requests boss music. Reserved, not assigned."
+        },
+        {
+          "id": "DD-S0229.7",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.7.mp3",
+          "name": "Mysterious \u2014 nene",
+          "source_manifest": "audio/sources/ayce-music-auditions-v2/manifest.json",
+          "generation_prompt": "Sean prefers DD-S0229.5 so far, but requests eerie gospel/choir music: haunting, weird and melodic, creating an odd contrast with AYCE speed and grotesque visuals. Explore choir, church organ and orchestral voices; these are choral/cathedral directions rather than traditional gospel performances. Preserve current favorite and all earlier auditions. No integration authorized by this exploration.",
+          "provenance": "nene; CC0-1.0; https://opengameart.org/content/mysterious",
+          "review_status": "Liked by Sean; proactively suggest next time he requests boss music. Reserved, not assigned."
+        },
+        {
+          "id": "DD-S0229.8",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.8.mp3",
+          "name": "Cathedral \u2014 Umplix",
+          "source_manifest": "audio/sources/ayce-music-auditions-v2/manifest.json",
+          "generation_prompt": "Sean prefers DD-S0229.5 so far, but requests eerie gospel/choir music: haunting, weird and melodic, creating an odd contrast with AYCE speed and grotesque visuals. Explore choir, church organ and orchestral voices; these are choral/cathedral directions rather than traditional gospel performances. Preserve current favorite and all earlier auditions. No integration authorized by this exploration.",
+          "provenance": "Umplix; CC0-1.0; https://opengameart.org/content/cathedral-0",
+          "review_status": "Selected for AYCE; full-track runtime delivered for Engineering integration."
+        },
+        {
+          "id": "DD-S0229.9",
+          "path": "audio/alternatives/DD-S0229/DD-S0229.9.mp3",
+          "name": "Fantasy Choir 1 \u2014 C\u00e9sar da Rocha / cesisco",
+          "source_manifest": "audio/sources/ayce-music-auditions-v2/manifest.json",
+          "generation_prompt": "Sean prefers DD-S0229.5 so far, but requests eerie gospel/choir music: haunting, weird and melodic, creating an odd contrast with AYCE speed and grotesque visuals. Explore choir, church organ and orchestral voices; these are choral/cathedral directions rather than traditional gospel performances. Preserve current favorite and all earlier auditions. No integration authorized by this exploration.",
+          "provenance": "C\u00e9sar da Rocha / cesisco; CC0-1.0; https://opengameart.org/content/fantasy-choir-3-orchestral-pieces",
+          "review_status": "Liked by Sean; proactively suggest next time he requests boss music. Reserved, not assigned."
+        }
+      ],
+      "runtime_gain_db": 0.0,
+      "runtime_gain_linear": 1.0
+    },
+    {
+      "id": "DD-S0230",
+      "uuid": "d634c492-908e-4eda-862f-0a9e63ce0a8b",
+      "key": "ayce/barrage/spit",
+      "section": "Level 2",
+      "group": "AYCE",
+      "name": "AYCE barrage \u2014 short wet spit",
+      "paths": [
+        "assets/audio/sfx/ayce-barrage-v1/spit.wav"
+      ],
+      "source": "data/ayce-audio.json#/barrage/spit",
+      "status": "current",
+      "alternatives": [
+        {
+          "id": "DD-S0230.1",
+          "path": "audio/alternatives/DD-S0230/DD-S0230.1.wav",
+          "source_manifest": "audio/sources/ayce-barrage-v1/manifest.json",
+          "name": "Flush-derived wet spit",
+          "generation_prompt": "Reuse recognizable approved Flush mouth-water audio for a short AYCE barrage spit, once per0.70s volley. Separate impact voice at+0.65s; ordinary Flush splash or louder material crunch. Provisional listening fit; Engineering authorized trim/fade, no new voice recording.",
+          "review_status": "Provisional listening fit"
+        }
+      ]
+    },
+    {
+      "key": "ayce/finale",
+      "id": "DD-S0231",
+      "uuid": "4bd5a038-e364-4dd6-a4c0-4b73f60c287e",
+      "alternatives": [
+        {
+          "id": "DD-S0231.1",
+          "path": "audio/alternatives/DD-S0231/DD-S0231.1.wav",
+          "source_manifest": "audio/sources/ayce-finale-v1/manifest.json",
+          "name": "Last Supper initial mix",
+          "review_status": "Provisional; awaiting listening approval",
+          "generation_prompt": "Synchronize existing retained audio to the approved 15-second Last Supper timeline; no hero death scream. Second mix adds an original short reed-like duck squeak."
+        },
+        {
+          "id": "DD-S0231.2",
+          "path": "audio/alternatives/DD-S0231/DD-S0231.2.wav",
+          "source_manifest": "audio/sources/ayce-finale-v1/manifest.json",
+          "name": "Last Supper with duck squeak",
+          "review_status": "Provisional; awaiting listening approval",
+          "generation_prompt": "Synchronize existing retained audio to the approved 15-second Last Supper timeline; no hero death scream. Second mix adds an original short reed-like duck squeak."
+        }
+      ],
+      "section": "Level 2",
+      "name": "AYCE \u2014 The Last Supper (provisional mix)",
+      "paths": [
+        "assets/audio/sfx/ayce-finale-v1/last-supper-duck.wav"
+      ],
+      "source": "data/ayce-audio.json#/finale",
+      "group": "AYCE",
+      "status": "current"
+    },
+    {
+      "id": "DD-S0232",
+      "uuid": "f8a2e025-62ef-4daf-a27f-2b3f93c989cb",
+      "key": "proposed-level-three/music",
+      "section": "Level 3",
+      "group": "Music auditions",
+      "name": "Residential \u2014 Make Funk",
+      "paths": [
+        "assets/audio/music/residential-make-funk-v1.ogg"
+      ],
+      "status": "current",
+      "source": "scripts/music_director.gd",
+      "alternatives": [
+        {
+          "id": "DD-S0232.1",
+          "path": "audio/alternatives/DD-S0232/DD-S0232.1.mp3",
+          "name": "Urban Theme \u2014 MintoDog",
+          "source_manifest": "audio/sources/level-three-music-auditions-v1/manifest.json",
+          "generation_prompt": "Level 3 suburban streets to commercial district, run-and-gun with interior detours. Proposal only.",
+          "review_status": "Unselected alternative retained; no runtime integration.",
+          "provenance": "MintoDog; CC0-1.0; https://opengameart.org/content/urban-theme"
+        },
+        {
+          "id": "DD-S0232.2",
+          "path": "audio/alternatives/DD-S0232/DD-S0232.2.mp3",
+          "name": "Make Funk \u2014 Holizna",
+          "source_manifest": "audio/sources/level-three-music-auditions-v1/manifest.json",
+          "generation_prompt": "Level 3 suburban streets to commercial district, run-and-gun with interior detours. Proposal only.",
+          "review_status": "Selected; full runtime track prepared December8, Engineering host/build verification pending.",
+          "provenance": "Holizna; CC0-1.0; https://opengameart.org/content/funk-collection"
+        },
+        {
+          "id": "DD-S0232.3",
+          "path": "audio/alternatives/DD-S0232/DD-S0232.3.mp3",
+          "name": "Jazzy blues \u2014 LushoGames",
+          "source_manifest": "audio/sources/level-three-music-auditions-v1/manifest.json",
+          "generation_prompt": "Level 3 suburban streets to commercial district, run-and-gun with interior detours. Proposal only.",
+          "review_status": "Unselected alternative retained; no runtime integration.",
+          "provenance": "LushoGames; CC0-1.0; https://opengameart.org/content/jazzy-blues"
+        },
+        {
+          "id": "DD-S0232.4",
+          "path": "audio/alternatives/DD-S0232/DD-S0232.4.mp3",
+          "name": "Super Wreck Roadway \u2014 Umplix",
+          "source_manifest": "audio/sources/level-three-music-auditions-v1/manifest.json",
+          "generation_prompt": "Level 3 suburban streets to commercial district, run-and-gun with interior detours. Proposal only.",
+          "review_status": "Unselected alternative retained; no runtime integration.",
+          "provenance": "Umplix; CC0-1.0; https://opengameart.org/content/super-wreck-roadway"
+        },
+        {
+          "id": "DD-S0232.5",
+          "path": "audio/alternatives/DD-S0232/DD-S0232.5.mp3",
+          "name": "Simple Action Beat \u2014 LushoGames",
+          "source_manifest": "audio/sources/level-three-music-auditions-v1/manifest.json",
+          "generation_prompt": "Level 3 suburban streets to commercial district, run-and-gun with interior detours. Proposal only.",
+          "review_status": "Unselected alternative retained; no runtime integration.",
+          "provenance": "LushoGames; CC0-1.0; https://opengameart.org/content/simple-action-beat"
+        },
+        {
+          "id": "DD-S0232.6",
+          "path": "audio/alternatives/DD-S0232/DD-S0232.6.mp3",
+          "name": "Determined Pursuit \u2014 Emma_MA",
+          "source_manifest": "audio/sources/level-three-music-auditions-v1/manifest.json",
+          "generation_prompt": "Level 3 suburban streets to commercial district, run-and-gun with interior detours. Proposal only.",
+          "review_status": "Unselected alternative retained; no runtime integration.",
+          "provenance": "Emma_MA; CC0-1.0; https://opengameart.org/content/determined-pursuit-epic-orchestra-loop"
+        }
+      ],
+      "selected_candidate": "DD-S0232.2"
+    },
+    {
+      "key": "clogfather/defeat-cinematic",
+      "id": "DD-S0233",
+      "uuid": "e092613c-2a02-4209-90ba-5762be70442f",
+      "alternatives": [
+        {
+          "id": "DD-S0233.1",
+          "path": "audio/alternatives/DD-S0233/DD-S0233.1.wav",
+          "name": "Clogfather \u2014 pressure, unravel, GLORP and drain",
+          "source_manifest": "audio/sources/clogfather-defeat-v1/manifest.json",
+          "review_status": "Production mix; Sean listening approval pending.",
+          "generation_prompt": "Recorded organic wet foley synchronized to Art-confirmed15s defeat: clean leak.6, plug1.6, escalating leaks2.5\u20136, roots6\u20137.5, squeeze7.5\u201310, GLORP10, drain10\u201312, quiet FLUSHABLE wipe12\u201315."
+        }
+      ],
+      "section": "Level 1",
+      "name": "Clogfather \u2014 synchronized defeat (provisional mix)",
+      "paths": [
+        "assets/audio/sfx/clogfather-defeat-v1/defeat.wav"
+      ],
+      "source": "scripts/clogfather_defeat_audio.gd",
+      "status": "current"
+    },
+    {
+      "id": "DD-S0234",
+      "uuid": "bf25305e-1623-4c69-a2a1-1bdf9480abcc",
+      "key": "proposed-plug-ugly/warning",
+      "section": "Level 3",
+      "group": "Plug Ugly auditions",
+      "name": "Plug Ugly \u2014 warning",
+      "paths": [],
+      "status": "proposed",
+      "alternatives": [
+        {
+          "id": "DD-S0234.1",
+          "path": "audio/alternatives/DD-S0234/DD-S0234.1.wav",
+          "name": "Cap winding loose",
+          "source_manifest": "audio/sources/plug-ugly-auditions-v1/manifest.json",
+          "generation_prompt": "Living iron hydrant: cap warning, harmless water recoil, short metal body cues. Individual cues, not a concatenated action sequence.",
+          "review_status": "Audition only; no SFX approval or runtime integration."
+        },
+        {
+          "id": "DD-S0234.2",
+          "path": "audio/alternatives/DD-S0234/DD-S0234.2.wav",
+          "name": "Cap ratchet and pressure leak",
+          "source_manifest": "audio/sources/plug-ugly-auditions-v1/manifest.json",
+          "generation_prompt": "Living iron hydrant: cap warning, harmless water recoil, short metal body cues. Individual cues, not a concatenated action sequence.",
+          "review_status": "Audition only; no SFX approval or runtime integration."
+        }
+      ],
+      "source": "audio/sources/plug-ugly-auditions-v1/manifest.json"
+    },
+    {
+      "id": "DD-S0235",
+      "uuid": "56f33c65-5014-4798-ba25-4c568fc6aa1e",
+      "key": "proposed-plug-ugly/movement",
+      "section": "Level 3",
+      "group": "Plug Ugly auditions",
+      "name": "Plug Ugly \u2014 movement",
+      "paths": [],
+      "status": "proposed",
+      "alternatives": [
+        {
+          "id": "DD-S0235.1",
+          "path": "audio/alternatives/DD-S0235/DD-S0235.1.wav",
+          "name": "Heavy short hydrant step",
+          "source_manifest": "audio/sources/plug-ugly-auditions-v1/manifest.json",
+          "generation_prompt": "Living iron hydrant: cap warning, harmless water recoil, short metal body cues. Individual cues, not a concatenated action sequence.",
+          "review_status": "Audition only; no SFX approval or runtime integration."
+        }
+      ],
+      "source": "audio/sources/plug-ugly-auditions-v1/manifest.json"
+    },
+    {
+      "id": "DD-S0236",
+      "uuid": "9b095be1-e2eb-478a-8726-fb12606f0831",
+      "key": "proposed-plug-ugly/charge",
+      "section": "Level 3",
+      "group": "Plug Ugly auditions",
+      "name": "Plug Ugly \u2014 charge",
+      "paths": [],
+      "status": "proposed",
+      "alternatives": [
+        {
+          "id": "DD-S0236.1",
+          "path": "audio/alternatives/DD-S0236/DD-S0236.1.wav",
+          "name": "Water recoil and iron skid",
+          "source_manifest": "audio/sources/plug-ugly-auditions-v1/manifest.json",
+          "generation_prompt": "Living iron hydrant: cap warning, harmless water recoil, short metal body cues. Individual cues, not a concatenated action sequence.",
+          "review_status": "Audition only; no SFX approval or runtime integration."
+        }
+      ],
+      "source": "audio/sources/plug-ugly-auditions-v1/manifest.json"
+    },
+    {
+      "id": "DD-S0237",
+      "uuid": "72dfbe37-f6fd-4b75-a71c-772b4a172f7e",
+      "key": "proposed-plug-ugly/hit",
+      "section": "Level 3",
+      "group": "Plug Ugly auditions",
+      "name": "Plug Ugly \u2014 hit",
+      "paths": [],
+      "status": "proposed",
+      "alternatives": [
+        {
+          "id": "DD-S0237.1",
+          "path": "audio/alternatives/DD-S0237/DD-S0237.1.wav",
+          "name": "Hollow body dent",
+          "source_manifest": "audio/sources/plug-ugly-auditions-v1/manifest.json",
+          "generation_prompt": "Living iron hydrant: cap warning, harmless water recoil, short metal body cues. Individual cues, not a concatenated action sequence.",
+          "review_status": "Audition only; no SFX approval or runtime integration."
+        }
+      ],
+      "source": "audio/sources/plug-ugly-auditions-v1/manifest.json"
+    },
+    {
+      "id": "DD-S0238",
+      "uuid": "aaa882b4-56a9-4593-82bf-ee40a6ec9b65",
+      "key": "proposed-plug-ugly/death",
+      "section": "Level 3",
+      "group": "Plug Ugly auditions",
+      "name": "Plug Ugly \u2014 death",
+      "paths": [],
+      "status": "proposed",
+      "alternatives": [
+        {
+          "id": "DD-S0238.1",
+          "path": "audio/alternatives/DD-S0238/DD-S0238.1.wav",
+          "name": "Pressure collapse and loose cap",
+          "source_manifest": "audio/sources/plug-ugly-auditions-v1/manifest.json",
+          "generation_prompt": "Living iron hydrant: cap warning, harmless water recoil, short metal body cues. Individual cues, not a concatenated action sequence.",
+          "review_status": "Audition only; no SFX approval or runtime integration."
+        }
+      ],
+      "source": "audio/sources/plug-ugly-auditions-v1/manifest.json"
     }
   ]
 }

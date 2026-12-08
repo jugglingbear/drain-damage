@@ -5,7 +5,8 @@ in a browser. It embeds the audio
 and works offline.
 Groups and sound tables start collapsed. Search by ID, character, action, or filename.
 For example, search `gnat`, then expand Gnatastrophe to open all its sound tables. Playback uses source volume except
-current starter-weapon rows, which apply the runtime gain and label any attenuation. Alternatives retain original volume;
+current starter-weapon, Hungry Head entrance and BFP rows, which apply and label the runtime gain.
+Alternatives retain original volume;
 other game mixing is not simulated. Nothing autoplays.
 
 Regenerate after **every audio creation or change**, including audition-only changes, and commit the result with
@@ -77,3 +78,17 @@ Run the generator locally and include its output before pushing; CI verifies rat
 
 The existing GitHub Pages workflow publishes the committed HTML under `audio/` whenever that file changes on `main`.
 The repository file viewer shows source; use the live link above for browser playback.
+
+## Remember for the next boss-music request
+
+Sean selected Cathedral (DD-S0229.8) for AYCE on December 4, 2026. When he next asks for boss music, proactively
+suggest these liked but unassigned tracks, with inline play buttons:
+
+- DD-S0229.5 — Boss Battle #9 Metal, nene (previous favorite).
+- DD-S0229.6 — Eerie Choir, TheFrenchDodo.
+- DD-S0229.7 — Mysterious, nene.
+- DD-S0229.9 — Fantasy Choir 1, César da Rocha.
+
+Their retained previews are `audio/alternatives/DD-S0229/<ID>.mp3`. Selection and source details are in the
+[AYCE choir audition manifest](sources/ayce-music-auditions-v2/manifest.json). These are recommendations, not
+authorization to assign them to another boss.

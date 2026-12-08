@@ -1,0 +1,1651 @@
+{
+  "date": "2026-12-04",
+  "brief": "A poop surfboard transforms around the same hero into Shartplate power armor in one continuous two-second powered assembly. Mechanical unfolding, telescoping servos, indexed gear movements and heavy locks lead; sticky compression and fart pressure belong to those movements. Shoulder gas starts at two seconds. Transformer, Iron Man and Siege Tank references describe force and mechanism, not copied franchise sounds. Six distinct treatments; audition only, no runtime mapping.",
+  "status": "Auditions only; no runtime integration",
+  "consultation": {
+    "art": "01a14b9d-7a07-7a62-9628-04f20542ab75",
+    "storyboarding": "01a14b9d-aa2d-7e70-8653-bed1d95ed4ed",
+    "authority": "scripts/ride_boss_entrance.gd; scripts/ride_shoulder_jets.gd",
+    "direction": "Single continuous two-second organic board-to-armor-and-shoulder-pods morph; powered mechanisms lead; wet compression follows each movement; gas at reveal.",
+    "limits": "Intermediate accents are design proposals, not literal animation events. Open face remains visible; no gunshot, flame, boot rocket or second transformation."
+  },
+  "timing": {
+    "morph_seconds": 2.0,
+    "ignition_start": 2.0,
+    "preview_seconds": 2.4,
+    "integration_note": "After selection, separate short gas tail if runtime already plays ignition."
+  },
+  "sources": {
+    "servo": {
+      "path": "audio/sources/shartplate-transform-auditions-v2/originals/servo.wav",
+      "author": "Joseph Sardin",
+      "url": "https://bigsoundbank.com/servomotor-1-30-1-s2905.html",
+      "license_evidence": "audio/sources/shartplate-transform-auditions-v2/originals/servo.html",
+      "description": "Recorded Futaba S3003 motor; original WAV",
+      "license": "CC0-1.0",
+      "sha256": "c812b6f9f68dc57d445430910308217ce0ea97e15215a6309e453327989fb9b0"
+    },
+    "drive": {
+      "path": "audio/sources/shartplate-transform-auditions-v2/originals/designed-servo.mp3",
+      "author": "pryanic / Anton Bushinskiy",
+      "url": "https://freesound.org/people/pryanic/sounds/776274/",
+      "license_evidence": "audio/sources/shartplate-transform-auditions-v2/originals/designed-servo.html",
+      "description": "Designed Phase Plant servo library; public HQ MP3 preview, not original lossless WAV",
+      "license": "CC0-1.0",
+      "sha256": "bf3ea1ceefac9e5d811b9fba605f663d7ae19408e3b7225880031d7d6221b922"
+    },
+    "clank1": {
+      "path": "audio/sources/shartplate-transform-auditions-v2/originals/clank1.wav",
+      "author": "BMacZero / Brian MacIntosh",
+      "url": "https://opengameart.org/content/mechanical-sounds",
+      "license_evidence": "audio/sources/shartplate-transform-auditions-v2/originals/mechanical.html",
+      "description": "Original mechanical WAV",
+      "license": "CC0-1.0",
+      "sha256": "899a46a8423fa0ca349b3c70a07a422d1eaa3a58695ce6facfbae074dd70226f"
+    },
+    "mechanical1": {
+      "path": "audio/sources/shartplate-transform-auditions-v2/originals/mechanical1.wav",
+      "author": "BMacZero / Brian MacIntosh",
+      "url": "https://opengameart.org/content/mechanical-sounds",
+      "license_evidence": "audio/sources/shartplate-transform-auditions-v2/originals/mechanical.html",
+      "description": "Original mechanical WAV",
+      "license": "CC0-1.0",
+      "sha256": "de520ad93fa9f4df357b31a8fdef7778d8df994574c861f9337d5241fee5db33"
+    },
+    "mechanical2": {
+      "path": "audio/sources/shartplate-transform-auditions-v2/originals/mechanical2.wav",
+      "author": "BMacZero / Brian MacIntosh",
+      "url": "https://opengameart.org/content/mechanical-sounds",
+      "license_evidence": "audio/sources/shartplate-transform-auditions-v2/originals/mechanical.html",
+      "description": "Original mechanical WAV",
+      "license": "CC0-1.0",
+      "sha256": "27b4b6c3517c90d635295fca48fccd747950f869d680c871662f26038c3665ef"
+    },
+    "rattle1": {
+      "path": "audio/sources/shartplate-transform-auditions-v2/originals/rattle1.wav",
+      "author": "BMacZero / Brian MacIntosh",
+      "url": "https://opengameart.org/content/mechanical-sounds",
+      "license_evidence": "audio/sources/shartplate-transform-auditions-v2/originals/mechanical.html",
+      "description": "Original mechanical WAV",
+      "license": "CC0-1.0",
+      "sha256": "65ae71cd800986e4e4c0c1a180221c0f240f6ffd9e306f8634c0335a5e3f039a"
+    },
+    "organic": {
+      "path": "audio/sources/ride-fidget-fart-v1/original-gastric-distress.wav",
+      "author": "LFA",
+      "url": "https://opengameart.org/content/gastric-distress",
+      "license_evidence": "audio/sources/ride-fidget-fart-v1/manifest.json",
+      "description": "Recorded mouth/hand bodily foley",
+      "license": "CC0-1.0",
+      "sha256": "ba19e9e10e668e15092b1ffff7f8bd0e19fc0a3667b56a586b029ec77df52dba"
+    },
+    "burble_01": {
+      "path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/burble_01.ogg",
+      "author": "rubberduck",
+      "url": "",
+      "license_evidence": "audio/sources/recorded-creatures-cc0-v1/manifest.json",
+      "description": "Recorded creature foley",
+      "license": "CC0-1.0",
+      "sha256": "f4c27a1839ef9e82d29e1bb175c0ebf73c65b6839b2914108d0c219fc1f42445"
+    },
+    "spit_02": {
+      "path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/spit_02.ogg",
+      "author": "rubberduck",
+      "url": "",
+      "license_evidence": "audio/sources/recorded-creatures-cc0-v1/manifest.json",
+      "description": "Recorded creature foley",
+      "license": "CC0-1.0",
+      "sha256": "aa65f01311e914d2861f1992a4e59f431c03edcf020e09961e422728562a2657"
+    },
+    "breath": {
+      "path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/breath.ogg",
+      "author": "rubberduck",
+      "url": "",
+      "license_evidence": "audio/sources/recorded-creatures-cc0-v1/manifest.json",
+      "description": "Recorded creature foley",
+      "license": "CC0-1.0",
+      "sha256": "d6ecfd092c261059701fe81581957ce6e67c1737978449bbd98ec6d4f30abb7f"
+    },
+    "heavy": {
+      "path": "audio/sources/sputtervalve-v1/impactMetal_heavy_002.ogg",
+      "author": "Kenney",
+      "url": "",
+      "license_evidence": "audio/sources/sputtervalve-v1/manifest.json",
+      "description": "Recorded impact library",
+      "license": "CC0-1.0",
+      "sha256": "b914c8f1eb7c0f34bb165d7c77f4be0351f6be0660c13c53e65424e262e2c093"
+    }
+  },
+  "processing": [
+    {
+      "source": "drive",
+      "filters": "atrim=start=9:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.42,
+      "post_trim_resampling_ratio": 2.8388855893310296
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=17:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.46,
+      "post_trim_resampling_ratio": 2.6087749568646785
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=25:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.55,
+      "post_trim_resampling_ratio": 2.1526758472829224
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=17:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.35,
+      "post_trim_resampling_ratio": 3.4287287806142284
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=25:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.32,
+      "post_trim_resampling_ratio": 3.700021260009921
+    },
+    {
+      "source": "organic",
+      "filters": "atrim=start=16.09:duration=0.18,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.18,
+      "post_trim_resampling_ratio": 0.946201335517198
+    },
+    {
+      "source": "mechanical2",
+      "filters": "atrim=start=0:duration=0.13,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.13,
+      "post_trim_resampling_ratio": 0.8698534542916957
+    },
+    {
+      "source": "organic",
+      "filters": "atrim=start=2.08:duration=0.18,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.18,
+      "post_trim_resampling_ratio": 1.0
+    },
+    {
+      "source": "burble_01",
+      "filters": "atrim=start=0.12:duration=0.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=35280,aresample=44100,highpass=f=55,lowpass=f=10000,areverse",
+      "fitted_seconds": 0.25,
+      "post_trim_resampling_ratio": 1.0
+    },
+    {
+      "source": "mechanical1",
+      "filters": "atrim=start=0:duration=0.30400000000000005,asetpts=PTS-STARTPTS,aresample=44100,asetrate=35280,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.38,
+      "post_trim_resampling_ratio": 0.840842632929522
+    },
+    {
+      "source": "clank1",
+      "filters": "atrim=start=0:duration=0.17600000000000002,asetpts=PTS-STARTPTS,aresample=44100,asetrate=35280,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.22,
+      "post_trim_resampling_ratio": 0.9952582208019792
+    },
+    {
+      "source": "clank1",
+      "filters": "atrim=start=0:duration=0.16000000000000003,asetpts=PTS-STARTPTS,aresample=44100,asetrate=35280,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.2,
+      "post_trim_resampling_ratio": 0.994670597573421
+    },
+    {
+      "source": "heavy",
+      "filters": "atrim=start=0:duration=0.195,asetpts=PTS-STARTPTS,aresample=44100,asetrate=28665,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.3,
+      "post_trim_resampling_ratio": 0.30637236374631494
+    },
+    {
+      "source": "organic",
+      "filters": "atrim=start=2.08:duration=0.17600000000000002,asetpts=PTS-STARTPTS,aresample=44100,asetrate=35280,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.22,
+      "post_trim_resampling_ratio": 1.0001030821564787
+    },
+    {
+      "source": "organic",
+      "filters": "atrim=start=16.09:duration=0.23,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.23,
+      "post_trim_resampling_ratio": 0.9578978505225794
+    },
+    {
+      "source": "organic",
+      "filters": "atrim=start=2.08:duration=0.225,asetpts=PTS-STARTPTS,aresample=44100,asetrate=39690,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.25,
+      "post_trim_resampling_ratio": 0.9781386066763426
+    },
+    {
+      "source": "servo",
+      "filters": "atrim=start=0:duration=0.36,asetpts=PTS-STARTPTS,aresample=44100,asetrate=37485,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.72,
+      "post_trim_resampling_ratio": 0.3518629334509149
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=33:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.83,
+      "post_trim_resampling_ratio": 1.4337741107043331
+    },
+    {
+      "source": "servo",
+      "filters": "atrim=start=0:duration=0.36,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.43,
+      "post_trim_resampling_ratio": 0.503216960236262
+    },
+    {
+      "source": "servo",
+      "filters": "atrim=start=0:duration=0.36,asetpts=PTS-STARTPTS,aresample=44100,asetrate=52920,aresample=44100,highpass=f=55,lowpass=f=10000,areverse",
+      "fitted_seconds": 0.32,
+      "post_trim_resampling_ratio": 0.5671461980015591
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=5:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.75,
+      "post_trim_resampling_ratio": 1.5894055753764287
+    },
+    {
+      "source": "mechanical1",
+      "filters": "atrim=start=0:duration=0.17,asetpts=PTS-STARTPTS,aresample=44100,asetrate=11025,aresample=44100,highpass=f=55,lowpass=f=10000,areverse",
+      "fitted_seconds": 0.68,
+      "post_trim_resampling_ratio": 0.7792376696568513
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=9:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.69,
+      "post_trim_resampling_ratio": 1.727980807151308
+    },
+    {
+      "source": "breath",
+      "filters": "atrim=start=0:duration=1.0,asetpts=PTS-STARTPTS,aresample=44100,asetrate=35280,aresample=44100,highpass=f=55,lowpass=f=10000,areverse",
+      "fitted_seconds": 1.25,
+      "post_trim_resampling_ratio": 0.414356723024454
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=9:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.29,
+      "post_trim_resampling_ratio": 4.111588989677823
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=17:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.3,
+      "post_trim_resampling_ratio": 4.000226774510545
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=17:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.38,
+      "post_trim_resampling_ratio": 3.1580235125619143
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=9:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.31,
+      "post_trim_resampling_ratio": 3.8463057790782735
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=17:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.28,
+      "post_trim_resampling_ratio": 4.2859804000971895
+    },
+    {
+      "source": "servo",
+      "filters": "atrim=start=0:duration=0.36,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.34,
+      "post_trim_resampling_ratio": 0.6364303341559394
+    },
+    {
+      "source": "breath",
+      "filters": "atrim=start=0:duration=0.264,asetpts=PTS-STARTPTS,aresample=44100,asetrate=52920,aresample=44100,highpass=f=55,lowpass=f=10000,areverse",
+      "fitted_seconds": 0.22,
+      "post_trim_resampling_ratio": 0.9416554994330482
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=9:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.92,
+      "post_trim_resampling_ratio": 1.2959749574819452
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=25:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000,areverse",
+      "fitted_seconds": 0.78,
+      "post_trim_resampling_ratio": 1.514085530714888
+    },
+    {
+      "source": "drive",
+      "filters": "atrim=start=17:duration=1.2,asetpts=PTS-STARTPTS,aresample=44100,asetrate=44100,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.86,
+      "post_trim_resampling_ratio": 1.395359261700725
+    },
+    {
+      "source": "mechanical2",
+      "filters": "atrim=start=0:duration=0.264,asetpts=PTS-STARTPTS,aresample=44100,asetrate=24255,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.48,
+      "post_trim_resampling_ratio": 0.9241271790995418
+    },
+    {
+      "source": "servo",
+      "filters": "atrim=start=0:duration=0.36,asetpts=PTS-STARTPTS,aresample=44100,asetrate=26460,aresample=44100,highpass=f=55,lowpass=f=10000",
+      "fitted_seconds": 0.35,
+      "post_trim_resampling_ratio": 1.0171698846702086
+    }
+  ],
+  "outputs": [
+    {
+      "id": "DD-S0228.7",
+      "name": "Geared combat deployment",
+      "layers": [
+        [
+          0,
+          0.42,
+          "drive",
+          9,
+          1,
+          0.9,
+          false
+        ],
+        [
+          0.34,
+          0.46,
+          "drive",
+          17,
+          1,
+          0.95,
+          false
+        ],
+        [
+          0.77,
+          0.55,
+          "drive",
+          25,
+          1,
+          1,
+          false
+        ],
+        [
+          1.3,
+          0.35,
+          "drive",
+          17,
+          1,
+          0.9,
+          false
+        ],
+        [
+          1.57,
+          0.32,
+          "drive",
+          25,
+          1,
+          1,
+          false
+        ],
+        [
+          0.26,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.3224,
+          false
+        ],
+        [
+          0.36,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.24499999999999997,
+          false
+        ],
+        [
+          0.64,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.3224,
+          false
+        ],
+        [
+          0.74,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.24499999999999997,
+          false
+        ],
+        [
+          1.1600000000000001,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.3224,
+          false
+        ],
+        [
+          1.26,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.24499999999999997,
+          false
+        ],
+        [
+          1.49,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.3224,
+          false
+        ],
+        [
+          1.5899999999999999,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.24499999999999997,
+          false
+        ],
+        [
+          1.6900000000000002,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.3224,
+          false
+        ],
+        [
+          1.79,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.24499999999999997,
+          false
+        ],
+        [
+          0,
+          0.25,
+          "burble_01",
+          0.12,
+          0.8,
+          0.28600000000000003,
+          true
+        ],
+        [
+          0.78,
+          0.38,
+          "mechanical1",
+          0,
+          0.8,
+          0.294,
+          false
+        ],
+        [
+          1.43,
+          0.22,
+          "clank1",
+          0,
+          0.8,
+          0.35,
+          false
+        ],
+        [
+          1.64,
+          0.2,
+          "clank1",
+          0,
+          0.8,
+          0.40599999999999997,
+          false
+        ],
+        [
+          1.86,
+          0.3,
+          "heavy",
+          0,
+          0.65,
+          1,
+          false
+        ],
+        [
+          1.85,
+          0.22,
+          "organic",
+          2.08,
+          0.8,
+          0.52,
+          false
+        ],
+        [
+          2.0,
+          0.23,
+          "organic",
+          16.09,
+          1,
+          0.55,
+          false
+        ],
+        [
+          2.12,
+          0.25,
+          "organic",
+          2.08,
+          0.9,
+          0.44000000000000006,
+          false
+        ]
+      ],
+      "path": "audio/alternatives/DD-S0228/DD-S0228.7.wav",
+      "duration_seconds": 2.4,
+      "peak_dbfs": -5.0,
+      "sha256": "94348e69aa70c5e97694d666f04d817298d5b0d4d45993e941ebe7bc768b652d"
+    },
+    {
+      "id": "DD-S0228.8",
+      "name": "Precision servo shell",
+      "layers": [
+        [
+          0,
+          0.72,
+          "servo",
+          0,
+          0.85,
+          1,
+          false
+        ],
+        [
+          0.52,
+          0.83,
+          "drive",
+          33,
+          1,
+          0.75,
+          false
+        ],
+        [
+          1.24,
+          0.43,
+          "servo",
+          0,
+          1,
+          0.9,
+          false
+        ],
+        [
+          1.56,
+          0.32,
+          "servo",
+          0,
+          1.2,
+          0.8,
+          true
+        ],
+        [
+          0.5599999999999999,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.1984,
+          false
+        ],
+        [
+          0.6599999999999999,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.147,
+          false
+        ],
+        [
+          1.1900000000000002,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.1984,
+          false
+        ],
+        [
+          1.29,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.147,
+          false
+        ],
+        [
+          1.51,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.1984,
+          false
+        ],
+        [
+          1.6099999999999999,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.147,
+          false
+        ],
+        [
+          1.6900000000000002,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.1984,
+          false
+        ],
+        [
+          1.79,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.147,
+          false
+        ],
+        [
+          0,
+          0.25,
+          "burble_01",
+          0.12,
+          0.8,
+          0.17600000000000002,
+          true
+        ],
+        [
+          0.78,
+          0.38,
+          "mechanical1",
+          0,
+          0.8,
+          0.17639999999999997,
+          false
+        ],
+        [
+          1.43,
+          0.22,
+          "clank1",
+          0,
+          0.8,
+          0.21,
+          false
+        ],
+        [
+          1.64,
+          0.2,
+          "clank1",
+          0,
+          0.8,
+          0.24359999999999998,
+          false
+        ],
+        [
+          1.86,
+          0.3,
+          "heavy",
+          0,
+          0.65,
+          1,
+          false
+        ],
+        [
+          1.85,
+          0.22,
+          "organic",
+          2.08,
+          0.8,
+          0.32,
+          false
+        ],
+        [
+          2.0,
+          0.23,
+          "organic",
+          16.09,
+          1,
+          0.4,
+          false
+        ],
+        [
+          2.12,
+          0.25,
+          "organic",
+          2.08,
+          0.9,
+          0.32000000000000006,
+          false
+        ]
+      ],
+      "path": "audio/alternatives/DD-S0228/DD-S0228.8.wav",
+      "duration_seconds": 2.4,
+      "peak_dbfs": -5.0,
+      "sha256": "3aa96a91b428e8024ba72451a6374571c3c662239723e217a79fc970008d9528"
+    },
+    {
+      "id": "DD-S0228.9",
+      "name": "Hydraulic compactor",
+      "layers": [
+        [
+          0,
+          0.75,
+          "drive",
+          5,
+          1,
+          0.9,
+          false
+        ],
+        [
+          0.58,
+          0.68,
+          "mechanical1",
+          0,
+          0.25,
+          0.9,
+          true
+        ],
+        [
+          1.16,
+          0.69,
+          "drive",
+          9,
+          1,
+          1,
+          false
+        ],
+        [
+          0.12,
+          1.25,
+          "breath",
+          0,
+          0.8,
+          0.35,
+          true
+        ],
+        [
+          0.59,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.44639999999999996,
+          false
+        ],
+        [
+          0.69,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.2975,
+          false
+        ],
+        [
+          1.1,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.44639999999999996,
+          false
+        ],
+        [
+          1.2,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.2975,
+          false
+        ],
+        [
+          1.69,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.44639999999999996,
+          false
+        ],
+        [
+          1.7899999999999998,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.2975,
+          false
+        ],
+        [
+          1.2100000000000002,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.44639999999999996,
+          false
+        ],
+        [
+          1.31,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.2975,
+          false
+        ],
+        [
+          0,
+          0.25,
+          "burble_01",
+          0.12,
+          0.8,
+          0.396,
+          true
+        ],
+        [
+          0.78,
+          0.38,
+          "mechanical1",
+          0,
+          0.8,
+          0.357,
+          false
+        ],
+        [
+          1.43,
+          0.22,
+          "clank1",
+          0,
+          0.8,
+          0.425,
+          false
+        ],
+        [
+          1.64,
+          0.2,
+          "clank1",
+          0,
+          0.8,
+          0.49299999999999994,
+          false
+        ],
+        [
+          1.86,
+          0.3,
+          "heavy",
+          0,
+          0.65,
+          1,
+          false
+        ],
+        [
+          1.85,
+          0.22,
+          "organic",
+          2.08,
+          0.8,
+          0.72,
+          false
+        ],
+        [
+          2.0,
+          0.23,
+          "organic",
+          16.09,
+          1,
+          0.8,
+          false
+        ],
+        [
+          2.12,
+          0.25,
+          "organic",
+          2.08,
+          0.9,
+          0.6400000000000001,
+          false
+        ]
+      ],
+      "path": "audio/alternatives/DD-S0228/DD-S0228.9.wav",
+      "duration_seconds": 2.4,
+      "peak_dbfs": -5.0,
+      "sha256": "21b01ee87cba0825ad1e826876570fb9d6e9a9bc033b5a5538c3f2d866dd4f70"
+    },
+    {
+      "id": "DD-S0228.10",
+      "name": "Siege gearbox",
+      "layers": [
+        [
+          0,
+          0.29,
+          "drive",
+          9,
+          1,
+          0.95,
+          false
+        ],
+        [
+          0.29,
+          0.3,
+          "drive",
+          17,
+          1,
+          0.95,
+          false
+        ],
+        [
+          0.59,
+          0.29,
+          "drive",
+          9,
+          1,
+          0.95,
+          false
+        ],
+        [
+          0.88,
+          0.38,
+          "drive",
+          17,
+          1,
+          0.95,
+          false
+        ],
+        [
+          1.27,
+          0.31,
+          "drive",
+          9,
+          1,
+          0.95,
+          false
+        ],
+        [
+          1.58,
+          0.28,
+          "drive",
+          17,
+          1,
+          0.95,
+          false
+        ],
+        [
+          0.12999999999999998,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.26039999999999996,
+          false
+        ],
+        [
+          0.22999999999999998,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.35,
+          false
+        ],
+        [
+          0.42999999999999994,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.26039999999999996,
+          false
+        ],
+        [
+          0.53,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.35,
+          false
+        ],
+        [
+          0.7199999999999999,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.26039999999999996,
+          false
+        ],
+        [
+          0.8199999999999998,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.35,
+          false
+        ],
+        [
+          1.1,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.26039999999999996,
+          false
+        ],
+        [
+          1.2,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.35,
+          false
+        ],
+        [
+          1.4200000000000002,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.26039999999999996,
+          false
+        ],
+        [
+          1.52,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.35,
+          false
+        ],
+        [
+          0,
+          0.25,
+          "burble_01",
+          0.12,
+          0.8,
+          0.231,
+          true
+        ],
+        [
+          0.78,
+          0.38,
+          "mechanical1",
+          0,
+          0.8,
+          0.42,
+          false
+        ],
+        [
+          1.43,
+          0.22,
+          "clank1",
+          0,
+          0.8,
+          0.5,
+          false
+        ],
+        [
+          1.64,
+          0.2,
+          "clank1",
+          0,
+          0.8,
+          0.58,
+          false
+        ],
+        [
+          1.86,
+          0.3,
+          "heavy",
+          0,
+          0.65,
+          1,
+          false
+        ],
+        [
+          1.85,
+          0.22,
+          "organic",
+          2.08,
+          0.8,
+          0.42,
+          false
+        ],
+        [
+          2.0,
+          0.23,
+          "organic",
+          16.09,
+          1,
+          0.68,
+          false
+        ],
+        [
+          2.12,
+          0.25,
+          "organic",
+          2.08,
+          0.9,
+          0.544,
+          false
+        ]
+      ],
+      "path": "audio/alternatives/DD-S0228/DD-S0228.10.wav",
+      "duration_seconds": 2.4,
+      "peak_dbfs": -5.0,
+      "sha256": "49bd1b36cfd9ac84296914d137e108d3ee79971cff4aebc6db9bc6a6d5f838b9"
+    },
+    {
+      "id": "DD-S0228.11",
+      "name": "Pneumatic piston suit",
+      "layers": [
+        [
+          0,
+          0.34,
+          "servo",
+          0,
+          1,
+          0.8,
+          false
+        ],
+        [
+          0.38,
+          0.34,
+          "servo",
+          0,
+          1,
+          0.8,
+          false
+        ],
+        [
+          0.8,
+          0.34,
+          "servo",
+          0,
+          1,
+          0.8,
+          false
+        ],
+        [
+          1.24,
+          0.34,
+          "servo",
+          0,
+          1,
+          0.8,
+          false
+        ],
+        [
+          1.58,
+          0.34,
+          "servo",
+          0,
+          1,
+          0.8,
+          false
+        ],
+        [
+          0.5,
+          0.22,
+          "breath",
+          0,
+          1.2,
+          0.6,
+          true
+        ],
+        [
+          0.55,
+          0.22,
+          "breath",
+          0,
+          1.2,
+          0.6,
+          true
+        ],
+        [
+          0.97,
+          0.22,
+          "breath",
+          0,
+          1.2,
+          0.6,
+          true
+        ],
+        [
+          1.42,
+          0.22,
+          "breath",
+          0,
+          1.2,
+          0.6,
+          true
+        ],
+        [
+          1.7,
+          0.22,
+          "breath",
+          0,
+          1.2,
+          0.6,
+          true
+        ],
+        [
+          0.18000000000000002,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.434,
+          false
+        ],
+        [
+          0.28,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.20299999999999999,
+          false
+        ],
+        [
+          0.5599999999999999,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.434,
+          false
+        ],
+        [
+          0.6599999999999999,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.20299999999999999,
+          false
+        ],
+        [
+          0.9800000000000001,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.434,
+          false
+        ],
+        [
+          1.08,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.20299999999999999,
+          false
+        ],
+        [
+          1.4200000000000002,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.434,
+          false
+        ],
+        [
+          1.52,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.20299999999999999,
+          false
+        ],
+        [
+          1.6900000000000002,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.434,
+          false
+        ],
+        [
+          1.79,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.20299999999999999,
+          false
+        ],
+        [
+          0,
+          0.25,
+          "burble_01",
+          0.12,
+          0.8,
+          0.385,
+          true
+        ],
+        [
+          0.78,
+          0.38,
+          "mechanical1",
+          0,
+          0.8,
+          0.24359999999999998,
+          false
+        ],
+        [
+          1.43,
+          0.22,
+          "clank1",
+          0,
+          0.8,
+          0.29,
+          false
+        ],
+        [
+          1.64,
+          0.2,
+          "clank1",
+          0,
+          0.8,
+          0.3364,
+          false
+        ],
+        [
+          1.86,
+          0.3,
+          "heavy",
+          0,
+          0.65,
+          1,
+          false
+        ],
+        [
+          1.85,
+          0.22,
+          "organic",
+          2.08,
+          0.8,
+          0.7,
+          false
+        ],
+        [
+          2.0,
+          0.23,
+          "organic",
+          16.09,
+          1,
+          1,
+          false
+        ],
+        [
+          2.12,
+          0.25,
+          "organic",
+          2.08,
+          0.9,
+          0.8,
+          false
+        ]
+      ],
+      "path": "audio/alternatives/DD-S0228/DD-S0228.11.wav",
+      "duration_seconds": 2.4,
+      "peak_dbfs": -5.0,
+      "sha256": "66b9e63bd74dc03de7ac65190121543744724a48ba6cf3d10b78dda5439fc121"
+    },
+    {
+      "id": "DD-S0228.12",
+      "name": "Heavy folding war machine",
+      "layers": [
+        [
+          0,
+          0.92,
+          "drive",
+          9,
+          1,
+          1,
+          false
+        ],
+        [
+          0.48,
+          0.78,
+          "drive",
+          25,
+          1,
+          0.7,
+          true
+        ],
+        [
+          0.93,
+          0.86,
+          "drive",
+          17,
+          1,
+          1,
+          false
+        ],
+        [
+          1.38,
+          0.48,
+          "mechanical2",
+          0,
+          0.55,
+          0.85,
+          false
+        ],
+        [
+          1.53,
+          0.35,
+          "servo",
+          0,
+          0.6,
+          0.75,
+          false
+        ],
+        [
+          0.76,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.155,
+          false
+        ],
+        [
+          0.8600000000000001,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.315,
+          false
+        ],
+        [
+          1.1,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.155,
+          false
+        ],
+        [
+          1.2,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.315,
+          false
+        ],
+        [
+          1.6300000000000001,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.155,
+          false
+        ],
+        [
+          1.73,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.315,
+          false
+        ],
+        [
+          1.6900000000000002,
+          0.18,
+          "organic",
+          2.08,
+          1,
+          0.155,
+          false
+        ],
+        [
+          1.79,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.315,
+          false
+        ],
+        [
+          1.6900000000000002,
+          0.18,
+          "organic",
+          16.09,
+          1,
+          0.155,
+          false
+        ],
+        [
+          1.79,
+          0.13,
+          "mechanical2",
+          0,
+          1,
+          0.315,
+          false
+        ],
+        [
+          0,
+          0.25,
+          "burble_01",
+          0.12,
+          0.8,
+          0.1375,
+          true
+        ],
+        [
+          0.78,
+          0.38,
+          "mechanical1",
+          0,
+          0.8,
+          0.378,
+          false
+        ],
+        [
+          1.43,
+          0.22,
+          "clank1",
+          0,
+          0.8,
+          0.45,
+          false
+        ],
+        [
+          1.64,
+          0.2,
+          "clank1",
+          0,
+          0.8,
+          0.522,
+          false
+        ],
+        [
+          1.86,
+          0.3,
+          "heavy",
+          0,
+          0.65,
+          1,
+          false
+        ],
+        [
+          1.85,
+          0.22,
+          "organic",
+          2.08,
+          0.8,
+          0.25,
+          false
+        ],
+        [
+          2.0,
+          0.23,
+          "organic",
+          16.09,
+          1,
+          0.9,
+          false
+        ],
+        [
+          2.12,
+          0.25,
+          "organic",
+          2.08,
+          0.9,
+          0.7200000000000001,
+          false
+        ]
+      ],
+      "path": "audio/alternatives/DD-S0228/DD-S0228.12.wav",
+      "duration_seconds": 2.4,
+      "peak_dbfs": -5.0,
+      "sha256": "cba281b731f165ac88307686d0b59412535dbad7cb23c091da47c106c4755403"
+    }
+  ],
+  "recipe": "audio/sources/shartplate-transform-auditions-v2/render.py",
+  "layer_fields": [
+    "onset",
+    "duration",
+    "source",
+    "original_offset",
+    "pitch_before_fit",
+    "gain",
+    "reverse"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-01",
+  "brief": "BFP charged discharge layers a smooth raygun tone and sustained wet performed foley until host stop. Undercharged release gives a brief harmless fart. No damage or duration controlled by audio.",
+  "status": "Engineering-requested integration; subjective mix pending",
+  "source": "audio/sources/ride-fidget-fart-v1/original-gastric-distress.wav",
+  "source_sha256": "ba19e9e10e668e15092b1ffff7f8bd0e19fc0a3667b56a586b029ec77df52dba",
+  "license_evidence": "audio/sources/ride-fidget-fart-v1/manifest.json",
+  "outputs": [
+    {
+      "id": "DD-S0207.1",
+      "key": "ray",
+      "loop": true,
+      "gain_db": -8,
+      "path": "assets/audio/sfx/bfp-discharge-v1/ray.wav",
+      "duration_seconds": 1.2,
+      "peak_dbfs": -10.0,
+      "sha256": "003871c445a763b472ebcbf0fe2d1e677df0f260ab7dffb7961883c00f842c62"
+    },
+    {
+      "id": "DD-S0208.1",
+      "key": "poop",
+      "loop": true,
+      "gain_db": -5,
+      "path": "assets/audio/sfx/bfp-discharge-v1/poop.wav",
+      "duration_seconds": 1.2,
+      "peak_dbfs": -10.0,
+      "sha256": "4f8a8b23d0e4d37c70a13611399d2862dd6dc62d7ddf44de1f949057ba1034ce"
+    },
+    {
+      "id": "DD-S0209.1",
+      "key": "fart",
+      "loop": false,
+      "gain_db": -5,
+      "path": "assets/audio/sfx/bfp-discharge-v1/fart.wav",
+      "duration_seconds": 0.42,
+      "peak_dbfs": -10.0,
+      "sha256": "a95bd6e4b728b10154b5bf8fdec7412a099bbecfe1c80d9c23df5e37c07a8e08"
+    }
+  ],
+  "recipe": "audio/sources/bfp-discharge-v1/render.py",
+  "processing": [
+    {
+      "source": "organic",
+      "filters": "aresample=44100,asetrate=44100,aresample=44100,highpass=f=50,lowpass=f=7000",
+      "leading_trim_samples": 362
+    }
+  ],
+  "lifecycle": "Two dedicated voices; charged loops until bfp_stop; undercharged fart one-shot; host owns timing.",
+  "host_timing": {
+    "extension_seconds": 0.15,
+    "full_reach_seconds": 2.0,
+    "collapse_seconds": 0.25,
+    "stop_owner": "Engineering host calls bfp_stop at2.4sec; no audio watchdog"
+  }
+}

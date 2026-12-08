@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-02",
+  "brief": "Sean rejected sushi .1: wants a really gross heaving yelling male puking performance, not low growl plus bubbling. Use new male performance sources, modest pitch lowering, no layered growl.",
+  "status": "All three selected for rotating sushi-volley playback; Engineering integration authorized, pending.",
+  "sources": [
+    {
+      "id": 117605,
+      "author": "mefrancis13",
+      "page": "https://freesound.org/people/mefrancis13/sounds/117605/",
+      "download": "https://cdn.freesound.org/previews/117/117605_2056891-hq.mp3",
+      "license": "CC0-1.0",
+      "sha256": "21548a957025f45641c3c129fa19c1a8f2935c0fa4e90b4c3d7576af04a2356e",
+      "path": "audio/sources/ayce-sushi-v2/originals/117605-hq.mp3",
+      "format": "Public HQ MP3 preview, not original lossless recording.",
+      "used": true
+    },
+    {
+      "id": 647762,
+      "author": "rabban625",
+      "page": "https://freesound.org/people/rabban625/sounds/647762/",
+      "download": "https://cdn.freesound.org/previews/647/647762_2988281-hq.mp3",
+      "license": "CC0-1.0",
+      "sha256": "8d5dd834e48f67eb7acfa9c0faee363a3d0d00fa5b1ff6681cc5e99961e6b864",
+      "path": "audio/sources/ayce-sushi-v2/originals/647762-hq.mp3",
+      "format": "Public HQ MP3 preview, not original lossless recording.",
+      "used": false,
+      "exclusion": "Source-page comment raises possible commercial-library origin; not used."
+    },
+    {
+      "id": 772689,
+      "author": "Piement_infernal",
+      "page": "https://freesound.org/people/Piement_infernal/sounds/772689/",
+      "download": "https://cdn.freesound.org/previews/772/772689_11449939-hq.mp3",
+      "license": "CC0-1.0",
+      "sha256": "0ea6892385283bd202f600a8361eade3be313ef1ccf0bd52873b03eb66bd55a1",
+      "path": "audio/sources/ayce-sushi-v2/originals/772689-hq.mp3",
+      "format": "Public HQ MP3 preview, not original lossless recording.",
+      "used": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "DD-S0215.3",
+      "name": "C \u2014 Male retch, longer heave",
+      "source_id": 117605,
+      "source_start": 9.55,
+      "source_end": 10.97,
+      "semitones": -3,
+      "filters": "aresample=44100,asetrate=37084,aresample=44100,highpass=f=55",
+      "path": "audio/alternatives/DD-S0215/DD-S0215.3.wav",
+      "duration_seconds": 1.506077097505669,
+      "peak_dbfs": -8.0,
+      "sha256": "6b79ab6e9685c8cc276c45a3d4cd3364a6cb088fd75ae701235db54a37682bbe"
+    },
+    {
+      "id": "DD-S0215.4",
+      "name": "D \u2014 Male retch, deeper short heave",
+      "source_id": 117605,
+      "source_start": 6.9,
+      "source_end": 7.92,
+      "semitones": -6,
+      "filters": "aresample=44100,asetrate=31183,aresample=44100,highpass=f=55",
+      "path": "audio/alternatives/DD-S0215/DD-S0215.4.wav",
+      "duration_seconds": 1.4384580498866213,
+      "peak_dbfs": -8.0,
+      "sha256": "a90a5cef69e73e031b45a2db5d24a8c2bee89fd476aefaaa338f375cc1ed07e2"
+    },
+    {
+      "id": "DD-S0215.5",
+      "name": "E \u2014 Acted male heave / pained yell",
+      "source_id": 772689,
+      "source_start": 6.3,
+      "source_end": 7.4,
+      "semitones": -4,
+      "filters": "aresample=44100,asetrate=35002,aresample=44100,highpass=f=55",
+      "path": "audio/alternatives/DD-S0215/DD-S0215.5.wav",
+      "duration_seconds": 1.1185034013605442,
+      "peak_dbfs": -8.0,
+      "sha256": "5a16964c6522e3627deed76ca7a5da7d9eda1540f7500b89aecdddd4e303712d"
+    }
+  ],
+  "recipe": "audio/sources/ayce-sushi-v2/render.py",
+  "timing": "Performance-first excerpts. Fit selected cue to volley timing after approval; never stack long retches.",
+  "validation": "PCM, headroom and non-silence checked; performance fit awaits subjective review.",
+  "integration": {
+    "selected": [
+      "DD-S0215.3",
+      "DD-S0215.4",
+      "DD-S0215.5"
+    ],
+    "trigger": "Once per actual sushi volley, not per projectile",
+    "rotation": "Cycle all three in order; preserve rotation across attack phases; reset on encounter restart",
+    "mix": "One dedicated heave voice; suppress generic sushi onset growl; no overlapping heaves",
+    "timing": "Fit release tails to actual volley interval, preserve main heave and source pitch; short interruption fade. Preserve originals; version any derived assets.",
+    "owner": "Engineering",
+    "acceptance": "Sean will listen in-game after integration."
+  }
+}

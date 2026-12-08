@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-04",
+  "brief": "Sean approved the Siege gearbox with long fart and requested a matching five-second transformation sequence and Engineering integration. Preserve the two-second mechanical assembly; fit the approved 3.6-second fart tail into three seconds with pitch-preserving tempo adjustment. Crawl2s plus powered reveal3s; no change to prior clear travel, howl or zoom.",
+  "candidate": "DD-S0228.15",
+  "approved_source": "DD-S0228.14",
+  "status": "Integrated and verified in Prototype 275",
+  "runtime": {
+    "path": "assets/audio/sfx/shartplate-transform-v1/transformation.wav",
+    "duration_seconds": 5.0,
+    "peak_dbfs": -4.942,
+    "sha256": "856da8bbee8bfea6f320186fcfd213c52b75dddf80066f0c1c664a27fb1bce27"
+  },
+  "audition": "audio/alternatives/DD-S0228/DD-S0228.15.wav",
+  "gain_db": 0,
+  "loop": false,
+  "source": "audio/alternatives/DD-S0228/DD-S0228.14.wav",
+  "source_sha256": "dda11eb34cb5237fd32eba7144c5741c7afd27fd0a768c050c8162e76bcfa141",
+  "source_manifest": "audio/sources/shartplate-transform-auditions-v3/manifest-final.json",
+  "filters": "[0:a]asplit=2[a][b];[a]atrim=end=2,asetpts=PTS-STARTPTS[head];[b]atrim=start=2,asetpts=PTS-STARTPTS,atempo=1.2,apad,atrim=duration=3,afade=t=out:st=2.7:d=0.3[tail];[head][tail]concat=n=2:v=0:a=1[out]",
+  "recipe": "audio/sources/shartplate-transform-selected-v1/render.py",
+  "timing_seconds": {
+    "crawl": 2.0,
+    "reveal": 3.0,
+    "total_from_crawl_start": 5.0,
+    "gas_onset": 2.0,
+    "clear_unchanged": 3.0,
+    "howl_unchanged": 1.2,
+    "zoom_unchanged": 1.2
+  },
+  "integration": {
+    "owner": "Engineering",
+    "trigger": "Once at zoom-to-crawl transition",
+    "voice": "Dedicated nonlooping voice; do not interrupt approved entrance howl",
+    "lifecycle": "Pause/resume preserves position; mute cancels without replay; stop on reset/death/menu.",
+    "boundaries": "Do not stop at crawl-to-reveal; finish before ready/dialogue. No extra ignition layer.",
+    "registry_key": "proposed-shartplate/transformation",
+    "registry_note": "Runtime mapping uses DD-S0228 with the original key."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-04",
+  "brief": "Sean prefers DD-S0229.5 so far, but requests eerie gospel/choir music: haunting, weird and melodic, creating an odd contrast with AYCE speed and grotesque visuals. Explore choir, church organ and orchestral voices; these are choral/cathedral directions rather than traditional gospel performances. Preserve current favorite and all earlier auditions. No integration authorized by this exploration.",
+  "status": "DD-S0229.8 selected for AYCE; other three choir tracks reserved for next boss-music request",
+  "current_favorite": "DD-S0229.8 selected; supersedes provisional favorite DD-S0229.5",
+  "tracks": [
+    {
+      "id": "DD-S0229.6",
+      "title": "Eerie Choir",
+      "author": "TheFrenchDodo",
+      "description": "Eerie choir direction from the composer\u2019s retro-with-modern-twist collection.",
+      "path": "audio/alternatives/DD-S0229/DD-S0229.6.mp3",
+      "sha256": "a943a612fc898728455df0b817cf2dfc1fb72b077aac23fe830dfe19a4d3f613",
+      "source_path": "audio/sources/ayce-music-auditions-v2/originals/eeriechoir.ogg",
+      "source_sha256": "87736dfba86879f12f6fa009978f1898ca87d9cd1684f2182c2cd3b062a64185",
+      "source_url": "https://opengameart.org/content/retro-tunes",
+      "license": "CC0-1.0",
+      "license_evidence": "audio/sources/ayce-music-auditions-v2/originals/retro-tunes.html",
+      "original_duration_seconds": 181.875,
+      "excerpt_start_seconds": 20,
+      "excerpt_duration_seconds": 40,
+      "filters": "loudnorm=I=-18:TP=-2.5:LRA=9,afade=t=in:d=0.05,afade=t=out:st=38.5:d=1.5"
+    },
+    {
+      "id": "DD-S0229.7",
+      "title": "Mysterious",
+      "author": "nene",
+      "description": "Creepy strings and choir; composer describes a mysterious carnival character.",
+      "path": "audio/alternatives/DD-S0229/DD-S0229.7.mp3",
+      "sha256": "23c7b2838afa59ce65eeeb0450d713f420468cdc3a9f2fb310f69497f9841ee8",
+      "source_path": "audio/sources/ayce-music-auditions-v2/originals/Mysterious.wav",
+      "source_sha256": "8c2a346f60fbdfe4b22cf03487988a3a41568db07c2f3aa62773527d97ce78aa",
+      "source_url": "https://opengameart.org/content/mysterious",
+      "license": "CC0-1.0",
+      "license_evidence": "audio/sources/ayce-music-auditions-v2/originals/mysterious.html",
+      "original_duration_seconds": 87.0,
+      "excerpt_start_seconds": 18,
+      "excerpt_duration_seconds": 40,
+      "filters": "loudnorm=I=-18:TP=-2.5:LRA=9,afade=t=in:d=0.05,afade=t=out:st=38.5:d=1.5"
+    },
+    {
+      "id": "DD-S0229.8",
+      "title": "Cathedral",
+      "author": "Umplix",
+      "description": "Calm emotional organ and choir; deliberately contrasting church atmosphere.",
+      "path": "audio/alternatives/DD-S0229/DD-S0229.8.mp3",
+      "sha256": "169b6e702b0fcc9009a66ffc77cdacb46180ea3d8c9dbab3226dbe8ca075b4ad",
+      "source_path": "audio/sources/ayce-music-auditions-v2/originals/cathedral.wav",
+      "source_sha256": "2a50c723c5458831782ea8669d55cd8e042ea7f8eb5c53d75ea10c0f2cf232b8",
+      "source_url": "https://opengameart.org/content/cathedral-0",
+      "license": "CC0-1.0",
+      "license_evidence": "audio/sources/ayce-music-auditions-v2/originals/cathedral-0.html",
+      "original_duration_seconds": 72.0,
+      "excerpt_start_seconds": 8,
+      "excerpt_duration_seconds": 40,
+      "filters": "loudnorm=I=-18:TP=-2.5:LRA=9,afade=t=in:d=0.05,afade=t=out:st=38.5:d=1.5"
+    },
+    {
+      "id": "DD-S0229.9",
+      "title": "Fantasy Choir 1",
+      "author": "C\u00e9sar da Rocha / cesisco",
+      "description": "Orchestral choir and strings; ceremonial fantasy direction.",
+      "path": "audio/alternatives/DD-S0229/DD-S0229.9.mp3",
+      "sha256": "639ae3bab55fa8afd1c88b174481fc10205d8ae9e018984fb2c06f2fa3bf8379",
+      "source_path": "audio/sources/ayce-music-auditions-v2/originals/Fantasy Choir 1.wav",
+      "source_sha256": "2e1e507276d0058797bfd002768a512fca2a4ccc4f337bdfa49415b95ab623e4",
+      "source_url": "https://opengameart.org/content/fantasy-choir-3-orchestral-pieces",
+      "license": "CC0-1.0",
+      "license_evidence": "audio/sources/ayce-music-auditions-v2/originals/fantasy-choir-3-orchestral-pieces.html",
+      "original_duration_seconds": 53.102268,
+      "excerpt_start_seconds": 5,
+      "excerpt_duration_seconds": 40,
+      "filters": "loudnorm=I=-18:TP=-2.5:LRA=9,afade=t=in:d=0.05,afade=t=out:st=38.5:d=1.5"
+    }
+  ],
+  "recipe": "audio/sources/ayce-music-auditions-v2/render.py",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "processing_note": "40-second stereo previews, loudness target -18 LUFS, short edge fades; no pitch/tempo edits.",
+  "selection_limit": "Source genre descriptions guide shortlist. Subjective fit awaits Sean listening. Preview fades are not game loops; verify loop and effects/music balance after selection.",
+  "future_boss_recommendations": {
+    "user_request": "Suggest these the next time Sean asks for boss music.",
+    "candidates": [
+      "DD-S0229.5",
+      "DD-S0229.6",
+      "DD-S0229.7",
+      "DD-S0229.9"
+    ],
+    "status": "Liked/reserved, not assigned or integrated."
+  }
+}

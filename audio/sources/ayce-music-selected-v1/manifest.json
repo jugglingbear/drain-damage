@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-04",
+  "status": "Selected by Sean and integrated in Prototype 276",
+  "title": "Cathedral",
+  "author": "Umplix",
+  "selected_audition": "DD-S0229.8",
+  "path": "assets/audio/music/ayce-cathedral-v1.ogg",
+  "gain_db": 0,
+  "loop": true,
+  "duration_seconds": 72.0,
+  "repeat_period_seconds": 70.0,
+  "source_path": "audio/sources/ayce-music-auditions-v2/originals/cathedral.wav",
+  "source_sha256": "2a50c723c5458831782ea8669d55cd8e042ea7f8eb5c53d75ea10c0f2cf232b8",
+  "sha256": "61f926a36839e731aacd4917842085565e3f33f7270e0243deb21ddde3864a56",
+  "license": "CC0-1.0",
+  "source_url": "https://opengameart.org/content/cathedral-0",
+  "license_evidence": "audio/sources/ayce-music-auditions-v2/originals/cathedral-0.html",
+  "processing": {
+    "normalization": "loudnorm=I=-18:TP=-2.5:LRA=9",
+    "overlap_seconds": 2,
+    "curve": "equal power",
+    "headroom_gain": 1.0,
+    "tempo_and_pitch": "unchanged"
+  },
+  "playback": "Start at first combat tick. First play72s; final2s blends into opening2s; repeat from2s. One music voice; pause, music mute, death, victory, retry and menu handled by Engineering.",
+  "validation_limit": "Technical repeat continuity checked; subjective phrase join and in-game mix need listening.",
+  "recipe": "audio/sources/ayce-music-selected-v1/render.py",
+  "loop_offset_seconds": 2.0,
+  "technical_validation": {
+    "decoded_seconds": 72,
+    "decoded_peak_dbfs": -2.435,
+    "encoded_overlap_endpoint_residual": 0.0028902441263198853,
+    "catalog_check": "passed190slots",
+    "catalog_unit_tests": "8 passed"
+  }
+}
