@@ -86,7 +86,7 @@ func checks() -> void:
 	game.begin_level_two()
 	game.flush.enter_ride(game,0)
 	assert(not game.flush.ride.continuous and game.flush.ride.definition.encounters.size() == 13)
-	# Campaign entry restarts at the bowl, even after reaching the landing and an encounter.
+	# The explicit encounter below skips landing completion, so only the landing is saved.
 	var seed_before: int = game.run_seed
 	for remaining in [2,0]:
 		game.flush.enter_landing(game)
@@ -102,7 +102,10 @@ func checks() -> void:
 		assert(game.flush.ride.events.has("fall") and game.lives == remaining)
 		if remaining == 0: game.reset_game()
 		else: game.respawn_after_death()
-		assert(game.flush.state == "bowl" and game.flush.clock == 0 and game.flush.prelude_remaining > 0)
+		if remaining == 0:
+			assert(game.flush.state == "bowl" and game.flush.clock == 0 and game.flush.prelude_remaining > 0)
+		else:
+			assert(game.flush.state == "landing" and game.flush.landing_entry_saved and not game.flush.ride_entry_saved)
 		assert(game.run_seed == seed_before and not game.checkpoint_active and game.health == game.employee.max_health)
 		assert(game.lives == (3 if remaining == 0 else remaining))
 	# Follow the same Level 1 portal, flush finale and landing radio as a new campaign.
