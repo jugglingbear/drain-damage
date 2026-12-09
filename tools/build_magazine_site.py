@@ -10,6 +10,13 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+LANDING_FILES = (
+    'index.html', 'landing.css', 'landing.js', 'desk-interaction-geometry-v1.json',
+    'concepts-v1/01-service-desk-v4.png', 'comic/index.html', 'comic/comic-shop-shelf-v1.png',
+    'comic/issue-01-cover-v5.png', 'comic/issue-01/index.html',
+    'comic/issue-01/drain-damage-issue-01-preview.pdf',
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 PDF = ROOT / 'marketing/magazine/current.pdf'
 
@@ -82,13 +89,7 @@ footer{color:#bac3c9} @media(max-width:600px){main{padding:16px 0}header,footer{
 def assemble_landings(destination: Path) -> None:
     """Copy only approved public assets and translate preview routes for the site root."""
     source = ROOT / 'marketing/landing-page'
-    files = (
-        'index.html', 'landing.css', 'landing.js', 'desk-interaction-geometry-v1.json',
-        'concepts-v1/01-service-desk-v4.png', 'comic/index.html', 'comic/comic-shop-shelf-v1.png',
-        'comic/issue-01-cover-v5.png', 'comic/issue-01/index.html',
-        'comic/issue-01/drain-damage-issue-01-preview.pdf',
-    )
-    for name in files:
+    for name in LANDING_FILES:
         if (source / name).read_bytes().startswith(b'version https://git-lfs.github.com/spec/v1'):
             raise ValueError(f'Unresolved publication media: {name}')
         if name.endswith('.pdf') and not (source / name).read_bytes().startswith(b'%PDF-'):

@@ -6,10 +6,14 @@ on:
     paths:
       - marketing/magazine/current.pdf
       - marketing/landing-page/**
-      - dist/**
+      - dist/**/*.html
+      - dist/**/*.json
+      - dist/**/*.txt
+      - dist/**/*.sha256
       - storybook/**
       - audio/drain-damage-sound-auditions.html
       - tools/build_magazine_site.py
+      - tools/ci_media.py
       - .github/workflows/magazine-pages.yml
   workflow_dispatch:
 
@@ -25,13 +29,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Fetch publication media from Git LFS
-        run: |
-          git lfs pull --include="marketing/magazine/current.pdf,marketing/landing-page/**,storybook/**,audio/drain-damage-sound-auditions.html" --exclude=""
-          grep -qi '<html' audio/drain-damage-sound-auditions.html
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - id: media
+        run: python3 tools/ci_media.py pages
+      - uses: actions/cache@v5
+        with:
+          path: .git/lfs/objects
+          key: pages-lfs-v1-${{ steps.media.outputs.key }}
+          restore-keys: pages-lfs-v1-
+      - name: Fetch and verify publication media
+        run: |
+          python3 tools/ci_media.py pages --hydrate
+          grep -qi '<html' audio/drain-damage-sound-auditions.html
       - name: Install PDF renderer
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - uses: actions/configure-pages@v5

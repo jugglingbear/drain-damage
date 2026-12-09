@@ -13,12 +13,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Fetch audio assets
-        run: git lfs pull --include="assets/audio/**,audio/**" --exclude=""
+        env:
+          GIT_LFS_SKIP_SMUDGE: '1'
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      # Keep the check present on every PR. Compare the merge result to its first parent.
+      - id: media
+        env:
+          BASE: ${{ github.event.before }}
+          GIT_LFS_SKIP_SMUDGE: '1'
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+            BASE=HEAD^1
+          elif [[ "$BASE" =~ ^[0-9a-f]{40}$ && "$BASE" != 0000000000000000000000000000000000000000 ]]; then
+            git cat-file -e "$BASE^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BASE" ||
+              echo 'Previous commit unavailable. Running full checks.'
+          fi
+          python3 tools/ci_media.py audio --base "$BASE"
+      - uses: actions/cache@v5
+        if: steps.media.outputs.needed == 'true'
+        with:
+          path: .git/lfs/objects
+          key: audio-lfs-v1-${{ steps.media.outputs.key }}
+          restore-keys: audio-lfs-v1-
+      - name: Fetch and verify registered audio only
+        if: steps.media.outputs.needed == 'true'
+        run: python3 tools/ci_media.py audio --hydrate
       - name: Verify sound mappings, audio files and regenerated HTML
-        run: python3 tools/build_sound_auditions.py --check
+        if: steps.media.outputs.needed == 'true'
+        run: |
+          page=audio/drain-damage-sound-auditions.html
+          git show "HEAD:$page" > "$RUNNER_TEMP/expected.pointer"
+          python3 tools/build_sound_auditions.py
+          git lfs pointer --file="$page" > "$RUNNER_TEMP/actual.pointer"
+          diff -u "$RUNNER_TEMP/expected.pointer" "$RUNNER_TEMP/actual.pointer"
+          python3 tools/build_sound_auditions.py --check
       - name: Test sound registry behavior
+        if: steps.media.outputs.needed == 'true'
         run: python3 -m unittest discover -s tests -p 'test_sound_auditions.py'
