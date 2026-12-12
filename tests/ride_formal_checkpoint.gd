@@ -210,6 +210,17 @@ func check_game_over(game: Node2D, title: Node2D) -> void:
 	game.update_death_popup_guard(1.0)
 	print("CHECKPOINT_RESTART_REQUEST")
 	game.resume_or_retry()
+	# The deferred restart opens the Level 1 toolbox before it starts loading.
+	for frame in 60:
+		if title.toolbox_visible: break
+		await process_frame
+	require(title.toolbox_visible and title.toolbox.level == 1,"Fresh campaign skipped the Level 1 toolbox")
+	var equip := InputEventKey.new()
+	equip.physical_keycode = KEY_ENTER
+	equip.pressed = true
+	title._unhandled_input(equip)
+	equip.pressed = false
+	title._unhandled_input(equip)
 	for frame in 6000:
 		if title.card_ready: break
 		await process_frame
