@@ -13,12 +13,17 @@ func prepare(id: String, yield_frame := Callable()) -> void:
 	var pixels := source.get_image()
 	pixels.convert(Image.FORMAT_RGBA8)
 	# Remove low-alpha generation haze at render time; preserve the original source atlas.
-	for y in range(pixels.get_height()):
-		for x in range(pixels.get_width()):
-			var color := pixels.get_pixel(x, y)
-			color.a = 1.0 if color.a >= spec.runtime_preparation.alpha_cutoff else 0.0
-			pixels.set_pixel(x, y, color)
+	var cutoff: float = spec.runtime_preparation.alpha_cutoff
+	var alpha := PackedByteArray()
+	for value in 256:
+		alpha.append(255 if Color8(0,0,0,value).a >= cutoff else 0)
+	var bytes := pixels.get_data()
+	var stride := pixels.get_width()*4
+	for y in pixels.get_height():
+		for index in range(y*stride+3,(y+1)*stride,4):
+			bytes[index] = alpha[bytes[index]]
 		if y%16 == 0 and yield_frame.is_valid(): await yield_frame.call()
+	pixels.set_data(pixels.get_width(),pixels.get_height(),pixels.has_mipmaps(),Image.FORMAT_RGBA8,bytes)
 	textures[id] = ImageTexture.create_from_image(pixels)
 	var frames: Array[Rect2] = []
 	var points: Array[Vector2] = []

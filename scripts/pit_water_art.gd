@@ -24,12 +24,21 @@ func prepare(_host: Node, yield_frame := Callable()) -> void:
 		var original: Texture2D = load("res://" + entry.path)
 		var image := original.get_image()
 		image.convert(Image.FORMAT_RGBA8)
+		# Use the same RGBA8 quantization as set_pixel, once per possible alpha.
+		var ramp := Image.create(256,1,false,Image.FORMAT_RGBA8)
+		for value in 256:
+			var color := Color8(0,0,0,value)
+			var alpha := color.a * 255.0
+			color.a = clampf((alpha - 160.0) / 94.0, 0, 1) if id == "left_spill" else (1.0 if alpha >= 240 else 0.0)
+			ramp.set_pixel(value,0,color)
+		var lookup := ramp.get_data()
+		var bytes := image.get_data()
+		var stride := image.get_width()*4
 		for y in image.get_height():
-			for x in image.get_width():
-				var color := image.get_pixel(x, y)
-				var alpha := color.a * 255.0
-				color.a = clampf((alpha - 160.0) / 94.0, 0, 1) if id == "left_spill" else (1.0 if alpha >= 240 else 0.0)
-				image.set_pixel(x, y, color)
+			for index in range(y*stride+3,(y+1)*stride,4):
+				bytes[index] = lookup[bytes[index]*4+3]
+			if y%64 == 0 and yield_frame.is_valid(): await yield_frame.call()
+		image.set_data(image.get_width(),image.get_height(),image.has_mipmaps(),Image.FORMAT_RGBA8,bytes)
 		textures[id] = ImageTexture.create_from_image(image)
 		if yield_frame.is_valid(): await yield_frame.call()
 	# Keep the original rim pixels, removing only the registered elliptical mouth interior.

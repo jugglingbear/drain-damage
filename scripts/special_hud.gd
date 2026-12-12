@@ -18,12 +18,13 @@ func prepare() -> void:
 	if not definition.is_empty(): return
 	definition = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
 	var atlas: Texture2D = load("res://"+definition.source)
+	var original := atlas.get_image()
 	for theme in definition.themes:
 		var parts: Dictionary = definition.themes[theme]
-		textures[theme+"-housing"] = texture_crop(atlas.get_image(),parts.housing_source_rect)
-		textures[theme+"-socket"] = texture_crop(atlas.get_image(),parts.socket_source_rect)
+		textures[theme+"-housing"] = texture_crop(original,parts.housing_source_rect)
+		textures[theme+"-socket"] = texture_crop(original,parts.socket_source_rect)
 	for key in definition.components:
-		textures[key] = texture_crop(atlas.get_image(),definition.components[key].source_rect)
+		textures[key] = texture_crop(original,definition.components[key].source_rect)
 	for key in definition.weapons:
 		var weapon: Dictionary = definition.weapons[key]
 		var source: Texture2D = load("res://"+weapon.path)

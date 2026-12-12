@@ -60,23 +60,30 @@ func prepare(yield_frame := Callable()) -> void:
 			if yield_frame.is_valid(): await yield_frame.call()
 	pipe = JSON.parse_string(FileAccess.get_file_as_string(PIPE))
 	var source_pipe: Texture2D = load("res://"+pipe.path)
+	original = source_pipe.get_image()
 	for key in pipe.layers:
-		pipe_textures[key] = extracted(source_pipe.get_image(),pipe.layers[key].source_rect)
+		pipe_textures[key] = extracted(original,pipe.layers[key].source_rect)
 		if yield_frame.is_valid(): await yield_frame.call()
 	spent = JSON.parse_string(FileAccess.get_file_as_string(SPENT))
+	var last_path := ""
 	for variant in spent.variants:
 		spent_textures[variant] = []
 		for frame: Dictionary in spent.variants[variant].frames:
-			var atlas: Texture2D = load("res://"+frame.get("path",spent.variants[variant].path))
-			spent_textures[variant].append(extracted(atlas.get_image(),frame.source_rect,true))
+			var path: String = frame.get("path",spent.variants[variant].path)
+			if path != last_path:
+				var atlas: Texture2D = load("res://"+path)
+				original = atlas.get_image()
+				last_path = path
+			spent_textures[variant].append(extracted(original,frame.source_rect,true))
 			if yield_frame.is_valid(): await yield_frame.call()
 	actions = JSON.parse_string(FileAccess.get_file_as_string(ACTIONS))
 	for costume in actions.heroes:
 		action_textures[costume] = []
 		var poses: Array = actions.heroes[costume].frames
 		var atlas: Texture2D = load("res://"+poses[0].path)
+		original = atlas.get_image()
 		for pose: Dictionary in poses:
-			action_textures[costume].append(extracted(atlas.get_image(),pose.source_rect))
+			action_textures[costume].append(extracted(original,pose.source_rect))
 			if yield_frame.is_valid(): await yield_frame.call()
 
 func action_pose(time: float, costume: String) -> Dictionary:
