@@ -836,6 +836,7 @@ func prepare_level_two_launch(initializer: String) -> void:
 func prepare_level_two_assets(initializer: String, yield_frame: Callable, progress: Callable) -> void:
 	var needs_ride := initializer in RIDE_LOAD_TARGETS
 	if not needs_ride and initializer != "level-two-flush": return
+	await vitals_hud.prepare_theme("rubber-ducks" if needs_ride else "chain",yield_frame)
 	var ride_start := 0.0 if flush.bowl_prepared else 0.35
 	if not flush.bowl_prepared:
 		var bowl_end := ride_start if needs_ride else 1.0

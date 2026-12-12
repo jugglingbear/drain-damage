@@ -5,6 +5,13 @@ const SpecialHUD = preload("res://scripts/special_hud.gd")
 var special_hud := SpecialHUD.new()
 var themes: Dictionary = {}
 
+func prepare_theme(theme: String, yield_frame: Callable) -> void:
+	# Finish both atlases behind the loading card. A warm restart still reuses them.
+	if yield_frame.is_valid(): await yield_frame.call()
+	components(theme)
+	if yield_frame.is_valid(): await yield_frame.call()
+	special_hud.prepare()
+
 func components(theme: String) -> Dictionary:
 	if themes.has(theme): return themes[theme]
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT+theme+"-manifest-v1.json"))
@@ -12,7 +19,8 @@ func components(theme: String) -> Dictionary:
 	var original := source.get_image()
 	var output := {}
 	for key in manifest.source_rects:
-		if key in ["backing","shelf"]: continue
+		# Level 2 uses a composed housing and separately registered replacement parts.
+		if theme in ["chain","rubber-ducks"] and key != "health_active": continue
 		var r: Array = manifest.source_rects[key]
 		var pixels := clean_crop(original,Rect2i(r[0],r[1],r[2],r[3]))
 		var component: String = "portrait_socket" if key == "portrait_rim" else key
@@ -25,9 +33,10 @@ func components(theme: String) -> Dictionary:
 		var replacements: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROOT+"readability-components-v2.json"))
 		var replacement_source: Texture2D = load(ROOT+"readability-components-v2.png")
 		var keys := {"health_depleted":"chain_depleted","portrait_socket":"plug_rim"} if theme == "chain" else {"health_depleted":"duck_depleted","portrait_socket":"dish_rim"}
+		var replacement := replacement_source.get_image()
 		for component in keys:
 			var r: Array = replacements.source_rects[keys[component]]
-			var pixels := clean_crop(replacement_source.get_image(),Rect2i(r[0],r[1],r[2],r[3]))
+			var pixels := clean_crop(replacement,Rect2i(r[0],r[1],r[2],r[3]))
 			var size := Vector2i(52,52) if component == "portrait_socket" else Vector2i(32,32)
 			output[component] = ImageTexture.create_from_image(on_canvas(pixels,size,component == "health_depleted"))
 	themes[theme] = output
@@ -37,9 +46,12 @@ func clean_crop(original: Image, region: Rect2i) -> Image:
 	var pixels := original.get_region(region)
 	pixels.convert(Image.FORMAT_RGBA8)
 	# Art-approved haze removal; keep original atlas bytes intact.
-	for y in range(pixels.get_height()):
-		for x in range(pixels.get_width()):
-			if pixels.get_pixel(x,y).a < 240.0/255.0: pixels.set_pixel(x,y,Color.TRANSPARENT)
+	var bytes := pixels.get_data()
+	# TRANSPARENT is white at zero alpha. Preserve its RGB during Lanczos resizing.
+	var transparent := Color.TRANSPARENT.to_abgr32()
+	for index in range(0,bytes.size(),4):
+		if bytes[index+3] < 240: bytes.encode_u32(index,transparent)
+	pixels.set_data(pixels.get_width(),pixels.get_height(),false,Image.FORMAT_RGBA8,bytes)
 	return pixels
 
 func on_canvas(pixels: Image, size: Vector2i, bottom_aligned := false) -> Image:

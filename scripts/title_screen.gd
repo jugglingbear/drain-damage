@@ -683,6 +683,9 @@ func prepare_job() -> bool:
 	while not pending_game.startup_complete:
 		if Time.get_ticks_msec()-loading_started_msec > loading_timeout_msec: return false
 		await get_tree().process_frame
+	var initializer: String = pending_launch.get("target",{}).get("initializer","")
+	if initializer != "residential" and initializer not in LEVEL_TWO_INITIALIZERS:
+		await pending_game.vitals_hud.prepare_theme("dispenser",loading_frame)
 	preparation_steps = 3
 	return pending_game.dialogue != null
 
