@@ -96,7 +96,7 @@ func attach(game: Node2D, model: RefCounted, yield_frame := Callable(), progress
 	if progress.is_valid(): progress.call(.1)
 	await prepare_actors(yield_frame,progress)
 	if yield_frame.is_valid(): await yield_frame.call()
-	warm_graphics()
+	await warm_graphics(yield_frame)
 	if progress.is_valid(): progress.call(1.0)
 
 func _process(delta: float) -> void:
@@ -295,7 +295,7 @@ func prepare_actors(yield_frame := Callable(), progress := Callable()) -> void:
 			if progress.is_valid(): progress.call(lerpf(.1,.95,float(finished)/total))
 	preparation_usec = Time.get_ticks_usec()-start
 
-func warm_graphics() -> void:
+func warm_graphics(yield_frame := Callable()) -> void:
 	if DisplayServer.get_name() == "headless": return
 	# Render into the hidden offscreen viewport during scene initialization. Merely allocating
 	# hidden meshes does not compile first-draw shader variants on the compatibility renderer.
@@ -305,10 +305,21 @@ func warm_graphics() -> void:
 	camera.size = 20
 	camera.position = Vector3(5,9,14)
 	camera.look_at(Vector3(5,0,0))
+	# Prime every mesh, but avoid stacking the whole course into one loading frame.
+	var batch: Array[Node3D] = []
+	var start := Time.get_ticks_usec()
 	for pool: Array in actor_pool.values():
 		for actor: Node3D in pool:
 			actor.position = Vector3(5,0,0)
 			actor.visible = true
+			batch.append(actor)
+			if batch.size() == 24 and yield_frame.is_valid():
+				viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+				await get_tree().process_frame
+				for warmed in batch:
+					warmed.visible = false
+					warmed.position = Vector3.ZERO
+				batch.clear()
 	rebuild_rider()
 	# Draw both rider presentations, including the translucent silhouette used at occluders.
 	# Keeping both pose sets attached also preserves their GPU resources through the landing.
@@ -323,7 +334,6 @@ func warm_graphics() -> void:
 	for node in rider_overlay.get_children(): node.force_update_transform()
 	for node in effect_warmup: node.force_update_transform()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	var start := Time.get_ticks_usec()
 	RenderingServer.force_draw(false)
 	if animated_rider:
 		select_rider_pose(true)
@@ -334,10 +344,9 @@ func warm_graphics() -> void:
 	for node in effect_warmup:
 		fidget_view.remove_child(node)
 		node.free()
-	for pool: Array in actor_pool.values():
-		for actor: Node3D in pool:
-			actor.visible = false
-			actor.position = Vector3.ZERO
+	for warmed in batch:
+		warmed.visible = false
+		warmed.position = Vector3.ZERO
 	camera.size = old_size
 	viewport.render_target_update_mode = old_mode
 
