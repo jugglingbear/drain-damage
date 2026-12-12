@@ -110,6 +110,7 @@ func prepare_residential(yield_frame := Callable()) -> bool:
 	# Keep street textures and encounter assets out of ordinary campaign startup.
 	var street = load("res://scripts/residential_street.gd").new()
 	if not await street.prepare(self,yield_frame): return false
+	if residential != null: residential.dispose_audio()
 	residential = street
 	return true
 
@@ -228,7 +229,10 @@ func activate_checkpoint(index: int = 0) -> void:
 		camera_x = clogfather.camera_position(player.x)
 
 func move_player_body(position: Vector2, motion: Vector2, size: Vector2, delta: float) -> Dictionary:
-	if residential != null: return residential.move(position,motion,size,delta)
+	if residential != null:
+		var city_motion: Dictionary = residential.move(position,motion,size,delta)
+		if city_motion.falling: pit_falling = true
+		return city_motion
 	if size == PLAYER_SIZE and devil_spiders.locked() and devil_spiders.captured_actor().devil.capture_kind == "snare":
 		return {"pos":position,"velocity":Vector2.ZERO,"grounded":true,"falling":false}
 	var result := devil_spiders.move_body(self,position,motion,size,delta)
@@ -719,6 +723,7 @@ func _draw() -> void:
 		else: draw_pause_panel()
 
 func _process(delta: float) -> void:
+	if residential != null: residential.set_audio_paused(paused)
 	campaign.level.platforms.set_paused(paused or cinematic.active or dialogue.active or boss_intro.blocking()
 		or dispenser.active or life_state != "alive")
 	if process_special_cinematic(delta): return
@@ -771,6 +776,7 @@ func hurt_player(fatal_fall := false) -> void:
 
 func set_paused(value: bool) -> void:
 	super.set_paused(value)
+	if residential != null: residential.set_audio_paused(value)
 	campaign.level.platforms.set_paused(value)
 	if flush.active: flush.process_audio(self,0.0)
 	skitterling.audio.set_paused(value or life_state != "alive")
@@ -781,6 +787,7 @@ func set_paused(value: bool) -> void:
 
 func request_title() -> void:
 	if death_popup_locked: return
+	if residential != null: residential.stop_audio()
 	campaign.level.platforms.stop_audio()
 	flush.reset()
 	skitterling.audio.stop()
@@ -789,6 +796,7 @@ func request_title() -> void:
 	super.request_title()
 
 func _exit_tree() -> void:
+	if residential != null: residential.dispose_audio()
 	campaign.level.platforms.dispose()
 	flush.dispose()
 	skitterling.audio.dispose()

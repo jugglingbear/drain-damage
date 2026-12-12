@@ -197,8 +197,8 @@ func toolbox_input(event: InputEvent) -> void:
 		if key in [KEY_RIGHT,KEY_D] or button == JOY_BUTTON_DPAD_RIGHT: direction = Vector2i.RIGHT
 		if key in [KEY_UP,KEY_W] or button == JOY_BUTTON_DPAD_UP: direction = Vector2i.UP
 		if key in [KEY_DOWN,KEY_S] or button == JOY_BUTTON_DPAD_DOWN: direction = Vector2i.DOWN
-	elif event is InputEventMouseButton and event.pressed:
-		var clicked := -1
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var clicked := toolbox.index if toolbox.OK_RECT.has_point(event.position) else -1
 		var first := toolbox.index-toolbox.index%toolbox.PAGE
 		for i in range(first,mini(first+toolbox.PAGE,toolbox.items.size())):
 			if toolbox.slot(i).has_point(event.position): clicked = i

@@ -21,8 +21,9 @@ func exercise(side: int, hz: int) -> void:
 	var target := Vector2(500-side*100,417)
 	var dt := 1.0/hz
 	actor.step(0.25,target,limits)
-	check(not actor.active and actor.body_rect() == Rect2(),"entry harmless")
-	check(not actor.take_hit(999) and actor.hp == Actor.MAX_HP,"entry immune")
+	check(not actor.active and not actor.hurts(actor.footprint_rect()),"entry harmless")
+	check(actor.shot_rects() == [actor.footprint_rect()],"full projectile target on approach")
+	check(not actor.take_hit(12) and actor.hp == Actor.MAX_HP-12,"approach accepts damage")
 	actor.step(0.25,target,limits)
 	check(actor.body_rect() == Rect2(473,377,54,63),"arrival activates at home")
 	for tick in hz:
@@ -37,7 +38,12 @@ func exercise(side: int, hz: int) -> void:
 		actor.step(dt,target,limits)
 		if actor.state == "waddle": break
 		check(actor.facing == -side,"locked direction")
-		check(actor.body_rect() == actor.footprint_rect(),"only iron damages throughout")
+		check(actor.body_rect() == actor.footprint_rect(),"full projectile target throughout")
+		var size := Vector2(26,46)
+		check(not actor.hurts(Rect2(actor.feet+Vector2(-13,-100),size)),"boots graze cap safely")
+		check(not actor.hurts(Rect2(actor.feet+Vector2(22,-46),size)),"right side graze")
+		check(not actor.hurts(Rect2(actor.feet+Vector2(-48,-46),size)),"left side graze")
+		check(actor.hurts(Rect2(actor.feet+Vector2(-13,-46),size)),"direct collision hurts")
 		if actor.state == "burst":
 			saw_burst = true
 			check(not actor.body_rect().has_point(actor.feet+Vector2(side*30,-21)),"jet harmless")
@@ -46,11 +52,11 @@ func exercise(side: int, hz: int) -> void:
 			if actor.age > Actor.SKID: break
 	check(saw_burst and saw_skid,"charge then skid")
 	check(absf(absf(actor.feet.x-start)-151.2) < 0.02,"frame-independent distance")
-	check(not actor.take_hit(12) and actor.hp == Actor.MAX_HP-12,"ordinary hit")
+	check(not actor.take_hit(12) and actor.hp == Actor.MAX_HP-24,"ordinary hit")
 	check(actor.take_hit(999) and not actor.take_hit(1),"one lethal transition")
 	var remains := actor.feet
 	actor.step(20,target,limits)
-	check(actor.dead and actor.hp == 0 and not actor.active and actor.body_rect() == Rect2(),"dead harmless")
+	check(actor.dead and actor.hp == 0 and not actor.active and not actor.hurts(actor.footprint_rect()),"dead harmless")
 	check(actor.feet == remains and View.frame(actor) == 3,"persistent final pose")
 
 func warning_check(side: int, hz: int) -> void:
@@ -87,14 +93,19 @@ func _initialize() -> void:
 		interrupted.step(1.0/60,Vector2(400,417),Vector2(20,980))
 		if interrupted.state == "burst": break
 	check(interrupted.state == "burst","reach propulsion phase")
-	check(interrupted.take_hit(72) and interrupted.state == "death","lethal hit cancels jet")
+	check(interrupted.take_hit(144) and interrupted.state == "death","lethal hit cancels jet")
 	check(not interrupted.body_rect().has_area(),"collapse immediately harmless")
 	for index in 4:
 		check(View.frame(interrupted) == index,"collapse frame "+str(index))
 		interrupted.step(0.151,Vector2.ZERO,Vector2(20,980))
+	var arriving := spawn(1)
+	arriving.set_suspended(true)
+	check(arriving.shot_rects().is_empty() and not arriving.take_hit(144),"suspended entrance ignores damage")
+	arriving.set_suspended(false)
+	check(arriving.take_hit(144) and arriving.shot_rects().is_empty(),"entry kill removes target immediately")
 	var blocked := spawn(1)
 	blocked.step(1,Vector2(500,417),Vector2(400,600))
-	check(not blocked.active and blocked.body_rect() == Rect2(),"no activation inside hero")
+	check(not blocked.active and not blocked.hurts(blocked.footprint_rect()),"no activation inside hero")
 	blocked.step(0.5,Vector2(560,417),Vector2(400,600))
 	check(not blocked.active,"hold activation margin without moving home")
 	blocked.step(0.01,Vector2(410,417),Vector2(400,600))

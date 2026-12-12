@@ -40,8 +40,9 @@ li { margin:8px 0; }
 <h1>The bestiary.</h1>
 <p class="intro">Things you really don't want to find on a service call.
 A living collection of creature designs, game animation assets, and cinematic marketing portraits.</p>
-<p class="small">Updated November 3, 2026 · 7 creatures tracked · Sputtervalve summary refreshed; historical entries retained · not a comprehensive runtime audit</p>
+<p class="small">Residential previews added December 10, 2026. Earlier entries retain their original build notes.</p>
 <nav aria-label="Project navigation">
+<a href="#residential-preview">Residential previews</a>
 <a href="../roadmap.html">Development roadmap</a>
 <a href="../storybook/storybook.html">Development storybook</a>
 <a href="../assets/bestiary/catalog.json">Asset catalog</a>
@@ -250,6 +251,59 @@ Watch the shadows for a clear lane and jump when all three lanes fill.</p>
 The open, blowing, closed-jaw and nose poses share the progression. Prototype 279 packaged visual review passed across both camera angles, all seven attacks, the damage transition and critical capture. Human balance remains under review.
 <a href="../assets/world/ride-ayce/damage/production-preview.jpg">Production pose comparison</a> ·
 <a href="../assets/world/ride-ayce/damage/manifest.json">Damage artwork and registration</a>.</p>
+</section>
+<section class="notes" id="residential-preview">
+<h2>Level 3 Residential previews</h2>
+<p>Joint Viper and Hose Beast entered the City preview in Prototype 304. Their profiles sit outside the canonical combat catalog while hit and defeat sounds await selection.
+Residential creatures warn before attacking. Their active bodies deal contact damage. Defeated remains are harmless.</p>
+<p><a href="../design/level-three-monsters.md">Street encounters and tuning</a> ·
+<a href="../audio/sources/residential-viper-hose-auditions-v1/manifest.json">Sound auditions</a></p>
+<div class="grid">
+<article id="joint-viper">
+<figure><img src="../assets/bestiary/joint-viper/portrait.png" alt="Joint Viper game sprite portrait"></figure>
+<div class="content">
+<h3>Joint Viper</h3>
+<span class="badge pending">Residential preview · 144 HP</span>
+<p>Cracking pavement follows you for two seconds before each rear ambush. Shoot the exposed snake or outrun it until it disappears off the left edge.</p>
+<p><a href="joint-viper/preview.json">Preview profile and placement</a> ·
+<a href="../assets/bestiary/joint-viper/attack.png">Attack frames</a> ·
+<a href="../assets/bestiary/joint-viper/death.png">Defeat frames</a></p>
+</div>
+</article>
+<article id="hose-beast">
+<figure><img src="../assets/bestiary/hose-beast/portrait.png" alt="Hose Beast game sprite portrait"></figure>
+<div class="content">
+<h3>Hose Beast</h3>
+<span class="badge pending">Residential preview · 144 HP</span>
+<p>Some wall hoses stay put. A live coil follows you along the sidewalk and spins up before each charge. Jump the roll or shoot through the skid.</p>
+<p><a href="hose-beast/preview.json">Preview profile and placement</a> ·
+<a href="../assets/bestiary/hose-beast/attack.png">Attack frames</a> ·
+<a href="../assets/bestiary/hose-beast/death.png">Defeat frames</a></p>
+</div>
+</article>
+<article id="rattlerang">
+<figure><img src="../assets/bestiary/rattlerang/portrait.png" alt="Rattlerang sprite portrait"></figure>
+<div class="content">
+<h3>Rattlerang</h3>
+<span class="badge pending">Residential trial · 96 HP</span>
+<p>A rattlesnake coils above the street, rattles, and dives as a spinning disc. Its return flight can hit the hero a second time.</p>
+<p><a href="rattlerang/preview.json">Preview profile and placement</a> ·
+<a href="../assets/bestiary/rattlerang/flight.png">Attack frames</a> ·
+<a href="../assets/bestiary/rattlerang/death.png">Defeat frames</a></p>
+</div>
+</article>
+<article id="rainsnake">
+<figure><img src="../assets/bestiary/rainsnake/portrait.png" alt="Rainsnake sprite portrait"></figure>
+<div class="content">
+<h3>Rainsnake</h3>
+<span class="badge pending">Residential trial · 72 HP</span>
+<p>Rainsnake springs from a branch and hits the screen with a thud. A thick spiderweb spreads from a random impact point and stays for ten seconds while the snake rebounds onto the sidewalk and chases you.</p>
+<p><a href="rainsnake/preview.json">Preview profile and placement</a> ·
+<a href="../assets/bestiary/rainsnake/launch.png">Attack frames</a> ·
+<a href="../assets/bestiary/rainsnake/death.png">Defeat frames</a></p>
+</div>
+</article>
+</div>
 </section>
 </main>
 <p>October 15 runtime update: Flushfiends now enter from beyond the camera after encounter triggers, with immediate movement and persistent proximity pursuit. Finite counts survive checkpoint respawns and reset on restart. Prototype 33 adds 0.35 seconds braking plus 0.65 seconds stopped before reversing pursuit, then 0.20 seconds acceleration. Further crossings do not restart the turn timer; pause freezes it. Headless checks pass; visual review pending.</p>

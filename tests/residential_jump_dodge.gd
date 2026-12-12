@@ -25,7 +25,7 @@ func exercise(game: Node2D, mode: String, hz: int, response: String) -> void:
 	game.dialogue.awaiting_release = false
 	game.restart_guard_device = -1
 	game.dispenser.actions_locked = false
-	game.player = Vector2(620-13,394)
+	game.player = Vector2(620-13,street.layout.floor_y-game.PLAYER_SIZE.y)
 	var dt := 1.0/hz
 	for frame in hz*3: game._physics_process(dt)
 	var label: String = game.employee.id+"/"+mode+"/"+str(hz)+"/"+response
@@ -56,12 +56,12 @@ func exercise(game: Node2D, mode: String, hz: int, response: String) -> void:
 				Input.action_press("right")
 				acted = true
 		game._physics_process(dt)
-		peak = maxf(peak,440-(game.player.y+46))
+		peak = maxf(peak,street.layout.floor_y-(game.player.y+game.PLAYER_SIZE.y))
 		if actor.state == "burst": saw_burst = true
 		var body: Rect2 = actor.footprint_rect()
 		if game.player.x < body.end.x and game.player.x+26 > body.position.x:
 			crossed = true
-			min_clearance = minf(min_clearance,body.position.y-(game.player.y+46))
+			min_clearance = minf(min_clearance,body.position.y-(game.player.y+game.PLAYER_SIZE.y))
 		if game.life_state != "alive" or (saw_burst and actor.state == "waddle"): break
 	release()
 	if response == "stand": require(game.health < health,label+" negative witness never hit")

@@ -1,23 +1,53 @@
 {
   "schema_version": 1,
   "id": "residential-first-slice",
-  "status": "Interim first playable slice; not full proposed Residential length.",
-  "width": 2880,
-  "floor_y": 440,
+  "status": "Eight-encounter integration including Rattlerang/Rainsnake; new actor validation and support artwork pending.",
+  "width": 7880,
+  "sidewalk_back_y": 440,
+  "floor_y": 456,
   "spawn_x": 180,
-  "door_x": 2640,
-  "spill_x": 2760,
+  "door_x": 7440,
+  "barrier_x": 7484,
+  "sinkhole_x": 7560,
   "street_panels": [
     "streetscape-v2/street-01",
+    "house-v2/street",
+    "split-level-v1/street",
+    "extension-v1/street-03",
+    "extension-v1/street-04",
+    "extension-v1/street-05",
     "streetscape-v2/street-02",
     "streetscape-v2/street-03"
   ],
   "geometry": {
     "solids": [],
-    "one_way": [],
-    "pits": []
+    "one_way": [
+      [
+        3900,
+        392,
+        256,
+        12
+      ],
+      [
+        4900,
+        392,
+        256,
+        12
+      ]
+    ],
+    "pits": [
+      [
+        800,
+        904
+      ]
+    ],
+    "buckles": [
+      400,
+      3040
+    ],
+    "car_x": 6840
   },
-  "geometry_contract": "Continuous sidewalk at floor_y up to the impassable spill. Alley and yard views are scenery. The apartment entrance at door_x ends the preview. The apartment is the first required interior in the route plan.",
+  "geometry_contract": "The wooden barricade stops the hero safely at barrier_x. Pavement ends at sinkhole_x with sewage rushing below. Press Up on foot at door_x to finish the preview. The apartment is the first required interior in the route plan.",
   "checkpoints": [
     {
       "id": "residential-start",
@@ -31,8 +61,8 @@
       520
     ],
     [
-      2320,
-      2880
+      7120,
+      7880
     ]
   ],
   "difficulty_caps": {
@@ -58,11 +88,11 @@
         "mode": "right",
         "source": [
           1320,
-          440
+          456
         ],
         "home": [
           1200,
-          440
+          456
         ],
         "duration": 2.0
       },
@@ -72,16 +102,193 @@
       ],
       "count": 1,
       "design_note": "Introduce Plug Ugly alone. Prototype295 enlarges actor1.5x: feet-relative body[-27,-63,54,63], with unchanged authored anchors and movement speed. At trigger600 camera right1240, source1320 has53px collision margin or32px margin using\u00b148 visual extent. Home1200 plus48 reaches1248, so full-visibility admission may defer; Mechanics must verify. Require1.2s continuously visible locked brace, cancel/rearm on visibility loss. No teleport fallback or timeout removal of a live visible enemy."
+    },
+    {
+      "id": "residential-joint-viper-01",
+      "section_id": "residential-street-extended",
+      "trigger": 1960,
+      "end": 2320,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          2500,
+          456
+        ],
+        "home": [
+          2500,
+          456
+        ],
+        "duration": 0.75
+      },
+      "patrol": [
+        2340,
+        2660
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-rattlerang-01",
+      "section_id": "residential-street-extended",
+      "trigger": 2360,
+      "end": 2720,
+      "owner_checkpoint": "residential-start",
+      "species": "rattlerang",
+      "arrival": {
+        "mode": "wire",
+        "source": [
+          2900,
+          245
+        ],
+        "home": [
+          2900,
+          456
+        ],
+        "duration": 1.0
+      },
+      "patrol": [
+        2820,
+        3000
+      ],
+      "count": 1,
+      "design_note": "Visible support/perched actor from encounter record; no duplicate dormant prop. Compact patrol frozen for first native check, actual movement and Art fitting pending."
+    },
+    {
+      "id": "residential-hose-beast-01",
+      "section_id": "residential-street-extended",
+      "trigger": 3100,
+      "end": 3400,
+      "owner_checkpoint": "residential-start",
+      "species": "hose-beast",
+      "arrival": {
+        "mode": "background",
+        "source": [
+          3660,
+          426
+        ],
+        "home": [
+          3580,
+          456
+        ],
+        "duration": 1
+      },
+      "patrol": [
+        3200,
+        3750
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-02",
+      "section_id": "residential-street-extended",
+      "trigger": 4000,
+      "end": 4420,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          4720,
+          456
+        ],
+        "home": [
+          4600,
+          456
+        ],
+        "duration": 2
+      },
+      "patrol": [
+        4380,
+        4850
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-joint-viper-02",
+      "section_id": "residential-street-extended",
+      "trigger": 4860,
+      "end": 5220,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          5400,
+          456
+        ],
+        "home": [
+          5400,
+          456
+        ],
+        "duration": 0.75
+      },
+      "patrol": [
+        5240,
+        5560
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-rainsnake-01",
+      "section_id": "residential-street-extended",
+      "trigger": 5360,
+      "end": 5680,
+      "owner_checkpoint": "residential-start",
+      "species": "rainsnake",
+      "arrival": {
+        "mode": "branch",
+        "source": [
+          5860,
+          300
+        ],
+        "home": [
+          5900,
+          456
+        ],
+        "duration": 1.0
+      },
+      "patrol": [
+        5740,
+        5940
+      ],
+      "count": 1,
+      "design_note": "Visible support/perched actor from encounter record; no duplicate dormant prop. Compact patrol frozen for first native check, actual movement and Art fitting pending."
+    },
+    {
+      "id": "residential-hose-beast-02",
+      "section_id": "residential-street-extended",
+      "trigger": 6610,
+      "end": 6690,
+      "owner_checkpoint": "residential-start",
+      "species": "hose-beast",
+      "arrival": {
+        "mode": "background",
+        "source": [
+          6430,
+          426
+        ],
+        "home": [
+          6400,
+          456
+        ],
+        "duration": 1
+      },
+      "patrol": [
+        6120,
+        6800
+      ],
+      "count": 1
     }
   ],
-  "endpoint": "Reach the apartment entrance on foot. The preview stops outside before the planned interior.",
+  "endpoint": "Press Up at the apartment entrance while grounded. The preview stops outside before the planned interior.",
   "validation_pending": [
-    "Actual Art footprint and source/home route at camera bounds.",
-    "Charge reach and both-hero retreat/shot windows.",
-    "Quiet doorway must remain outside attack/patrol reach, including charge overshoot.",
-    "Normal gameplay collision support and checkpoint retry."
+    "Mixed-species admission, bypass/backtrack and retry",
+    "Both-hero real-host jump/retreat/shot escape",
+    "Art confirms dormant wall anchors and live source matches",
+    "Packaged native review; no claim of final balance"
   ],
-  "scope_note": "Interim proof only. Target roughly one minute active play for complete Residential outdoor section; exact length determined through playtest. Two indoor detours and other outdoor sections are separate.",
+  "scope_note": "Extended street has six authored encounters across Plug Ugly, Joint Viper and Hose Beast. Local budget preserves bypassed actors for safe backtracking. No unselected audio. Apartment interior remains future work.",
   "arrival_validation": {
     "source": "Game Mechanics report",
     "checks_passed": 175,
@@ -112,7 +319,7 @@
     ],
     "visual_entry_half_width": 48,
     "visible_brace_seconds": 1.2,
-    "brace_rule": "Entire warning rectangle must remain visible continuously for the locked1.2s brace. Clipping cancels and rearms the full brace; outlined amber exclamation remains visible.",
+    "brace_rule": "Entire warning rectangle must remain visible continuously for the locked1.2s brace. Clipping cancels and rearms the full brace. The animation and body tint communicate the warning.",
     "unchanged": "Authored source/home/trigger/end, patrol and layout; Monsters reports no HP or speed change.",
     "ownership": "Monsters owns actor/body/view; Mechanics scheduler; Engineering roadmap/build. LD notes only.",
     "validation": "Actual hero jump/retreat matrix awaits host renderer integration; packaged native visibility/contact acceptance remains pending. Scheduler181-check evidence does not establish those gates.",
@@ -146,5 +353,74 @@
       "coverage": "Full visible home, fully offscreen source, retry, cap and warning rearm.",
       "layout": "No authored anchor change required geometrically."
     }
-  }
+  },
+  "extension_validation": {
+    "baseline_door_x": 2640,
+    "inserted_distance": 4800,
+    "new_door_x": 7440,
+    "unobstructed_distance_ratio": 2.951219512195122,
+    "pending": [
+      "Five unique panel deliveries and seam review",
+      "Both-hero unobstructed time comparison",
+      "Existing Plug entry and retry regression",
+      "Apartment access and nonlethal barricade at shifted endpoint"
+    ],
+    "scope": "Historical validation below applies to earlier builds, not this extension."
+  },
+  "dormant_props": [
+    {
+      "id": "inert-hose-01",
+      "species": "hose-beast",
+      "feet": [
+        3290,
+        426
+      ],
+      "encounter_id": null
+    },
+    {
+      "id": "inert-hose-02",
+      "species": "hose-beast",
+      "feet": [
+        3865,
+        426
+      ],
+      "encounter_id": null
+    },
+    {
+      "id": "inert-hose-03",
+      "species": "hose-beast",
+      "feet": [
+        5550,
+        426
+      ],
+      "encounter_id": null
+    },
+    {
+      "id": "inert-hose-04",
+      "species": "hose-beast",
+      "feet": [
+        6900,
+        426
+      ],
+      "encounter_id": null
+    },
+    {
+      "id": "live-hose-01",
+      "species": "hose-beast",
+      "feet": [
+        3660,
+        426
+      ],
+      "encounter_id": "residential-hose-beast-01"
+    },
+    {
+      "id": "live-hose-02",
+      "species": "hose-beast",
+      "feet": [
+        6430,
+        426
+      ],
+      "encounter_id": "residential-hose-beast-02"
+    }
+  ]
 }

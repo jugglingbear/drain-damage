@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "rainsnake",
+  "name": "Rainsnake",
+  "status": "Playable in local Mac Prototype 332. Tuning remains provisional.",
+  "description": "Rainsnake springs from a branch and hits the screen with a thud. A thick spiderweb spreads from a random impact point and stays for ten seconds while the snake rebounds onto the sidewalk and chases you.",
+  "backstory": {
+    "status": "pending",
+    "text": ""
+  },
+  "placement": {
+    "layout": "data/residential.json",
+    "encounters": [
+      "residential-rainsnake-01"
+    ]
+  },
+  "health": {
+    "max_hp": 72,
+    "spawn_hp": 72,
+    "encounter_stage": "Level 3 Residential",
+    "role": "Depth ambusher and ground pursuer",
+    "bar": {
+      "enabled": true,
+      "visible_by_default": false,
+      "display": "continuous"
+    },
+    "rationale": "The longer attack gives the hero time to fire during approach and pursuit.",
+    "hits_to_defeat": {
+      "pipe-wrench": 6,
+      "drain-snake": 9,
+      "pressure-gun": 12,
+      "demolition-hammer": 2,
+      "heavy-plunger-launcher": 3,
+      "pipe-bomb-launcher": 2
+    },
+    "comparison_note": "Catalog weapon damage rounded up. Starter overrides, misses and windup change the practical result."
+  },
+  "art": {
+    "concept": "design/level-three/monster-concepts/rainsnake-five-frames-v1/sequence.png",
+    "portrait": "assets/bestiary/rainsnake/portrait.png",
+    "portrait_pixels": [
+      256,
+      256
+    ],
+    "attack": "assets/bestiary/rainsnake/launch.png",
+    "death": "assets/bestiary/rainsnake/death.png"
+  },
+  "auditions": {
+    "status": "Awaiting selection",
+    "manifest": "audio/sources/residential-air-auditions-v1/manifest.json",
+    "hit": "DD-S0245.1",
+    "death": "DD-S0246.1"
+  },
+  "behavior": "scripts/residential_air_actor.gd",
+  "animation": "scripts/residential_air_view.gd"
+}

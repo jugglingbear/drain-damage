@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "rattlerang",
+  "name": "Rattlerang",
+  "status": "Playable in local Mac Prototype 313. Tuning remains provisional.",
+  "description": "A rattlesnake coils above the street, rattles, and dives as a spinning disc. Its return flight can hit the hero a second time.",
+  "backstory": {
+    "status": "pending",
+    "text": ""
+  },
+  "placement": {
+    "layout": "data/residential.json",
+    "encounters": [
+      "residential-rattlerang-01"
+    ]
+  },
+  "health": {
+    "max_hp": 96,
+    "spawn_hp": 96,
+    "encounter_stage": "Level 3 Residential",
+    "role": "Returning aerial attacker",
+    "bar": {
+      "enabled": true,
+      "visible_by_default": false,
+      "display": "continuous"
+    },
+    "rationale": "The small moving target offers a firing opportunity on each pass.",
+    "hits_to_defeat": {
+      "pipe-wrench": 8,
+      "drain-snake": 12,
+      "pressure-gun": 16,
+      "demolition-hammer": 2,
+      "heavy-plunger-launcher": 4,
+      "pipe-bomb-launcher": 2
+    },
+    "comparison_note": "Generic weapon counts use catalog damage. City starter counts use Tony’s 12-damage pressure shot and Sean’s 18-damage heavy plunger.",
+    "city_starter_hits_to_defeat": {
+      "pressure-gun": 8,
+      "heavy-plunger-launcher": 6
+    }
+  },
+  "art": {
+    "concept": "design/level-three/monster-concepts/airborne-styles-v3/game/rattlerang.png",
+    "portrait": "assets/bestiary/rattlerang/portrait.png",
+    "portrait_pixels": [
+      256,
+      256
+    ],
+    "attack": "assets/bestiary/rattlerang/flight.png",
+    "death": "assets/bestiary/rattlerang/death.png"
+  },
+  "auditions": {
+    "status": "Original hit and death rejected. Revised action auditions await selection.",
+    "manifest": "audio/sources/rattlerang-angry-v2/manifest.json",
+    "character": [
+      "DD-S0243.2",
+      "DD-S0243.3",
+      "DD-S0243.4"
+    ],
+    "hit": "DD-S0243.5",
+    "death": "DD-S0244.2"
+  },
+  "behavior": "scripts/residential_air_actor.gd",
+  "animation": "scripts/residential_air_view.gd",
+  "repeat_targeting": {
+    "status": "Requested for the next build after Prototype 313.",
+    "cycle": "After the first round trip, rest on the wire. If the hero remains visible, lock their current position at the start of a fresh 1.2-second warning and fly the committed path. Repeat after each return.",
+    "visibility": "Touching the viewport edge counts as visible. Losing visibility clears engagement. On reentry, use the original first-dive detection rule."
+  }
+}

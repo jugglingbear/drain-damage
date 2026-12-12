@@ -3,6 +3,8 @@ extends RefCounted
 const ROOT := "res://assets/ui/toolbox/"
 const COLUMNS := 4
 const PAGE := 8
+const OK_RECT := Rect2(822,474,116,48)
+const Prompts = preload("res://scripts/input_prompts.gd")
 var catalog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/toolbox.json"))
 var textures: Dictionary = {}
 var items: Array = []
@@ -57,6 +59,6 @@ func draw(canvas: Node2D) -> void:
 		canvas.draw_texture_rect(texture(items[i].id+".png"),Rect2(origin,Vector2.ONE*side),false)
 		canvas.draw_string(ThemeDB.fallback_font,rect.position+Vector2(0,rect.size.y-11),items[i].label,HORIZONTAL_ALIGNMENT_CENTER,rect.size.x,16)
 		if i == index: canvas.draw_rect(rect,Color("ffca48"),false,4)
-	canvas.draw_rect(Rect2(0,426,960,114),Color(0,0,0,.82))
-	line(canvas,"%s    %d / %d" % [items[index].label,index+1,items.size()],467,24)
-	line(canvas,"Arrows / D-pad   Select      Enter / A   Equip      Esc / B   Back",510,19)
+	var prompts = Prompts.current()
+	canvas.draw_style_box(prompts.keycap_style(),OK_RECT)
+	prompts.draw_prompt(canvas,"dialogue_next","OK",OK_RECT.get_center()+Vector2(-30,7))

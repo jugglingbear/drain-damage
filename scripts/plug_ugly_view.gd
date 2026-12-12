@@ -64,16 +64,3 @@ static func draw(canvas: Node2D, actor: Actor, offset := Vector2.ZERO) -> void:
 
 static func _pulse(actor: Actor) -> float:
 	return 0.5-0.5*cos(TAU*3.0*actor.age/Actor.BRACE)
-
-## Draw last so a jumping hero or crossing shot cannot hide the warning.
-static func draw_warning(canvas: Node2D, actor: Actor, offset := Vector2.ZERO) -> void:
-	if actor.state != "brace":
-		return
-	var feet := (actor.feet+offset).round()
-	var amber := Color("ffb31a").lerp(Color("fff194"),_pulse(actor))
-	# Keep the outlined warning above the optional health bar, including during hit flashes.
-	var font := ThemeDB.fallback_font
-	var origin := feet+Vector2(-20,-79)
-	canvas.draw_string_outline(font,origin,"!",HORIZONTAL_ALIGNMENT_CENTER,40,36,5,Color.BLACK)
-	canvas.draw_string_outline(font,origin,"!",HORIZONTAL_ALIGNMENT_CENTER,40,36,1,amber)
-	canvas.draw_string(font,origin,"!",HORIZONTAL_ALIGNMENT_CENTER,40,36,amber)

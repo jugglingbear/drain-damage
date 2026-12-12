@@ -24,7 +24,13 @@ func run() -> void:
 	var previous: Image
 	var left := 0
 	var failures := 0
-	for x: int in [0,1,480,959,960,961,1440,1919,1920]:
+	var positions := [0,1]
+	for panel in range(1,game.residential.layout.street_panels.size()):
+		var edge := panel*960
+		positions.append_array([edge-480,edge-1,edge,edge+1])
+	var last := int(game.residential.layout.width)-960
+	positions.append_array([last-1,last])
+	for x: int in positions:
 		game.camera_x = x
 		game.queue_redraw()
 		await RenderingServer.frame_post_draw
@@ -41,5 +47,5 @@ func run() -> void:
 		left = x
 	game.queue_free()
 	await process_frame
-	print("City scrolling: 8 comparisons, ",failures," failures")
+	print("City scrolling: ",positions.size()-1," comparisons, ",failures," failures")
 	quit(0 if failures == 0 else 1)

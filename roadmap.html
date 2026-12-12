@@ -75,7 +75,194 @@ exceptions and reflected-shot behavior remain undecided. No gameplay or balance 
 with 25 representative examples, existing/proposed markers, and distinct absorption, reflection and targeting diagrams.
 Visual reference only; no runtime changes.</p>
 </section>
+<h2>Prototype 334 · Neighbors in Residential</h2>
+<p>Just to the right of the burgundy house, a sage split-level has a blue door, a small octagonal window
+and a projecting bay over the garage. The driveway is empty. Both houses are scenery. The apartment
+beside the road closure remains the entrance at the end of the preview.</p>
+<h2>Prototype 333 · Residential battery fire</h2>
+<p>The unbadged hatchback and its wreck are 33% larger. Tony and Sean can still jump onto the roof.
+Both starter weapons take nine landed hits to ignite the car. Dents, broken glass and torn panels
+progress on hits two, four, six and eight. Electrical arcs appear on hit four and grow across the car.
+These early sparks are a warning. The ninth hit sets off the blast.</p>
+<p>Flames rise, split and shift across the wreck for seven gameplay seconds. Jumping through the fire
+hurts. Wait for the low debris before walking across. Retry restores the intact car.
+The <a href="tests/residential_works.gd">street works tests</a> cover both heroes at 30, 60 and 120 Hz.</p>
+<h2>Prototype 332 · Rainsnake cracks the screen</h2>
+<p>Rainsnake flies toward the viewer at 67% of its previous speed. Each strike picks a fresh horizontal
+and vertical position, including on retry. The thud and a wider, thicker spiderweb meet the jaws there.
+The crack stays fixed over the moving street for ten gameplay seconds, then fades over 0.65 seconds.
+The HUD stays above the glass. The rebound, landing and pursuit retain their timing.
+See the <a href="tests/rainsnake_impact.gd">impact and retry checks</a>.</p>
+<h2>Prototype 331 · Clearer scaffold landings</h2>
+<p>Both Residential scaffolds have cool gray steel decks, bright landing edges and a little rust around
+the joints. The decks remain 64 pixels above the sidewalk. Both heroes can jump onto them or run past
+at street level.</p>
+<h2>Prototype 330 · Weathered paint in Residential</h2>
+<p>The burgundy house just past the first hydrant now has gently faded siding and small chips along the
+cream trim. The flag, porch and shrubs remain in place. The house is still scenery.</p>
+<h2>Prototype 329 · Falling into the utility trench</h2>
+<p>Once 65% of the hero’s footprint overlaps the open trench, the hero continues inward and falls down
+the shaft. The pavement no longer cuts across the falling character. Both heroes can still jump the gap
+in either direction. The <a href="tests/residential_works.gd">street works checks</a> cover both edges,
+missed landings, pause, life loss and retry.</p>
+<h2>Prototype 328 · A burgundy house in Residential</h2>
+<p>Just past the first hydrant, look for the cream-trimmed gable and long porch beside the brick building.
+Shrubs flank the steps up the lawn. This house is scenery. The apartment by the road closure remains the
+entrance at the end of the preview.</p>
+<h2>Prototype 327 · Buckled concrete on the Residential route</h2>
+<p>At both breaks the whole sidewalk rises, from the rear edge to the curb. Split joints and exposed aggregate
+show where the slabs lifted. The hero’s shadow tilts with the pavement. Both crests keep the same 18-pixel rise,
+and the rest of the route is unchanged. See the
+<a href="design/level-three/buckles-v2/comparison.png">pavement comparison</a>.</p>
+<h2>Prototype 326 · Residential street works</h2>
+<p>Jump the open utility trench after the first raised slab. Two buckled stretches follow the pavement profile.
+Two scaffolds let either hero stay at street level or jump onto the deck. The apartment entrance still requires Up.</p>
+<p>Jump onto the unbadged car to cross it intact. Destroying it sets off an electrical blast and seven gameplay seconds
+of damaging fire. Jumping into the flames hurts too. Wait for the charred debris before crossing safely.
+Retry restores the car. The <a href="assets/audio/sfx/city-car-v1/blast.wav">blast and battery fire</a>
+use DD-S0251.1. See the <a href="tests/residential_works.gd">terrain and fire checks</a> and
+<a href="tests/residential_monster_terrain.gd">enemy movement checks</a>.</p>
+<p>In the signed Mac build, both heroes cleared all eight encounters and entered the apartment doorway on
+Easy, Normal and Hard. The preview ends there. See the
+<a href="storybook/storybook.html#city-326-trench">street works gallery</a> for staged gameplay captures.</p>
+<p><strong>Future ideas.</strong> Buckled sidewalks could return in Commercial or Industrial. A flaming dumpster
+outside a fictional action-camera company is a possible Commercial Easter egg. Keep real names, logos and
+product branding out of the scene. Neither later sector is playable yet.</p>
+<h2>Prototype 325 · Joint Viper underground pursuit</h2>
+<p>Joint Viper now attacks from behind on its first appearance and every return. Cracks follow the hero
+at up to 175 pixels per second during the two-second warning. The site stays fixed for the final 0.35 seconds.
+The Viper strikes even if the hero has moved out of reach, then burrows with its remaining health.
+Shots only hit exposed parts. Running far enough to leave it fully offscreen to the left ends the chase.
+Both heroes passed <a href="tests/joint_viper_city.gd">running fire, escape and repeat attack checks</a>
+on all three difficulties.</p>
+<h2>Prototype 324 · Plug Ugly cast-iron hits</h2>
+<p>Each nonlethal hit on the City hydrant now sounds like a heavy metal strike, including hits during walk-in.
+The <a href="assets/audio/sfx/plug-ugly-hit-v2/hit.wav">0.18-second impact</a> can overlap the next shot.
+Each hydrant has a 65 ms cooldown and up to three strikes can ring at once. The lethal shot skips the hit cue.
+Death sound selection remains open. Both heroes passed running and stationary fire checks on all difficulties.</p>
+<h2>Prototype 323 · Rainsnake hits the glass</h2>
+<p>Rainsnake leaps from its branch, hits the screen with a thud and springs back onto the sidewalk to pursue
+the hero. The original seven-second crack was revised in Prototype 332.
+Pausing freezes the effect and retry clears it. Both heroes reached the sidewalk pursuit in packaged Normal footage.
+The <a href="tests/rainsnake_impact.gd">impact checks</a> cover timing, foreground collision, mute, pause, death
+and retry at 30, 60 and 120 Hz.</p>
+<h2>Prototype 322 · Hose Beast keeps pursuing</h2>
+<p>After detaching, Hose Beast can follow the hero along connected sidewalk beyond its original patrol.
+A distant coil rolls back into view and needs a full visible 1.2-second burnout before it can charge.
+Each coil has its own rev sound so one pursuit cannot cut off the other. Both keep their 144 HP.
+The <a href="tests/hose_pursuit.gd">pursuit check</a> covers four consecutive charges in both directions,
+a 1,550-pixel separation, reacquisition, pause, death and retry at 30, 60 and 120 Hz.</p>
+<h2>Prototype 321 · Joint Viper rear ambush</h2>
+<p>Joint Viper now has 144 HP on every difficulty, up from 72. After striking from the sidewalk it can burrow
+once and surface behind the hero with its remaining health. Watch for two seconds of
+<a href="design/level-three/monster-production-v1/joint-viper/burrow-v1/game-size.png">crumbling pavement</a>.
+The spot stays fixed, so moving out of reach works. The normal rise and 1.2-second brace follow the cracks.
+Both heroes can turn and shoot it after emergence. The <a href="tests/joint_viper_city.gd">City regression</a>
+covers both heroes on all three difficulties.</p>
+<h2>Prototype 320 · Rainsnake sidewalk pursuit</h2>
+<p>Once Rainsnake lands, it follows the hero along the supported sidewalk. Crossing behind it starts a 0.64-second
+turn: it keeps moving forward, brakes, pauses, then faces the hero and resumes pursuit. Its body can still hurt
+a hero who stands in its path. Both heroes cleared it with running jumps from either side at 30, 60 and 120 Hz
+on Normal. Sean also landed safely when releasing the direction shortly after crossing, a case that cost him
+one HP in build 319. See the <a href="tests/rainsnake_ground_pursuit.gd">running-jump regression</a> and
+<a href="docs/agent-task-requirements.md#monster-behavior-contracts-and-acceptance">monster movement requirements</a>.</p>
+<h2>Prototype 319 · Plug Ugly approach shots</h2>
+<p>Plug Ugly now takes starter-weapon hits as it walks in from the edge of the City sidewalk.
+Previously its projectile target appeared only after the entrance finished and the hero cleared the arrival point.
+Hero contact still waits for that clearance and uses the inset body. The full projectile target follows the moving hydrant. Sean’s first four intersecting plungers in the running
+reproduction now remove 18 HP each during the entrance.</p>
+<h2>Prototype 318 · Rattlerang health</h2>
+<p>Rattlerang now starts at 96 HP on Easy, Normal and Hard, up from 48. Tony’s pressure gun takes eight landed
+shots (previously four). Sean’s heavy plunger launcher takes six (previously three).</p>
+<h2>Prototype 317 · Rattlerang repeat dives</h2>
+<p>After its first dive and return to the wire, Rattlerang can aim its next dive at the hero anywhere in view,
+including above or behind the perch. Each warning locks the hero’s position, leaving time to dodge.
+The usual return and rest separate successive dives. Once the creature leaves the viewport completely,
+it disengages. Coming back into view requires its ordinary approach trigger again. Packaged Normal trials
+showed repeat hits on Tony left of the wire and Sean right of it. The 755 reacquisition checks passed at 30, 60 and 120 Hz.</p>
+<h2>Prototype 316 · City sewer geyser audio</h2>
+<p>The City opening geyser erupts as the water breaks the manhole surface, holds under the hero’s landing,
+and dwindles to a trickle as the column collapses. The 4.57-second cue plays over the City music.
+A fresh City entrance replays it. A sidewalk retry resumes after the lid has closed.</p>
+<h2>Prototype 315 · Hose Beast double rev</h2>
+<p>The selected DD-S0248.1 double rev accompanies the 1.2-second burnout on both City approaches.
+Launch, cancellation, death and retry stop the voice. Pausing freezes it, and unmuting waits for the next burnout.
+Packaged recordings matched the selected cue on both approaches for both heroes, within 10 ms of brace onset.</p>
+<h2>Prototype 314 · Hose Beast burnout</h2>
+<p>Both City Hose Beasts spin their coils in place during the 1.2-second windup. The brass nozzle circles faster
+as gray rubber smoke rises behind the pavement contact point, then the coil rolls toward the hero.
+Packaged Normal playtests with Tony and Sean covered both charge directions. The 216-case dodge and contact suite passed.</p>
+<h2>Prototype 312 · Plug Ugly jump clearance</h2>
+<p>December 11 playtest: Sean approved the running jump over Plug Ugly and likes the current mix of
+four decorative hoses and two Hose Beasts. Keep that mix for now.</p>
+<p>Plug Ugly takes shots across the full 54 × 63 body. A centered 42 × 53 contact area lets a hero graze
+the cap or sides while jumping. In a 120 Hz running approach, the measured full-jump window increased
+from 42 to 167 ms for Sean and from 267 to 367 ms for Tony.</p>
+<h2>Prototype 311 · Apartment door interaction</h2>
+<p>Walk past the open apartment door to inspect the barricade, or press Up while standing at the door to finish
+the City preview. Holding Up on approach or returning to the door leaves the player in control.</p>
+<h2>Prototype 310 · City hose ambushes</h2>
+<p>The first Hose Beast drops ahead of the approaching hero. The second stays on its brass mount until the hero
+passes it by 180 pixels, then drops behind and can roll right toward the hero. Both have 144 HP, a one-second
+detachment and a 1.2-second visible windup. Four other mounted hoses remain decoys.</p>
+<h2>Prototype 309 · City enemy durability</h2>
+<p>Plug Ugly starts at 144 HP (previously 72) and Hose Beast at 144 HP (previously 48) on all difficulties. Packaged City runs reached the apartment with all six enemies defeated for both heroes on Easy, Normal and Hard. Each tuned enemy took 12 landed pressure-gun hits or 8 heavy plungers.</p>
+<h2>Prototype 308 · Residential hose mounts</h2>
+<p>Four harmless garden hoses and two dormant Hose Beasts sit on low masonry beside brass spigots.
+Each coil hangs on a bolted holder. When a Hose Beast drops to the sidewalk, the empty holder stays on the wall.
+The <a href="design/level-three/hose-mounts-v1/native-308/final.jpg">six packaged locations</a> show the fixtures
+in relation to windows, doors, steps and the walking lane.</p>
+<h2>Prototype 307 · Centered City sidewalk lane</h2>
+<p>Tony, Sean and all three enemies stand halfway across the 32-pixel concrete sidewalk.
+The fountain lands the hero on that line, wall hoses descend to it, and shadows project onto it during jumps.
+The <a href="design/level-three/streetscape-v2/native-307/lane0.mp4">packaged traversal</a> shows encounters,
+the barricade and the return to the apartment. Both heroes and all difficulties passed the combat checks.</p>
+<h2>Prototype 306 · City jump shadow</h2>
+<p>The hero’s shadow follows their horizontal position on the concrete and shrinks with jump height.
+The fountain exit gains a shadow once the hero clears the opening. The ordinary Level 1 renderer places its oval
+at the boots. See <a href="design/level-three/streetscape-v2/native-306/jumps.mp4">both City jumps</a>.</p>
+<h2>Prototype 305 · City attack warnings</h2>
+<p>Plug Ugly, Joint Viper and Hose Beast now telegraph attacks through their existing brace animations.
+The overhead exclamation marks have been removed. The 1.2-second visible windups passed 270 dodge and contact cases.
+See the <a href="design/level-three/monster-production-v1/native-305/brace0.jpg">packaged brace captures</a>.</p>
+<h2>Prototype 304 · City street encounters</h2>
+<p>Run <code>make run LEVEL=city HERO=sean</code> or choose Tony. The local Mac preview adds
+<a href="design/level-three/monster-production-v1/native-304/joint-viper0.mp4">Joint Viper</a> and
+<a href="design/level-three/monster-production-v1/native-304/hose-beast1.mp4">Hose Beast</a>.
+Each of the three species appears twice. Four other wall hoses stay harmless. Eight pavement strips vary wear
+along the route. Both Normal recordings reached the apartment with six defeats. The interior remains pending.</p>
+<p>New creature sounds and canonical profiles await audio selection. No cosmetic damage leaks.
+City tests passed, including 216 mixed dodge/contact cases and 31 scrolling comparisons.
+One separate combat metadata assertion disagrees with the existing launcher interval. Some tests warn on shutdown.</p>
+<h2>Prototype 303 · Longer City street and taller fountain</h2>
+<p>Uninterrupted travel to the apartment now measures 23.4 seconds for Tony and 30.9 for Sean.
+The signed local build adds five unique street panels. Both heroes reached the apartment and 31 scroll checks passed.
+The <a href="design/level-three/extension-v1/native-303/fountain.mp4">fountain</a> rises behind the HUD while the hero
+retains the original arc. See the <a href="design/level-three/extension-v1/native-303/traversal.mp4">street run</a>.
+Distinct pavement wear, Joint Viper and Hose Beast follow this build.</p>
+<h2>Prototype 302 · Angled City barricade</h2>
+<p>The striped face turns toward the approaching hero. Supports span the sidewalk from wall to curb.
+Both heroes stopped safely and returned to the apartment in the signed local Mac build.
+See the <a href="design/level-three/sinkhole-v1/native-302/0-615.png">screenshot</a> and
+<a href="design/level-three/sinkhole-v1/native-302/sinkhole.mp4">both approaches</a>.</p>
+<h2>Prototype 301 · City entrance and collapsed street</h2>
+<p>Local signed Mac build. Run <code>make run LEVEL=city</code>. The
+<a href="design/level-three/streetscape-v2/native-301/fountain.mp4">sewage fountain</a> launches either hero.
+Control resumes on landing. Pressure holds for two more seconds and falls over 1.6 seconds before the lid closes.
+At the <a href="design/level-three/streetscape-v2/native-301/sinkhole.mp4">collapsed street</a>, flashing amber
+lights mark a wooden barricade. Walking and jumping stop safely before the broken edge. Sewage flows below.
+Both Normal recordings reach the barrier and return to the apartment. Automated street checks cover both heroes
+on all difficulties. The preview ends at the entrance. Interior traversal remains future work.</p>
+<h2>Prototype 300 · Choose Your Tool</h2>
+<p>December 10 — Sean reports good physical controller responsiveness in hands-on play. No response tuning requested. Device-specific and hot-plug checks remain separate.</p>
+<p>Local Mac playtest build. Each card keeps its name and gold selection outline. A single clickable OK button
+at bottom right shows the current dialogue input symbol. The repeated name, count and control strip are gone.</p>
+<p>Both heroes passed campaign and City entry checks. Temporary extra choices exercised paging and confirmation.
+Art reviewed the packaged screens. Controller inputs were simulated.
+<a href="design/weapon-selection/native-300/both.png">View both heroes and four prompt styles</a>.</p>
 <h2>Level 2 ending release · 0.299.0</h2>
+<p>The Mac release includes Apple Silicon and Intel code. Native Intel execution remains unverified.
+An external tester can check it if hardware becomes available. This follow-up is optional.</p>
 <p><a href="https://github.com/jugglingbear/drain-damage/releases/tag/v0.299.0">Download version 0.299.0</a>,
 published December 8, 2026 for macOS and Windows.</p>
 <p>Start a new game to play First Call and continue into Level 2. Defeating AYCE leads through Last Supper
@@ -184,6 +371,7 @@ Some automated runs still report leftover objects at shutdown. Controller feel a
 <p>The roots stay on the chamber floor as the Clogfather plugs the leak and comes apart.
 The small outlet overlaps his base. The unraveling tail passes behind its lower lip.
 The 15-second sequence, combat and dimensional portal timing are unchanged.</p>
+<p>December 10 — Sean approved the visuals for the Clogfather’s death animation.</p>
 <p>Watch the final hit with <a href="design/clogfather-unclogging-v1/native-290/tony.mp4">Tony</a>
 or <a href="design/clogfather-unclogging-v1/native-290/sean.mp4">Sean</a>.</p>
 <h2>Prototype 289 · Clean shutdown after loading</h2>
@@ -256,6 +444,8 @@ are unchanged. Direct head contact still takes priority. Other pits keep their p
 <a href="design/level-two-boss-suit/native-280/hit-seven.mp4">Watch a live hit take AYCE from six HP to five</a>.
 The clip starts with six hits already credited.</p>
 <h2>Prototype 279 · AYCE damage and faster charging</h2>
+<p><strong>December 10 playtest feedback:</strong> Sean reports BFP targeting and damage seemed OK on his last play.
+No tuning or repeat review is requested for those aspects; other open AYCE playtest questions remain unchanged.</p>
 <p>Hold Fire for two seconds, then release. The rising sound and glow reach full charge together.
 Holding longer keeps the high pulse. Earlier releases still fizzle. Controller feel and the mix await playtesting.</p>
 <p>In 279, hits 1, 4 and 8 added progressively more drips, missing teeth and sickly coloring.
@@ -611,8 +801,16 @@ approved mechanics, validation limits and prior concept iterations. The existing
 Concept approval never authorizes replacing gameplay heroes with painted illustrations.
 The entrance retains three seconds of clear travel, the approved howl, panic, paused zoom, unified morph and head reveal.
 </p>
-<p>The direct Residential preview spans three screen widths with one Plug Ugly encounter. The campaign still ends
+<p>The direct Residential preview spans eight illustrated blocks with six encounters. The campaign still ends
 after The Last Supper. The apartment interior and full outdoor pacing remain future work.</p>
+<p><strong>City loading artwork (deferred).</strong> Keep the current street scenes for now. Once several City monsters are fully designed and playable, have Art illustrate Tony and Sean facing those monsters in the style of the Level 1 and Level 2 loading screens.</p>
+<p><strong>Residential extension delivered.</strong> The preserved 303 build triples uninterrupted travel
+approximately. Prototype 304 adds both species, local encounter limits and persistent remains on backtracking.
+The barricade stays beyond the apartment. <a href="design/level-three/route-proposal.json">Route plan</a>.</p>
+<p><strong>Residential airborne encounters playable in local Mac Prototype 313.</strong>
+Rattlerang dives from a utility wire and can hit again on its return. Rainsnake lunges from a branch, lands and pursues.
+Both heroes cleared all eight encounters on each difficulty. Sean’s packaged captures show both attacks.
+Tony’s packaged visual review and final sound selection remain open.</p>
 <p id="level-three-exploration"><strong>December 8 — Level 3 — City. Residential opens the level. Later sectors remain proposed.</strong>
 The selected solo hero returns to Earth through a manhole after The Last Supper, exhausted and in the same
 pre-suit outfit and difficulty. BJ shows the wrecked fleet and sends the hero toward the last usable truck.
@@ -627,7 +825,12 @@ the v3 sprite scenes are spatial references, not final-art approval or a require
 Readable playable doors,
 safe transition landings, formal checkpoints after detours and a pre-boss retry point are proposed.
 Audio delivered six individual Plug Ugly auditions across warning, movement, charge, hit and death roles
-(DD-S0234–DD-S0238); selection and phase-length fitting remain pending, with no SFX integration.
+(DD-S0234–DD-S0238). December 10 — Sean accepts the current sounds for now. No further auditions needed.
+Audio can choose between the two warning variants when fitting the cues to the animation. Game integration remains pending.
+Joint Viper and Hose Beast now have four separate hit/death auditions; deaths fit the proposed
+0.65-second animation with silent held wrecks. These effects await selection; no runtime integration.
+Hose Beast has three double-rev/tire-squeal windup auditions DD-S0248.1–.3, each 1.2 seconds
+with a clean launch cutoff; selection remains pending and no cue is integrated.
 All enemies are new. Sean keeps Plug Ugly and approves the rooted erupting cobra Joint Viper, mobile rolling
 Hose Beast, buried bomb-lobbing Septic Tank and Pop-Up Punk as concepts. The old Viper loop/cinch and waiting-pocket
 proposal is superseded. Lawn Enforcement Officer remains provisional; Post Haste is out.
@@ -674,6 +877,12 @@ prototype street and existing hero sprites for the game views. See the
 Version 3 places houses directly against the sidewalk in all four sprite scenes, following Sean’s preference,
 and corrects illustrated Mosquitoad to Sean’s model sheet. Version 2 and earlier mixed sheets remain preserved.
 These are review concepts; gameplay and approval statuses are unchanged.
+Rattlerang’s first hit/death auditions were rejected for lacking a recognizable snake sound.
+Sean likes the exposed hiss/rattle direction; action auditions DD-S0243.5 (hit) and DD-S0244.2 (death)
+now await selection, with no runtime integration;
+Rainsnake’s DD-S0245.1–DD-S0246.1 remain available.
+These remain unselected and unintegrated; death cues fit the provisional 0.65-second animation.
+Rainsnake lunge hiss auditions DD-S0247.1–.3 are ready for selection; final attack timing and integration remain pending.
 <strong>Rainsnake review:</strong>
 <a href="design/level-three/monster-concepts/rainsnake-five-frames-v1/sequence.png">Five-frame concept sequence</a>
 shows a larger branch wrap and camera-facing attack. These are five static review frames, not a runtime animation
@@ -692,8 +901,7 @@ including the green/copper entrance landmark, backdrop, corrected sidewalk joint
 and full-height sewage spill. The <a href="assets/world/residential/manifest.json">environment manifest</a>
 records their provenance. Prototype 296 uses the continuous street artwork above. Four City loading cards and Plug Ugly’s 17 body frames, four jet frames,
 portrait and asset manifest are also delivered; originals remain archived. Native staging exposed pavement and
-spill-size defects. The packaged preview shows the corrected sidewalk joints and a spill spanning the walking surface.
-Only the near edge of the spill appears before completion.
+spill-size defects. Prototype 301 retains the corrected pavement and replaces the surface spill with a barricaded collapse.
 <strong>Plug Ugly gameplay delivery:</strong> The revised scheduler passed 181 checks. Street tests cover both
 heroes and all difficulties. Some automated runs retain a shutdown warning. Approved hit and death audio
 remains pending for canonical profile, catalog and combat registration.
@@ -701,6 +909,8 @@ remains pending for canonical profile, catalog and combat registration.
 <a href="design/level-three/route-proposal.json">Route, pacing, doors, checkpoints and arena proposal</a> ·
 <a href="design/level-three-monsters.md">New creature and boss alternatives</a> ·
 <a href="design/level-three/main-event-proposal.json">The Main Event phases, counters and finale proposal</a> ·
+<span>December 10: Both return dialogue drafts revised per Sean; Tony has a weary silent beat and Sean a heavy sigh before agreeing to retrieve the truck. Runtime integration pending.</span>
+<span>December 10: First apartment detour motivated by an approved collapsed street/sinkhole; Tony’s approach line approved. Sean’s flood exchange needs revision; exterior integrated in 301.</span>
 <a href="design/level-three-story-proposal.md">Story and continuity proposal</a> ·
 <a href="audio/sources/level-three-music-auditions-v1/manifest.json">Six music auditions and source records</a>.
 </p>
@@ -1704,7 +1914,7 @@ Bright retro pixels. Adult humor. Forgiving action. One playable milestone at a 
 <p>Prototype 228 keeps both S.E.D. blood trails visible through waiting and inspection, fading as the skis submerge.</p>
 <p>Prototype 227 animates Life Lost and Game Over with dripping menu plates and a red cross drawn over the latest lost life.</p>
 <p>Prototype 226 shows SPACE or B at the bottom right of skippable dialogue according to the last input device. Direct Level 2.1 runs return to the landing after a lost life.</p>
-<p class="meta">Updated December 8, 2026 · Current build: Prototype 299 / 0.299.0 · Primary target: Apple Silicon macOS</p>
+<p class="meta">Updated December 11, 2026 · Current build: Prototype 334 / 0.334.0 · Primary target: Apple Silicon macOS</p>
 <p><strong>Prototype 135 — faster fidget and smoother ride transitions:</strong> Fresh fidget presses work
 at half-second intervals, including audio retriggers. Jumping fidgets leave a brown cloud anchored above its release
 point until fully offscreen. Encounter graphics are prepared and rendered offscreen during startup, then reused;

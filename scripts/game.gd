@@ -1154,18 +1154,18 @@ func draw_death_popup() -> void:
 	draw_pause_plates(true)
 	vitals_hud.draw_life_slots(self,lives,STARTING_LIVES,death_popup_age)
 
-func draw_ellipse_shadow(feet: Vector2, size: Vector2) -> void:
-	draw_set_transform(feet - Vector2(floorf(camera_x), 0), 0, size)
+func draw_ellipse_shadow(feet: Vector2, size: Vector2, angle := 0.0) -> void:
+	draw_set_transform(feet - Vector2(floorf(camera_x), 0), angle, size)
 	draw_circle(Vector2.ZERO, 1, Color(0.02, 0.04, 0.06, 0.4))
 	draw_set_transform(Vector2(-floorf(camera_x), 0))
 
 func draw_room() -> void:
 	world_art.draw_room(self)
 
-func draw_sean(_position: Vector2) -> void:
+func draw_sean(_position: Vector2, draw_shadow := true) -> void:
 	if cinematic_art.draw_hero(self): return
 	if not cinematic.active and special_art.draw_hero(self): return
-	world_art.draw_sean(self)
+	world_art.draw_sean(self,draw_shadow)
 
 func draw_toilet(enemy: Dictionary) -> void:
 	world_art.draw_toilet(self, enemy)

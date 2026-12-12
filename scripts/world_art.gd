@@ -80,9 +80,9 @@ func sprite(game: Node2D, texture: Texture2D, region: Rect2, feet: Vector2,
 		destination.size.x = -destination.size.x
 	game.draw_texture_rect_region(texture, destination, region, tint)
 
-func draw_sean(game: Node2D) -> void:
+func draw_sean(game: Node2D, draw_shadow := true) -> void:
 	var feet: Vector2 = game.player + Vector2(13, 46)
-	game.draw_ellipse_shadow(feet, Vector2(23, 3))
+	if draw_shadow: game.draw_ellipse_shadow(feet, Vector2(23, 3))
 	hero_aim_art.draw(game)
 
 func draw_toilet(game: Node2D, enemy: Dictionary) -> void:

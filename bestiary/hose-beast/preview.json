@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "hose-beast",
+  "name": "Hose Beast",
+  "status": "Playable in Prototype 304 City preview. Pending selected damage cues and canonical registration.",
+  "description": "Some wall hoses stay put. A live coil follows you along the sidewalk and spins up before each charge. Jump the roll or shoot through the skid.",
+  "backstory": {
+    "status": "pending",
+    "text": ""
+  },
+  "placement": {
+    "layout": "data/residential.json",
+    "encounters": [
+      "residential-hose-beast-01",
+      "residential-hose-beast-02"
+    ]
+  },
+  "health": {
+    "max_hp": 144,
+    "spawn_hp": 144,
+    "runtime_max_hp": 144,
+    "encounter_stage": "Level 3 Residential preview",
+    "role": "Rolling ambusher",
+    "bar": {
+      "enabled": true,
+      "visible_by_default": false,
+      "display": "continuous"
+    },
+    "rationale": "Prototype 309 triples Hose Beast durability across all difficulties.",
+    "hits_to_defeat": {
+      "pipe-wrench": 12,
+      "drain-snake": 18,
+      "pressure-gun": 24,
+      "demolition-hammer": 3,
+      "heavy-plunger-launcher": 6,
+      "pipe-bomb-launcher": 3
+    },
+    "comparison_note": "Full catalog damage rounded up, including overkill. City uses the active starter profiles: 12 landed pressure-gun hits or 8 heavy plungers."
+  },
+  "behavior": "scripts/residential_monster.gd",
+  "animation": "scripts/residential_monster_view.gd",
+  "art": {
+    "portrait": "assets/bestiary/hose-beast/portrait.png",
+    "attack": "assets/bestiary/hose-beast/attack.png",
+    "death": "assets/bestiary/hose-beast/death.png",
+    "portrait_pixels": [
+      256,
+      256
+    ],
+    "portrait_status": "Game sprite preview. Separate marketing portrait pending.",
+    "manifest": "assets/bestiary/hose-beast/art-manifest.json"
+  },
+  "auditions": {
+    "status": "Unselected, no playback",
+    "manifest": "audio/sources/residential-viper-hose-auditions-v1/manifest.json",
+    "hit": "DD-S0241.1",
+    "death": "DD-S0242.1"
+  }
+}

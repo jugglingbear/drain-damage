@@ -105,6 +105,31 @@ func run_checks() -> void:
 				menu._unhandled_input(click)
 			assert(not menu.choosing_difficulty if control == 3 else menu.launches == [[1,2]])
 			menu.launches.clear()
+	for hero in [0,1]:
+		prepare(menu,hero,1)
+		menu.request_start()
+		await process_frame
+		assert(menu.toolbox_visible)
+		for i in 8:
+			menu.toolbox.items.append(menu.toolbox.items[0].duplicate())
+		menu.toolbox.items[8].label = "Page two"
+		press(menu,JOY_BUTTON_DPAD_DOWN,true)
+		press(menu,KEY_DOWN)
+		assert(menu.toolbox.index == 8)
+		var ok: Rect2 = menu.toolbox.OK_RECT
+		var click := InputEventMouseButton.new()
+		click.pressed = true
+		click.button_index = MOUSE_BUTTON_RIGHT
+		click.position = ok.get_center()
+		menu._unhandled_input(click)
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = Vector2(480,510)
+		menu._unhandled_input(click)
+		assert(menu.toolbox_visible and menu.launches.is_empty())
+		click.position = ok.position+Vector2.ONE if hero == 0 else ok.end-Vector2.ONE
+		menu._unhandled_input(click)
+		assert(menu.launches == [[hero,1]] and menu.equipped_employee.weapon == "PAGE TWO")
+		menu.launches.clear()
 	menu.queue_free()
 	await process_frame
 	print("PASS: both heroes/all difficulties, Back/Start keyboard/pad/stick/tab focus, mouse edges, choice preservation and release guards")

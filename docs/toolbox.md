@@ -3,8 +3,9 @@
 The work truck opens after hero and difficulty selection, before the loading card. Direct City entry also opens it.
 Checkpoint retries keep the selection. Starting a fresh campaign offers the toolbox again.
 
-Use arrows, WASD, the D-pad or left stick to highlight an item. Enter, Space or A equips it. Click a slot to equip
-directly. Escape or B returns to the preceding menu. A direct launch returns to the title.
+Use arrows, WASD, the D-pad or left stick to highlight an item. Click OK to equip the highlighted item, or click
+a card directly. OK shows the active dialogue confirmation symbol. Enter, Space, the south face button and Start
+also confirm. Escape or B returns to the preceding menu. A direct launch returns to the title.
 
 ## Add a level
 

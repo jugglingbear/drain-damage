@@ -1,8 +1,9 @@
 extends RefCounted
 ## Residential hydrant. World coordinates are the center of the feet on the authored sidewalk.
 const Entry = preload("res://scripts/monster_entry.gd")
-const MAX_HP := 72
+const MAX_HP := 144
 const BODY := Rect2(-27,-63,54,63)
+const CONTACT := Rect2(-21,-53,42,53)
 const WARNING_BOUNDS := Rect2(-48,-116,96,125)
 const HERO_HALF := Vector2(13,23)
 const ARRIVAL_MARGIN := 45.0
@@ -21,6 +22,7 @@ var feet: Vector2
 var facing: int
 var hp := MAX_HP
 var max_hp := MAX_HP
+var suspended := false
 var active := false
 var dead := false
 var state := "entry"
@@ -42,15 +44,32 @@ func footprint_rect() -> Rect2:
 	return Rect2(feet+BODY.position,BODY.size)
 
 func body_rect() -> Rect2:
-	# Contact and incoming shots share the iron body. Spray and loose caps never participate.
-	return footprint_rect() if active else Rect2()
+	# The hydrant walks in on solid pavement. Only its outgoing contact waits for safe activation.
+	return Rect2() if suspended or dead else footprint_rect()
+
+func shot_rects() -> Array[Rect2]:
+	var boxes: Array[Rect2] = []
+	var target := body_rect()
+	if target.has_area(): boxes.append(target)
+	return boxes
+
+func hurts(hero: Rect2) -> bool:
+	return active and Rect2(feet+CONTACT.position,CONTACT.size).intersects(hero)
 
 func _begin(next: String) -> void:
 	state = next
 	age = 0.0
 
+func set_suspended(value: bool) -> void:
+	if dead or suspended == value: return
+	suspended = value
+	if value and state != "entry":
+		active = false
+		hit_flash = 0
+		_begin("idle")
+
 func take_hit(damage: int) -> bool:
-	if not active or damage <= 0:
+	if dead or suspended or damage <= 0:
 		return false
 	hp = maxi(0,hp-damage)
 	hit_flash = 0.08
@@ -80,6 +99,8 @@ func warning_visible(camera_left: float) -> bool:
 	return screen.encloses(Rect2(feet.round()+WARNING_BOUNDS.position,WARNING_BOUNDS.size))
 
 func step(delta: float, target: Vector2, limits: Vector2, camera_left := NAN) -> void:
+	if suspended: return
+	hit_flash = maxf(0.0,hit_flash-delta)
 	# Consume phase boundaries exactly so the burst covers the same distance at different frame rates.
 	var remaining := delta
 	while remaining > 0.0:
@@ -132,7 +153,6 @@ func step(delta: float, target: Vector2, limits: Vector2, camera_left := NAN) ->
 		age += dt
 		remaining -= dt
 		_cooldown = maxf(0.0,_cooldown-dt)
-		hit_flash = maxf(0.0,hit_flash-dt)
 		if state == "waddle" and (feet.x <= limits.x or feet.x >= limits.y):
 			_walk(target,limits)
 			continue
