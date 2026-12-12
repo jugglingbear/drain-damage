@@ -9,6 +9,9 @@ static func mesh(parent: Node3D, shape: Mesh, at: Vector3, material: Material, i
 		surface.uv1_triplanar = true
 		surface.uv1_world_triplanar = false
 		surface.uv1_scale = Vector3.ONE*(256.0/619.0)
+		# These copies receive identical settings. Retain their source until compaction
+		# so the batcher can compare them without serializing every bar's material.
+		if shape is PrimitiveMesh: node.set_meta("batch_source",material)
 	node.material_override = surface
 	node.position = at
 	if not id.is_empty(): node.name = id

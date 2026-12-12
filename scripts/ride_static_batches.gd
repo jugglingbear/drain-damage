@@ -16,11 +16,15 @@ static func compact(parent: Node3D) -> int:
 	for child in parent.get_children():
 		if child is Node3D and not child is MeshInstance3D: removed += compact(child)
 	var groups := {}
+	var states := {}
 	for child in parent.get_children():
 		if not child is MeshInstance3D or not child.mesh is PrimitiveMesh: continue
 		if child.name in ANIMATED_NAMES or child.get_child_count() > 0 or child.get_script() != null: continue
 		if not child.material_override is StandardMaterial3D or child.material_overlay != null: continue
-		var definition := [child.mesh.get_class(),child.mesh.surface_get_arrays(0),material_state(child.material_override),
+		var surface: Material = child.get_meta("batch_source",child.material_override)
+		if child.has_meta("batch_source"): child.remove_meta("batch_source")
+		if not states.has(surface): states[surface] = material_state(child.material_override)
+		var definition := [child.mesh.get_class(),child.mesh.surface_get_arrays(0),states[surface],
 			child.cast_shadow,child.layers,child.visible,child.gi_mode]
 		var key := hash(definition)
 		if groups.has(key) and groups[key].definition != definition: continue

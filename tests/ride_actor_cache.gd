@@ -1,18 +1,12 @@
 extends SceneTree
 const Game = preload("res://scripts/integrated_first_call.gd")
 const Batches = preload("res://scripts/ride_static_batches.gd")
-const Launch = preload("res://scripts/playtest_launch.gd")
 
 func _initialize() -> void:
 	root.mode = Window.MODE_WINDOWED
 	root.size = Vector2i(960,540)
 	root.position = Vector2i(80,80)
 	call_deferred("checks")
-
-func mesh_count(node: Node) -> int:
-	var count := 1 if node is MeshInstance3D or node is MultiMeshInstance3D else 0
-	for child in node.get_children(): count += mesh_count(child)
-	return count
 
 var record_details: Dictionary = {}
 var normal_records: Dictionary = {}
@@ -72,14 +66,14 @@ func checks() -> void:
 	print("GAME_INITIALIZE_US ",Time.get_ticks_usec()-initializing)
 	game.set_process(false)
 	game.set_physics_process(false)
-	Launch.initialize(game,Launch.parse(["--level=2-landing"]).target)
+	game.flush.enter_ride(game)
 	var view = game.flush.world_view
 	view.set_process(false)
 	var start := Time.get_ticks_usec()
 	view._process(0)
 	print("CONFIGURE_US ",Time.get_ticks_usec()-start," POOL_PREPARE_US ",view.preparation_usec,
 		" POOL_BUILDS ",view.actor_build_count," MESH_SAVINGS ",view.pooled_mesh_savings)
-	var prepared: int = view.actor_build_count
+	view.update_actors(null)
 	# Batch equivalence includes original vertices/normals/UVs, per-instance transforms and material state.
 	var source: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://levels/level-two-ride-showcase.json"))
 	for index in [1,3,5,6,9,10,11]:
@@ -89,7 +83,8 @@ func checks() -> void:
 		view.build_actor(raw,obstacle)
 		var expected := geometry_records(raw)
 		var expected_normals := normal_records.duplicate(true)
-		var cached: Node3D = view.actor_pool[view.actor_signature(obstacle)][0]
+		# The standalone showcase templates are no longer the composed course's pool keys.
+		var cached: Node3D = view.make_actor(obstacle)
 		var actual := geometry_records(cached)
 		expected.sort()
 		actual.sort()
@@ -112,25 +107,51 @@ func checks() -> void:
 				assert(expected_normals[key][corner].distance_to(normal_records[key][corner]) < .0002,
 					"Normal compression may only introduce tiny floating-point rounding")
 		raw.free()
-	for index in range(13):
-		game.flush.enter_ride(game,index)
-		start = Time.get_ticks_usec()
-		view.update_world()
-		var cold := Time.get_ticks_usec()-start
-		assert(view.actor_build_count == prepared,"Authored transition cannot build actors")
-		var count := 0
-		for actor in view.actors.values(): count += mesh_count(actor)
-		start = Time.get_ticks_usec()
-		view.update_world()
-		print("ACTOR_PROFILE ",JSON.stringify({"encounter":index+1,"first_us":cold,"warm_us":Time.get_ticks_usec()-start,"meshes":count}))
-	var previous: Node3D = view.actors.values()[0]
-	game.flush.enter_ride(game,0)
-	view.update_world()
-	assert(is_instance_valid(previous) and not previous.visible,"Retired actor stays pooled but hidden")
-	for index in range(13):
-		game.flush.enter_ride(game,index)
-		view.update_world()
-	assert(view.actor_build_count == prepared,"Retries reuse authored actor pool")
+		cached.free()
+	var prepared: int = view.actor_build_count
+	var ride = game.flush.ride
+	for difficulty in ["easy","normal","hard"]:
+		game.difficulty = difficulty
+		var seen := {}
+		for seed_value in 256:
+			game.run_seed = seed_value
+			game.flush.enter_ride(game)
+			var bank := 0
+			for obstacle: Dictionary in ride.visual_obstacles:
+				if obstacle.get("station",false):
+					bank = signi(int(obstacle.y)-330)
+					break
+			assert(bank != 0)
+			var variant := Vector2i(bank,ride.definition.elbow_followups)
+			if seen.has(variant): continue
+			seen[variant] = true
+			sweep(view,ride)
+			if seen.size() == 6: break
+		assert(seen.size() == 6,"Exercise both mirrored banks and all follow-up counts")
+		for full in [false,true]:
+			ride.start_wave_three(game,421.0,false,full)
+			sweep(view,ride)
+		game.flush.enter_ride(game)
+		sweep(view,ride)
+		assert(view.actor_build_count == prepared,"Transitions and retries must reuse prewarmed actors")
 	game.free()
-	print("PASS: no authored transition/retry builds, exact batch geometry/materials and hidden pool retirement")
+	print("PASS: continuous and translated courses, retries, exact batch geometry and hidden pool retirement")
 	quit()
+
+func sweep(view: Node3D, ride: RefCounted) -> void:
+	var visible := 0
+	for x in range(0,int(ride.definition.world_finish)+200,240):
+		ride.clock = float(x)/ride.scroll_speed
+		ride.encounter_clock = ride.clock
+		ride.encounter_scroll = x
+		ride.prune_departed_visuals()
+		view.update_actors(ride)
+		visible = maxi(visible,view.actors.size())
+		for actor: Node3D in view.actors.values():
+			var obstacle: Dictionary = actor.get_meta("obstacle")
+			assert(actor.get_meta("pool_key") == view.actor_signature(obstacle))
+			assert(actor.position.is_equal_approx(view.world(ride.obstacle_position(obstacle))))
+	assert(visible > 0)
+	view.update_actors(null)
+	for pool: Array in view.actor_pool.values():
+		for actor: Node3D in pool: assert(is_instance_valid(actor) and not actor.visible)
