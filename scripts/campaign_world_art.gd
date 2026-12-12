@@ -154,7 +154,10 @@ func draw_opening_lips(host: Node2D) -> void:
 
 func draw_pit_cutaways(host: Node2D) -> void:
 	# The old continuous wastewater strip must not paint a traversable surface across new pits.
+	# Include the spill on the left and the full outlet and discharge on the right.
+	var left := floorf(host.camera_x)
 	for opening: Vector2 in host.campaign.level.pits:
+		if opening.y + 320 < left or opening.x - 32 > left + 960: continue
 		draw_part(host,"pit-depth",Rect2(opening.x,440,opening.y-opening.x,100))
 		# The route's yellow fascia already ends at each bank; masonry caps changed its material.
 		pit_water.draw(host,opening)

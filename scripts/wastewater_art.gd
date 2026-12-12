@@ -59,6 +59,9 @@ func commands(camera: float, clock: float, trial := false,
 	var limit: float = 6000.0 if trial else profile.world_end
 	var left := maxf(0, camera)
 	var right := minf(limit, camera + 960)
+	# The moving debris belongs between the water and its cover. Collect the
+	# foreground in the same pass so each strip samples the profile only once.
+	var foreground: Array[Dictionary] = []
 	var x := left
 	while x < right:
 		var end := minf((floorf(x / STRIP) + 1) * STRIP, right)
@@ -69,29 +72,28 @@ func commands(camera: float, clock: float, trial := false,
 		if state.water > 0:
 			_tiled(output, "water-a", x, end, 520 - 56 * state.water, 56 * state.water,
 				maxf(clock, 0) * state.flow)
-		x = end
-	_add_debris(output, left, right, maxf(clock, 0), trial)
-	x = left
-	while x < right:
-		var end := minf((floorf(x / STRIP) + 1) * STRIP, right)
-		if not trial and x < profile.terminal_x and end > profile.terminal_x:
-			end = profile.terminal_x
-		var state: Dictionary = profile.sample((x + end) / 2.0, trial)
 		if state.coverage >= 1:
-			_tiled(output, "plug", x, end, 464, 56, 0)
+			_tiled(foreground, "plug", x, end, 464, 56, 0)
 		else:
 			# Crossfade source art without a visible tier switch; both share the sampled height.
 			var scaled: float = clampf(state.coverage * 2, 0, 2)
 			var ids := ["grease-light", "grease-medium", "grease-heavy"]
 			var index := mini(int(scaled), 1)
 			var blend := scaled - index
-			_tiled(output, ids[index], x, end, 520 - 56 * state.coverage, 56 * state.coverage, 0)
-			_tiled(output, ids[index + 1], x, end, 520 - 56 * state.coverage,
+			_tiled(foreground, ids[index], x, end, 520 - 56 * state.coverage, 56 * state.coverage, 0)
+			_tiled(foreground, ids[index + 1], x, end, 520 - 56 * state.coverage,
 				56 * state.coverage, 0, blend)
-		_tiled(output, "rim-top", x, end, 456, 8, 0)
-		_tiled(output, "rim-bottom", x, end, 520, 8, 0)
+		_tiled(foreground, "rim-top", x, end, 456, 8, 0)
+		_tiled(foreground, "rim-bottom", x, end, 520, 8, 0)
 		x = end
-	return _exclude_water(output, dry_intervals)
+	_add_debris(output, left, right, maxf(clock, 0), trial)
+	output.append_array(foreground)
+	# Water and debris are clipped to this viewport. Avoid splitting the plan
+	# on distant outlets. Allow a pixel for fractional Rect2 boundaries.
+	for interval in dry_intervals:
+		if interval.y >= left-1 and interval.x <= right+1:
+			return _exclude_water(output, dry_intervals)
+	return output
 
 func _exclude_water(plan: Array[Dictionary], intervals: Array[Vector2]) -> Array[Dictionary]:
 	if intervals.is_empty(): return plan
