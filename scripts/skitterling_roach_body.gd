@@ -49,34 +49,10 @@ func prepare(frames: Dictionary, insect_source: Image, yield_frame := Callable()
 		if frames[key].has("anatomy"):
 			targets[key] = await _anatomy_targets(image, frames[key].anatomy,yield_frame)
 			continue
-		var pixels := PackedVector2Array()
-		var shades := PackedColorArray()
-		# Scanline quantiles give each insect a consistent rank across differently shaped poses.
-		for y in range(image.get_height()):
-			for x in range(image.get_width()):
-				var color := image.get_pixel(x, y)
-				if color.a > .5:
-					pixels.append(Vector2(x, y))
-					shades.append(color)
-		# Spread anchors over the entire silhouette, including narrow tails, ears and toes.
-		var candidates := PackedVector2Array()
-		for point: Vector2 in pixels:
-			if int(point.x) % 4 == 0 and int(point.y) % 4 == 0: candidates.append(point)
-		if candidates.size() < COUNT: candidates = pixels
-		var points := PackedVector2Array()
-		var distances := PackedFloat32Array()
-		distances.resize(candidates.size())
-		distances.fill(INF)
-		var chosen := candidates.size() / 2
-		for index in range(COUNT):
-			var point := candidates[chosen]
-			points.append(point)
-			var farthest := -1.0
-			for candidate in range(candidates.size()):
-				distances[candidate] = minf(distances[candidate], point.distance_squared_to(candidates[candidate]))
-				if distances[candidate] > farthest:
-					farthest = distances[candidate]
-					chosen = candidate
+		# Sample the same scanline grid directly. Only sparse silhouettes need every pixel.
+		var candidates := _opaque_points(image, 4)
+		if candidates.size() < COUNT: candidates = _opaque_points(image, 1)
+		var points := _spread_points(candidates, COUNT)
 		var sorted: Array = Array(points)
 		sorted.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.y < b.y if a.y != b.y else a.x < b.x)
 		points = PackedVector2Array(sorted)
@@ -89,6 +65,13 @@ func prepare(frames: Dictionary, insect_source: Image, yield_frame := Callable()
 			shapes.append(_fit_insect(image, point))
 		targets[key] = {"points":points, "colors":colors, "shapes":shapes}
 	prepared_targets = targets
+
+func _opaque_points(image: Image, stride: int) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for y in range(0, image.get_height(), stride):
+		for x in range(0, image.get_width(), stride):
+			if image.get_pixel(x, y).a > .5: points.append(Vector2(x, y))
+	return points
 
 func _anatomy_targets(image: Image, anatomy: Array, yield_frame := Callable()) -> Dictionary:
 	## Keep insect identities within authored limbs instead of moving them through mouth and belly gaps.
@@ -103,8 +86,11 @@ func _anatomy_targets(image: Image, anatomy: Array, yield_frame := Callable()) -
 		for vertex: Array in group.polygon: polygon.append(Vector2(vertex[0], vertex[1]))
 		var mask := Image.create(image.get_width(), image.get_height(), false, Image.FORMAT_RGBA8)
 		var candidates := PackedVector2Array()
-		for y in range(image.get_height()):
-			for x in range(image.get_width()):
+		# Keep edge pixels and the original group/scanline order for overlapping limbs.
+		var bounds := Rect2(polygon[0], Vector2.ZERO)
+		for vertex: Vector2 in polygon: bounds = bounds.expand(vertex)
+		for y in range(maxi(0, floori(bounds.position.y)), mini(image.get_height(), ceili(bounds.end.y) + 1)):
+			for x in range(maxi(0, floori(bounds.position.x)), mini(image.get_width(), ceili(bounds.end.x) + 1)):
 				var point := Vector2(x, y)
 				if claimed.has(point) or image.get_pixel(x, y).a < .5: continue
 				if not Geometry2D.is_point_in_polygon(point, polygon): continue
@@ -334,9 +320,15 @@ static func _fit_insect(image: Image, point: Vector2) -> Dictionary:
 	var xx := 0.0
 	var yy := 0.0
 	var xy := 0.0
+	# Anchors are integer pixels. The regular grid needs no per-sample rounding.
+	var center := Vector2i(point)
+	var size := image.get_size()
 	for y in range(-10, 11, 2):
+		var py := center.y + y
+		if py < 0 or py >= size.y: continue
 		for x in range(-10, 11, 2):
-			if _inside(image, point + Vector2(x, y)):
+			var px := center.x + x
+			if px >= 0 and px < size.x and image.get_pixel(px, py).a > .5:
 				xx += x * x
 				yy += y * y
 				xy += x * y

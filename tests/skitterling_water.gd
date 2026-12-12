@@ -8,7 +8,7 @@ class Canvas extends Node2D:
 
 func _initialize() -> void:
 	var art := Art.new()
-	assert(art.prepare())
+	assert(await art.prepare())
 	var water = art.water
 	assert(water.texture.get_size() == Vector2(648, 84))
 	for tick in range(240):
@@ -25,7 +25,7 @@ func _initialize() -> void:
 		assert(pixels.get_pixel(319, y) == pixels.get_pixel(320, y))
 		assert(pixels.get_pixel(639, y) == pixels.get_pixel(640, y))
 	var second := Art.new()
-	assert(second.prepare() and second.water.texture == water.texture)
+	assert(await second.prepare() and second.water.texture == water.texture)
 	var canvas := Canvas.new()
 	canvas.water = water
 	root.add_child(canvas)
