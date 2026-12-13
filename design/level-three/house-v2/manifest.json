@@ -1,0 +1,10 @@
+{
+  "asset": "assets/world/residential/house-v2/street.png",
+  "sha256": "ccbdd5a2d050da972f61d5ae7decb38faab078d890360d3d6b735cbba6addec6",
+  "source": "assets/world/residential/house-v1/street.png",
+  "art": "Imagegen paint weathering from existing illustration only. Registered 1000x600 crop at (800,160).",
+  "prompt": "Make an exact texture-only edit to this 5:3 game background sprite crop. Lock all positions, dimensions, pixel art style and light. Gently age paint on the burgundy and cream house only, modestly sun-fade the red siding to dusty burgundy with subtle irregular weathered dry wood grain streaks on some boards, add sparse localized chipped paint flecks and worn patches revealing tan wood at a few ivory porch column bases, balustrade panel corners, window trim and cream gable trim. Well maintained loved home with age. Keep architecture perfectly intact. Do not touch sky, roof tiles, windows, plantings, flag, stairs or trees. Exact same framing, no scaling, no lettering or additions.",
+  "mask": "between(Y,36,185)*lt(abs(X-275),1.08*(Y-30))*lt(X,430)+between(Y,184,278)*between(X,108,912)+between(Y,300,316)*between(X,40,960)+between(Y,418,526)*between(X,39,944)*(lt(X,397)+gt(X,530))",
+  "registration": "1920x880 at half scale, world (960,0). Apex y92. Original joins retained.",
+  "review": "330 c5a039d6 passed. Matched paint comparison, Sean and both steps stills, both runs sampled at 3 fps. Light wear retains burgundy siding, cream trim and porch details. Gable clears HUD and street joins scroll cleanly."
+}

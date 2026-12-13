@@ -2,11 +2,14 @@ extends Node2D
 ## Illustrated conversations freeze gameplay and accept keyboard or gamepad input.
 
 const Portraits = preload("res://scripts/portrait_library.gd")
-const REVEAL_SPEED := 42.0
-const TEXT_WIDTH := 520.0
-const TEXT_HEIGHT := 96.0
-const TEXT_FONT_SIZE := 21
 const Prompts = preload("res://scripts/input_prompts.gd")
+const REVEAL_SPEED := 42.0
+const FOOTER_BASELINE := 504.0
+const FOOTER_GAP := 8.0
+const TEXT_ORIGIN := Vector2(390, 377)
+const TEXT_WIDTH := 520.0
+const TEXT_HEIGHT := FOOTER_BASELINE - Prompts.GLYPH_ASCENT - FOOTER_GAP - TEXT_ORIGIN.y
+const TEXT_FONT_SIZE := 21
 var active := false
 var lines: Array[Dictionary] = []
 var line_index := 0
@@ -105,17 +108,18 @@ func _draw() -> void:
 	draw_texture_rect(portrait, Rect2(15, 155, 365, 365), false)
 	var font := ThemeDB.fallback_font
 	if release_guard <= 0:
-		Prompts.current().draw_prompt(self,"dialogue_next","Continue",Vector2(390,504))
-		Prompts.current().draw_prompt(self,"dialogue_skip","Skip",Vector2(710,504))
+		Prompts.current().draw_prompt(self,"dialogue_next","Continue",Vector2(TEXT_ORIGIN.x,FOOTER_BASELINE))
+		Prompts.current().draw_prompt(self,"dialogue_skip","Skip",Vector2(710,FOOTER_BASELINE))
 	draw_string(font, Vector2(389, 365), ("BJ" if is_boss else "Tony" if is_tony else "Sean"), HORIZONTAL_ALIGNMENT_LEFT, -1, 23, accent)
 	if is_boss:
-		draw_string(font, Vector2(390, 385), "YOUR ARTIFICIALLY INTELLIGENT LORD AND MASTER",
+		# Keep the subtitle in the header so every speaker has the full text area.
+		draw_string(font, Vector2(430, 364), "YOUR ARTIFICIALLY INTELLIGENT LORD AND MASTER",
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("9aafb8"))
 	var text := current_text().substr(0, int(revealed))
 	var paragraph := TextParagraph.new()
 	paragraph.width = TEXT_WIDTH
 	paragraph.add_string(text, font, fitted_font_size(current_text()))
-	paragraph.draw(get_canvas_item(), Vector2(390, 397 if is_boss else 377), Color("f1eee4"))
+	paragraph.draw(get_canvas_item(), TEXT_ORIGIN, Color("f1eee4"))
 	draw_string(font, Vector2(885, 365), "%d / %d" % [line_index + 1, lines.size()],
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 13, accent)
 

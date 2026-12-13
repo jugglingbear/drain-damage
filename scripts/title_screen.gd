@@ -803,7 +803,7 @@ func reveal_game(launch: Dictionary = {}) -> void:
 		game.dialogue.start(Story.OPENING)
 		game.dialogue.release_guard = 0.4
 	game.show()
-	var track := "clogfather" if initializer == "clogfather-final-hit" else "level"
+	var track := "clogfather" if initializer in PlaytestLaunch.CLOGFATHER_TARGETS else "level"
 	music_director.play_track("residential" if initializer == "residential" else track)
 	game.process_mode = Node.PROCESS_MODE_INHERIT
 	set_process(false)

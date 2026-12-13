@@ -1,0 +1,260 @@
+{
+  "id": "downspout",
+  "renderer": "scripts/residential_sky_view.gd",
+  "review": "Art clears signed 342 b6b16df4 in .scratch/dd342/final only. Both Normal seed 42 logs END true, all four staged sections per hero. Both Cobras retain facing through crossover and dive, turn through front view and recoil visibly. Adjacent frames show tail rotation with stable spread hood. Both pipes attach to right porch corners. Blue upper bend is tight but seated. Drips, advancing stream, pavement splash, falling trailing edge and dry lane read clearly. No blocking issue. Other admissions disabled, no full-route or difficulty claim.",
+  "sources": [
+    "design/level-three/monster-concepts/residential-real-sprites-v1/downspout.png"
+  ],
+  "generation": "Imagegen. Original masters retained with exact prompts. FFmpeg crops, Lanczos reduction and transparent atlas registration.",
+  "prompts": {
+    "concept-art-archive/design/level-three/sky-v1/spout.png": "Create a square hyperrealistic dramatic product portrait of just the dark weathered bronze iron downspout elbow from the reference on damp brick with brackets pouring a powerful vertical torrent of sparkling water onto cracked sidewalk, detailed droplets, afternoon sunlight. One dramatic low angle view. No people, no face, no text, no panels.",
+    "concept-art-archive/design/level-three/sky-v1/fixture.png": "Create a transparent square game sprite of ONLY the wall drainpipe elbow in the reference. No wall, water, droplets or scenery. Side-on dark weathered copper cast iron rain downspout enters vertically from top at right, bends smoothly left horizontally then downward, a flared thick circular metal lip at lower left aimed STRAIGHT down. A couple heavy iron collars and wall bracket. Detailed outlined hand shaded pixel art matching the reference game. Single large sprite, no labels or other parts.",
+    "concept-art-archive/design/level-three/sky-v1/water.png": "Make a game effects texture atlas, TRANSPARENT, four evenly spaced separate tall vertical water columns side by side across one square, each starts at same y at top and ends at same y near bottom. Only isolated water pouring straight down, constant width from a flat cut at top, to a foamy wide impact splash at ground. Four different consecutive animation frames with cascading whitewater streaks, translucent medium blue core, bright ice-white highlights, crisp outlined comic game pixel art matching the water in the reference. Leave transparent gutters between all four. No background, pipes, words, heroes, ground, borders or UI.",
+    "concept-art-archive/design/level-three/sky-v1/drop.png": "One single falling blue water droplet, transparent background. Classic pointed teardrop silhouette, rich blue bottom, icy white glint, chunky dark blue outline. Hand shaded pixel art sprite to be read at 10 pixels wide, no other droplets, no effects, no letters."
+  },
+  "registration": {
+    "cell": [
+      128,
+      304
+    ],
+    "frames": 4,
+    "fixture": [
+      192,
+      192
+    ],
+    "outlets": [
+      [
+        1783,
+        320
+      ],
+      [
+        6210,
+        320
+      ]
+    ],
+    "riser_x_offset": 44,
+    "eaves": [
+      230,
+      280
+    ],
+    "floor_y": 456,
+    "flow": "Core 32 logical pixels. Crop to top_y and tip_y, separate splash at lane and individual warning drops.",
+    "portrait": "Runtime portrait from isolated elbow. Gallery master 1254 square."
+  },
+  "sha256": {
+    "assets/bestiary/downspout/drop.png": "96362b6abfecaf234b90011fb3001e514cc34aa4f3b4e107a99e20dc3ab51295",
+    "assets/bestiary/downspout/fixture.png": "62a18313a9a58ecf8e796773d813b740431733ca3386e11ffe211d899eeb06ab",
+    "assets/bestiary/downspout/pour.png": "5ffb5e41791037af037b43186529353477a052ed6a3966e40fcd409507d6705b",
+    "assets/bestiary/downspout/portrait.png": "b0d5cd62c46d29f759355dcd935bccff153c5ac5c92dfb99ad4633b6da41349d",
+    "bestiary/downspout/portrait-v1.png": "ae055aac854affdd271dada10c033b8f2c833f4534def35415ade218861c2bb4",
+    "concept-art-archive/design/level-three/sky-v1/spout.png": "ae055aac854affdd271dada10c033b8f2c833f4534def35415ade218861c2bb4",
+    "concept-art-archive/design/level-three/sky-v1/fixture.png": "a2fb3dfe4d63850f36c1a37234720e40242fc1610ba28211ece43181a6b2b2c6",
+    "concept-art-archive/design/level-three/sky-v1/water.png": "b112b54f287c4663a7badfca2c9ee22a012722ad89238e03db23d5f03ee7f853",
+    "concept-art-archive/design/level-three/sky-v1/drop.png": "8eb5ae422e0f35d9b500fd1cbf635e10338772845c7ff3bbcf7ee60667eed6b6"
+  },
+  "excluded": "Earlier isolated capture dropped other ledger entries and skipped sprites. Use final/ only.",
+  "mounts_v2": {
+    "assets": [
+      "assets/bestiary/downspout/mounts-v2/red.png",
+      "assets/bestiary/downspout/mounts-v2/red-lip.png",
+      "assets/bestiary/downspout/mounts-v2/blue.png",
+      "assets/bestiary/downspout/mounts-v2/blue-lip.png"
+    ],
+    "generation": "Imagegen editing with existing fixture and local facade crops. FFmpeg Lanczos registration by bands, alpha cleanup, contact shadow and curved rim mask. Earlier fixture preserved.",
+    "references": [
+      "assets/bestiary/downspout/fixture.png",
+      "assets/world/residential/house-v2/street.png",
+      "assets/world/residential/streetscape-v2/street-02.png"
+    ],
+    "reference_crops": [
+      [
+        1426,
+        260,
+        440,
+        540
+      ],
+      [
+        680,
+        260,
+        440,
+        540
+      ]
+    ],
+    "prompts": {
+      "red": "Create ONLY an isolated transparent 2D game sprite for a new tall rainwater downspout, using the porch reference for material and fit, NOT including the house or background. Same beautifully sharp dark bronze cast iron pixel illustration as pipe reference. The top MUST include a visible short section of horizontal half-round open rain gutter extending to LEFT only along roof edge, with a chunky square funnel hopper underneath its capped RIGHT end feeding the vertical pipe. Show a continuous physical junction. The pipe drops at RIGHT for a long vertical distance secured by two snug narrow straps with bolt heads on the pipe itself, then smoothly elbows horizontally toward LEFT and turns down to a broad open dark oval bell mouth with a bright copper lip. No projecting ears, tabs or side brackets sticking out, no wall or post. Solid dimensional shade and aged metal, warm reflected cream light. Single contiguous object, dry, WITHOUT WATER. Vertical height from gutter to mouth twice the horizontal distance between pipe centers, mostly upright stem. Square canvas. Thin dark outer outline, rusty steel, entire object in frame, fully transparent surroundings, no text.",
+      "blue": "Create ONLY an isolated transparent 2D game sprite for a new very short low wide rainwater downspout, using the porch reference for material and fit, NOT including the house or background. Same beautifully sharp dark bronze cast iron pixel illustration as pipe reference. The top MUST include a visible short section of horizontal half-round open rain gutter extending to LEFT only along roof edge, with a chunky square funnel hopper underneath its capped RIGHT end feeding the vertical pipe. Show a continuous physical junction. The pipe drops at RIGHT very briefly with one snug bolted collar and turns immediately left just under hopper, then smoothly elbows horizontally toward LEFT and turns down to a broad open dark oval bell mouth with a bright copper lip. No projecting ears, tabs or side brackets sticking out, no wall or post. Solid dimensional shade and aged metal, warm reflected cool gray light. Single contiguous object, dry, WITHOUT WATER. Very compact wide landscape canvas, height from gutter to mouth roughly equal to horizontal elbow span, side-on fat low profile S bend, virtually no vertical stem. Thin dark outer outline, rusty steel, entire object in frame, fully transparent surroundings, no text."
+    },
+    "registration": {
+      "source": [
+        224,
+        240
+      ],
+      "logical": [
+        112,
+        120
+      ],
+      "outlet_source": [
+        80,
+        216
+      ],
+      "riser_dx": 44,
+      "red": [
+        1783,
+        320
+      ],
+      "blue": [
+        6210,
+        320
+      ],
+      "layers": [
+        "mount",
+        "stream tucked 3 logical pixels into outlet",
+        "matching lip"
+      ],
+      "source_to_export_xy": {
+        "red": [
+          [
+            [
+              345,
+              40
+            ],
+            [
+              450,
+              80
+            ],
+            [
+              526,
+              110
+            ],
+            [
+              700,
+              148
+            ],
+            [
+              775,
+              168
+            ],
+            [
+              905,
+              203
+            ]
+          ],
+          [
+            [
+              20,
+              26
+            ],
+            [
+              138,
+              46
+            ],
+            [
+              280,
+              69
+            ],
+            [
+              388,
+              80
+            ],
+            [
+              424,
+              89
+            ],
+            [
+              752,
+              121
+            ],
+            [
+              786,
+              130
+            ],
+            [
+              928,
+              144
+            ],
+            [
+              1208,
+              216
+            ],
+            [
+              1254,
+              230
+            ]
+          ]
+        ],
+        "blue": [
+          [
+            [
+              250,
+              45
+            ],
+            [
+              425,
+              80
+            ],
+            [
+              575,
+              111
+            ],
+            [
+              985,
+              145
+            ],
+            [
+              1147,
+              168
+            ],
+            [
+              1390,
+              201
+            ]
+          ],
+          [
+            [
+              66,
+              128
+            ],
+            [
+              230,
+              148
+            ],
+            [
+              420,
+              162
+            ],
+            [
+              464,
+              165
+            ],
+            [
+              530,
+              174
+            ],
+            [
+              724,
+              195
+            ],
+            [
+              869,
+              216
+            ],
+            [
+              930,
+              226
+            ]
+          ]
+        ]
+      }
+    },
+    "sha256": {
+      "assets/bestiary/downspout/mounts-v2/red.png": "a7b5c24206c525b325cec511f96f887a4dc45341e932b3e6ade88cf1d394910e",
+      "assets/bestiary/downspout/mounts-v2/red-lip.png": "9f85307df00a002cf05c74fe4bad90db4226cc771f381cc2127f196357bde18f",
+      "concept-art-archive/design/level-three/downspout-mounts-v2/red.png": "1185caa29df15e1d56046a487f4252b43b9d47cceefc7bd64a670a6b785293f9",
+      "assets/bestiary/downspout/mounts-v2/blue.png": "e1fe1cbc28ada02a936eb4469aaf22708abb1d5985eadea3121f6ff1aa76693a",
+      "assets/bestiary/downspout/mounts-v2/blue-lip.png": "80605858649724b0ce86230718c9bc579c9ede134df6f670a0132ad58f2b872c",
+      "concept-art-archive/design/level-three/downspout-mounts-v2/blue.png": "2f6c46dd62bd7e16df80de3b1b754c3760636b6a2b83941bdee15c00721168b2"
+    },
+    "review": "Signed 343 345ac305 passes sampled Normal visual review for Tony and Sean at both sites. Compared dry/drip/pour pairs, four active mouth phases, and ordered MP4 samples across onset, descent, cutoff and dry return. Both gutters feed corner hoppers, straps sit on posts without floating tabs, and the stream stays tucked inside the bell until intentional drain separation. Blue fitting is compact but visibly seated. Both logs END true. No visual blocker. Staged scrolling only.",
+    "evidence": ".scratch/dd343/"
+  }
+}

@@ -10,7 +10,8 @@ func check(ok: bool, message: String) -> void:
 
 func spawn(kind: String) -> Actor:
 	var start := [480,440] if kind == Actor.VIPER else [540,370]
-	return Actor.new({"id":"sample","species":kind,"arrival":{"source":start,"home":[480,440],"duration":1.0}})
+	var duration := 0.5 if kind == Actor.VIPER else 1.0
+	return Actor.new({"id":"sample","species":kind,"arrival":{"source":start,"home":[480,440],"duration":duration}})
 
 func exercise(kind: String, side: int, hz: int, high: bool) -> void:
 	var actor := spawn(kind)
@@ -37,7 +38,7 @@ func exercise(kind: String, side: int, hz: int, high: bool) -> void:
 	check(actor.state == "brace" and actor.facing == side,"aim after visible warning")
 	var start := actor.feet
 	target.x = 480-side*125
-	for tick in hz:
+	for tick in roundi(hz*(0.3 if kind == Actor.VIPER else 1.0)):
 		actor.step(dt,target,LIMITS,0)
 		check(actor.state == "brace" and actor.facing == side,"full visible warning and direction lock")
 	actor.step(0.4,target,LIMITS,0)

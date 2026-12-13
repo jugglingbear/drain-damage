@@ -1,0 +1,90 @@
+{
+  "assets": [
+    "assets/world/residential/scaffolds-v3/scaffold-1.png",
+    "assets/world/residential/scaffolds-v3/scaffold-2.png"
+  ],
+  "sources": [
+    "assets/world/residential/scaffolds-v2/scaffold-1.png",
+    "assets/world/residential/scaffolds-v2/scaffold-2.png"
+  ],
+  "masters": [
+    "concept-art-archive/design/level-three/scaffolds-v3/source-scaffold-1.png",
+    "concept-art-archive/design/level-three/scaffolds-v3/source-scaffold-2.png"
+  ],
+  "prompts": [
+    "Repaint the supplied 2D platform game scaffold 1 as an isolated game sprite on transparency. Keep the exact low wide rectangular proportions, original frontal camera, both slim tubular pillars and foot plates, single horizontal rear guard rail and the corner knee braces, no new parts or objects. Refinish both uprights with bright chipped construction yellow paint over steel, rusted iron clamps, charcoal gray rail and triangular braces. Worn warm brown wood plank deck with readable wood grain and nail heads, front landing fascia a strong solid safety yellow across the entire width with only a pair of tiny diagonal black hazard slashes near each end, entirely uninterrupted bright yellow middle. No cyan, no glow, no repeating stripe pattern. Preserve the exact silhouette, leg spacing, perspective, shading and detailed outlined illustrated game style. No lettering. Landscape canvas, transparent padding.",
+    "Repaint the supplied 2D platform game scaffold 2 as an isolated game sprite on transparency. Keep the exact low wide rectangular proportions, original frontal camera, both slim tubular pillars and foot plates, double horizontal rear guard rail and the corner knee braces, no new parts or objects. Refinish both uprights with bright chipped construction yellow paint over steel, rusted iron clamps, charcoal gray rail and triangular braces. Worn warm brown wood plank deck with readable wood grain and nail heads, front landing fascia a strong solid safety yellow across the entire width with only a pair of tiny diagonal black hazard slashes near each end, entirely uninterrupted bright yellow middle. No cyan, no glow, no repeating stripe pattern. Preserve the exact silhouette, leg spacing, perspective, shading and detailed outlined illustrated game style. No lettering. Landscape canvas, transparent padding."
+  ],
+  "art": "Imagegen texture edits. FFmpeg Lanczos horizontal bands fitted to the previous rails, deck, front edge and foot plates. Original alpha restored.",
+  "source_rows": [
+    [
+      169,
+      214,
+      242,
+      287,
+      361,
+      406,
+      428,
+      710,
+      762
+    ],
+    [
+      179,
+      217,
+      246,
+      282,
+      308,
+      344,
+      418,
+      457,
+      482,
+      760,
+      810
+    ]
+  ],
+  "target_rows": [
+    [
+      64,
+      75,
+      81,
+      96,
+      112,
+      121,
+      127,
+      210,
+      224
+    ],
+    [
+      54,
+      62,
+      68,
+      79,
+      85,
+      97,
+      111,
+      120,
+      127,
+      210,
+      224
+    ]
+  ],
+  "logical": {
+    "width": 256,
+    "height": 120,
+    "deck_y": 48,
+    "feet_y": 112
+  },
+  "alpha_md5": [
+    "777f1466c6179865710377427cd05b7b",
+    "2558d52ff07e39a303e6525e34e8686e"
+  ],
+  "review": "512x240 RGBA. Both alpha planes match v2. Signed 341 d692f76e passed sampled visual review.",
+  "native_review": {
+    "scope": "Tony and Sean, Normal seed 42. Both facades. Matched comparisons, walk sheets and MP4 samples at 4 fps.",
+    "evidence": ".scratch/dd341/",
+    "findings": [
+      "Yellow edges remain visible against both facades. Boots meet the wooden deck at y392.",
+      "Street passes at y456 stay in front of the posts. Both native logs ended successfully."
+    ]
+  }
+}

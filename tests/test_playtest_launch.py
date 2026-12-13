@@ -44,6 +44,19 @@ class PlaytestLaunchTests(unittest.TestCase):
             ["--boss=clogfather-finale", "--hero=sean", "--difficulty=hard", "--seed=42"],
         )
 
+    def test_numbered_boss_shortcuts(self) -> None:
+        for target in ("1-boss", "2-boss"):
+            with self.subTest(target=target):
+                options = {"LEVEL": target, "HERO": "sean", "DIFFICULTY": "hard", "SEED": "0"}
+                self.assertEqual(
+                    launch.launch_arguments(options),
+                    [f"--level={target}", "--hero=sean", "--difficulty=hard", "--seed=0"],
+                )
+        with self.assertRaisesRegex(ValueError, "City boss.*LEVEL=city"):
+            launch.command({"LEVEL": "3-boss"})
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            launch.command({"LEVEL": "1-boss", "BOSS": "clogfather-finale"})
+
     def test_distinct_flush_and_landing_entries(self) -> None:
         for target in ("2", "2.1", "2-course", "2-checkpoint", "2-wave1", "2-wave2", "2-wave3",
                        "2-wave3-ramp", "2-boss-entrance", "2-last-supper"):

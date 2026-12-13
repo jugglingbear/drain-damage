@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-11",
+  "status": "Three character auditions, not integrated",
+  "source_path": "audio/sources/residential-air-auditions-v1/originals/snake-hq.mp3",
+  "source_sha256": "ac0d22ce66f69095af1aef5a31d153242d263f1290672c2b275ee29850b0e779",
+  "author": "7h3_lark",
+  "license": "CC0-1.0",
+  "source_url": "https://freesound.org/people/7h3_lark/sounds/268580/",
+  "license_evidence": "audio/sources/residential-air-auditions-v1/originals/snake-license.html",
+  "source_format": "Retained public HQ MP3 preview",
+  "candidates": [
+    {
+      "id": "DD-S0243.2",
+      "title": "Angry dry hiss and rattle",
+      "path": "audio/alternatives/DD-S0243/DD-S0243.2.wav",
+      "duration_seconds": 1.5,
+      "source_offset": 7.8,
+      "rate_multiplier": 1.0,
+      "filters": "pan=mono|c0=c0,aresample=44100,asetrate=44100,aresample=44100,highpass=f=180",
+      "sha256": "97e4975ff18dc467253bf4776599b0b0692ab1d1b384a25126a0eb729eaf5666"
+    },
+    {
+      "id": "DD-S0243.3",
+      "title": "Lower threatening hiss and rattle",
+      "path": "audio/alternatives/DD-S0243/DD-S0243.3.wav",
+      "duration_seconds": 1.8,
+      "source_offset": 15.1,
+      "rate_multiplier": 0.85,
+      "filters": "pan=mono|c0=c0,aresample=44100,asetrate=37485,aresample=44100,highpass=f=180",
+      "sha256": "382243d674df7f27b54edc51b2bef6e73bafba7a9923b8dbc2c5da4197c4ba76"
+    },
+    {
+      "id": "DD-S0243.4",
+      "title": "Sharp defensive rattle burst",
+      "path": "audio/alternatives/DD-S0243/DD-S0243.4.wav",
+      "duration_seconds": 1.25,
+      "source_offset": 23.0,
+      "rate_multiplier": 1.12,
+      "filters": "pan=mono|c0=c0,aresample=44100,asetrate=49392,aresample=44100,highpass=f=180",
+      "sha256": "f2c97f769000c5259a2d48f9fa6df089a0c9242dfeb3742c16de54a45b6a6e9b"
+    }
+  ],
+  "correction": "Previous offset3s was near a quiet gap; impact layers overwhelmed the snake. New excerpts expose active passages without impacts.",
+  "timing": "Character auditions only; do not force longer samples into .08s hit flash or .65s death. Derive short reactive cues after selection."
+}

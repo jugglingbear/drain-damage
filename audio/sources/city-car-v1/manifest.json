@@ -1,0 +1,53 @@
+{
+  "status": "Frozen for authorized integration; subjective listening and packaged mix pending",
+  "path": "assets/audio/sfx/city-car-v1/blast.wav",
+  "duration_seconds": 7.0,
+  "gain_db": -3,
+  "loop": false,
+  "description": "Immediate pressure blast and metal/glass rupture, irregular arcs, diminishing fire and crackles.",
+  "sources": [
+    {
+      "path": "audio/sources/sputtervalve-v1/impactMetal_heavy_002.ogg",
+      "sha256": "b914c8f1eb7c0f34bb165d7c77f4be0351f6be0660c13c53e65424e262e2c093",
+      "start_seconds": 0.0,
+      "rate_ratio": 0.65,
+      "relative_peak": 0.7
+    },
+    {
+      "path": "audio/sources/ride-human-fall-and-smash-v1/sfx_breaking_and_falling/bfh1_glass_breaking_01.ogg",
+      "sha256": "438c45398ee77a40d5cc6ffcc59db0cdc709dc6d0521da5e2896b4afc19fcacb",
+      "start_seconds": 0.045,
+      "rate_ratio": 0.9,
+      "relative_peak": 0.25
+    },
+    {
+      "path": "audio/sources/ride-human-fall-and-smash-v1/sfx_breaking_and_falling/bfh1_metal_falling_01.ogg",
+      "sha256": "7071a56807c7ccf3aa4becba09abd08df0f3e1c844b1ce47d6975dcdfe49562d",
+      "start_seconds": 0.17,
+      "rate_ratio": 0.8,
+      "relative_peak": 0.32
+    }
+  ],
+  "original_synthesis": {
+    "seed": 326,
+    "layers": [
+      "pressure",
+      "electrical arcs",
+      "fire",
+      "crackles"
+    ]
+  },
+  "provenance": [
+    "audio/sources/sputtervalve-v1/manifest.json",
+    "audio/sources/ride-human-fall-and-smash-v1/manifest.json"
+  ],
+  "source_license": "CC0-1.0",
+  "sha256": "4257ec7552743ba624f5bdc9e2c4e02d0bfc51a59be0bfae3c8d5abff87a22d9",
+  "validation": {
+    "frames": 308700,
+    "peak_pcm": 23197,
+    "first_sample": 0,
+    "last_sample": 0
+  },
+  "candidate": "DD-S0251.1"
+}

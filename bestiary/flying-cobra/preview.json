@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "flying-cobra",
+  "name": "Flying Cobra",
+  "status": "Playable in local Mac Prototype 346. Residential trial.",
+  "description": "The spinning tail holds the Cobra aloft. Its throat flashes green before it spits three drops of venom at the same spot.",
+  "backstory": {
+    "status": "pending",
+    "text": ""
+  },
+  "placement": {
+    "layout": "data/residential.json",
+    "collection": "encounters",
+    "encounters": [
+      "residential-flying-cobra-01",
+      "residential-flying-cobra-02",
+      "residential-flying-cobra-03",
+      "residential-flying-cobra-04",
+      "residential-flying-cobra-05",
+      "residential-flying-cobra-06",
+      "residential-flying-cobra-07",
+      "residential-flying-cobra-08"
+    ]
+  },
+  "health": {
+    "max_hp": 72,
+    "spawn_hp": 72,
+    "encounter_stage": "Level 3 Residential",
+    "role": "Airborne ranged attacker",
+    "bar": {
+      "enabled": true,
+      "visible_by_default": false,
+      "display": "continuous"
+    },
+    "rationale": "The hover and recoil give both heroes time to aim upward.",
+    "hits_to_defeat": {
+      "pipe-wrench": 6,
+      "drain-snake": 9,
+      "pressure-gun": 12,
+      "demolition-hammer": 2,
+      "heavy-plunger-launcher": 3,
+      "pipe-bomb-launcher": 2
+    },
+    "comparison_note": "Catalog weapon damage rounded up. Starter overrides, misses and windup change the practical result.",
+    "city_starter_hits_to_defeat": {
+      "pressure-gun": 6,
+      "heavy-plunger-launcher": 4
+    }
+  },
+  "contract": {
+    "entrance": "Descend harmlessly from above the screen to the authored hover point.",
+    "movement": "Wander at 64 px/s with a vertical bob. After detection pursue at 245 px/s over connected pavement. Suspend when fully offscreen.",
+    "targeting": "Detect within 300 px while visible. Lock within 220 px after at least 0.1875 seconds in hover. All three shots use that one position.",
+    "warning": "Flare the hood and draw back for 0.9 seconds. Sidestep once the throat swells.",
+    "attack": "Spit at 0.00, 0.26 and 0.52 seconds into the volley. Each glob travels straight at 360 px/s with a 9 px contact radius and leaves no puddle.",
+    "recovery": "After a 0.65-second volley, reposition laterally over 0.75 seconds around a 165 px preferred separation. Turn over 0.35 seconds when needed.",
+    "contact": "Head and body take shots and hurt after entry, including ordinary recoil. Cancelled recoil is safe to touch. Rotor blur is harmless.",
+    "death": "One lethal credit. Collapse for 0.65 seconds and leave harmless remains.",
+    "visibility": "Cancel clipped warnings and volleys. Clear venom on suspension and death. Resume with the same HP and a fresh warning.",
+    "retry": "Reset attack lock, phase and health on a fresh run."
+  },
+  "behavior": "scripts/flying_cobra.gd",
+  "art": {
+    "concept": "design/level-three/monster-concepts/airborne-styles-v3/game/flying-cobra.png",
+    "portrait": "assets/bestiary/flying-cobra/portrait.png",
+    "portrait_pixels": [
+      256,
+      256
+    ],
+    "marketing": "bestiary/flying-cobra/portrait-v1.png",
+    "marketing_pixels": [
+      1254,
+      1254
+    ],
+    "sprites": [
+      "assets/bestiary/flying-cobra/poses.png",
+      "assets/bestiary/flying-cobra/rotor.png",
+      "assets/bestiary/flying-cobra/spit.png",
+      "assets/bestiary/flying-cobra/glob.png"
+    ],
+    "manifest": "bestiary/flying-cobra/art-manifest.json"
+  },
+  "flight_audio": {
+    "manifest": "audio/sources/flying-cobra-flight-v2/manifest.json",
+    "controller": "scripts/flying_cobra_audio.gd",
+    "rotor": "DD-S0254.1",
+    "warning": "DD-S0255.3",
+    "timing": "One shared four-second loop. Duck 9 dB beneath each 1.75-second hiss from the attack lock. Play a 0.18-second spit once per released glob.",
+    "release": "DD-S0257.1"
+  },
+  "auditions": {
+    "status": "Awaiting selection",
+    "manifest": "audio/sources/residential-snake-auditions-v2/manifest.json",
+    "hit": "DD-S0252.1",
+    "death": "DD-S0253.1"
+  },
+  "animation": "scripts/residential_sky_view.gd"
+}

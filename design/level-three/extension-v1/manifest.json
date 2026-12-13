@@ -1,0 +1,81 @@
+{
+  "status": "Integrated303; bounded sampled native visual review passed",
+  "paths": "assets/world/residential/extension-v1/street-01.png through street-05.png",
+  "dimensions": [
+    1920,
+    880
+  ],
+  "logical_dimensions": [
+    960,
+    440
+  ],
+  "order": [
+    "Bay-and-Brick",
+    "Porch Row",
+    "Gabled Court",
+    "Masonry Walk",
+    "Service Court"
+  ],
+  "prompts": [
+    "Use case: stylized-concept. Production side-scrolling game rear scenery, one wide opaque 1920x880 panel, not a concept sheet. Reference image is STYLE, scale and daylight only; invent different houses, do not duplicate reference buildings. Drain Damage gritty richly detailed pixel-sprite painted game aesthetic. New Bay-and-Brick residential stretch: left tall narrow weathered ochre brick house with a square projecting upper bay, flat parapet and black iron fire escape; right muted sage-green stucco duplex with asymmetrical windows, worn copper downpipes, modest shallow porch. Distinct buildings, human-scale closed doors, varied frontage depths. Small service passage, bins tucked against wall, utility meters, chipped plaster, weeds. Straight side-on camera, no diagonal street perspective. Building steps and access paths reach exact bottom edge; no road or foreground sidewalk in this image (runtime supplies sidewalk below). Bottom 100 pixels low-contrast clear frontage with no foreground occluders. Bright matching blue sky occupies upper 25%, roof heights varied, no text/HUD/people/monsters/hoses. At left/right boundaries use small quiet garden or weathered boundary wall space rather than cutting a doorway. Keep scale like reference, two substantial houses across width. Full bleed landscape ratio 24:11.",
+    null,
+    null,
+    null,
+    null
+  ],
+  "generator": "built-in image_gen",
+  "reserved_staging": {
+    "viper_world_x": 2500,
+    "hose_wall_world_x": 3660,
+    "hose_home_world_x": 3580
+  },
+  "notes": [
+    "No baked hose props",
+    "Original three panels retained once each",
+    "Six boundary joins require review"
+  ],
+  "processing": [
+    "Panel2 excess dirt cropped at source y720 before fitting",
+    "All panels fitted1920x880",
+    "Six generated boundary repairs feathered into new panels only; original panels untouched",
+    "Endpoint sky color matched rowwise over160px, fades below y310..380"
+  ],
+  "files": [
+    {
+      "path": "assets/world/residential/extension-v1/street-01.png",
+      "sha256": "11e434ebba26ed8c5d3a0df5e80ca3bed8bca7d524bdcafc590297794b41c5e0"
+    },
+    {
+      "path": "assets/world/residential/extension-v1/street-02.png",
+      "sha256": "8cd15d0712cf66b1ca0a65c113209c2dd252a72f279da085d9586f698e2af1b4"
+    },
+    {
+      "path": "assets/world/residential/extension-v1/street-03.png",
+      "sha256": "520c8a71b0cfed87be09d6e340bd8f4dddbefd46ba8b46526333f95ed422be2e"
+    },
+    {
+      "path": "assets/world/residential/extension-v1/street-04.png",
+      "sha256": "01d8189679f1b96ea14dfa7d5ddad94c27aaf044287aaecbe2fc68ea5b73edd6"
+    },
+    {
+      "path": "assets/world/residential/extension-v1/street-05.png",
+      "sha256": "79f9e6da93d2c70e31e6fa4001bfe97fcf8ae6a90b40cf87bcd630a0a1b8a25d"
+    }
+  ],
+  "native_review": {
+    "build": 303,
+    "result": "Bounded sampled native review passed",
+    "evidence": [
+      "/tmp/dd303/street0.jpg",
+      "/tmp/dd303/street1.jpg",
+      "/tmp/dd303/join0-0.png",
+      "/tmp/dd303/join0-5.png",
+      "/tmp/dd303/rise0.jpg",
+      "/tmp/dd303/rise1.jpg",
+      "/tmp/dd303/gap0.jpg",
+      "/tmp/dd303/gap1.jpg"
+    ],
+    "scope": "Both Normal heroes, ordered sampled frames and two full native boundary stills; not every frame, audio or physical controller",
+    "remaining": "Unique pavement in subsequent species build"
+  }
+}

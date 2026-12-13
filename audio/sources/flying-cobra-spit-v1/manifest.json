@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "build": 346,
+  "creature": "flying-cobra",
+  "candidate": "DD-S0257.1",
+  "path": "assets/audio/sfx/flying-cobra-spit-v1/spit.wav",
+  "original": "audio/alternatives/DD-S0257/DD-S0257.1.wav",
+  "generation_prompt": "Wet mouth pop and short liquid follow-through, distinct under the hiss at three releases 0.26 s apart.",
+  "sha256": "ad9bff2b0e8ae5590c6d61bd6fc8b7ca411e40598e65cccd20242be74f65235c",
+  "gain_db": -2,
+  "loop": false,
+  "duration_seconds": 0.18,
+  "frames": 7938,
+  "format": "Mono 44100 Hz PCM16",
+  "peak_dbfs": -5.0,
+  "release_seconds_from_brace": [
+    0.9,
+    1.16,
+    1.42
+  ],
+  "trigger": "Play once per actual release. Skip cancelled releases. The separate rotor and hiss remain unchanged.",
+  "timing_authority": "scripts/flying_cobra.gd",
+  "author": "rubberduck",
+  "license": "CC0-1.0",
+  "url": "https://opengameart.org/content/80-cc0-creature-sfx",
+  "provenance_manifest": "audio/sources/recorded-creatures-cc0-v1/manifest.json",
+  "sources": [
+    {
+      "path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/spit_03.ogg",
+      "sha256": "dcc68b992278e58fc51776b23b4cf04a28f7d660c58fd5514b35cb3f0936277c",
+      "offset_seconds": 0.014,
+      "rate_ratio": 1.08,
+      "delay_seconds": 0,
+      "relative_gain": 1
+    },
+    {
+      "path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/spit_01.ogg",
+      "sha256": "11185484afda924711008f5e565d0baa5ebb271457c028b7e19b9ed487f8c6bd",
+      "offset_seconds": 0.078,
+      "rate_ratio": 0.94,
+      "delay_seconds": 0.012,
+      "relative_gain": 0.64
+    }
+  ],
+  "recipe": "python3 audio/sources/flying-cobra-spit-v1/render.py <new.wav>",
+  "preview": {
+    "id": "DD-S0256.4",
+    "path": "audio/alternatives/DD-S0256/DD-S0256.4.wav",
+    "source": "DD-S0256.3",
+    "release_seconds": [
+      2.7,
+      2.96,
+      3.22
+    ],
+    "gain_db": -2,
+    "sha256": "3403efcdeddfdcd5bdb6357b7680a093d437aaa215ea2e36a6fd8bfdda4d216f",
+    "runtime": false,
+    "peak_dbfs": -3.56
+  }
+}

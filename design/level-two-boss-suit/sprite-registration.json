@@ -1,0 +1,139 @@
+{
+  "purpose": "Registration for sprite-compatible suit overlays after Comic delivery. Reference existing gameplay pixels.",
+  "normal": {
+    "tony": "assets/world/ride-animation-v1/tony-normal.png",
+    "sean": "assets/world/ride-animation-v1/sean-normal.png",
+    "reference_cell_xywh": [
+      0,
+      0,
+      256,
+      256
+    ],
+    "board_contact_in_cell": [
+      128,
+      224
+    ],
+    "pixel_size": 0.005,
+    "pose": "Tony standing, Sean seated. Use the neutral cell for registration; preserve steering and airborne pose continuity while entering the freeze."
+  },
+  "other_modes": {
+    "tony": {
+      "easy": {
+        "contact": [
+          0,
+          0
+        ],
+        "front": [
+          {
+            "path": "assets/sprites/easy-mode/landing-v2.png",
+            "source_rect": [
+              101,
+              0,
+              659,
+              515
+            ],
+            "destination": [
+              -64.90136570561457,
+              -99.42336874051594,
+              130.0,
+              101.59332321699544
+            ],
+            "anchor": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "hard": {
+        "contact": [
+          0,
+          11.34
+        ],
+        "front": [
+          {
+            "path": "assets/world/level-two-flush-v3/landing-v2.png",
+            "source_rect": [
+              0,
+              514,
+              768,
+              510
+            ],
+            "destination": [
+              -71.66666666666666,
+              -71.0,
+              128.0,
+              85.0
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "coordinate_space": "local",
+            "duration_seconds": 0.0625
+          }
+        ]
+      }
+    },
+    "sean": {
+      "easy": {
+        "contact": [
+          0,
+          0
+        ],
+        "front": [
+          {
+            "path": "assets/sprites/easy-mode/landing-v2.png",
+            "source_rect": [
+              826,
+              43,
+              634,
+              483
+            ],
+            "destination": [
+              -72.9968454258675,
+              -93.50157728706624,
+              130.0,
+              99.03785488958991
+            ],
+            "anchor": [
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "hard": {
+        "contact": [
+          0,
+          15.76
+        ],
+        "front": [
+          {
+            "path": "assets/world/level-two-flush-v3/landing-v2.png",
+            "source_rect": [
+              768,
+              550,
+              768,
+              474
+            ],
+            "destination": [
+              -66.88709677419355,
+              -66.17741935483872,
+              136.25806451612902,
+              84.09677419354838
+            ],
+            "anchor": [
+              0,
+              0
+            ],
+            "coordinate_space": "local",
+            "duration_seconds": 0.0625
+          }
+        ]
+      }
+    }
+  },
+  "layers": "Register transparent suit-only stages to the same contact point, local scale and camera-facing transform as the live rider. Keep exposed face, hair, skin and silhouette from the actual gameplay sprite. Isolate consumed board pixels with a mask if needed.",
+  "acceptance": "Side-by-side gameplay, panic, wrap and armored poses plus native running sequences for each hero, including movement into freeze, both camera directions and difficulty-specific costumes."
+}

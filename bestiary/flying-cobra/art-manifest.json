@@ -1,0 +1,267 @@
+{
+  "id": "flying-cobra",
+  "renderer": "scripts/residential_sky_view.gd",
+  "review": "Art clears signed 342 b6b16df4 in .scratch/dd342/final only. Both Normal seed 42 logs END true, all four staged sections per hero. Both Cobras retain facing through crossover and dive, turn through front view and recoil visibly. Adjacent frames show tail rotation with stable spread hood. Both pipes attach to right porch corners. Blue upper bend is tight but seated. Drips, advancing stream, pavement splash, falling trailing edge and dry lane read clearly. No blocking issue. Other admissions disabled, no full-route or difficulty claim.",
+  "sources": [
+    "design/level-three/monster-concepts/airborne-styles-v3/sprites/flying-cobra-0.png",
+    "design/level-three/monster-concepts/airborne-styles-v3/sprites/flying-cobra-1.png",
+    "design/level-three/monster-concepts/airborne-styles-v3/sprites/flying-cobra-2.png"
+  ],
+  "generation": "Imagegen. Original masters retained with exact prompts. FFmpeg crops, Lanczos reduction and transparent atlas registration.",
+  "prompts": {
+    "concept-art-archive/design/level-three/sky-v1/cobra.png": "Hyperrealistic cinematic wildlife portrait of this exact fictional Flying Cobra in flight over a suburban sidewalk, isolated by shallow depth of field, blazing amber eyes, copper russet scales, broad rigid spread ochre hood, cream belly, curved ivory fangs, curled tail tip rapidly spinning in a circular blur behind it like an organic propeller. No mechanical elements, no wings. Whole single creature, square, no text, no people.",
+    "concept-art-archive/design/level-three/sky-v1/turn.png": "Transparent game sprite art sheet 2 columns 1 row. Two large separated sprites of this identical organic amber copper flying cobra with rigid spread hood, yellow eyes, ivory fangs, no mechanical parts. LEFT HALF: one symmetrical perfectly FRONT FACING flying cobra staring straight into viewer, flared hood evenly open both sides, belly centered, tail behind. RIGHT HALF: a defeated flattened lifeless cobra on its side with closed eyes, loosely coiled tail at right, limp head left resting on ground, crumpled hood. No motion streaks. Preserve original outlined chunky pixel art sprite style, no labels or scenery. Wide landscape.",
+    "concept-art-archive/design/level-three/sky-v1/rotor.png": "Isolate and redraw ONLY this flying cobra's organic spinning TAIL TIP as a single rotor sprite viewed exactly face-on, in a square transparent canvas. A curled tapered copper-brown scaled snake tail forming a crescent spiral, thick at center, sweeping outward to a thin pointed trailing tip. Two golden curved speed lines on the outer circumference. No head, no entire snake, no eyes, no mechanical parts. Pixel-art game style, bright golden scale highlights, dark crisp outline, one isolated component. Tail hub at exact image center, circumference fully inside frame. No text."
+  },
+  "registration": {
+    "cell": [
+      256,
+      256
+    ],
+    "scale": 0.5,
+    "pivot": [
+      128,
+      240
+    ],
+    "poses": [
+      "hover",
+      "dive",
+      "recoil",
+      "front turn",
+      "ground remains"
+    ],
+    "left_facing": true,
+    "tail_hubs_relative_logical": [
+      [
+        36,
+        -23
+      ],
+      [
+        38,
+        -53
+      ],
+      [
+        36,
+        -28
+      ]
+    ],
+    "rotor": "96px independent curled tip. Tail turns at 22 radians per second of actor clock.",
+    "portrait": "Runtime portrait from hover reference. Gallery master 1254 square."
+  },
+  "sha256": {
+    "assets/bestiary/flying-cobra/poses.png": "c3ae65b0ec571f1901e2f6df6b075ce2fefdb0b8d6ba337903e1067d3a4b7dcf",
+    "assets/bestiary/flying-cobra/rotor.png": "e09081a81ed43c4e2d9a8dfc778c2569128f6fd99eb7cc7503e10ac4ab06dd3d",
+    "assets/bestiary/flying-cobra/portrait.png": "4745fbb8e708a1b683e8ee14da7e1bba9a947e40dbef1db612d3a50fe8b5223c",
+    "bestiary/flying-cobra/portrait-v1.png": "43c56c177af275a0313f0499b23f0418bf89b12b7a9b2821da19a1ceb7b4cef6",
+    "concept-art-archive/design/level-three/sky-v1/cobra.png": "43c56c177af275a0313f0499b23f0418bf89b12b7a9b2821da19a1ceb7b4cef6",
+    "concept-art-archive/design/level-three/sky-v1/turn.png": "149fabc5554ee1adc7346b0f02e66758f0d4a3364157371d677eec50a70e40f0",
+    "concept-art-archive/design/level-three/sky-v1/rotor.png": "c88b197e0eda29ec4282bbda1d5be2a632a7575e9814e4ab7d21b8817f24146b"
+  },
+  "excluded": "Earlier isolated capture dropped other ledger entries and skipped sprites. Use final/ only.",
+  "spit_v1": {
+    "assets": [
+      "assets/bestiary/flying-cobra/spit.png",
+      "assets/bestiary/flying-cobra/glob.png"
+    ],
+    "masters": [
+      "concept-art-archive/design/level-three/cobra-spit-v1/spit.png",
+      "concept-art-archive/design/level-three/cobra-spit-v1/glob.png"
+    ],
+    "references": [
+      "design/level-three/monster-concepts/airborne-styles-v3/sprites/flying-cobra-0.png",
+      "assets/bestiary/flying-cobra/rotor.png"
+    ],
+    "prompts": {
+      "spit": "Draw a transparent 2x2 game animation atlas, FOUR separated sprites of this exact hovering copper Flying Cobra, consistent LEFT facing 3/4 angle, matching outlined pixel art and proportions. One cobra per quadrant with generous transparent gaps. All have the same amber eye, russet head, spread gold cobra hood, ivory fangs, cream belly, short U curved tail curling up behind on RIGHT ending in tapered coil. Same positions except head and jaws animate. No rotors or motion blur (separate component). Top left: hover with flared raised hood, mouth just starting to fill with acid lime green venom. Top right: head arched back over neck, swollen bright lime-green venom throat bulge, tense ready to spit, mouth partly open. Bottom left: snap head forward LEFT, mouth wide OPEN facing slightly down-left, luminous green spit bead between fangs just inside mouth, no projectile outside. Bottom right: follow through, mouth closing, tiny residual green drool, resume original pose. No flapping, NO forked tongue, no projectiles, no extra objects, no borders, no letters, no background. Each character fully within its quadrant.",
+      "glob": "Transparent 2x2 game projectile animation sprite sheet: FOUR separated equal sized circular blobs of bright chartreuse acid venom. One single round toxic liquid orb centered per quadrant. Dynamic asymmetric wobbly edge, very bright lemon center, lime midtones, broad emerald lower shadow, thick dark purple-black outline and a small white specular reflection. A few bubbles INSIDE the glob. Each frame slightly different shape with bubbles moving through the liquid and glint shifting. Same scale and orientation, solid saturated, readable at 20x20 pixels, crisp 16-bit pixel art. No trails or external droplets, no glow halo, no symbols, no text or lines, no framing."
+    },
+    "generation": "Imagegen RGBA atlases. FFmpeg Lanczos crop and pad. Row break in release aligns fang aperture with projectile.",
+    "registration": {
+      "scale": 0.5,
+      "spit_cell": [
+        256,
+        256
+      ],
+      "pivot": [
+        128,
+        240
+      ],
+      "facing": "left",
+      "poses": [
+        "flare",
+        "draw back",
+        "release",
+        "return"
+      ],
+      "release_mouth": [
+        76,
+        176
+      ],
+      "rotor": [
+        200,
+        194
+      ],
+      "glob_cell": [
+        64,
+        64
+      ],
+      "glob_center": [
+        32,
+        32
+      ],
+      "source_alpha_bounds_half_threshold_xyxy_exclusive": {
+        "spit": [
+          [
+            69,
+            109,
+            218,
+            239
+          ],
+          [
+            77,
+            99,
+            217,
+            239
+          ],
+          [
+            54,
+            111,
+            219,
+            237
+          ],
+          [
+            67,
+            111,
+            219,
+            239
+          ]
+        ],
+        "glob": [
+          [
+            12,
+            12,
+            52,
+            52
+          ],
+          [
+            12,
+            12,
+            52,
+            52
+          ],
+          [
+            12,
+            13,
+            52,
+            51
+          ],
+          [
+            12,
+            13,
+            52,
+            51
+          ]
+        ]
+      },
+      "crop_format": "x,y,width,height,destination x,y,width,height,optional row split before and after resize",
+      "spit": [
+        [
+          92,
+          112,
+          480,
+          396,
+          61,
+          101,
+          165,
+          141
+        ],
+        [
+          730,
+          94,
+          464,
+          418,
+          70,
+          91,
+          156,
+          151
+        ],
+        [
+          50,
+          710,
+          530,
+          400,
+          46,
+          103,
+          182,
+          141,
+          [
+            258,
+            73
+          ]
+        ],
+        [
+          710,
+          712,
+          480,
+          398,
+          61,
+          104,
+          164,
+          140
+        ]
+      ],
+      "glob": [
+        [
+          20,
+          10,
+          600,
+          600,
+          9,
+          9,
+          46,
+          46
+        ],
+        [
+          630,
+          10,
+          600,
+          600,
+          9,
+          9,
+          46,
+          46
+        ],
+        [
+          14,
+          606,
+          600,
+          600,
+          9,
+          9,
+          46,
+          46
+        ],
+        [
+          630,
+          606,
+          600,
+          600,
+          9,
+          9,
+          46,
+          46
+        ]
+      ]
+    },
+    "sha256": {
+      "assets/bestiary/flying-cobra/spit.png": "1dd0215189fa5e74510de8a49c14e6315a3bebf335fc56a45dc7a82b8d9aaeee",
+      "assets/bestiary/flying-cobra/glob.png": "ddcce576a948d919df9ab572263f4d661d5b56226e7881d9459fed6c9236c664",
+      "concept-art-archive/design/level-three/cobra-spit-v1/spit.png": "9eb4ae4747c96bface8d839af5359ced8fc6b9523b80b069647fd227668b7aca",
+      "concept-art-archive/design/level-three/cobra-spit-v1/glob.png": "7a9c12132b9f9c7156b50e68e116bc687ad47357c9321ee5ad16d1738e36ea80",
+      "design/level-three/monster-concepts/airborne-styles-v3/sprites/flying-cobra-0.png": "cbfc29de7f3d2c96aed72860953020e8780fa215875d7cb5ab994286352fae19",
+      "assets/bestiary/flying-cobra/rotor.png": "e09081a81ed43c4e2d9a8dfc778c2569128f6fd99eb7cc7503e10ac4ab06dd3d"
+    },
+    "review": "Signed 346 fb16ac2b sampled visual pass for both heroes. Both route logs report 36 admissions and END true. All 22 three-shot volleys retain the same mouth and target within each volley. Adjacent native frames show glob leaving between fangs both ways, repeated straight path to vacated spot, front turn, then opposite volley contacting stationary hero. Green remains distinct from player fire, foliage and hoses. Glass temporarily crosses the throat/first glob around Sean 865 but moving shots stay traceable. No visual blocker. Normal staged and route samples only.",
+    "evidence": ".scratch/dd346/346/"
+  }
+}

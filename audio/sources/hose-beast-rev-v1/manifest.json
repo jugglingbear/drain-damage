@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-11",
+  "status": "DD-S0248.1 selected by Sean; Engineering integration underway.",
+  "candidates": [
+    {
+      "id": "DD-S0248.1",
+      "title": "Double throttle \u2014 balanced",
+      "path": "audio/alternatives/DD-S0248/DD-S0248.1.wav",
+      "duration_seconds": 1.2,
+      "pitch_scale": 1.0,
+      "squeal_level": 0.4,
+      "sha256": "673e40ae8f5bbf909521cb97ee4e316514d535f266588240e86d336b769dc632",
+      "validation": {
+        "duration_seconds": 1.2,
+        "mono": true,
+        "peak_pcm": 20675,
+        "last_sample": 0,
+        "no_clipping": true
+      }
+    },
+    {
+      "id": "DD-S0248.2",
+      "title": "Heavy engine \u2014 low revs",
+      "path": "audio/alternatives/DD-S0248/DD-S0248.2.wav",
+      "duration_seconds": 1.2,
+      "pitch_scale": 0.72,
+      "squeal_level": 0.27,
+      "sha256": "092dbc5090214113fa8d5defb23f7c3aa9432d4df56cbb46e8ab6084f1ff4f6b",
+      "validation": {
+        "duration_seconds": 1.2,
+        "mono": true,
+        "peak_pcm": 20675,
+        "last_sample": 0,
+        "no_clipping": true
+      }
+    },
+    {
+      "id": "DD-S0248.3",
+      "title": "Burnout \u2014 squeal forward",
+      "path": "audio/alternatives/DD-S0248/DD-S0248.3.wav",
+      "duration_seconds": 1.2,
+      "pitch_scale": 1.18,
+      "squeal_level": 0.7,
+      "sha256": "b94f299cea6805d4a03b8a9f7bd47be0d242b55fe6ec43f2d5d0bf8311e92d1d",
+      "validation": {
+        "duration_seconds": 1.2,
+        "mono": true,
+        "peak_pcm": 20675,
+        "last_sample": 0,
+        "no_clipping": true
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "engine",
+      "author": "microman502",
+      "url": "https://freesound.org/people/microman502/sounds/818293/",
+      "preview": "https://cdn.freesound.org/previews/818/818293_13610145-hq.mp3",
+      "license": "CC0-1.0",
+      "path": "audio/sources/hose-beast-rev-v1/originals/engine.mp3",
+      "sha256": "8a90b8ec736df274d83d9b3aef9f4e505b23c2d45b0df4cefe7021518b9fbc2d",
+      "license_evidence": "audio/sources/hose-beast-rev-v1/originals/engine.html",
+      "format": "Public HQ MP3 preview, not original lossless WAV"
+    },
+    {
+      "name": "tire",
+      "author": "audible-edge",
+      "url": "https://freesound.org/people/audible-edge/sounds/71738/",
+      "preview": "https://cdn.freesound.org/previews/71/71738_995351-hq.mp3",
+      "license": "CC0-1.0",
+      "path": "audio/sources/hose-beast-rev-v1/originals/tire.mp3",
+      "sha256": "fd5b6b02d228bf8225e379ec3f8ceb847a568df014d7cf2fc3583b8f3a6c3a40",
+      "license_evidence": "audio/sources/hose-beast-rev-v1/originals/tire.html",
+      "format": "Public HQ MP3 preview, not original lossless WAV"
+    }
+  ],
+  "recipe": "audio/sources/hose-beast-rev-v1/render.py",
+  "recommended": "DD-S0248.1",
+  "recommendation_basis": "Balanced construction prioritizes two separated rev envelopes with audible squeal space; subjective listening pending.",
+  "timing": {
+    "rev1": [
+      0,
+      0.43
+    ],
+    "rev2": [
+      0.49,
+      0.98
+    ],
+    "squeal": [
+      0.6,
+      1.2
+    ],
+    "cutoff": 1.2
+  },
+  "lifecycle": "One-shot on fresh windup; stop on cancellation/death/reset and at launch. Mono applies to either direction.",
+  "limitations": "Recording/mix not yet auditioned perceptually; production timing and PCM checks do not establish timbre approval.",
+  "selection": {
+    "candidate": "DD-S0248.1",
+    "selected_by": "Sean",
+    "runtime_path": "assets/audio/sfx/hose-beast-rev-v1/burnout.wav",
+    "gain_db": 0,
+    "loop": false,
+    "runtime_owner": "Engineering",
+    "approval": "Integration explicitly authorized via PM."
+  }
+}

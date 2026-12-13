@@ -1,0 +1,148 @@
+{
+  "status": "Signed 302 bounded angled-barricade visual review passed",
+  "owner": "Art assets/provenance; Engineering runtime/build/roadmap",
+  "assets": [
+    {
+      "path": "assets/world/residential/sinkhole/backdrop.png",
+      "size": [
+        400,
+        880
+      ],
+      "mode": "RGB",
+      "sha256": "c9174ada64e716eb13f6ec2e2d38dd98f0a2619d240465eba5e536b19b0e6a5c"
+    },
+    {
+      "path": "assets/world/residential/sinkhole/barrier-off.png",
+      "size": [
+        168,
+        160
+      ],
+      "mode": "RGBA",
+      "sha256": "dd1597cd931dff4b975eefbfc1a51020bad4f92eea66492bc7ff4d5bc97b6348"
+    },
+    {
+      "path": "assets/world/residential/sinkhole/barrier-on.png",
+      "size": [
+        168,
+        160
+      ],
+      "mode": "RGBA",
+      "sha256": "a3024fe4c22d58c9aca5aab7151cb946195915b367d45b566c5ecb25959b545f"
+    },
+    {
+      "path": "assets/world/residential/sinkhole/frame-0.png",
+      "size": [
+        720,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "c0a506ea002a7c5f604c53af84c7d2582827ceb72303bacd8c74ffd475d34d57"
+    },
+    {
+      "path": "assets/world/residential/sinkhole/frame-1.png",
+      "size": [
+        720,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "46f6a5f99d82bb44d052ae7041dc70d59c9054ad0c7f756f8cff8ddf838c4934"
+    },
+    {
+      "path": "assets/world/residential/sinkhole/frame-2.png",
+      "size": [
+        720,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "7121a9986613d864436ea7d1808df16f2002d636299c3e58fbf0596f9431641d"
+    },
+    {
+      "path": "assets/world/residential/sinkhole/frame-3.png",
+      "size": [
+        720,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "8072c2d7aa989e4f67c41014233477203f4d9ab3a042885c1ed97d47a167eeb7"
+    }
+  ],
+  "generated_with": "built-in imagegen",
+  "originals": "Generated source images retained in this design directory; existing street, manhole, lid and spill originals untouched.",
+  "review": "Source and signed301 bounded native review passed.",
+  "prompts": {
+    "backdrop": "Use case: background-extraction / environment extension. Image1 is a prepared 640x880 canvas: existing city apartment right edge in left240px, blank transparent right400px. Fill ONLY right400px with a seamless continuation of this game scenery. Keep left240px exactly untouched. Match blue sky gradient at every boundary, existing distant dark tree canopy and ground at bottom880. Beyond apartment side edge show a narrow worn brick service yard wall, sparse distant trees and old utility piping, subtle gritty urban details. No door, no new entrance or people. Fixed side-on pixel arcade game environment with same pixel density, no perspective change. Output entire640x880 canvas, opaque. This is background above sidewalk, not sinkhole itself.",
+    "collapse": "Use case: stylized-concept. Production transparent game environment overlay, wide720x280 canvas, richly textured pixel arcade art matching reference city's concrete sidewalk, dark asphalt, warm brick and grime. Show a cross-section of a catastrophic street sinkhole opening toward the RIGHT and continuing out right edge: no far bank, no bridge. Exact registration: ground walking line y80 (of280); supported pavement exists only in left80px above/beside the broken edge; from x80 to720 at y80 downward all roadway is missing. The upper80px mostly TRANSPARENT except sparse jagged rim chips along y80; left80px mostly transparent crack decals over existing pavement. Main open cavity occupies x80..720,y80..280, fully opaque dark deep void. Broken concrete and asphalt strata form a thin jagged rear edge near y80 and exposed vertical rock/soil strata beneath it, bent rusty rebar and disconnected drainage pipe visible down the left wall. Sewage is far BELOW the walking surface, rushing horizontally at y205..280 across cavity in dirty olive-brown/teal foam, not covering any intact sidewalk. Bottom edge crops through sewage and darkness, no intact foreground road bridge. Strong unmistakable missing ground. No people, monsters, letters, warning signs, UI or background houses. Physical depth rather than flat puddle. Reference is style/materials only; do not copy its layout. True alpha transparency outside overlay.",
+    "water": "Use case: stylized-concept. A horizontally seamless looping texture strip of fast rushing dirty sewer water seen obliquely from a side-view arcade game. 1536x512 opaque wide strip, left and right edges perfectly tile. Brown olive dark teal water, long horizontal current streaks and small dirty ivory foam, glints restrained. No rocks, banks, objects, characters or text. Consistent lighting and water scale across full width. Detailed pixel arcade material matching the supplied city style, water will be displayed below a collapsed street at only40logical pixels high. Flow to right, not waves rising from bottom. Texture only, full opaque coverage."
+  },
+  "registration": {
+    "frame_source_size": [
+      720,
+      280
+    ],
+    "world_rect": [
+      2720,
+      400,
+      360,
+      140
+    ],
+    "support_end_x": 2760,
+    "walking_y": 440,
+    "backdrop_source_size": [
+      400,
+      880
+    ],
+    "backdrop_world_rect": [
+      2880,
+      0,
+      200,
+      440
+    ],
+    "barrier_source_size": [
+      168,
+      200
+    ],
+    "barrier_world_rect": [
+      2676,
+      372,
+      84,
+      100
+    ],
+    "barrier_feet_y": [
+      440.5,
+      470
+    ],
+    "solid_stop_x": 2684
+  },
+  "animation": {
+    "frames": 4,
+    "fps": 6,
+    "fixed": "rim, wall, exposed pipe and rebar identical",
+    "flow": "Generated water texture crops repeat160source px, phases0/40/80/120px, below y218source and right of155source with30px vertical/50px horizontal blend. Only sewage changes."
+  },
+  "continuity": "Missing road is obstacle; sewage below is not feared liquid barrier. Nonlethal barricade before lip. No far bank. Apartment entrance remains accessible; future interior windows must reuse same landmarks. No interior assets commissioned.",
+  "seam_note": "Engineering runtime backdrop extension covers earlier ground-level blue slot; verified in packaged301 gap sheets.",
+  "barrier_prompt": "Use case: stylized-concept. Two-frame sprite sheet of ONE freestanding wooden road-closed sawhorse barricade for a side-on pixel arcade game, isolated on true transparency. Two identical side-by-side cells336x320 each on672x320 canvas. Same exact geometry both frames. Broad weathered wooden cross plank with diagonal orange-white reflective stripes, two strong splayed wooden legs and cross braces, both feet fully visible. Two small round amber warning lamp housings mounted on top. LEFT frame lamps OFF dark amber glass, RIGHT frame lamps ON warm bright amber with small restrained transparent halos. No text, letters or symbols, no scene/ground/shadow slab. Frame footprint x12..324, feet baseline y304, top lamps y35. Barricade horizontal viewed straight on from side-scrolling game camera, slight material depth, no perspective rotation. Match supplied game's detailed gritty pixel art materials, not clean vector icon or photoreal product. All legs connected, both feet on same level. Entire silhouette fits each cell including lamp glow.",
+  "native_review": {
+    "evidence": [
+      "/tmp/dd301/gap0.jpg",
+      "/tmp/dd301/gap1.jpg",
+      "/tmp/dd301/rise0.jpg",
+      "/tmp/dd301/rise1.jpg",
+      "/tmp/dd301/0-28.png",
+      "/tmp/dd301/0-605.png",
+      "/tmp/dd301/1-28.png"
+    ],
+    "result": "Both Normal heroes: supported barricade and clear apartment access, missing roadway with sewage below, no blue ground seam; jet rooted inside manhole lifts hero at crown, remains after landing, decays before lid closure. No visual blocker in sampled ordered frames.",
+    "limits": "Ordered-frame/contact-sheet and native still review, not every-frame playback, audio listening, physical-controller testing, or Easy/Hard acceptance."
+  },
+  "barrier_revision": "design/level-three/sinkhole-v1/barrier-angle-v2/manifest.json",
+  "barrier_native_review": {
+    "evidence": [
+      "/tmp/dd302/0-605.png",
+      "/tmp/dd302/gap0.jpg",
+      "/tmp/dd302/gap1.jpg"
+    ],
+    "result": "Both Normal approaches: angled striped face readable, distinct depth footing on intact sidewalk, no foot over collapse, door clear; sampled amber phases change without sawhorse jump.",
+    "limits": "Native still and ordered-sheet review, not every-frame, controller, audio or Easy/Hard verification."
+  }
+}

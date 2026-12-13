@@ -25,25 +25,22 @@ I’d found a way to get the upstairs taps running again.”
 
 ## Panel 4
 
-Tony puts his light back on his belt. The manager looks tired enough to tell the truth.
+Tony listens with his hands relaxed. The manager looks tired enough to tell the truth.
 
 **Tony:** “Did opening it help?”
 
-**Manager:** “Upstairs? Yes. Then I came back through here and found water coming out of the service cupboard.
-That’s when I got the tape.”
+**Manager:** “Upstairs? Yes. But then I found water coming out of the service cupboard. It didn’t look that bad,
+so I tried some tape. I thought I’d fixed it.”
 
 **Tony:** “Okay. Show me which valve.”
 
 ## Panel 5
 
 On the service stairs, the manager is a landing ahead. Sean and Tony carry their gear. Tony keeps his voice low.
-Show this beat in two adjacent subpanels: 5a is Sean’s question in close-up; 5b is Tony’s reply in the wider
-stairwell view. The current proof crops the same rough for both. Keep Tony’s two sentences together in one
-balloon, clearly attributed to him, and retain the manager farther down the stairs.
+Keep the exchange in the wide stairwell view, with one balloon per speaker and the manager farther down
+the stairs. Tony's response is gentle and inclusive, not a reprimand.
 
 **Sean:** “I thought you were going to give him hell about the tape.”
 
-**Tony:** “You saw his face. Took some guts to tell us what he did in front of his staff.”
-
-**Tony (continued):** “Once the water’s back, I’ll take him aside and show him what to do next time.
-He deserves to have that conversation in private.”
+**Tony:** “You saw his face. Took some guts to admit that in front of his staff. Let’s give him a little
+dignity. We need him comfortable telling us what happened.”

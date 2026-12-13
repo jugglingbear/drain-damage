@@ -86,6 +86,9 @@ const JAWS := [
 ]
 const COIL := [Rect2(-30,-60,58,58)]
 const SLITHER := [Rect2(-42,-26,36,20),Rect2(-10,-33,43,31)]
+# Cover the crest across slither frames. Tony's highest running shot clears the lane by 48.22px
+# with a 2px radius. Keep the same horizontal span and the lower contact profile for jumps.
+const SLITHER_TARGET := [SLITHER[0],Rect2(-10,-48,43,46)]
 
 func flight_progress() -> float:
 	var pose_time := age*INBOUND_SPEED if age < IMPACT else 0.30+(age-IMPACT)
@@ -96,12 +99,15 @@ func in_foreground() -> bool:
 
 func body_rect() -> Rect2:
 	if not active or in_foreground(): return Rect2()
-	var boxes := shot_rects()
+	var boxes := _pose_rects(false)
 	var bounds := boxes[0]
 	for i in range(1,boxes.size()): bounds = bounds.merge(boxes[i])
 	return bounds
 
 func shot_rects() -> Array[Rect2]:
+	return _pose_rects(true)
+
+func _pose_rects(incoming_shot: bool) -> Array[Rect2]:
 	var boxes: Array[Rect2] = []
 	if not active or in_foreground(): return boxes
 	if species == RATTLE:
@@ -110,7 +116,7 @@ func shot_rects() -> Array[Rect2]:
 	var wrapped := state in ["perch","warning"]
 	var regions: Array = WRAPPED if wrapped else JAWS[mini(3,int(flight_progress()*4))]
 	if state == "landing": regions = COIL
-	if state in ["pursue","turn"]: regions = SLITHER
+	if state in ["pursue","turn"]: regions = SLITHER_TARGET if incoming_shot else SLITHER
 	for region: Rect2 in regions:
 		if not wrapped and facing > 0: region.position.x = -region.end.x
 		boxes.append(Rect2(feet+region.position*scale_factor,region.size*scale_factor))
@@ -120,7 +126,7 @@ func hurts(hero: Rect2) -> bool:
 	if not active or _retreating: return false
 	if state not in ["outbound","returning","landing","pursue","turn"] and not (state == "launch" and age >= LANE_ENTRY):
 		return false
-	for box in shot_rects():
+	for box in _pose_rects(false):
 		if box.intersects(hero): return true
 	return false
 

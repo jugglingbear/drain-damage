@@ -1,0 +1,128 @@
+{
+  "status": "Art assets frozen; build 308 final placements and both Normal hero ordered transition samples independently reviewed",
+  "generator": "Built-in image_gen",
+  "prompt": "Create a single isolated small game sprite of outdoor hose mounting hardware, front view with slight three-quarter depth, transparent background. Weathered dark iron rectangular backplate with four visible bolts, a short curved saddle hook projecting forward to support a coiled garden hose, plus a small brass outdoor faucet with red cross handle mounted just to the left. NO hose, no water, no wall, no scenery, no text. Crisp outlined shaded pixel-art matching a gritty detailed 2D side-scrolling plumbing game, warm brass highlights, dark iron edges, readable simple silhouette at 40 pixels wide. All hardware one compact unit, bracket centered and faucet at upper left, full object uncropped. True alpha transparency.",
+  "source": "source.png",
+  "asset": "assets/world/residential/hose-mounts-v1/hardware.png",
+  "hardware": {
+    "source_size": [
+      96,
+      96
+    ],
+    "logical_size": [
+      48,
+      48
+    ],
+    "top_left_relative_to_hose_feet": [
+      -31,
+      -48
+    ],
+    "layer": "Behind hose, in front of wall; always retained after live detachment",
+    "support": "Bolted iron plate and projecting saddle with separate brass tap"
+  },
+  "hose": {
+    "asset": "assets/bestiary/hose-beast/dormant.png",
+    "source_size": [
+      256,
+      256
+    ],
+    "pivot": [
+      128,
+      240
+    ],
+    "source_scale": 0.3,
+    "relative_to_full_actor": 0.6,
+    "detachment": "Ease from 0.30 source scale to existing full actor scale0.50; actor home/lane unchanged"
+  },
+  "fixtures": [
+    {
+      "id": "inert-hose-01",
+      "feet": [
+        3290,
+        426
+      ]
+    },
+    {
+      "id": "inert-hose-02",
+      "feet": [
+        3865,
+        426
+      ]
+    },
+    {
+      "id": "inert-hose-03",
+      "feet": [
+        5550,
+        426
+      ],
+      "previous_feet": [
+        6615,
+        432
+      ]
+    },
+    {
+      "id": "inert-hose-04",
+      "feet": [
+        6900,
+        426
+      ]
+    },
+    {
+      "id": "live-hose-01",
+      "feet": [
+        3660,
+        426
+      ]
+    },
+    {
+      "id": "live-hose-02",
+      "feet": [
+        6430,
+        426
+      ]
+    }
+  ],
+  "review": {
+    "method": "All six composited at native logical pixel size plus enlarged wall views; no window glass, door or stair overlap. Hardware visible above/beside mounted coils and separately after removal.",
+    "evidence": [
+      "game-size.png",
+      "mounted-comparison.png",
+      "empty-0.png",
+      "empty-1.png",
+      "empty-2.png",
+      "empty-3.png",
+      "empty-4.png",
+      "empty-5.png"
+    ],
+    "limitations": "Composites only; runtime projection, detachment and motion need packaged review.",
+    "evidence_note": "Original six-up comparisons retain the superseded inert03 location; inert03-alternate.png is authoritative for the accepted relocation."
+  },
+  "preservation": "No existing facade, hose sprite or gameplay file modified. Original generation and previous placements retained.",
+  "ownership": "Art owns new hardware and provenance; Engineering owns placement, renderer, tests, build and roadmap.",
+  "asset_sha256": "e07576c2da133521915b35a2e85e6a73857d8daf235ef48f69a18fe07124e560",
+  "review_308_initial": {
+    "evidence": [
+      "/tmp/dd308/after.jpg",
+      "/tmp/dd308/before.jpg",
+      "/tmp/dd308/transitions0.jpg"
+    ],
+    "finding": "All six mounts clear window glass and doors; Tony ordered samples show both live fixtures detach and hardware remains. Repeated pair flanking same door should be separated. Sean transition evidence pending.",
+    "recommended_inert03_feet": [
+      5550,
+      426
+    ],
+    "recommendation_evidence": "inert03-alternate.png",
+    "scope": "Placement recommendation awaiting Engineering integration; no runtime edits.",
+    "relocation_status": "Accepted by Engineering; final packaged captures pending."
+  },
+  "review_308_final": {
+    "evidence": [
+      "/tmp/dd308/final.jpg",
+      "/tmp/dd308/transitions0.jpg",
+      "/tmp/dd308/transitions1.jpg"
+    ],
+    "result": "No visual blocker in reviewed samples. All six low mounts clear windows, doors and steps. Inert03 relocated to separate facade at5550,426. Both live coils detach into lane and leave hardware attached for Tony and Sean.",
+    "scope": "Native placement stills and ordered transition sheets only; not full motion playback, audio, physical controllers or all costumes.",
+    "capture_completion": "Sean run1.log END sean normal true observed before final sheet review."
+  }
+}

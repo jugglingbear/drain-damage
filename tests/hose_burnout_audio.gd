@@ -55,10 +55,12 @@ func _run() -> void:
 	actor.set_suspended(true)
 	sound.observe(host,[actor])
 	check(not voice.playing,"offscreen cancellation")
+	actor.set_suspended(false)
 	actor.active = true
 	actor.state = "brace"
 	sound.observe(host,[actor])
-	actor.take_hit(144)
+	check(voice.playing,"fresh burnout after returning onscreen")
+	check(actor.take_hit(144),"lethal hit during burnout")
 	sound.observe(host,[actor])
 	check(not voice.playing,"lethal hit cuts rev")
 	sound.stop()

@@ -6,7 +6,8 @@ const Actor = preload("res://scripts/plug_ugly.gd")
 const ResidentialActor = preload("res://scripts/residential_monster.gd")
 const Works = preload("res://scripts/residential_works.gd")
 const AIR_ACTOR_PATH := "res://scripts/residential_air_actor.gd"
-const AIR_SPECIES := ["rattlerang","rainsnake"]
+const COBRA_PATH := "res://scripts/flying_cobra.gd"
+const AIR_MODES := {"rattlerang":"wire","rainsnake":"branch","flying-cobra":"hover"}
 const BODY := Actor.BODY
 const ENTRY_VISUAL := Rect2(-48,-87,96,96)
 const HERO_MARGIN := 100.0
@@ -18,6 +19,7 @@ var configuration_error := ""
 var contract: Dictionary = {}
 var difficulty := "normal"
 var run_seed := 0
+var _next_lock := 0.0
 var elapsed := 0.0
 var next_admission := 0.0
 var car_destroyed := false
@@ -51,7 +53,7 @@ func configure(data: Dictionary, mode: String, seed_value: int, checkpoint_id :=
 		var id: String = raw.get("id","")
 		if id.is_empty() or ids.has(id): return _invalid("Missing or duplicate encounter ID")
 		ids[id] = true
-		if raw.get("species","") not in ["plug-ugly","joint-viper","hose-beast"]+AIR_SPECIES or int(raw.get("count",1)) != 1:
+		if raw.get("species","") not in ["plug-ugly","joint-viper","hose-beast"]+AIR_MODES.keys() or int(raw.get("count",1)) != 1:
 			return _invalid("Unsupported Residential species or count")
 		if not _checkpoint_order.has(raw.get("owner_checkpoint","")):
 			return _invalid("Unknown encounter checkpoint: "+id)
@@ -59,7 +61,7 @@ func configure(data: Dictionary, mode: String, seed_value: int, checkpoint_id :=
 		var arrival: Dictionary = raw.get("arrival",{})
 		var allowed: Array = ["left","right"] if raw.species == "plug-ugly" else \
 			(["floor"] if raw.species == "joint-viper" else ["background"])
-		if raw.species in AIR_SPECIES: allowed = ["wire" if raw.species == "rattlerang" else "branch"]
+		if raw.species in AIR_MODES: allowed = [AIR_MODES[raw.species]]
 		if arrival.get("mode","") not in allowed: return _invalid("Unsupported species entrance")
 		if not _pair(arrival.get("source")) or not _pair(arrival.get("home")) or not _pair(raw.get("patrol")):
 			return _invalid("Missing source, home or patrol pair: "+id)
@@ -86,18 +88,21 @@ func _pair(value: Variant) -> bool:
 func _point(values: Array) -> Vector2:
 	return Vector2(values[0],values[1])
 
+func _air_actor(spec: Dictionary) -> Script:
+	return load(COBRA_PATH if spec.species == "flying-cobra" else AIR_ACTOR_PATH)
+
 func _body(spec: Dictionary) -> Rect2:
-	if spec.species in AIR_SPECIES: return load(AIR_ACTOR_PATH).body_bounds(spec.species)
+	if spec.species in AIR_MODES: return _air_actor(spec).body_bounds(spec.species)
 	return BODY if spec.species == "plug-ugly" else ResidentialActor.body_bounds(spec.species)
 
 func _entry_bounds(spec: Dictionary) -> Rect2:
-	if spec.species in AIR_SPECIES: return load(AIR_ACTOR_PATH).entry_bounds(spec.species)
+	if spec.species in AIR_MODES: return _air_actor(spec).entry_bounds(spec.species)
 	return ENTRY_VISUAL if spec.species == "plug-ugly" else ResidentialActor.entry_bounds(spec.species)
 
 func _threat(spec: Dictionary) -> Rect2:
 	var body := _body(spec)
 	var top := float(contract.floor_y)-120
-	if spec.species in AIR_SPECIES: top = minf(top,float(spec.arrival.source[1])+_entry_bounds(spec).position.y)
+	if spec.species in AIR_MODES: top = minf(top,float(spec.arrival.source[1])+_entry_bounds(spec).position.y)
 	return Rect2(float(spec.bounds[0])+body.position.x,top,
 		float(spec.bounds[1])-float(spec.bounds[0])+body.size.x,float(contract.floor_y)-top)
 
@@ -113,6 +118,8 @@ func _chase_limits(spec: Dictionary) -> Vector2:
 	for solid: Array in geometry.get("solids",[]):
 		if solid[1] < contract.floor_y and solid[1]+solid[3] > contract.floor_y+body.position.y:
 			barriers.append([solid[0],solid[0]+solid[2]])
+	if spec.species == "flying-cobra":
+		barriers.append_array(contract.get("quiet_ranges",[]))
 	for barrier: Array in barriers:
 		if barrier[1] <= home_x: limits.x = maxf(limits.x,barrier[1]-body.position.x)
 		elif barrier[0] >= home_x: limits.y = minf(limits.y,barrier[0]-body.end.x)
@@ -123,7 +130,7 @@ func _floor_at(x: float) -> float:
 
 func _follow_terrain(record: Dictionary) -> void:
 	var actor: RefCounted = record.actor
-	var ground: bool = record.spec.species not in AIR_SPECIES or _ground_chase(record)
+	var ground: bool = record.spec.species not in AIR_MODES or _ground_chase(record)
 	# Background attachment heights remain fixed until the actor reaches the sidewalk.
 	if record.spec.species == "hose-beast" and actor.state == "entry": return
 	var floor_y := _floor_at(actor.feet.x)
@@ -135,7 +142,41 @@ func _ground_chase(record: Dictionary) -> bool:
 	return record.spec.species == "rainsnake" and record.actor.state in ["landing","pursue","turn"]
 
 func _current_threat(record: Dictionary) -> Rect2:
+	if record.spec.species == "flying-cobra" and record.actor.state != "entry":
+		return record.actor.footprint_rect()
 	return record.actor.footprint_rect() if _ground_chase(record) else _threat(record.spec)
+
+# In the crowded street, patrol paths may cross. Budget the space actually
+# occupied at arrival, including a committed Cobra strike, rather than reserving
+# an entire block for a monster that has already moved away.
+func _occupied(record: Dictionary) -> Rect2:
+	var actor = record.actor
+	var area: Rect2 = actor.footprint_rect()
+	if record.spec.species == "flying-cobra" and actor.state in ["brace","volley"]:
+		area = area.expand(actor.locked_target)
+	return area
+
+func _room_for(spec: Dictionary, hero_rect: Rect2, hero_facing: int) -> bool:
+	var mixed: bool = contract.get("mixed_pressure",false)
+	var area := _threat(spec)
+	if mixed:
+		var anchor := _point(spec.arrival.source)
+		if spec.species == "joint-viper":
+			anchor.x = hero_rect.get_center().x-hero_facing*ResidentialActor.REAR_OFFSET
+		var size := _body(spec)
+		area = Rect2(anchor+size.position,size.size)
+	var nearby := 0
+	for record in _records:
+		if ledger[record.spec.id] != "active": continue
+		var occupied := _occupied(record) if mixed else _threat(record.spec)
+		# The travelling fissure is harmless until emergence. Two Vipers
+		# must never begin their warning on the same patch of pavement.
+		var crack: bool = mixed and spec.species == "joint-viper"
+		if mixed and spec.species == "hose-beast" and record.spec.species != "hose-beast": continue
+		if (not crack or record.spec.species == "joint-viper") and area.grow(12).intersects(occupied):
+			return false
+		if area.grow(48 if mixed else HERO_MARGIN).intersects(occupied): nearby += 1
+	return nearby < int(contract.difficulty_caps[difficulty].actors)
 
 func _route_supported(spec: Dictionary) -> bool:
 	var source := _point(spec.arrival.source)
@@ -144,7 +185,7 @@ func _route_supported(spec: Dictionary) -> bool:
 	var high := float(spec.bounds[1])
 	if low > high or home.x < low or home.x > high: return false
 	if not is_equal_approx(home.y,float(contract.floor_y)): return false
-	if spec.species in AIR_SPECIES:
+	if spec.species in AIR_MODES:
 		var entry := _entry_bounds(spec)
 		if source.y+entry.position.y < 0 or source.y >= home.y-42: return false
 		if source.x < low or source.x > high: return false
@@ -179,6 +220,7 @@ func reset(checkpoint_id := "") -> void:
 	_records.clear()
 	ledger.clear()
 	elapsed = 0
+	_next_lock = 0
 	next_admission = 0
 	car_destroyed = false
 	var order := int(_checkpoint_order.get(checkpoint_id,-1))
@@ -201,19 +243,28 @@ func tick(dt: float, hero_rect: Rect2, camera_left: float, paused := false, hero
 			nearby = nearby or Rect2(camera_left,0,960,540).intersects(actor.footprint_rect())
 		# A detached coil keeps rolling back into view. Only a visible coil can start a burnout.
 		var sleeping: bool = not nearby and not actor.dead and record.spec.species not in ["hose-beast","joint-viper"]
+		# A fully escaped pursuer stays at its last position until backtracking.
+		if record.spec.species == "flying-cobra" and actor.active:
+			sleeping = absf(actor.feet.x-camera_left-480) > 544
 		if sleeping != record.get("sleeping",false):
 			record.sleeping = sleeping
 			actor.set_suspended(sleeping)
 		if sleeping: continue
-		record.chase_limits = _chase_limits(record.spec)
+		if actor.state == "remains": continue
+		if record.get("opened",false) != car_destroyed:
+			record.opened = car_destroyed
+			record.chase_limits = _chase_limits(record.spec)
 		var bounds: Vector2 = record.chase_limits if _ground_chase(record) else _point(record.spec.bounds)
 		bounds.x = maxf(bounds.x,record.chase_limits.x)
 		bounds.y = minf(bounds.y,record.chase_limits.y)
-		if record.spec.species in AIR_SPECIES:
+		if record.spec.species in AIR_MODES:
 			actor.terrain_limits = record.chase_limits
 		if record.spec.species == "joint-viper": actor.hero_facing = hero_facing
+		var cobra: bool = record.spec.species == "flying-cobra"
+		if cobra: actor.can_lock = elapsed >= _next_lock
 		actor.step(dt,hero_rect.get_center(),bounds,camera_left)
 		_follow_terrain(record)
+		if cobra and actor.state == "brace" and actor.age == 0: _next_lock = elapsed+.65
 		if actor.dead or actor.state == "escaped": retire(record.spec.id)
 	for spec in _specs:
 		if ledger[spec.id] == "pending" and hero_rect.get_center().x >= float(spec.end): ledger[spec.id] = "expired"
@@ -222,12 +273,8 @@ func tick(dt: float, hero_rect: Rect2, camera_left: float, paused := false, hero
 		if hero_rect.get_center().x >= float(interval[0]) and hero_rect.get_center().x <= float(interval[1]): return
 	for spec in _specs:
 		if ledger[spec.id] != "pending" or hero_rect.get_center().x < float(spec.trigger): continue
-		var alive := 0
-		for record in _records:
-			if ledger[record.spec.id] == "active" and _threat(spec).grow(HERO_MARGIN).intersects(_threat(record.spec)):
-				alive += 1
-		if alive >= int(contract.difficulty_caps[difficulty].actors): continue
 		if not _safe_arrival(spec,hero_rect,camera_left): continue
+		if not _room_for(spec,hero_rect,hero_facing): continue
 		var home := _point(spec.arrival.home)
 		var source := _point(spec.arrival.source)
 		var spawn: Dictionary = spec.duplicate(true)
@@ -236,12 +283,12 @@ func tick(dt: float, hero_rect: Rect2, camera_left: float, paused := false, hero
 			spawn.entry = Entry.create(home,42,float(spec.arrival.duration),spec.arrival.mode,
 				Vector2.ZERO,camera_left,hero_rect.get_center(),source)
 			actor = load(ACTOR_PATH).new(spawn)
-		elif spec.species in AIR_SPECIES:
-			actor = load(AIR_ACTOR_PATH).new(spawn)
+		elif spec.species in AIR_MODES:
+			actor = _air_actor(spec).new(spawn)
 		else:
 			actor = ResidentialActor.new(spawn)
 		var limits := _chase_limits(spawn)
-		if spawn.species in AIR_SPECIES: actor.terrain_limits = limits
+		if spawn.species in AIR_MODES: actor.terrain_limits = limits
 		if spawn.species == "joint-viper":
 			limits.x = maxf(limits.x,64)
 			limits.y = minf(limits.y,float(contract.width)-64)
@@ -266,9 +313,7 @@ func _safe_arrival(spec: Dictionary, hero_rect: Rect2, camera_left: float) -> bo
 	if spec.arrival.mode == "left" and source.end.x > camera_left: return false
 	if spec.arrival.mode == "right" and source.position.x < camera_left+960: return false
 	if home.grow(HERO_MARGIN).intersects(hero_rect) or source.grow(HERO_MARGIN).intersects(hero_rect): return false
-	for actor in actors:
-		if not actor.dead and actor.state != "escaped" and home.grow(12).intersects(actor.footprint_rect()): return false
-	for record in _records:
-		if ledger[record.spec.id] == "active" and _threat(spec).grow(12).intersects(_threat(record.spec)):
-			return false
+	if not contract.get("mixed_pressure",false):
+		for actor in actors:
+			if not actor.dead and actor.state != "escaped" and home.grow(12).intersects(actor.footprint_rect()): return false
 	return true

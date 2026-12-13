@@ -1,0 +1,38 @@
+{
+  "status": "Frozen for Engineering integration; subjective mix pending",
+  "path": "assets/audio/sfx/plug-ugly-hit-v2/hit.wav",
+  "gain_db": -7,
+  "duration_seconds": 0.18,
+  "loop": false,
+  "sources": [
+    {
+      "path": "audio/sources/sputtervalve-v1/impactMetal_heavy_002.ogg",
+      "sha256": "b914c8f1eb7c0f34bb165d7c77f4be0351f6be0660c13c53e65424e262e2c093",
+      "filters": "aresample=44100,asetrate=31752,aresample=44100,highpass=f=45,lowpass=f=4500",
+      "trimmed_samples": 0,
+      "peak_target_dbfs": -5
+    },
+    {
+      "path": "audio/sources/ride-human-fall-and-smash-v1/sfx_breaking_and_falling/bfh1_metal_hit_01.ogg",
+      "sha256": "fcb2e28730c725b794af2e48c784ca933396cf5792f9e24869ed969ae4d888ed",
+      "filters": "aresample=44100,asetrate=35280,aresample=44100,highpass=f=45,lowpass=f=8500",
+      "trimmed_samples": 146,
+      "peak_target_dbfs": -10
+    }
+  ],
+  "sha256": "bbac38886b2c77dd11fa303527e41f2fa947e91482edb4ce1677b7073fcca3c8",
+  "provenance": [
+    "audio/sources/sputtervalve-v1/manifest.json",
+    "audio/sources/ride-human-fall-and-smash-v1/manifest.json"
+  ],
+  "license": "CC0-1.0",
+  "description": "Recorded heavy metal impact with a sharper iron contact; immediate onset, .18s compact tail for repeated hits.",
+  "validation": {
+    "peak_pcm": 20675,
+    "end_sample": 0,
+    "first_audible_ms": 0.09070294784580499
+  },
+  "candidate": "DD-S0237.2",
+  "superseded_audition": "DD-S0237.1 preserved; new .2 thickens the body and trims tail for rapid hits.",
+  "mix_note": "Three overlapping voices at fastest .083s impacts: -7dB runtime gain preserves headroom (single peak -11dBFS). Per-enemy throttle .065s."
+}

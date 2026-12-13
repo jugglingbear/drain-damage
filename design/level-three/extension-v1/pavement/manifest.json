@@ -1,0 +1,23 @@
+{
+  "status": "Art frozen for subsequent species build;303 pavement unchanged",
+  "generator": "built-in image_gen",
+  "prompt": "Generate a production texture atlas of EIGHT distinct side-view game sidewalk-and-asphalt strips stacked vertically, each strip same width and height. Reference is exact material/scale/registration guide. Each strip top32% concrete slab tops, next6% modest curb lip, bottom62% dark asphalt. Eight different patterns of slab joints, small chips, rain stains, tiny weeds at seams, subtle repairs and varied asphalt wear; NEVER large holes, hazards, raised obstacles, lettering or road markings. Keep all surfaces flat supported and same neutralgray material and daylight. No props, buildings or characters. Strip boundary is a clean straight horizontal cut; each strip independent fullwidth no labels/gutters. Each strip aspect9.6:1, total atlas approximately1920x1600. All left/right edges consistent neutral material for seamless adjacency, do not repeat identical cracks or stains. Crisp textured game sprite style matching reference, not photoreal top-down photography. Opaque texture.",
+  "source": "atlas-source.png",
+  "files": "assets/world/residential/extension-v1/sidewalk-01.png through sidewalk-08.png",
+  "source_size": [
+    1920,
+    200
+  ],
+  "logical_size": [
+    960,
+    100
+  ],
+  "registration": {
+    "world_y": 440,
+    "concrete_depth": 32,
+    "curb_depth": 6,
+    "asphalt_depth": 62
+  },
+  "selection": "Route order, one distinct strip per block; no collision changes",
+  "review": "Eight source strips inspected at half scale; native review pending"
+}

@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-12",
+  "creature": "flying-cobra",
+  "status": "Sean selected the rotor for build 345. The two earlier warnings and their previews remain rejected.",
+  "format": "Mono 44.1 kHz PCM16. Retained public HQ MP3 previews with CC0 source records.",
+  "license": "CC0-1.0",
+  "sources": [
+    {
+      "author": "craigsmith",
+      "title": "G12-25-Rattlesnake Hiss.wav",
+      "source_url": "https://freesound.org/people/craigsmith/sounds/437957/",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "public_hq_preview": "https://cdn.freesound.org/previews/437/437957_2524442-hq.mp3",
+      "path": "audio/sources/flying-cobra-flight-v1/originals/437957.mp3",
+      "sha256": "0277c17e86abf6be7f1ce62842f0727639a5c58fe3bc212c431f8d97d9dccea8"
+    },
+    {
+      "author": "kyles",
+      "title": "helicopter Bell maybe on board or nearby flying or hovering nice blades.flac",
+      "source_url": "https://freesound.org/people/kyles/sounds/454051/",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "public_hq_preview": "https://cdn.freesound.org/previews/454/454051_612689-hq.mp3",
+      "path": "audio/sources/flying-cobra-flight-v1/originals/454051.mp3",
+      "sha256": "c0e4ec0e12c7d6b85e362c30351ef729401444214b8f629c086d63b74a5906ad"
+    },
+    {
+      "author": "schreibsel",
+      "title": "Snake hissing.mp3",
+      "source_url": "https://freesound.org/people/schreibsel/sounds/540162/",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "public_hq_preview": "https://cdn.freesound.org/previews/540/540162_7898982-hq.mp3",
+      "path": "audio/sources/residential-snake-auditions-v2/originals/540162.mp3",
+      "sha256": "2666f5949ed34aa6b963b86e4bfbc1b73faeaa360be1224bbaf6dfe7ffed7b50"
+    },
+    {
+      "author": "JesterWhoo",
+      "title": "Angry snake hissing. OWI.wav",
+      "source_url": "https://freesound.org/people/JesterWhoo/sounds/706977/",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "public_hq_preview": "https://cdn.freesound.org/previews/706/706977_14781925-hq.mp3",
+      "path": "audio/sources/residential-snake-auditions-v2/originals/706977.mp3",
+      "sha256": "c0f4147e951c5d739e097d5a9ee504cded302a30d4a5e6d6c2708d6f7d872697"
+    }
+  ],
+  "recipe": "python3 audio/sources/flying-cobra-flight-v1/render.py <fresh-output-directory>",
+  "timing_authority": [
+    "scripts/flying_cobra.gd",
+    "scripts/residential_encounters.gd"
+  ],
+  "preview_seconds": {
+    "hover": 0,
+    "brace": 1.8,
+    "dive": 2.7,
+    "hiss_end": 2.84,
+    "recoil": 3.25,
+    "loop_wrap": 4.0,
+    "end": 4.65
+  },
+  "proposed_mix": {
+    "rotor_voices": 1,
+    "rotor_gain_db": -3,
+    "additional_duck_db": -4,
+    "duck_attack_ms": 45,
+    "duck_release_ms": 140,
+    "warning_gain_db": 0,
+    "warning_retrigger_crossfade_ms": 35,
+    "minimum_warning_spacing_seconds": 0.65,
+    "lifecycle": [
+      "Share flight across visible, flying Cobras. Fade out when the last leaves or dies.",
+      "Crossfade linearly to a new warning. Stop on interruption, suspension or death.",
+      "Pause both with gameplay and clear on mute, reset or disposal.",
+      "Choose one warning. Combined previews include the rotor and are listening copies only."
+    ]
+  },
+  "validation": {
+    "loop_boundary_step_pcm": 2,
+    "two_warning_crossfade_plus_rotor_upper_bound_dbfs": -2.61,
+    "scope": "Offline cue and overlap checks. No music, other combat sounds or packaged playback."
+  },
+  "cues": [
+    {
+      "id": "DD-S0254.1",
+      "name": "Helicopter blade chop",
+      "path": "audio/alternatives/DD-S0254/DD-S0254.1.wav",
+      "sources": [
+        "454051"
+      ],
+      "duration_seconds": 4.0,
+      "frames": 176400,
+      "loop": true,
+      "preview_only": false,
+      "peak_dbfs": -12.0,
+      "sha256": "5d550aba0b02881e82bd41185d1cd34e53383bd2f7e4eea6c777277a69de3277",
+      "generation_prompt": "Loop the recorded helicopter with a low, distinct pulse under combat.",
+      "review_status": "Selected by Sean for build 345."
+    },
+    {
+      "id": "DD-S0255.1",
+      "name": "A \u00b7 Deep rasp",
+      "path": "audio/alternatives/DD-S0255/DD-S0255.1.wav",
+      "sources": [
+        "437957",
+        "706977",
+        "540162"
+      ],
+      "duration_seconds": 1.04,
+      "frames": 45864,
+      "loop": false,
+      "preview_only": false,
+      "peak_dbfs": -5.0,
+      "sha256": "ec7410fa48cff23dfb25025d27c420d8dbed60ef3b5e3f32e4254286df8a358c",
+      "generation_prompt": "Big, loud snake hiss with a low snarl swelling toward the dive.",
+      "review_status": "Rejected by Sean. The warning lacked a continuous hiss."
+    },
+    {
+      "id": "DD-S0255.2",
+      "name": "B \u00b7 Sharp attack",
+      "path": "audio/alternatives/DD-S0255/DD-S0255.2.wav",
+      "sources": [
+        "437957",
+        "540162",
+        "706977"
+      ],
+      "duration_seconds": 1.04,
+      "frames": 45864,
+      "loop": false,
+      "preview_only": false,
+      "peak_dbfs": -5.0,
+      "sha256": "79ecd8c3e107542420f8c9362f70f89058336d36726c195642b772e34fba99d9",
+      "generation_prompt": "Sharper hiss up front over a lower, rough snake layer.",
+      "review_status": "Rejected by Sean. The warning lacked a continuous hiss."
+    },
+    {
+      "id": "DD-S0256.1",
+      "name": "A \u00b7 Rotor and deep rasp",
+      "path": "audio/alternatives/DD-S0256/DD-S0256.1.wav",
+      "sources": [
+        "DD-S0254.1",
+        "DD-S0255.1"
+      ],
+      "duration_seconds": 4.65,
+      "frames": 205065,
+      "loop": false,
+      "preview_only": true,
+      "peak_dbfs": -4.15,
+      "sha256": "cd1c8660290bd4f583f94372ca0badd0bbcf50988b66f592eee79a5142798ac2",
+      "generation_prompt": "Keep the rotor under the deeper warning through recoil.",
+      "review_status": "Rejected by Sean. The warning lacked a continuous hiss."
+    },
+    {
+      "id": "DD-S0256.2",
+      "name": "B \u00b7 Rotor and sharp attack",
+      "path": "audio/alternatives/DD-S0256/DD-S0256.2.wav",
+      "sources": [
+        "DD-S0254.1",
+        "DD-S0255.2"
+      ],
+      "duration_seconds": 4.65,
+      "frames": 205065,
+      "loop": false,
+      "preview_only": true,
+      "peak_dbfs": -4.44,
+      "sha256": "02338675108b6c5e0335767ed2379095a5866f9794a900a3f760e97527c0cb50",
+      "generation_prompt": "Compare the brighter warning at the same timing.",
+      "review_status": "Rejected by Sean. The warning lacked a continuous hiss."
+    }
+  ],
+  "revised_auditions": "audio/sources/flying-cobra-flight-v2/manifest.json",
+  "selection_manifest": "audio/sources/flying-cobra-flight-v2/manifest.json#/selection"
+}

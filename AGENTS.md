@@ -44,6 +44,15 @@
 - Use only Tony and Sean in all player-facing game text, including menus, dialogue, and credits.
 - Do not add surnames to either character.
 
+## Dialogue language and BJ voice
+
+- No character uses "Jesus" as a curse or exclamation anywhere in the project.
+- Censor hard profanity in player-facing game dialogue with symbols such as `#$%^` instead of spelling it out.
+  Do not speak an uncensored hard curse beneath censored subtitles.
+- BJ may be irate or impatient, but never expresses outright human rage. His voice remains robotic and controlled;
+  dark humor comes from prioritizing his operational goals and company assets over human welfare.
+- Preserve the campaign pattern: odd-numbered levels are on Earth; every even-numbered level is fantastical.
+
 ## Art collaboration
 
 - For comic work, read [comic production requirements](docs/comic-production-requirements.md) before scripting,
@@ -55,17 +64,14 @@
 
 ## Playtest window convention
 
-- Standing authorization from Sean, November 4, 2026: agents may open needed test windows without asking again
-  unless he revokes that permission. Continue using small windows for agent-only testing. This supersedes the
-  per-session approval requirements below for those tests.
+- Sean authorizes routine agent-only test windows and screenshots without asking each time (December 2, 2026).
+  Prefer headless checks or a hidden background launch when practical. If verification needs a visible window,
+  proceed with a small one even if it briefly takes focus.
 
 - Before opening or foregrounding the game for Sean to playtest or inspect anything, ask permission and wait
   for an explicit yes. Explain what needs checking before asking. A general development request is not permission
   to interrupt him with a game window. An explicit request to launch or playtest counts as permission.
 - After Sean approves, use a large, maximized window for his playtest.
-- Keep agent-only checks headless or in the background when possible. If a visual test would steal focus,
-  interrupt Sean, or require foregrounding the game, ask first; a small window is not an exception.
-- When opening the game for agent-only testing or screenshots, use a small window; no user interaction is expected.
 - Use a temporary launch override for agent testing so normal user launches remain large.
 - Do not leave an agent test running in a large window unless explicitly handing it over for Sean's playtest.
 
@@ -103,6 +109,9 @@ Before relevant work, read the matching sections of [task-specific requirements]
 
 - Gameplay: health/lives HUD, monster motion/projectiles, water/object support, visual acceptance, ramp contact
   and 65% pit overlap.
+- Monster creation or behavior changes:
+  [behavior contracts and acceptance](docs/agent-task-requirements.md#monster-behavior-contracts-and-acceptance),
+  including pursuit boundaries, direction commitment, readable turns and both-hero counter tests.
 - Visual changes: physical plausibility and independent Art review; screenshots and motion remain required.
 - Windows: export and native verification requirements.
 - Milestones: storybook and making-of curation; routine fixes do not need storybook entries.

@@ -8,7 +8,7 @@ const CAR_HEIGHT := 70*CAR_SCALE
 const CAR_HITS := 9
 const CAR_ROOT := "res://assets/world/residential/car-v2/"
 const ROOT := "res://assets/world/residential/works-v1/"
-const SCAFFOLD_ROOT := "res://assets/world/residential/scaffolds-v2/"
+const SCAFFOLD_ROOT := "res://assets/world/residential/scaffolds-v3/"
 const SIZES := {"trench":Vector2(136,112),"scaffold-1":Vector2(256,120),"scaffold-2":Vector2(256,120),
 	"car":Vector2(188,96),"wreck":Vector2(188,96),
 	"aftermath":Vector2(188,96),

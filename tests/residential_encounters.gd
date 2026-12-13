@@ -12,11 +12,78 @@ func require(ok: bool, message: String) -> void:
 		push_error(message)
 func hero(x: float) -> Rect2: return Rect2(x-13,floor_y-46,26,46)
 func camera(x: float) -> float: return clampf(x-320,0,world_width-960)
+
+func cobra_reentry(data: Dictionary, spec: Dictionary, hz: int) -> void:
+	var single := data.duplicate(true)
+	single.encounters = [spec.duplicate(true)]
+	var scheduler = Scheduler.new()
+	var label := str(spec.id)+"/"+str(hz)+" "
+	var dt := 1.0/hz
+	var x := float(spec.trigger)+10
+	var hover := float(spec.arrival.source[0])
+	require(scheduler.configure(single,"normal",42),label+"configuration")
+	scheduler.tick(dt,hero(x),hover+100)
+	require(scheduler.actors.is_empty(),label+"admitted outside camera")
+	scheduler.tick(dt,hero(x),camera(x))
+	require(scheduler.actors.size() == 1,label+"admission")
+	if scheduler.actors.is_empty(): return
+	var actor = scheduler.actors[0]
+	for frame in hz*2:
+		scheduler.tick(dt,hero(hover-48),camera(hover-48))
+		if actor.state == "brace" and actor.age >= .4: break
+	require(actor.state == "brace",label+"initial lock")
+	actor.take_hit(12)
+	var damaged_hp: int = actor.hp
+	var clock_before: float = actor.clock
+	scheduler.tick(2,hero(hover-48),camera(hover-48),true)
+	require(actor.clock == clock_before and actor.state == "brace",label+"pause advanced attack")
+	var far := hover+1200 if hover < 6000 else hover-1700
+	scheduler.tick(dt,hero(far),camera(far))
+	require(actor.suspended and not actor.hurts(actor.footprint_rect()),label+"offscreen contact")
+	for frame in hz*3:
+		scheduler.tick(dt,hero(hover+48),camera(hover+48))
+		if actor.state == "brace": break
+	require(scheduler.actors == [actor] and actor.hp == damaged_hp and damaged_hp < actor.max_hp,
+		label+"return changed identity or health")
+	require(actor.state == "brace" and actor.age == 0 and actor.locked_target == hero(hover+48).get_center(),
+		label+"return kept stale lock")
+	for frame in floori(hz*.85): scheduler.tick(dt,hero(hover+48),camera(hover+48))
+	require(actor.state == "brace",label+"shortened warning on return")
+	actor.take_hit(1000)
+	for frame in hz: scheduler.tick(dt,hero(hover+48),camera(hover+48))
+	scheduler.tick(dt,hero(far),camera(far))
+	scheduler.tick(dt,hero(x),camera(x))
+	require(scheduler.actors == [actor] and actor.state == "remains" and scheduler.ledger[spec.id] == "retired",
+		label+"backtracking resurrected defeated Cobra")
+	# Probe the furthest accepted targets. Include the outstretched jaw when checking the reservation.
+	for side in [-1,1]:
+		scheduler.reset()
+		scheduler.tick(dt,hero(x),camera(x))
+		var edge: float = spec.patrol[0 if side < 0 else 1]+24*side
+		var enemy = scheduler.actors[0]
+		var limits: Vector2 = scheduler._chase_limits(scheduler._specs[0])
+		var reservation := Rect2(limits.x-28,0,limits.y-limits.x+56,540)
+		var inside := true
+		var hit := false
+		for frame in hz*4:
+			scheduler.tick(dt,hero(edge),camera(edge))
+			if enemy.state == "recoil" and enemy.globs.is_empty(): break
+			if enemy.state not in ["volley","recoil"]: continue
+			for part in enemy.shot_rects():
+				inside = inside and reservation.encloses(part)
+			hit = hit or enemy.hurts(hero(edge))
+		require(inside and hit,label+"edge strike must reach hero within reserved area "+str(side))
+	single.encounters[0].arrival.mode = "branch"
+	require(not Scheduler.new().configure(single,"normal",42),label+"accepted unsupported perch entrance")
+
 func run() -> void:
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/residential.json"))
 	world_width = float(data.width)
 	floor_y = float(data.floor_y)
 	require(Scheduler.new().configure(data,"normal",42),"Authored mixed layout rejected")
+	for spec: Dictionary in data.encounters:
+		if spec.species == "flying-cobra":
+			for hz in [30,60,120]: cobra_reentry(data,spec,hz)
 	# Historical single-actor lifecycle fixtures stay independent of later authored encounters.
 	data.encounters = [data.encounters[0].duplicate(true)]
 	var home_x := float(data.encounters[0].arrival.home[0])
@@ -76,6 +143,8 @@ func run() -> void:
 	guarded.tick(0.01,hero(safe_x),camera(safe_x))
 	require(guarded.actors[0].active,"Clear entrance never activated")
 	var capped: Dictionary = data.duplicate(true)
+	capped.difficulty_caps.normal.actors = 1
+	capped.mixed_pressure = false
 	var second: Dictionary = capped.encounters[0].duplicate(true)
 	second.id = "second"
 	capped.encounters.append(second)

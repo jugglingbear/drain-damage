@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-11",
+  "status": "First batch audition only",
+  "cues": [
+    {
+      "id": "DD-S0243.1",
+      "role": "rattlerang-hit",
+      "title": "Rattlerang \u2014 dry rattle jolt",
+      "path": "audio/alternatives/DD-S0243/DD-S0243.1.wav",
+      "duration_seconds": 0.16,
+      "peak_dbfs": -14.631316052163864,
+      "sources": [
+        {
+          "path": "audio/sources/residential-air-auditions-v1/originals/snake-hq.mp3",
+          "sha256": "ac0d22ce66f69095af1aef5a31d153242d263f1290672c2b275ee29850b0e779",
+          "onset": 0,
+          "source_offset": 3,
+          "duration": 0.16,
+          "rate_multiplier": 1.1,
+          "peak_dbfs": -12
+        },
+        {
+          "path": "audio/sources/residential-air-auditions-v1/originals/soft-impact.ogg",
+          "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+          "onset": 0,
+          "source_offset": 0,
+          "duration": 0.12,
+          "rate_multiplier": 1,
+          "peak_dbfs": -16
+        }
+      ],
+      "sha256": "2676c5d018ca001af3e5e60714eacaea5ddf0fa4d407a226ccd7eb2f8378dd80",
+      "validation": {
+        "seconds": 0.16,
+        "nonempty": true,
+        "clipped_samples": 0
+      }
+    },
+    {
+      "id": "DD-S0244.1",
+      "role": "rattlerang-death",
+      "title": "Rattlerang \u2014 failing rattle and body drop",
+      "path": "audio/alternatives/DD-S0244/DD-S0244.1.wav",
+      "duration_seconds": 0.65,
+      "peak_dbfs": -12.0,
+      "sources": [
+        {
+          "path": "audio/sources/residential-air-auditions-v1/originals/snake-hq.mp3",
+          "sha256": "ac0d22ce66f69095af1aef5a31d153242d263f1290672c2b275ee29850b0e779",
+          "onset": 0,
+          "source_offset": 3,
+          "duration": 0.5,
+          "rate_multiplier": 0.85,
+          "peak_dbfs": -12
+        },
+        {
+          "path": "audio/sources/residential-air-auditions-v1/originals/soft-impact.ogg",
+          "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+          "onset": 0.38,
+          "source_offset": 0,
+          "duration": 0.25,
+          "rate_multiplier": 0.9,
+          "peak_dbfs": -12
+        }
+      ],
+      "sha256": "8cb658f975fc7b7c9d1cb7d2b4b73b2a8b4a8b151610287b4582454550c267c4",
+      "validation": {
+        "seconds": 0.65,
+        "nonempty": true,
+        "clipped_samples": 0
+      }
+    },
+    {
+      "id": "DD-S0245.1",
+      "role": "rainsnake-hit",
+      "title": "Rainsnake \u2014 heavy scaled-body impact",
+      "path": "audio/alternatives/DD-S0245/DD-S0245.1.wav",
+      "duration_seconds": 0.16,
+      "peak_dbfs": -10.0,
+      "sources": [
+        {
+          "path": "audio/sources/residential-air-auditions-v1/originals/soft-impact.ogg",
+          "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+          "onset": 0,
+          "source_offset": 0,
+          "duration": 0.16,
+          "rate_multiplier": 0.75,
+          "peak_dbfs": -10
+        }
+      ],
+      "sha256": "e04e15269b49039864b7e001839648fbd988488762000239e9aaf3b2a871ab0f",
+      "validation": {
+        "seconds": 0.16,
+        "nonempty": true,
+        "clipped_samples": 0
+      }
+    },
+    {
+      "id": "DD-S0246.1",
+      "role": "rainsnake-death",
+      "title": "Rainsnake \u2014 air release and heavy slump",
+      "path": "audio/alternatives/DD-S0246/DD-S0246.1.wav",
+      "duration_seconds": 0.65,
+      "peak_dbfs": -9.825408772164428,
+      "sources": [
+        {
+          "path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/breath.ogg",
+          "sha256": "d6ecfd092c261059701fe81581957ce6e67c1737978449bbd98ec6d4f30abb7f",
+          "onset": 0,
+          "source_offset": 0,
+          "duration": 0.5,
+          "rate_multiplier": 0.75,
+          "peak_dbfs": -17
+        },
+        {
+          "path": "audio/sources/residential-air-auditions-v1/originals/soft-impact.ogg",
+          "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+          "onset": 0.28,
+          "source_offset": 0,
+          "duration": 0.35,
+          "rate_multiplier": 0.65,
+          "peak_dbfs": -10
+        }
+      ],
+      "sha256": "57bb4418d7152fe0b59bba8929f43da207dc07063fe38080c69bb1f8c79e7f3c",
+      "validation": {
+        "seconds": 0.65,
+        "nonempty": true,
+        "clipped_samples": 0
+      }
+    }
+  ],
+  "provenance_manifests": [
+    "audio/sources/menu-navigation-candidates-v1/manifest.json",
+    "audio/sources/recorded-creatures-cc0-v1/manifest.json"
+  ],
+  "license": "CC0-1.0",
+  "integration": "None. Monsters confirmed .65s death then silent wreck, .08s hit flash without stun. Short .16s sound tails do not imply hit stun.",
+  "lifecycle_proposal": "Throttle hits; lethal plays death only and cancels hit. One death per creature, no sound on held wreck. Pause/mute/reset required after selection.",
+  "gaps": "Attack/warning/movement cues remain separate future batches. No voice or runtime integration requested.",
+  "additional_source": {
+    "author": "7h3_lark",
+    "title": "Rattle_Snake.wav",
+    "license": "CC0-1.0",
+    "source_url": "https://freesound.org/people/7h3_lark/sounds/268580/",
+    "download_url": "https://cdn.freesound.org/previews/268/268580_5086704-hq.mp3",
+    "license_evidence": "audio/sources/residential-air-auditions-v1/originals/snake-license.html",
+    "format_note": "Public HQ MP3 preview, original retained unchanged; not original lossless WAV."
+  },
+  "soft_impact_source": {
+    "author": "Kenney",
+    "license": "CC0-1.0",
+    "archive": "audio/sources/menu-navigation-candidates-v1/kenney-impact-sounds.zip",
+    "member": "Audio/impactSoft_heavy_000.ogg"
+  },
+  "timing_authority": "Engineering December11: scripts/residential_air_actor.gd, hit flash.08s no stun, death~.65s with gravity, silent held wreck; organic snake profiles confirmed by Monsters."
+}

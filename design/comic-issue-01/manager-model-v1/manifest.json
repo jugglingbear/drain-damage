@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-26",
+  "owner": "Art",
+  "status": "Approved model; selected manager continuity corrections delivered for Comic assembly QA",
+  "image": "manager-model-candidate.png",
+  "source": "exec-cb457f4d-753d-41ff-9397-f3c7a29ee6d7.png",
+  "prompt": "Create a consistent HOTEL MANAGER character model reference sheet for this existing vintage comic. This is ONE character turnaround/model sheet, not story panels. Reference1 RIGHTMOST man is FACE authority: fuller middle-aged face, broad round-tipped nose, substantial dark brown moustache only, clean chin, expressive heavy eyebrows, swept wavy chestnut brown hair with receding temples, thick waves behind ears, soft jaw/double-chin tendency, not thin gaunt elderly. Ignore heroes entirely. Reference2 RIGHTMOST manager is COSTUME authority: dark warm charcoal-brown single-breasted notch-lapel suit, matching trousers, ivory shirt, burgundy red tie with tiny muted gold dots, white folded pocket square. Reference3 LEFTMOST manager provides rectangular plain brass name badge on anatomical LEFT chest; include same badge in front and all face/bust views where visible. Ref4 RIGHTMOST shoes: polished black cap-toe lace-up dress shoes. Propose NO waistcoat consistently, no glasses/watch/jewelry or bag. Full body moderately stocky middle-aged build, ordinary human proportions, no caricature huge head. Layout spacious landscape: left two full-body front and back turnarounds at same scale, right upper row large neutral front/three-quarter/profile heads, right lower row anxious and relieved expressions plus close-up tie/badge/shoe material details and five color swatches. Same person in every view. Same warm cream paper, refined retro ink hatching, restrained faded comic color, vintage grain as refs. Not photorealistic/oil/anime. Tiny headings only 'MANAGER \u2014 MODEL CANDIDATE', 'FRONT', 'BACK', 'FACE', 'ANXIOUS', 'RELIEVED', 'COSTUME'. NO extra identity or invented name. Make hairline/nose/moustache/cheeks consistent across all views, full bodies entirely visible.",
+  "references": [
+    {
+      "path": "../pages-1-3-continuity-v1/p3p2.png",
+      "role": "Face and anxious expression authority"
+    },
+    {
+      "path": "../pages-1-3-continuity-v1/p2p4.png",
+      "role": "Suit, shirt, tie and pocket square"
+    },
+    {
+      "path": "../pages-1-3-continuity-v1/p2p1.png",
+      "role": "Brass name badge and side profile"
+    },
+    {
+      "path": "../pages-1-3-continuity-v1/p1p5.png",
+      "role": "Polished black cap-toe shoes"
+    },
+    {
+      "path": "../restroom-closure/p3p4.png",
+      "role": "Back hair and jacket comparison"
+    }
+  ],
+  "rationale": "Use the early issue manager rather than later Page 7 drift; combine visible costume details into one explicitly proposed specification.",
+  "proposed_lock": {
+    "face": "Fuller cheeks and soft jaw, broad rounded nose, heavy brows, substantial brown moustache, clean chin",
+    "hair": "Swept wavy chestnut brown hair, receding temples, waves behind ears; no new gray slicked hairstyle",
+    "age_build": "Middle-aged appearance, moderately stocky ordinary proportions; no numerical age or height invented",
+    "costume": "Dark warm charcoal-brown single-breasted notch-lapel two-button suit and matching trousers; ivory shirt; burgundy tie with muted gold pattern",
+    "accessories": "Brass badge on anatomical left chest, white folded pocket square, polished black cap-toe lace-up shoes",
+    "waistcoat": "Absent in proposed model; pending review",
+    "other": "No glasses, visible jewelry or routinely carried folder/bag proposed"
+  },
+  "conflicts": [
+    {
+      "panel": "P7P3",
+      "file": "../pages-7-8/finished/p7p3.png",
+      "findings": [
+        "Leaner/older face",
+        "Olive tie instead of burgundy",
+        "Added waistcoat",
+        "Missing badge"
+      ]
+    },
+    {
+      "panel": "P7P4",
+      "file": "../pages-7-8/finished/p7p4.png",
+      "findings": [
+        "Narrower older face and slicker hair",
+        "Olive tie",
+        "Waistcoat absent unlike P7P3",
+        "Badge and pocket square missing"
+      ]
+    },
+    {
+      "panel": "P7P5",
+      "file": "../pages-7-8/finished/p7p5.png",
+      "findings": [
+        "Back hair shorter/flatter and lighter",
+        "Jacket shifts to lighter tan",
+        "Folder under arm not established by selected early references"
+      ],
+      "limits": "Face, tie, badge and pocket square not visible from this back angle; do not call occlusion a defect."
+    }
+  ],
+  "qa": {
+    "inspected": true,
+    "result": "Front/back, three face angles, anxious/relieved expressions and costume details visible; face/hair/moustache and badge side consistent.",
+    "remaining": "Comic independent review of corrected panels and assembled issue."
+  },
+  "archive": "concept-art-archive/design/comic-issue-01/manager-model-v1",
+  "approval": {
+    "date": "2026-11-26",
+    "by": "Sean",
+    "quote": "Yeah that looks fine.",
+    "scope": "Manager model including costume choices; use directly for manager panels."
+  },
+  "resolved_choices": [
+    "Early references vary in visible badge and pocket square; candidate includes both for a consistent costume.",
+    "Waistcoat presence not securely established in early references; candidate omits it rather than importing P7P3 addition.",
+    "Exact tie pattern varies across earlier drawings; small muted gold pattern is proposed."
+  ],
+  "selected_panel_repairs": {
+    "p2p4": {
+      "path": "pages-1-3-continuity-v1/p2p4.png",
+      "generated_source": "exec-8698e77d-7b53-4d80-bb19-72e5cbeb98e9.png",
+      "self_review": "Inspected; localized manager costume correction, other acting retained. Comic assembly review pending."
+    },
+    "p3p3": {
+      "path": "pages-1-3-continuity-v1/p3p3.png",
+      "generated_source": "exec-2c7e23ed-3910-40ec-a6aa-6b9f235ff489.png",
+      "self_review": "Inspected; localized manager costume correction, other acting retained. Comic assembly review pending."
+    },
+    "p4p2": {
+      "path": "reception-finish/p4p2.png",
+      "generated_source": "exec-d8bd92d6-a86a-4ef9-bc9b-b36d9bc2e5cf.png",
+      "self_review": "Inspected; localized manager costume correction, other acting retained. Comic assembly review pending."
+    },
+    "p1p4": {
+      "path": "pages-1-3-continuity-v1/p1p4.png",
+      "generated_source": "exec-444f8505-cc0a-47c0-9c4e-044183e542d7.png",
+      "self_review": "Inspected; localized manager correction; Comic assembly review pending."
+    },
+    "p2p1": {
+      "path": "pages-1-3-continuity-v1/p2p1.png",
+      "generated_source": "exec-271f6846-d21a-4e61-b1a1-04fc6d201cf6.png",
+      "self_review": "Inspected; localized manager correction; Comic assembly review pending."
+    },
+    "p2p2": {
+      "path": "pages-1-3-continuity-v1/p2p2.png",
+      "generated_source": "exec-b1f0d2aa-1d77-40fc-a4ba-4c5149eac301.png",
+      "self_review": "Inspected; localized manager correction; Comic assembly review pending."
+    },
+    "p3p1": {
+      "path": "manager-model-v1/corrections/p3p1.png",
+      "generated_source": "exec-3eb3f2a3-ce51-4f55-9b93-2a4becd12b23.png",
+      "self_review": "Thick oblique silver-gray duct tape cylinder partly behind opened jacket front; natural two-hand contact, cardboard core and broad tape width visible. Hand/roll/opening above y260, clear of inset top304. Comic independent review pending.",
+      "supersedes": "Exterior breast-pocket flat-roll version rejected by Sean; archived raw/p3p1-rejected-exterior-pocket.png.",
+      "method": "Built-in imagegen localized edit; size normalized to1007\u00d7504; original preserved."
+    },
+    "p8p1": {
+      "path": "pages-7-8/finished/p8p1.png",
+      "generated_source": "exec-d2fe913c-9ef1-4e31-8c88-b63cf6549e8c.png",
+      "self_review": "Inspected; localized manager correction; Comic assembly review pending."
+    },
+    "p2p5": {
+      "path": "pages-1-3-continuity-v1/p2p5.png",
+      "generated_source": "exec-c67494b2-2e9e-4248-94b7-1fc2973fa900.png",
+      "self_review": "Removed square from near anatomical right chest; left chest hidden. Comic assembly QA pending."
+    },
+    "reception-baton": {
+      "path": "reception-finish/baton.png",
+      "generated_source": "exec-a82e041f-9512-471a-8175-abc2d36e4902.png",
+      "self_review": "Background manager brown waved hair/moustache restored; no bright sleeve badge; scale and door contact retained. Comic assembly QA pending."
+    }
+  },
+  "audit_scope": "Current local selected-source chain verified by Comic November26; no publication claim.",
+  "remaining_audit": "No unresolved selected-source identity; Comic independent page/crop review and P3P1 wiring remain.",
+  "unchanged_review": {
+    "p1p5": "Only trousers/black shoes visible, consistent.",
+    "p3p2": "Approved identity source; chest largely cropped.",
+    "p3p4": "Rear head/jacket consistent; front details hidden.",
+    "p4p1_p4p3_p4p4": "No manager.",
+    "fight_pages": "No manager; P6P4 distant quartet are musicians.",
+    "p7p1_p7p2": "No manager.",
+    "p8p2_p8p3_p8p4_p8p5_p8p6": "No manager."
+  },
+  "handoff_notes": [
+    "P3P1 is independent 1007x504 top region; inherited old inset MUST be covered by selected current P3P2 during assembly. Whole-page original unchanged.",
+    "All changed panels self-inspected; source/archive preservation complete. No PDF rebuild/publication by Art.",
+    "P7P3/P4/P5 correction provenance remains in pages-7-8/manifest.json."
+  ]
+}

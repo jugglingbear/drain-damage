@@ -1,0 +1,155 @@
+{
+  "id": "level-three-main-event",
+  "date": "2026-12-06",
+  "status": "Sean provisionally selected the boss concept. Encounter, timings, phase thresholds and finale below are Level Design proposals, not implementation authorization.",
+  "owners": {
+    "encounter_route_roadmap": "Level Design",
+    "creature_anatomy": "Monsters",
+    "photo_payoff_dialogue": "Storyboarding",
+    "consolidated_review": "Project Manager",
+    "future_art": "Art after a concrete commission",
+    "future_runtime": "Engineering after authorization"
+  },
+  "selected_concept": "The Main Event: a giant serpentine living municipal network of mains, valves, meters and hydrants erupts through the commercial service yard, with wrecked BJ vans impaled on its body.",
+  "story_contract": [
+    "Opening photos show wrecked vans wrapped around apparently ordinary mains; the later moving network reveals the culprit. Do not show eyes, a boss title or overtly living pipes in those photos.",
+    "Match the opening photo and reveal using the same crushed door, company marking and pipe bend/contact points. Establish the apparently static wrecks before the network moves, with a brief safe recognition beat.",
+    "The reveal explains the van wrecks, not automatically the origin of every monster, the sewage outbreak or dimensional travel.",
+    "Preserve selected solo hero, pre-suit outfit and ordinary run/jump/fire controls. No Shartplate, BFP, flight, crouch, grappling or new tool is required.",
+    "The last usable truck sits beyond the arena in a separated loading pocket, visible but outside all attacks, debris and defeat geometry. No escort health meter.",
+    "Sean’s December 8 opening-photo direction uses blood spatter and small pools to imply critical injuries. Do not add bodies or an explicit death count. This does not authorize visible occupants on the boss’s impaled vans. Revised dialogue remains proposed."
+  ],
+  "arena": {
+    "location": "Remote commercial service yard before retrieval of the last usable truck.",
+    "framing": "Keep the full active fighting floor in one gameplay view. Oversized network coils can occupy background and peripheral space, but all damaging components and their approach cues must be visible.",
+    "layout": "Six conceptual floor bays across a wide intact yard; these are authoring regions, not visible lanes or a new control scheme. Low loading ledges at the sides provide optional positioning, never mandatory flight or blind jumps.",
+    "floor_policy": "First version buckles pavement into temporary low ridges and impact zones, not permanent instant-death pits. Ridges settle or remain plainly traversable; no cumulative loss of all floor.",
+    "safe_space": "Every committed attack leaves a contiguous supported refuge reachable by the slower ordinary hero. Check footprint, jump airtime and projectile speed before assigning pixel dimensions.",
+    "boss_hurtbox": "During recovery, a forward-facing branch joint lowers to ordinary horizontal gun height on the right of the hero. The large background trunk is scenery/contact-safe unless a specific limb visibly enters the play plane.",
+    "checkpoint": "Formal checkpoint on safe approach before reveal. Retry restores arena and hazards, skips the already seen extended reveal, and gives a safe control handoff."
+  },
+  "combat_loop": {
+    "sequence": "Read a physical tell → evade one committed movement → choose safe ground → shoot the exposed joint during pressure release/reconfiguration.",
+    "damage": "Ordinary hero weapons damage exposed flexible material between separated protective collars during recovery; closed collars visibly deflect shots. Exact HP and damage normalization are undecided, not a fixed count of hits.",
+    "window": "Prototype target: 1.8–2.4 seconds of clear joint exposure after a major attack, with a reachable horizontal firing line. Tune for both heroes rather than forcing an exact shot count.",
+    "attack_selection": "Propose constrained shuffled choices within each phase, no immediate identical attack. Guaranteed recovery after each major movement; no random chain that indefinitely withholds a vulnerable joint.",
+    "body_identity": "The Main Event redistributes pressure through a giant multi-branch municipal network. Joint Viper is now a rooted erupting cobra-like regular creature; keep the boss distinct through branching anatomy, multiple outlets, wrecked vans and reconfiguration rather than merely enlarging that creature."
+  },
+  "attacks": [
+    {
+      "id": "pipe-sweep",
+      "name": "Pipe sweep",
+      "tell": "One low branch lifts clear of the yard, twists at a visible coupling and scrapes the sweep direction with its tip. Motion commits before the damaging pass.",
+      "counter": "Jump the single low sweep or retreat beyond its visible reach; first demonstration offers both options. No overhead blast or falling van during its required jump.",
+      "recovery": "Branch stops against a support, pressure vents and its joint lowers into the right-hand firing line.",
+      "initial_tuning": "Try 1.0–1.2 seconds from readable tell to contact; size sweep speed/height using ordinary jump clearance. These are trial values, not proven reaction guarantees."
+    },
+    {
+      "id": "pressure-blast",
+      "name": "Pressure blasts",
+      "tell": "A visible meter rises and one outlet swells/leaks in the direction of its shot. Aim locks, then the outlet jerks before discharge.",
+      "counter": "Leave the locked shot line or jump a low burst. Use finite separated bursts with room to land; never track the hero continuously after commitment.",
+      "recovery": "Valve opens sideways, discharge ends and the feeding joint collar opens to reveal shootable flexible material.",
+      "initial_tuning": "Start with one burst; later use two separated bursts. Try at least 0.9 seconds after aim lock before first contact at the player position, accounting for travel."
+    },
+    {
+      "id": "van-throw",
+      "name": "Van throw",
+      "tell": "A wrecked van tips and slides toward the open end of its upward pipe spur, sheds harmless fragments and hangs before release. The throw locks its landing region before the final windup.",
+      "counter": "Run out of the landing region; use a broad adjacent dry bay, not a last-frame jump through the van. A natural moving shadow may show descent, without yellow floor targets.",
+      "recovery": "Van lands beyond the hero’s escape route or breaks into harmless wreckage; the unloaded branch snaps down to expose its joint.",
+      "initial_tuning": "Try 1.2–1.5 seconds of locked landing intent before impact. At least two neighboring bays remain free of impact and secondary attacks. Wreckage never becomes an unannounced lethal obstruction.",
+      "resource_rule": "Each visible impaled wreck slides off its open spur once. Track remaining wrecks; when exhausted, substitute an already learned pressure or pavement attack. No duplicate vans appear or teleport back onto the boss."
+    },
+    {
+      "id": "pavement-buckle",
+      "name": "Pavement buckling",
+      "tell": "Meters tick across a connected buried line; a visible crack and small lift travel along the next affected slab before it rises.",
+      "counter": "Jump one low ridge or move onto the unaffected concrete. Later two separated ridges progress in order; preserve the landing beyond the first.",
+      "recovery": "Slabs settle and the network arches upward, bringing a depressurized branch joint down toward the firing line.",
+      "initial_tuning": "Begin with one bay, then two nonadjacent bays in a visibly ordered sequence. Do not target the committed landing or lift the only safe refuge."
+    },
+    {
+      "id": "network-reconfigure",
+      "name": "Network reconfiguration",
+      "tell": "Pressure needles fall together; valves open and supporting branches visibly unlock before the body shifts.",
+      "counter": "Use the clearly stable ground and fire at the lowered joint. This is the earned attack opportunity, not an additional surprise attack.",
+      "recovery": "Protective collar closes with a readable mechanical movement before the next tell begins; shots already touching the exposed region resolve consistently.",
+      "initial_tuning": "Keep the 1.8–2.4 second initial exposure target, including late-phase windows. Never conceal the joint behind impaled vans or the HUD."
+    }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "working_name": "Break the surface",
+      "proposed_health_band": "100–70%",
+      "purpose": "Establish the moving network, sweep and pressure cues.",
+      "pattern": "First sweep and first pressure blast are solo demonstrations; subsequent choices alternate/shuffle the two with a visible joint recovery each time.",
+      "escalation": "The hero learns to damage joints without needing a new weapon. No thrown vans or simultaneous floor motion."
+    },
+    {
+      "id": 2,
+      "working_name": "Wrecking the yard",
+      "proposed_health_band": "70–35%",
+      "purpose": "Pay off the vans and make the floor matter.",
+      "pattern": "Introduce one van throw alone, then one pavement buckle alone. Mix all four attacks after those demonstrations; retain a joint window after each.",
+      "escalation": "Use different safe bays and two separated pressure bursts. An attack cannot start until the prior required jump has a supported landing."
+    },
+    {
+      "id": 3,
+      "working_name": "Pressure everywhere",
+      "proposed_health_band": "35–0%",
+      "purpose": "Combine learned decisions without removing recovery.",
+      "pattern": "Allow a low sweep followed by a locked pressure burst after landing, or a van throw followed by buckling outside its escape refuge. Preparation may overlap only when it does not hide the first tell; damaging portions remain ordered.",
+      "escalation": "Shorten idle recovery after the joint closes, not the minimum read time or joint exposure. A jammed valve and uneven gauges show strain, without introducing a fifth new attack."
+    }
+  ],
+  "fairness_rules": [
+    "No simultaneous jump-required sweep and stay-grounded pressure pattern across the same escape space.",
+    "Van throws never cover the truck pocket, active checkpoint, only firing position or an already committed landing.",
+    "Attack selection uses the union of existing threats, not each threat in isolation. If no reachable safe route exists, defer or choose a different attack.",
+    "No permanent safe perch: vary reach in later patterns, but announce the reach before commitment and always leave an alternative.",
+    "Contact begins only when a visibly damaging branch enters the playable plane. Background coils and decorative pipes do not create invisible collision.",
+    "One hit cannot trap the hero into unavoidable repeated damage; preserve recovery and a route away from the impact.",
+    "Do not equate giant artwork with giant attack coverage. The active attack is the readable limb/outlet/slab.",
+    "Keep the chosen attack sequence stable after retry if seeded selection is used; reset all moving slabs, wreckage and branch states."
+  ],
+  "finale_hook": {
+    "status": "Unique proposed hook only; Storyboarding/Art must develop an illustrated timed sheet for review before production.",
+    "beats": [
+      "The final exposed joint bursts its seal; meters unwind and the branches lose pressure in a visible cascade.",
+      "The towering network sags and folds into a prepared side of the yard. Any remaining attached wrecks descend with it; previously thrown wrecks stay where they landed. The final resting mass remains visible and leaves the hero, surviving truck and access path clear.",
+      "One small outlet gives a last weak dribble; a formerly blocked route opens to the intact truck.",
+      "The hero can finally approach the truck. BJ’s commercial-job hook, if selected, follows this resolution in a safe scene."
+    ],
+    "limits": "Do not pull the hero into another portal, kill the truck, establish restored city-wide plumbing or resolve the separate Clogfather ending. No dialogue or exact cinematic timing approved."
+  },
+  "validation_plan": [
+    "Use current ordinary Tony/Sean movement and weapon timing to establish floor width, sweep length, landing space and reachable joint windows.",
+    "For every attack and allowed pair, show a successful ordinary-input route and failed intended counter; cover edge positions, both heroes and difficulty settings.",
+    "Test phase changes during attack, hit recovery, pause, death/retry and final hit so they cannot spawn overlapping attacks or skip safe cleanup.",
+    "Confirm ordinary shots hit exposed joints from supported ground with both weapons; closed joints give consistent harmless feedback.",
+    "Inspect native motion with Art: photo landmark matches reveal, van attachments plausible, active plane clear, joint readable and truck never struck.",
+    "Human playtest the solo patterns before introducing combined sequences; tune pressure and downtime without adding mandatory precision releases."
+  ],
+  "open_choices": [
+    "Confirm provisional boss selection and name.",
+    "Approve/revise attack roster, phase progression and unique finale hook.",
+    "Choose precise ordinary hero loadout/transfer contract before tuning.",
+    "Select final anatomy and art scale before pixel geometry.",
+    "Choose whether the commercial job is a closing tease or a later-level lead-in."
+  ],
+  "references": {
+    "route": "design/level-three/route-proposal.json",
+    "monsters": "design/level-three-monsters.md",
+    "story": "design/level-three-story-proposal.md"
+  },
+  "limits": "No runtime, art generation, build, new audio commission or publication. All timings and health bands are initial design trials, not validated gameplay.",
+  "anatomy_alignment": {
+    "source": "design/level-three-monsters.md",
+    "proposal": "Rooted buried trunk with articulated branches, manifold head and readable meter, shoulder hydrant outlets, branch-root diverter wheels and separating protective collars around flexible joints. Art still owns eventual appearance.",
+    "distinction": "Joint Viper’s approved direction is a rooted erupting cobra-like main, superseding its old mobile loop/cinch. The Main Event is a giant branching municipal network with manifold, multiple independently moving branches and van payloads. Shared rootedness alone is not its distinguishing feature."
+  },
+  "level_name": "City",
+  "sector_status": "Residential is the opening sector; possible Commercial and Industrial sectors are not locked. Proposed service-yard arena placement remains subject to route design."
+}

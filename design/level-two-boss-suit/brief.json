@@ -1,0 +1,543 @@
+{
+  "id": "level-two-boss-suit",
+  "date": "2026-11-26",
+  "status": "Prototype 271 candidate updates hit target and sushi patterns; Engineering build verification ongoing. Prior build evidence does not validate these changes.",
+  "approved_direction": {
+    "transformation": "One continuous transformation: poop board crawls up and surrounds the same gameplay hero, forming complete power armor INCLUDING shoulder jets. Only face remains visible through open helmet. Gameplay pauses, camera zooms; no separate jetpack transformation.",
+    "flight": "Upright shoulder-jetpack flight, brown fart gas propulsion from shoulder packs, directional leaning/turning with up/down/left/right inputs. Supersedes prone face-first flight and boot propulsion.",
+    "weapon": "BFP arm cannon charges while X is held. Hold for at least 3.0 seconds, then release to fire a glowing brown ray; reaching full charge alone does not fire.",
+    "feedback": "Energy ring shows charging. Releasing before full charge produces a 1.0-second harmless fart instead of a ray.",
+    "characters": "Concepts retain canonical Tony and Sean faces."
+  },
+  "open_mechanics": [
+    "Flight controls and how prior jump/hole proposals translate to airborne combat require later design review."
+  ],
+  "scope": "Art first: morph storyboard, flying suit and charge/fire concepts. Earlier head-boss attack and phase proposals remain unapproved. No reuse of Level1 monsters.",
+  "owners": {
+    "art": "Art",
+    "brief_and_roadmap": "Level Design",
+    "future_runtime": "Engineering after concept/design review"
+  },
+  "entrance": {
+    "sequence": [
+      "Wave 3 completes.",
+      "Exactly 3.0 seconds of obstacle-free travel.",
+      "Loud hungry howl while boss remains unseen; whole screen shakes and hero visibly panics.",
+      "Camera closes in; action stops for board-to-suit morph.",
+      "First glimpse of the boss head after the morph."
+    ],
+    "obstacle_policy": "Boss arena dodge/jump/hole maneuvering should be on par with Wave 1, layered with boss mechanics, not Wave 3 density.",
+    "audio_status": "Approved DD-S0103.19 integrated in Prototype 236 with +4 dB runtime gain; Engineering verified mixed output. Human mix review remains open.",
+    "audio_manifest": "audio/sources/hungry-head-low-growls-v2/manifest.json",
+    "audio_assignment": {
+      "status": "Implemented entrance assignment in Prototype 236",
+      "path": "audio/alternatives/DD-S0103/DD-S0103.19.wav",
+      "duration_seconds": 3.102375,
+      "other_approved_ids": [
+        "DD-S0103.20",
+        "DD-S0103.21"
+      ],
+      "provenance": "StarNinjas CC0 performed growls lowered nine semitones, as verified by Audio.",
+      "timing": "Start once after the full 3.0-second clear travel; do not truncate to fit the travel or stop it when gameplay freezes for the morph.",
+      "remaining": [
+        "Human entrance suitability and in-game mix review"
+      ],
+      "limits": "Audio verified approved-source records and WAV hashes/readability; did not certify subjective listening. Music ducking is a proposal, not an implemented feature."
+    }
+  },
+  "concept_delivery": {
+    "sheets": [
+      "transformation-v1.png",
+      "flight-v1.png",
+      "charge-states-v1.png"
+    ],
+    "manifest": "design/level-two-boss-suit/manifest.json",
+    "review": "Sean approved all three sheets on 2026-11-26: All the concept art looks great.",
+    "limits": [
+      "Concept key poses, not implemented animation.",
+      "No boss revealed.",
+      "Warm beam highlights read amber over brown; subject to user review.",
+      "Automatic firing versus release after full charge remains unresolved."
+    ]
+  },
+  "implementation_scope": {
+    "authorized_date": "2026-11-26",
+    "source": "Sean direct request in Engineering chat: make boss entrance and suit transformation playable after Wave 3.",
+    "sequence": "Three seconds clear travel, howl/panic, pause gameplay THEN zoom toward hero as with Sean special, suit crawl, first head glimpse.",
+    "owner": "Engineering owns build delivery; corrected-package native capture is under review.",
+    "excluded": "No approval of remaining boss attacks, full flying combat, or unresolved cannon release behavior."
+  },
+  "implementation": {
+    "build": 236,
+    "state": "Exported and signed, per Engineering",
+    "timings_seconds": {
+      "clear_travel": 3.0,
+      "howl_panic": 1.2,
+      "frozen_zoom": 1.2,
+      "suit_crawl": 2.0,
+      "head_reveal": 1.0
+    },
+    "end_state": "Hold after reveal; full boss combat is not implemented.",
+    "audio": "Approved DD-S0103.19 mapped with +4 dB runtime gain; mixed output verified by Engineering. The voice continues across cinematic gameplay freeze.",
+    "validation": "Both campaign hero paths and retry passed, per Engineering.",
+    "remaining": "Corrected-package native visual capture/review; human presentation and mix review."
+  },
+  "head_reference": {
+    "authority": "Sean directed reuse of the existing giant-head concept, as reported by Art.",
+    "directory": "design/level-two-depth-concepts-v1",
+    "studies": [
+      "01-background-hunger",
+      "02-track-eating-bite-game-style-v2"
+    ],
+    "runtime_revision": "Art replaced head.png with a transparent reconstruction of the existing full-open game-style pose. The unrelated Prototype 236 head is superseded; suit unchanged.",
+    "status": "Art inspected replacement; next packaged/native review pending with Engineering."
+  },
+  "sprite_continuity_correction": {
+    "date": "2026-12-01",
+    "approval_boundary": "Previous approval was concept design only; painted concept characters are not accepted gameplay sprite replacements.",
+    "requirement": "Suit grows around the same existing Tony or Sean gameplay sprite. Preserve canonical sprite face, proportions, shading, perspective and registration through panic, zoom, wrap and armored state.",
+    "method": "Engineering defines sprite references/registration; Art authors compatible suit frames or overlays from existing hero sprites. Concept sheets guide suit design only.",
+    "schedule": "Sean confirms suit is Art’s next task immediately after current additional Comic corrections; resume without another user prompt. Engineering owns integration and proactive corrected-build notification.",
+    "owners": {
+      "art": "Art after Comic completion",
+      "integration_and_delivery": "Engineering",
+      "design_record": "Level Design"
+    },
+    "acceptance": "Compare actual gameplay sprite, panic, partial wrap and armored poses side by side; inspect both heroes in packaged motion with no character-style substitution.",
+    "status": "Integrated and verified in signed Prototype 238; human playtest pending.",
+    "implementation": {
+      "build": 238,
+      "state": "Signed package: all six native hero/difficulty runs and bounded independent Art review passed, reported by Engineering.",
+      "preserved": "Original hero face/posture, accepted head, timing and audio",
+      "capture": "/tmp/dd238/lock/",
+      "remaining": "Human presentation playtest; shoulder-pack flight not integrated.",
+      "pck_sha256": "3bbbb9fe944ff2068534922b6a1290f308041415a6c91a182f5d83a1d794f8d7"
+    }
+  },
+  "shoulder_pack_revision": {
+    "date": "2026-12-01",
+    "reference": "private reference (not distributed)",
+    "interpretation": "Use reference for upright flight posture and shoulder-mounted propulsion; preserve original Tony/Sean suit identity. No fire exhaust.",
+    "concept_scope": [
+      "Both heroes, shoulder-pack placement and neutral hover",
+      "Up/down/left/right lean or turn poses with brown gas clouds",
+      "Proposed shoulder-pack formation within transformation sequence"
+    ],
+    "schedule": "Finish Art current task before beginning these concepts; do not interrupt in-flight work.",
+    "approval_gate": "Flight direction and shoulder-gas animation approved. Revised formation concept needs user review before corresponding transformation rework.",
+    "preserve": "Existing gameplay hero sprites remain authoritative; concept art must not substitute for runtime hero graphics. BFP cannon direction unchanged.",
+    "supersedes": "Earlier approved flight-v1 prone pose/boot propulsion only; other approved suit design elements retained.",
+    "status": "Signed Prototype 240 integrates unified suit-and-shoulder-pack morph; final native review pending.",
+    "delivered_sheets": [
+      "design/level-two-boss-suit/upright-flight-v1.png",
+      "design/level-two-boss-suit/shoulder-pack-formation-v1.png"
+    ],
+    "coverage": "Both heroes: hover/up/down/right/left and forming/growing/ready/hover. Twin shoulder pods emit brown clouds; no fire, boot thrust or prone pose.",
+    "user_review": {
+      "upright_flight": "First concept looks ok: accepted direction.",
+      "formation": "Rejected: each row repeats essentially the same image for forming/growing/ready.",
+      "requested_action": "Animate shoulder-jet propellant; redraw formation with distinct growth stages."
+    },
+    "animation_requirements": [
+      "Brown gas visibly emits from shoulder packs, changes shape, expands and dissipates; no fire or boot thrust.",
+      "Art and Engineering agree attachment points and animation format; maintain gameplay sprite continuity.",
+      "Deliver animation preview and inspect packaged motion for both heroes."
+    ],
+    "formation_revision": {
+      "path": "design/level-two-boss-suit/shoulder-pack-formation-v2.png",
+      "status": "Art inspected distinct stages; awaiting Sean acceptance. Concept only; helmet treatment is not production authority.",
+      "stages": [
+        "Tiny tendrils, no pods",
+        "Open partial structures",
+        "Complete unpowered pods",
+        "Powered hover"
+      ],
+      "scope": "Component study only; must not be staged as a second transformation after armor. User clarified unified board-to-complete-suit intent."
+    },
+    "propellant_delivery": {
+      "textures": [
+        "assets/world/ride-boss-entrance/shoulder-jets/pod.png",
+        "assets/world/ride-boss-entrance/shoulder-jets/gas.png"
+      ],
+      "texture_size": [
+        64,
+        64
+      ],
+      "outlet": [
+        32,
+        52
+      ],
+      "status": "Signed Prototype 239 animated shoulder exhaust delivered; bounded Art review passed for both Normal heroes across onset, hover and leans.",
+      "preview": "design/level-two-boss-suit/shoulder-jets-native-239.gif",
+      "pck_sha256": "648185353f9d7e5960a0da991b6b3be9d11cff31bfc3935945990662b71624c4",
+      "review": "Brown gas expands, drifts and fades from both shoulder pods after render-priority correction; earlier invisible versions rejected."
+    },
+    "unified_transformation": "Shoulder pods form together with armor during the existing board-to-suit morph; completed suit powers up with brown shoulder gas. No second pause, zoom or transformation sequence.",
+    "unified_morph_delivery": {
+      "build": 240,
+      "status": "Integrated and signed, reported by Engineering; final native sequence available for review.",
+      "behavior": "Shoulder socket grows during suit crawl, complete by crawl end. First gas emission on reveal tick continues through ready hover. Existing timings and actual gameplay sprites preserved.",
+      "supersedes": "Prototype 239 introduced pods late at ready.",
+      "evidence": "/tmp/dd240/",
+      "remaining": "Final native visual acceptance and human presentation review."
+    },
+    "visibility_correction": {
+      "source": "Sean feedback relayed by Art",
+      "supersedes": "Prototype 241 shoulder visibility clearance",
+      "requirements": [
+        "Broad visible shoulder pauldrons angled backward",
+        "Hood encloses crown, sides and chin while retaining original gameplay face",
+        "Single continuous board-to-complete-suit-and-jets transformation remains required"
+      ],
+      "assets": [
+        "assets/world/ride-boss-entrance/shoulder-jets/pauldron-wide.png",
+        "assets/world/ride-boss-entrance/shoulder-jets/hood-open.png"
+      ],
+      "status": "Art donor assets delivered to Engineering; fitting and native review pending."
+    }
+  },
+  "naming": {
+    "suit": "Shartplate",
+    "status": "Approved by Sean, recorded in design-ideas.json and relayed by Storyboarding.",
+    "cannon": "BFP (Big Freaking Poop)",
+    "tentative_weapon_name": "Fecalibur is a possible future cannon/weapon name only; not an approved replacement for BFP.",
+    "scope": "Naming only; no mechanics or artwork changes.",
+    "boss": "AYCE",
+    "boss_naming_status": "Official uppercase name confirmed by Sean, relayed by Storyboarding and recorded in design-ideas.json. Previously described as Hungry Head. No expansion or pronunciation specified."
+  },
+  "bfp_animation": {
+    "source": "Current Sean request relayed by Engineering; supersedes initial two-second charge/tap-no-output concept.",
+    "charge_seconds": 2.0,
+    "trigger": "Release X after full charge",
+    "early_release": "Harmless fart lasting 1.0 second; no charged ray.",
+    "charged_sequence": [
+      "Ray extends to screen edge quickly",
+      "Ray sustains for 2.0 seconds",
+      "Ray collapses"
+    ],
+    "scope": "Release-fired presentation integrated with charged mouth-only combat damage; original animation-only scope superseded.",
+    "deferred": [
+      "Nose targeting is not an approved damage route"
+    ],
+    "owner": "Engineering owns implementation, build and current release paragraph.",
+    "status": "Updated design contract; no new validation claimed by Level Design.",
+    "charge_seconds_status": "2.0-second trial approved by Sean on December 4; reduced from 3.0 seconds. Release-to-fire remains unchanged."
+  },
+  "bfp_mouth_interaction": {
+    "status": "Prototype 270 fixes reproduced 269 pass-through; packaged mouth checks and bounded Normal Art review passed.",
+    "source": "Sean comment on Prototype 248 screenshot, relayed by Art.",
+    "request": "Eventually, if possible, I'll want the BFP's ray to go into the boss's mouth and stop there (i.e. making him eat it).",
+    "visual_proposal": "Terminate the ray inside AYCE’s open mouth, occluded by foreground lips/teeth, without continuing across the cheek or offscreen.",
+    "unresolved": [
+      "Human physical-controller feel and untested poses",
+      "Further balance tuning"
+    ],
+    "scope": "Do not infer auto-aim or damage behavior from the visual request."
+  },
+  "rocket_jump_grid_guidance": {
+    "status": "Historical Prototype 260 fixed-jump clearance evidence below; current variable-jump contract is ayce_combat.variable_jump. Do not treat the old recovery time or distances as Prototype 273 validation.",
+    "source": "Mechanics relays Sean request for suit rocket jump across 2–3 grid blocks; future AYCE track destruction remains separate.",
+    "existing_course_column_px": 320,
+    "boss_grid_status": "No authored boss obstacle grid or approved boss-specific cell scale.",
+    "proposed_gap_widths_px": {
+      "reliable_base": 640,
+      "optional_maximum_trial": 960
+    },
+    "measurement": "Gap width differs from required center displacement. Validate full support plus takeoff/landing margins in world coordinates, including actual scroll and hover clamps.",
+    "constraints": [
+      "Do not derive collision distance from projected head artwork size.",
+      "Keep destination visible and reachable despite head/camera occlusion.",
+      "Do not require marginal three-block clearance on Normal before tuning and route proof.",
+      "No boss track destruction or encounter layout authorized by this guidance."
+    ],
+    "owner": "Mechanics owns rocket-jump runtime/tests; Engineering delivery.",
+    "initial_model_evidence": {
+      "checks": 4966,
+      "hero_rate_anchor_steer_cases": 48,
+      "jump_seconds": 1.5,
+      "apex_px": 120,
+      "ready_scroll_px_per_second": 560,
+      "neutral_world_travel_px": 840,
+      "landing_recovery_seconds": 0.12,
+      "footprint_px": 90,
+      "gap_640": "Both heroes at anchors180/300/650 and30/60/120/144Hz; takeoff center75px before rim (45 half-footprint +30 margin), entire footprint lands at least20px past far rim. Existing0.65 pit-overlap checks sampled throughout require height>5.",
+      "gap_960": "Forward input from rear180 gives1310px travel; middle300 gives1190px. Front650 remains840px, so no three-block clearance claim at front.",
+      "limits": "Virtual test gaps, not authored boss holes. Initial model evidence is not native visual acceptance or human balance approval."
+    }
+  },
+  "ayce_combat": {
+    "authorized_date": "2026-12-02",
+    "status": "Implementation starting; attack dimensions, timings and damage tuning provisional.",
+    "baseline_obstacles": "Wave 1-level dodge/jump/hole maneuvering layered with boss attacks. Preserve approved Waves 1–3.",
+    "attacks": [
+      {
+        "id": "rear-end-buffet",
+        "behavior": "Head attacks from left, eating track behind hero and forcing forward positioning."
+      },
+      {
+        "id": "head-on-hunger",
+        "behavior": "Emerges right, opens mouth for several seconds, then lunges halfway across screen. Landing breaks a 2-column by 3-bank full-width hole requiring jump."
+      },
+      {
+        "id": "sushi-buffet",
+        "behavior": "Head jumps up, purses lips and sprays bite-sized sushi in fans/bursts. Six distinct visuals: salmon nigiri, tuna nigiri, shrimp nigiri, tamago, maki, roe gunkan; shared readable motion families."
+      },
+      {
+        "id": "shark-attack",
+        "behavior": "Nose swims back and forth across screen with randomized movement threatening collisions; player dodges."
+      },
+      {
+        "id": "taste-your-fear",
+        "behavior": "Replaces the overhead tongue attack: AYCE spits recognizable Flush objects from his overhead mouth rapidly for approximately 10 seconds. Light objects splash and float; heavy objects crack and puncture the track. Support all seven nonempty combinations of top/middle/bottom banks.",
+        "replacement_status": "Integrated in Prototype 282, as reported by Engineering; human tuning pending.",
+        "lane_masks": [
+          "top",
+          "middle",
+          "bottom",
+          "top+middle",
+          "middle+bottom",
+          "top+bottom",
+          "top+middle+bottom"
+        ],
+        "design_guidance": {
+          "status": "Level Design recommendations for implementation and validation; not measured tuning or additional approved mechanics.",
+          "fairness": [
+            "Choose each heavy placement against existing holes, floating objects, rider position, jump phase and reachable landing support. Seven masks are a repertoire, not permission to combine them without checking escape.",
+            "Top+bottom should leave a usable middle route; adjacent pairs should leave a reachable outer route. A full-width opening must be short enough to clear with the current variable jump and must leave supported landing space.",
+            "Do not destroy the landing already committed to by an airborne rider. Delay or substitute an unsafe heavy placement instead of forcing a new jump before supported touchdown.",
+            "Show recognizable objects emerging from the mouth and descending before impact; distinguish light splash/float from heavy crack/puncture. Do not restore yellow floor targets.",
+            "Rapid visual activity need not mean every object creates a lethal hole. Use light objects between heavy impacts to maintain pressure while preserving a reachable route.",
+            "Keep created holes until they naturally leave play, including across attack transitions. Validate the next attack against surviving hazards."
+          ],
+          "wave_three_reference": "Use design/level-two-wave-three/plan.json for the approved variety: middle and outside routes, compound dodge+jump and continuous pressure. Its sub-0.9-second inactive intervals are course evidence, not a required heavy-impact interval for this boss attack. Preserve the agreed Wave 1-level baseline obstacle load alongside boss mechanics.",
+          "validation": "Exercise all seven masks across seeded sequences and transitions, both heroes and current jump inputs; include committed-landings and full-width jump failures/successes, actual footprint/65% overlap, and independent native Art review of mouth emission, impact and floating contact.",
+          "open_details": "Integrated light objects deal ordinary damage. Exact cadence, roster and hole dimensions remain Engineering runtime details; human tuning pending."
+        },
+        "integrated_282": {
+          "volleys": 14,
+          "sequence": "Alternating light/heavy volleys; all seven bank masks shuffled. Heavy impacts can defer to protect a committed jump. Light objects inflict ordinary damage.",
+          "ownership": "Engineering owns runtime/build/roadmap/bestiary.",
+          "independent_design_review": {
+            "evidence": [
+              "/tmp/dd282/big0.jpg",
+              "/tmp/dd282/big1.jpg",
+              "/tmp/dd282/big0.avi",
+              "/tmp/dd282/big1.avi",
+              "/tmp/dd282/big0.log",
+              "/tmp/dd282/big1.log"
+            ],
+            "scope": "Revised overview sheets inspected at both angles, plus extracted 3 Hz frames from seconds 4–6 of big0.avi. Log endings inspected; not real-time playback, audio listening or full-sequence timing proof.",
+            "readability": "Large upper-right head with permitted peripheral crop keeps the mouth and sampled emissions visible. Descending objects, water shadows, splash/debris and persistent holes remain distinguishable; no sampled contact or route-visibility blocker found. HUD remains readable over the head.",
+            "limits": "No full gameplay or all-mask fairness validation performed by Level Design in this review; human balance remains pending.",
+            "resolved_design_conflict": "Revised captures replace yellow heavy-impact targets with soft water shadows, resolving the prior floor-target conflict. The separate ring beneath the jumping hero remains; it is not a predicted hole marker.",
+            "result": "Bounded Level Design visual clearance for these revised samples. Both logs end alive with 14 spits and seven heavy/seven light impact events; these capture logs do not establish exhaustive route feasibility or human balance."
+          }
+        }
+      },
+      {
+        "id": "industrial-inhalation",
+        "behavior": "Head on right pulls player toward mouth; backward input beats suction at 50% normal backward movement. Debris overtakes hero from behind."
+      },
+      {
+        "id": "tongue-tripwire",
+        "behavior": "Low tongue sweep requires bank alignment plus jumping."
+      }
+    ],
+    "removed": [
+      "Dental Emergency",
+      "Assorted-junk projectile expansion for initial version"
+    ],
+    "damage_windows": {
+      "direction": "Two or three attacks place AYCE on right with mouth open for BFP damage.",
+      "initial_proposal": [
+        "Head-on Hunger preparation",
+        "Industrial Inhalation",
+        "Tongue Tripwire"
+      ],
+      "visual": "Ray enters mouth and stops inside, occluded by lips/teeth. No automatic aiming inferred.",
+      "tuning": "Prototype 271 candidate uses 12 distinct successful charged mouth hits, within Sean’s requested 10–12. Supersedes prior provisional three-hit tuning; build verification ongoing.",
+      "authoritative_rule": "AYCE takes damage only when the active charged BFP ray directly enters his mouth. Eyes, nose, forehead and other face hits do not count; harmless puff and charging glow never count.",
+      "source": "Explicit Sean requirement relayed by Game Mechanics."
+    },
+    "selection": {
+      "requirement": "Randomized attack selection, no fixed repeating sequence.",
+      "implementation_proposal": "State-aware weighted selection with repeat limits and bounded gaps between damage opportunities. Reject choices with impossible geometry/landing conflicts; phase pools may escalate without dictating order.",
+      "seed": "Retain existing retry-seed behavior initially; random selection does not imply rerolling on death."
+    },
+    "charge": "Steer and jump freely while holding X. Release-to-fire retained. Charge duration is tunable; compare 2.0/2.5/3.0 seconds during actual fight testing, not a fixed three-second requirement.",
+    "variable_jump": {
+      "behavior": "Immediate takeoff with front-loaded lift. A tap burns for at least 0.18 seconds; holding extends thrust up to 0.8 seconds. Release cuts thrust after the minimum burn, then gravity controls descent.",
+      "presentation": "Shoulder propellant stops during unpowered descent and resumes at base hover. Prototype 273 adds a projected shadow on water only, a hover wake, and a touchdown ripple with jet pulse. Base hover must not rescue an unsupported hole landing.",
+      "target": "Comfortable two-column clearance on Normal; optional three-column clearance with long hold/favorable forward position. Revalidate actual world travel, footprint and input timing.",
+      "initial_policy": "Short jumps improve positioning; do not initially require precision release on every small hole.",
+      "tuning": "Prototype 273 playtest tuning reported by Engineering: powered lift h(t) = 240t - 112.5t², with t in seconds; minimum burn 0.18 seconds, maximum burn 0.8 seconds, unchanged peak 120 px and descent gravity 500 px/s². Human tuning remains pending.",
+      "landing_input": "A fresh jump press during descent within 0.120 seconds of supported landing queues the next jump. No landing cooldown and no repeat from a continuously held button. Unsupported hole landings do not trigger a queued jump.",
+      "validation_status": "Engineering-reported Prototype 273 playtest behavior; this brief update does not claim independent runtime validation or human feel acceptance. Engineering owns build and roadmap status."
+    },
+    "delivery_order": [
+      "Variable thrust with simultaneous fire/steer/jump and gas cutoff/restart; keyboard/controller review",
+      "Playable attack loop, starting with side bites, suction and BFP mouth damage",
+      "Complete remaining attacks and six sushi visuals; randomized selection, escalation and full encounter review"
+    ],
+    "acceptance": [
+      "Both heroes and supported difficulty modes, held/released inputs, pause/retry and gamepad mapping",
+      "World-space gap clearance, landing support, no impossible attack combinations or hidden committed landing destruction",
+      "Bounded randomized damage opportunities and varied selection across seeds",
+      "Independent Art native motion/attachment/beam occlusion review and packaged checks",
+      "Human balance testing before calling the full encounter tuned"
+    ],
+    "playtest_followup": {
+      "status": "Pending: explicitly ask Sean after he tests this build whether jumping should become harder or retain forgiving timing.",
+      "question": "Now that you have tried charging, steering and variable jumping together, should jumping become more demanding, or keep the current forgiving release windows?",
+      "owner": "Engineering prompts at playtest follow-up; Level Design retains this reminder.",
+      "constraint": "No scheduled automation; include in build handoff and post-playtest discussion.",
+      "bfp_feedback_2026_12_10": "Sean reports BFP targeting and damage seemed OK on his last play. No tuning or repeat review requested for those aspects. Other open playtest questions remain unchanged."
+    },
+    "owners": {
+      "delivery": "Engineering",
+      "movement_and_route_validation": "Game Mechanics under Engineering file coordination",
+      "assets_and_visual_review": "Art",
+      "brief_and_balance_review": "Level Design"
+    },
+    "mechanics_progress": {
+      "status": "Source/isolated checks only; full ride integration and final packaged/native validation pending.",
+      "mouth_gate": {
+        "checks": 71,
+        "rule": "Active charged-ray centerline, with alpha rejection of earlier face intersections. Encounter owns release-ID deduplication.",
+        "art_portal": {
+          "head_size": [
+            1312,
+            1199
+          ],
+          "outer_x": 300,
+          "y_range": [
+            590,
+            850
+          ],
+          "blocking": "Actual opaque face alpha blocks entry; solid face stops beam harmlessly. Close-muzzle entry supported."
+        },
+        "balance": "Three-shot defeat is provisional implementation tuning, not approved final balance.",
+        "status": "Superseded initial bounds: Prototype 270 widened mouth entry with opaque blockers; no automatic lock."
+      },
+      "variable_jump": {
+        "hold_thrust_seconds": 0.8,
+        "upward_speed_px_per_second": 150,
+        "fall_gravity_px_per_second_squared": 500,
+        "max_airtime_seconds_approx": 1.493,
+        "neutral_travel_px_approx": 836,
+        "isolated_checks": 1235,
+        "coverage": "Hold, release/cap and restart checks reported passing.",
+        "remaining": "Full-ride source tests awaiting new Art view dependency; Engineering owns final build and balance."
+      }
+    },
+    "audio": {
+      "requirement": "Use existing approved Level 2 boss audio clips in the AYCE encounter, explicitly requested by Sean.",
+      "owners": "Audio maps approved assets and maintains audio metadata; Engineering integrates runtime events and validates lifecycle/mix.",
+      "constraints": [
+        "Respect approved/discarded decisions; do not revive old rejected synthesis.",
+        "Preserve entrance .19 behavior; avoid duplicate or per-frame voice starts.",
+        "Map attack warning/action, suction, hits and defeat where existing clips fit; report missing coverage.",
+        "Verify pause, reset, death, cancel and cue audibility alongside cannon/jet effects."
+      ],
+      "status": "Implemented and focused-tested; packaged encounter checks passed. Final re-export and in-game listening acceptance remain pending.",
+      "vocal_mapping": {
+        "trigger": "Once on approach-to-active transition via play_ayce_attack(attack)",
+        "attack_gain_db": -6,
+        "DD-S0103.19": [
+          "head-on-hunger",
+          "shark-attack"
+        ],
+        "DD-S0103.21": [
+          "rear-end-buffet",
+          "sushi-buffet",
+          "taste-your-fear",
+          "industrial-inhalation",
+          "tongue-tripwire"
+        ],
+        "death": "DD-S0212.1 existing death cue unchanged",
+        "short_hit": "DD-S0211.1 existing short-hit cue unchanged",
+        "lifecycle": "Single action voice; hit/death interrupt; no per-projectile repetition or continuous loop.",
+        "meaning": "Onset vocal accents only, not suction/tongue/food-specific sounds."
+      },
+      "unapproved_material_auditions": [
+        "DD-S0104.1/.2 wood",
+        "DD-S0105.1/.2 porcelain",
+        "DD-S0106.1/.2 metal"
+      ],
+      "missing_approved_coverage": [
+        "Material bite/crunch",
+        "Sustained suction",
+        "Tongue lash/retract",
+        "Sushi spit/impact-specific performance"
+      ],
+      "canonical_mapping": "data/ayce-audio.json",
+      "delivery": {
+        "attack_19_path": "assets/audio/sfx/ride-boss-entrance/boss-howl.wav",
+        "attack_21_path": "assets/audio/sfx/ayce-combat-v1/attack-growl.wav",
+        "checks": "Seven attack mappings, voice priority and lifecycle passed; catalog 183 slots and eight tests passed, reported by Audio.",
+        "timing_limits": "Head-on onset howl is a warning, not the 4.8s bite crunch; tongue onset is a warning before 2.4s extension. Sushi/tongue-hole emissions have no per-emission sound. Inhalation has one vocal accent, not sustained suction.",
+        "remaining": "Final host/package validation and in-game listening; dedicated foley coverage gaps remain."
+      }
+    },
+    "candidate_validation": {
+      "status": "AYCE playable combat candidate passed six packaged victories, retry, mouth and mapped-input checks; detached Taste Your Fear tongue visual requires correction and re-export before release.",
+      "victory": "All six hero/difficulty combinations at seed42 won with three distinct charged releases.",
+      "visual_evidence_scope": "Both Normal heroes captured landing mouth hits; final visual correction still pending.",
+      "tripwire": "Two-level sweep checked with successful jump/low-bank route and wrong-bank negatives.",
+      "suction": "Measured net backward movement170px/s (50% normal), stable track boundary at30/60/120/144Hz.",
+      "charge": "Live baseline3.0s with existing selected charging sound. Engineering reports0.75s reaction fits shortest tested window with0.23–0.27s remaining margin. 2.5s remains a tuning trial, not current setting.",
+      "limits": "One seed for six victory runs is not exhaustive randomized-layout or human balance coverage.",
+      "additional_packaged_checks": "Retry, direct-mouth damage and mapped-input checks passed, reported by Engineering.",
+      "release_blocker": "Art correcting detached Taste Your Fear tongue visual, then Engineering re-exports and reviews final package."
+    },
+    "current_delivery": {
+      "build": 269,
+      "pck_sha256": "3c80a075b93f700a31bff716f358f0159472141e511ad7b575818de017129e31",
+      "source": "Engineering delivery and handoffs/first-call-integration.json ayce_269; roadmap current 269 review section.",
+      "changes": [
+        "Industrial Inhalation first at seed0: six accelerating trash types follow visible currents into mouth, half-speed backward countersteer; final swallow harmless.",
+        "Head-on Hunger jaw closure/crunch aligns with pit opening.",
+        "Shark dive/surface, enlarged nose and wake.",
+        "Taste Your Fear downward reach before punctures, corrected framing.",
+        "Tongue Tripwire extends/retracts; low segment jumpable, connecting bend decorative.",
+        "Rear-End Buffet retains four timed bites.",
+        "Sushi Buffet alternating heaves and bank/jump escapes, completed fade cleanup."
+      ],
+      "validation": "Both Normal heroes won separately; Art cleared sampled camera views. Scripted checks use hazard positions and do not establish human reaction or balance.",
+      "previews": [
+        "design/level-two-boss-suit/native-269/inhalation.mp4",
+        "design/level-two-boss-suit/native-269/seven-attacks.mp4"
+      ],
+      "preview_limits": "Staged invulnerable footage pairs both cameras with captured Tony game audio; separate wins provide survival evidence.",
+      "remaining": [
+        "Human reaction timing and controller feel",
+        "Vacuum and sustained-firing audio mix",
+        "Ask after playtest whether variable jumping should become harder or remain forgiving"
+      ]
+    },
+    "mouth_fix_270": {
+      "build": 270,
+      "status": "Signed active and preserved, per Engineering",
+      "behavior": [
+        "Solid face stops beam without damage",
+        "Mouth entry x300 y590..850 on existing head, with actual opaque alpha blockers and close-muzzle handling",
+        "Beam terminates at throat while aimed; no auto-lock",
+        "Same three attack opportunities; meter bright when eligible, dim otherwise",
+        "Red flash once per successful release"
+      ],
+      "validation": "101 mouth checks and 3,748 audit checks passed; both heroes won; Art cleared both Normal angles.",
+      "preview": "design/level-two-boss-suit/native-270/mouth.mp4",
+      "limits": "Physical controller and all poses unverified; existing exit warnings remain."
+    },
+    "revision_271": {
+      "status": "Implemented candidate, build verification ongoing; reported by Engineering.",
+      "source": "Sean requested 10–12 successful hits; Engineering selected 12.",
+      "required_hits": 12,
+      "hit_rule": "Twelve distinct successful charged mouth hits; separate releases required.",
+      "sushi": "Each volley rolls two or three pieces using far/near or split-pair/full-triple layouts. No adjacent identical lane layout; seeded replay preserved.",
+      "escape": "Full triple requires jumping; split pair permits center-bank escape.",
+      "presentation": "Hero composited in front.",
+      "owner": "Engineering owns build verification and roadmap; Level Design updates canonical brief only."
+    }
+  }
+}

@@ -17,6 +17,11 @@ func run_checks() -> void:
 	assert(not Launch.maximize_window([],[],"capture.avi"))
 	assert(Launch.parse([]).is_empty())
 	assert(Launch.parse(["--boss=clogfather-finale"]).target.initializer == "clogfather-final-hit")
+	assert(Launch.parse(["--level=1-boss"]).target.initializer == "clogfather-entrance")
+	assert(Launch.parse(["--level=2-boss"]).target.id == "2-boss-entrance")
+	assert("City boss" in Launch.parse(["--level=3-boss"]).error)
+	for number in [1,2,3]:
+		assert("--level=%d-boss " % number in Launch.listing())
 	assert(Launch.parse(["--level=2"]).target.initializer == "level-two-flush")
 	assert(Launch.parse(["--level=2.1"]).target.initializer == "level-two-landing")
 	assert(Launch.parse(["--level=camera-test"]).target.initializer == "camera-test")
@@ -63,9 +68,18 @@ func run_checks() -> void:
 				assert(game.weapon.damage == starting_damage)
 				assert(game.health == game.employee.max_health and game.lives == 3 and game.dispenser.stocked)
 				assert(not game.dialogue.active and not game.dispenser.active and game.dialogue.release_guard == 0)
-				if target.initializer != "clogfather-final-hit":
+				if target.initializer not in Launch.CLOGFATHER_TARGETS:
 					assert(game.skitterling.encounter.hp == game.skitterling.Encounter.MAX_HP and not game.skitterling.entered)
-				if target.initializer == "clogfather-final-hit":
+				if target.initializer == "clogfather-entrance":
+					var boss = game.clogfather.encounter
+					assert(game.clogfather.entered and boss.active and boss.phase == 1)
+					assert(boss.hp == boss.max_hp and boss.hp > 1 and not boss.exit_open)
+					assert(game.boss_intro.blocking() and game.boss_intro.boss_id == "clogfather")
+					assert(game.camera_x == game.ClogfatherRoom.START and game.player.x == game.ClogfatherRoom.COMMIT)
+					assert(game.checkpoint_active and game.respawn_point.x == game.ClogfatherRoom.CHECKPOINT)
+					assert(game.enemies.is_empty() and game.actors.is_empty() and game.hostile_shots.is_empty())
+					assert(Launch.summary(game,options).boss_hp == boss.max_hp)
+				elif target.initializer == "clogfather-final-hit":
 					assert(game.clogfather.entered and game.clogfather.encounter.hp == 1)
 					assert(game.clogfather.encounter.damageable() and not game.clogfather.encounter.exit_open)
 				elif target.initializer == "residential":

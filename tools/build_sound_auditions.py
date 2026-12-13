@@ -54,6 +54,40 @@ def discover() -> dict[str, dict[str, Any]]:
     add("clogfather/defeat-cinematic", "Level 1", "Clogfather — synchronized defeat (provisional mix)",
         ["assets/audio/sfx/clogfather-defeat-v1/defeat.wav"], "scripts/clogfather_defeat_audio.gd")
 
+    hose_burnout = "assets/audio/sfx/hose-beast-rev-v1/burnout.wav"
+    if (ROOT / hose_burnout).exists():
+        add("proposed-residential/hose-beast-windup", "Level 3", "Hose Beast — selected double rev burnout",
+            [hose_burnout], "audio/sources/hose-beast-rev-v1/manifest.json#/selection")
+
+    cobra_source = "audio/sources/flying-cobra-flight-v2/manifest.json"
+    cobra = json.loads((ROOT / cobra_source).read_text())["selection"]
+    for action, title in (("flight", "Helicopter flight loop"), ("warning", "Sustained volley hiss")):
+        add(f"proposed-residential/flying-cobra-{action}", "Level 3", f"Flying Cobra — {title}",
+            [cobra[action]["path"]], f"{cobra_source}#/selection/{action}")
+
+    add("residential/flying-cobra-spit", "Level 3", "Flying Cobra — Venom release",
+        ["assets/audio/sfx/flying-cobra-spit-v1/spit.wav"], "audio/sources/flying-cobra-spit-v1/manifest.json")
+
+    city_car = "assets/audio/sfx/city-car-v1/blast.wav"
+    if (ROOT / city_car).exists():
+        add("residential/car-explosion", "Level 3", "Hybrid car — electrical explosion and fire taper",
+            [city_car], "audio/sources/city-car-v1/manifest.json")
+
+    city_geyser = "assets/audio/sfx/city-geyser-v1/geyser.wav"
+    if (ROOT / city_geyser).exists():
+        add("residential/opening-fountain", "Level 3", "Opening sewage fountain — eruption and taper",
+            [city_geyser], "audio/sources/city-geyser-v1/manifest.json")
+
+    rainsnake_thud = "assets/audio/sfx/rainsnake-glass-v1/thud.wav"
+    if (ROOT / rainsnake_thud).exists():
+        add("residential/rainsnake-glass-impact", "Level 3", "Rainsnake — body thud and glass tick",
+            [rainsnake_thud], "audio/sources/rainsnake-glass-v1/manifest.json")
+
+    plug_hit = "assets/audio/sfx/plug-ugly-hit-v2/hit.wav"
+    if (ROOT / plug_hit).exists():
+        add("proposed-plug-ugly/hit", "Level 3", "Plug Ugly — heavy cast-iron hit", [plug_hit],
+            "audio/sources/plug-ugly-hit-v2/manifest.json")
+
     simple = {
         "hero_death_audio.gd": (SECTIONS[0], "Sean and Tony — death flush"),
         "three_screen_arrival_audio.gd": ("Level 1", "Three-screen trial — depth arrival warning"),

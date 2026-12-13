@@ -1,0 +1,490 @@
+{
+  "id": "level-two-boss-suit-art",
+  "date": "2026-11-26",
+  "status": "All three concept sheets approved as visual references; runtime animation pending",
+  "sheets": [
+    {
+      "path": "transformation-v1.png",
+      "source": "exec-a43355bf-d4fc-437f-ae1d-ba537c281414.png",
+      "description": "Top Tony, bottom Sean; panic, crawl, full suit, face close-up",
+      "prompt": "Video game animation CONCEPT KEY-POSE SHEET, wide 2 rows x4 clearly separated illustrations, NO TEXT anywhere. Top row adult Tony, bottom row adult Sean, canonical faces supplied references1/2. Detailed colorful illustrated game concept, bold clean contours, teal sewer water background very subdued; gross slapstick not photoreal. Each row left-to-right: 1 hero on brown poop board in normal clothes, PANICKED looking toward unseen howl offscreen; Tony standing navy shirt teal trousers, Sean seated orange shirt blue overalls. 2 board's brown material visibly crawls up legs and wraps waist/torso, disgusted hero recoils with arms raised. 3 brown material envelops arms/head becoming full-body formed organic brown power armor with ONE cylindrical arm cannon, only FACE remains exposed through OPEN helmet; no bare hands/neck. 4 closer finished helmet/upper torso view, face horrified and revolted inside open brown helmet, no visor. Match Tony angular face/dark brows and Sean bald face with chin beard plus separate soul patch, no moustache/full beard. Sean shorter sturdy adult, not baby or exaggerated bodybuilder. Suit entirely poop-brown organic layered masses, not shiny metal, no cyber lights. Clearly continuous transformation from board material, board disappears as it becomes suit. No boss/head shown at any point, no attacks, no text/tutorial labels, no flames, no weapons other than new armcannon. It is paused cinematic staging, not simultaneous gameplay. Keep each hero identity consistent across4 stages."
+    },
+    {
+      "path": "flight-v1.png",
+      "source": "exec-b2a30e7b-bf01-4356-96c5-62248ea2af70.png",
+      "description": "Both heroes face-first flight with boot clouds and inactive cannon",
+      "prompt": "Create a wide two-panel game concept art sheet matching reference organic brown poop power suits exactly. NO text. Top panel Tony flying horizontally toward screen RIGHT, face forward at leading end, boots trailing LEFT, one arm cannon pointing right. Bottom panel Sean same flying posture. Full bodies entirely visible, dynamic three-quarter side view, open helmets reveal disgust/panic. Tony canonical spiky dark hair angular adult face; Sean bald, separate soul patch and chin beard, no moustache or cheek beard. Brown organic armor covers all except faces. Each boot emits large soft dirty brown-gray FART CLOUDS trailing LEFT, no flame, no rocket, no sparks. Cannon inactive, no beam yet. Teal sewer channel underneath establishes height and forward flight, no boss visible, no enemy, no text. Rich illustrated game art, clean readable silhouettes, same suit morphology as reference, no metallic sci-fi redesign. Two distinct spacious panoramic panels."
+    },
+    {
+      "path": "charge-states-v1.png",
+      "source": "exec-02593b87-1b33-4244-a6f5-5cc475f66c68.png",
+      "description": "Both heroes; fading tap, partial charge, full charge, firing",
+      "prompt": "Wide illustrated animation concept sheet, 2 rows by4 panels, NO TEXT, no labels. Match reference brown organic poop armor and OPEN helmets exactly. Top row Tony, bottom row Sean (bald chin beard plus separate soul patch, no moustache). Each panel shows identical three-quarter close view face and one forward arm cannon aimed RIGHT with generous empty space ahead. Left to right four visual states: 1 very faint thin brown-gold energy ring encircling cannon muzzle fading away with absolutely NO projectile (cancelled tap); 2 incomplete brighter ring swirling around muzzle, absolutely NO projectile (partial charge); 3 full bright thick complete ring encircling muzzle, contained power inside bore, absolutely NO projectile (full charge); 4 enormous glowing BROWN beam emits from cannon across right side, ring remains around muzzle (firing). Brown glow with pale warm highlights, NOT green water or blue laser. Keep face readable, hero disgusted/determined, no bare body outside helmet. Clear gutter separation, muted teal sewer backgrounds, expressive detailed game illustration matching supplied reference. Do not show a boss, no timer or controls or text. These are visual states only, no assertion automatic vs release fire."
+    }
+  ],
+  "qa": {
+    "inspected": true,
+    "observations": [
+      "Both hero identities and normal starting costumes retained; Sean has chin beard and separate soul patch.",
+      "Open helmets, continuous brown armor, one cannon, no boss revealed.",
+      "Flight clouds trail boots without flame; only last charge panel emits a beam."
+    ],
+    "limits": [
+      "Illustrative key poses, not timing-validated production sprites.",
+      "Approved warm highlights read amber; runtime ray rendering still needs in-game review.",
+      "Entrance timing, screen shake and later head reveal are described in brief, not animated here."
+    ]
+  },
+  "mechanics_open": [
+    "Auto-fire at full 2.0 seconds versus release remains unresolved."
+  ],
+  "references": [
+    "assets/portraits/tony-expressions-v3.png",
+    "assets/portraits/sean-expressions-v4.png"
+  ],
+  "source_directory": "generated-image:design/level-two-boss-suit",
+  "owners": {
+    "art": "Art",
+    "brief_and_roadmap": "Level Design",
+    "runtime": "Not authorized"
+  },
+  "approval": {
+    "date": "2026-11-26",
+    "by": "Sean",
+    "quote": "All the concept art looks great.",
+    "scope": "Visuals of transformation-v1.png, flight-v1.png and charge-states-v1.png only",
+    "record": "design/level-two-boss-suit/brief.json",
+    "exclusions": [
+      "Runtime animation acceptance",
+      "Remaining head-boss attack proposals",
+      "Automatic fire versus release after charge"
+    ]
+  },
+  "sprite_overlay_work": {
+    "status": "Engineering integrated fitted six-mode overlays in238; bounded Art native sample review clear. New shoulder-pack direction is concept-only next.",
+    "candidates": [
+      {
+        "id": "tony-normal",
+        "refs": [
+          "/tmp/dd238-refs/tony-normal.png"
+        ],
+        "prompt": "Create a precision transparent GAME SPRITE OVERLAY atlas for tony-normal. Attached 256x256 reference is REGISTRATION ONLY, never include the hero, face, skin, clothes, hair, bonnet or board in output. Output 1024x256 RGBA, FOUR equal 256x256 horizontal cells. Each cell same coordinate system as attached source, origin top left, board underside anchor (128,224). Cell0 entirely transparent. Cell1 only small brown poop armor boots and crawling tendrils covering lower legs at exact source leg positions. Cell2 extends same fitted armor to knees/hips/torso at exact source positions, shoulder and arms in SAME pose. Cell3 complete brown organic cartoon armored shell around exact source silhouette: boots, legs, torso, shoulders, arms, original arm cannon covering forearm extending toward screen right, OPEN helmet border around the source face; face interior completely transparent and hair not redrawn. All skin/hero pixels absent\u2014only brown suit material, other areas genuinely transparent including inside helmet and gaps between limbs. Existing original hero will be drawn underneath unchanged. Do NOT move or redesign character anatomy, don't straighten seated Sean, don't change foot or arm locations. Preserve source pose scale in each256cell. No board, no backdrop, no shadows, no labels, no text, no glow, no fire. Match source bold black outlined clean cartoon shading and glossy warm brown organic material, not painterly illustration. The three stages are additive fitted clothing pieces with exact alignment, no standalone new hero. Deliver transparent atlas only.",
+        "source": "generated-image:exec-6a45ec87-4c5b-4436-b5a4-3abab874cfe5.png",
+        "path": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/tony-normal.png",
+        "status": "Unaccepted candidate; registration/alpha QA required. Normal pair rejected for registration and Sean alpha."
+      },
+      {
+        "id": "sean-normal",
+        "refs": [
+          "/tmp/dd238-refs/sean-normal.png"
+        ],
+        "prompt": "Create a precision transparent GAME SPRITE OVERLAY atlas for sean-normal. Attached 256x256 reference is REGISTRATION ONLY, never include the hero, face, skin, clothes, hair, bonnet or board in output. Output 1024x256 RGBA, FOUR equal 256x256 horizontal cells. Each cell same coordinate system as attached source, origin top left, board underside anchor (128,224). Cell0 entirely transparent. Cell1 only small brown poop armor boots and crawling tendrils covering lower legs at exact source leg positions. Cell2 extends same fitted armor to knees/hips/torso at exact source positions, shoulder and arms in SAME pose. Cell3 complete brown organic cartoon armored shell around exact source silhouette: boots, legs, torso, shoulders, arms, original arm cannon covering forearm extending toward screen right, OPEN helmet border around the source face; face interior completely transparent and hair not redrawn. All skin/hero pixels absent\u2014only brown suit material, other areas genuinely transparent including inside helmet and gaps between limbs. Existing original hero will be drawn underneath unchanged. Do NOT move or redesign character anatomy, don't straighten seated Sean, don't change foot or arm locations. Preserve source pose scale in each256cell. No board, no backdrop, no shadows, no labels, no text, no glow, no fire. Match source bold black outlined clean cartoon shading and glossy warm brown organic material, not painterly illustration. The three stages are additive fitted clothing pieces with exact alignment, no standalone new hero. Deliver transparent atlas only.",
+        "source": "generated-image:exec-9d92304f-26c3-4f98-afab-3a6fb79c8ce4.png",
+        "path": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/sean-normal.png",
+        "status": "Unaccepted candidate; registration/alpha QA required. Normal pair rejected for registration and Sean alpha."
+      },
+      {
+        "id": "tony-easy",
+        "refs": [
+          "/tmp/dd238-refs/tony-easy.png"
+        ],
+        "prompt": "Create a precision transparent GAME SPRITE OVERLAY atlas for tony-easy. Attached 256x256 reference is REGISTRATION ONLY, never include the hero, face, skin, clothes, hair, bonnet or board in output. Output 1024x256 RGBA, FOUR equal 256x256 horizontal cells. Each cell same coordinate system as attached source, origin top left, board underside anchor (128,224). Cell0 entirely transparent. Cell1 only small brown poop armor boots and crawling tendrils covering lower legs at exact source leg positions. Cell2 extends same fitted armor to knees/hips/torso at exact source positions, shoulder and arms in SAME pose. Cell3 complete brown organic cartoon armored shell around exact source silhouette: boots, legs, torso, shoulders, arms, original arm cannon covering forearm extending toward screen right, OPEN helmet border around the source face; face interior completely transparent and hair not redrawn. All skin/hero pixels absent\u2014only brown suit material, other areas genuinely transparent including inside helmet and gaps between limbs. Existing original hero will be drawn underneath unchanged. Do NOT move or redesign character anatomy, don't straighten seated Sean, don't change foot or arm locations. Preserve source pose scale in each256cell. No board, no backdrop, no shadows, no labels, no text, no glow, no fire. Match source bold black outlined clean cartoon shading and glossy warm brown organic material, not painterly illustration. The three stages are additive fitted clothing pieces with exact alignment, no standalone new hero. Deliver transparent atlas only.",
+        "source": "generated-image:exec-a064c4cd-51fd-4369-a230-5c3cd1568550.png",
+        "path": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/tony-easy.png",
+        "status": "Unaccepted candidate; registration/alpha QA required. Normal pair rejected for registration and Sean alpha."
+      },
+      {
+        "id": "sean-easy",
+        "refs": [
+          "/tmp/dd238-refs/sean-easy.png"
+        ],
+        "prompt": "Create a precision transparent GAME SPRITE OVERLAY atlas for sean-easy. Attached 256x256 reference is REGISTRATION ONLY, never include the hero, face, skin, clothes, hair, bonnet or board in output. Output 1024x256 RGBA, FOUR equal 256x256 horizontal cells. Each cell same coordinate system as attached source, origin top left, board underside anchor (128,224). Cell0 entirely transparent. Cell1 only small brown poop armor boots and crawling tendrils covering lower legs at exact source leg positions. Cell2 extends same fitted armor to knees/hips/torso at exact source positions, shoulder and arms in SAME pose. Cell3 complete brown organic cartoon armored shell around exact source silhouette: boots, legs, torso, shoulders, arms, original arm cannon covering forearm extending toward screen right, OPEN helmet border around the source face; face interior completely transparent and hair not redrawn. All skin/hero pixels absent\u2014only brown suit material, other areas genuinely transparent including inside helmet and gaps between limbs. Existing original hero will be drawn underneath unchanged. Do NOT move or redesign character anatomy, don't straighten seated Sean, don't change foot or arm locations. Preserve source pose scale in each256cell. No board, no backdrop, no shadows, no labels, no text, no glow, no fire. Match source bold black outlined clean cartoon shading and glossy warm brown organic material, not painterly illustration. The three stages are additive fitted clothing pieces with exact alignment, no standalone new hero. Deliver transparent atlas only.",
+        "source": "generated-image:exec-cf6d7325-2d17-4f90-a381-11c0888a65ba.png",
+        "path": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/sean-easy.png",
+        "status": "Unaccepted candidate; registration/alpha QA required. Normal pair rejected for registration and Sean alpha."
+      },
+      {
+        "id": "tony-hard",
+        "refs": [
+          "/tmp/dd238-refs/tony-hard.png"
+        ],
+        "prompt": "Create a precision transparent GAME SPRITE OVERLAY atlas for tony-hard. Attached 256x256 reference is REGISTRATION ONLY, never include the hero, face, skin, clothes, hair, bonnet or board in output. Output 1024x256 RGBA, FOUR equal 256x256 horizontal cells. Each cell same coordinate system as attached source, origin top left, board underside anchor (128,224). Cell0 entirely transparent. Cell1 only small brown poop armor boots and crawling tendrils covering lower legs at exact source leg positions. Cell2 extends same fitted armor to knees/hips/torso at exact source positions, shoulder and arms in SAME pose. Cell3 complete brown organic cartoon armored shell around exact source silhouette: boots, legs, torso, shoulders, arms, original arm cannon covering forearm extending toward screen right, OPEN helmet border around the source face; face interior completely transparent and hair not redrawn. All skin/hero pixels absent\u2014only brown suit material, other areas genuinely transparent including inside helmet and gaps between limbs. Existing original hero will be drawn underneath unchanged. Do NOT move or redesign character anatomy, don't straighten seated Sean, don't change foot or arm locations. Preserve source pose scale in each256cell. No board, no backdrop, no shadows, no labels, no text, no glow, no fire. Match source bold black outlined clean cartoon shading and glossy warm brown organic material, not painterly illustration. The three stages are additive fitted clothing pieces with exact alignment, no standalone new hero. Deliver transparent atlas only.",
+        "source": "generated-image:exec-eedbd9db-cf15-4ca6-9d60-c00259ced4bc.png",
+        "path": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/tony-hard.png",
+        "status": "Unaccepted candidate; registration/alpha QA required. Normal pair rejected for registration and Sean alpha."
+      },
+      {
+        "id": "sean-hard",
+        "refs": [
+          "/tmp/dd238-refs/sean-hard.png"
+        ],
+        "prompt": "Create a precision transparent GAME SPRITE OVERLAY atlas for sean-hard. Attached 256x256 reference is REGISTRATION ONLY, never include the hero, face, skin, clothes, hair, bonnet or board in output. Output 1024x256 RGBA, FOUR equal 256x256 horizontal cells. Each cell same coordinate system as attached source, origin top left, board underside anchor (128,224). Cell0 entirely transparent. Cell1 only small brown poop armor boots and crawling tendrils covering lower legs at exact source leg positions. Cell2 extends same fitted armor to knees/hips/torso at exact source positions, shoulder and arms in SAME pose. Cell3 complete brown organic cartoon armored shell around exact source silhouette: boots, legs, torso, shoulders, arms, original arm cannon covering forearm extending toward screen right, OPEN helmet border around the source face; face interior completely transparent and hair not redrawn. All skin/hero pixels absent\u2014only brown suit material, other areas genuinely transparent including inside helmet and gaps between limbs. Existing original hero will be drawn underneath unchanged. Do NOT move or redesign character anatomy, don't straighten seated Sean, don't change foot or arm locations. Preserve source pose scale in each256cell. No board, no backdrop, no shadows, no labels, no text, no glow, no fire. Match source bold black outlined clean cartoon shading and glossy warm brown organic material, not painterly illustration. The three stages are additive fitted clothing pieces with exact alignment, no standalone new hero. Deliver transparent atlas only.",
+        "source": "generated-image:exec-420a536f-6fb2-4cc8-b3f9-8b841d0b827b.png",
+        "path": "design/level-two-boss-suit/raw/sprite-overlay-attempt-1/sean-hard.png",
+        "status": "Unaccepted candidate; registration/alpha QA required. Normal pair rejected for registration and Sean alpha."
+      }
+    ],
+    "owner": "Art assets; Engineering integration and board masks",
+    "next": "Fit suit fragments to immutable source poses; preserve seated Sean legs and exact faces.",
+    "seated_donor": {
+      "path": "design/level-two-boss-suit/sprite-donors/sean-seated-shell-v1.png",
+      "source": "generated-image:exec-c06971ea-bac1-4aa9-adbf-c3d8b2d84aff.png",
+      "request": {
+        "prompt": "PRECISE registered clothing overlay, ONE 256x256 sprite only, not sheet. Reference is exact seated game hero. Make a warm brown poop armor shell fitting EXACTLY this seated pose: huge bent near knee at x123,y172, near boot at x122,y212; far thigh runs right from hipx143,y170 to kneex172,y177, far lower leg hidden; torso x105..156,y119..172; left arm extends to handx69,y144; right arm extends to handx190,y140. DO NOT stand up, straighten legs, invent symmetric boots or change proportions. Output suit material ONLY: no hero, skin, face, hair, clothes, original board. Transparent open helmet interior at x102..150,y72..117 so original head shows. Brown fitted rim around that face; modest cannon around right forearm in same outstretched orientation, ending near x213,y142. Brown boots/torso/arms, all contour gaps transparent. Match thick black outlines and simple cartoon shading of reference, not detailed muscular power armor. Exact same256square registration; undersideboard anchor128,224 but board absent. No backdrop or checkerboard, genuinely transparent RGBA. All original hero pixels will remain in separate underlying sprite. Only shell at specified coordinates, don't center or enlarge shell.",
+        "refs": [
+          "/tmp/dd238-refs/sean-normal.png"
+        ]
+      },
+      "size": [
+        1254,
+        1254
+      ],
+      "qa": "True alpha0..255, no hero pixels; correct bent/seated structure. Not registered runtime overlay. Trim decorative poop emblems if intrusive; preserve original face under aperture."
+    },
+    "native_review": {
+      "package_sha256": "3bbbb9fe944ff2068534922b6a1290f308041415a6c91a182f5d83a1d794f8d7",
+      "capture_root": "/tmp/dd238/lock",
+      "samples": "All six432 full-wrap; TonyNormal372 contraction; earlier Normal phase sequence reviewed.",
+      "disposition": "No visible blocker in sampled final coverage/identity/pose; not exhaustive motion/physics acceptance."
+    }
+  },
+  "upright_shoulder_flight_concepts": {
+    "date": "2026-12-01",
+    "status": "Upright flight looks okay per Sean; formation-v1 rejected for insufficient staging; v2 awaits review.",
+    "sheets": [
+      {
+        "path": "design/level-two-boss-suit/upright-flight-v1.png",
+        "source": "generated-image:exec-55449aed-0b45-4d5e-b2cc-a4a789c910f3.png",
+        "original": "design/level-two-boss-suit/raw/shoulder-concepts/upright-flight-v1.png",
+        "request": {
+          "prompt": "Create concept design sheet for Drain Damage UPRIGHT flight using shoulder-mounted poop jetpacks. Reference1 pose inspiration ONLY: upright body legs hanging downward, shoulder/back thrust, NEVER copy Mega Man armor/face/colors. Reference2 Tony and reference3 Sean are exact character identity/cartoon proportions: preserve these recognizable faces, Tony dark hair lean/taller, Sean bald chin beard+separate soul patch shorter broad. Reference4 approved current warm brown organic suit donor design only. Two clearly separated rows: Tony top, Sean bottom. Each row FIVE full-body poses left-to-right neutral upright hover, ascending, descending, leaning left, leaning right. All remain upright (modest lean), no Superman prone flying. Original warm brown poop armor encloses body with OPEN helmet face visible, BFP cannon on right arm. Twin compact organic brown shoulder-back pods protrude ABOVE/BEHIND shoulders, no boot thrusters. Thick soft BROWN FART GAS CLOUDS puff DOWNWARD from shoulder pods, expand and dissipate below/behind; no fire, yellow/orange flame, rocket exhaust, energy glow or smoke from boots. Ascend stronger cloud puffs, descend weaker, directional lean redirects clouds. Keep face visibly disgusted/determined. Clean readable cartoon game-art inks/simple shading, small muted teal background, spacious consistent cells. Small plain labels 'HOVER','UP','DOWN','LEFT','RIGHT' above columns; no other text. These are concept illustrations, no screenshot or HUD. Show shoulder attachment and cloud origins clearly in all poses, hands/body connected, no duplicate limbs.",
+          "refs": [
+            "private reference (not distributed)",
+            "/tmp/dd238-refs/tony-normal.png",
+            "/tmp/dd238-refs/sean-normal.png",
+            "design/level-two-boss-suit/sprite-donors/sean-seated-shell-v1.png"
+          ]
+        },
+        "correction": "Covered exposed hands with brown gloves; movement sheet direction labels corrected to actual lean."
+      },
+      {
+        "path": "design/level-two-boss-suit/shoulder-pack-formation-v1.png",
+        "source": "generated-image:exec-417455b0-f056-46f3-9477-76777c302ba5.png",
+        "original": "design/level-two-boss-suit/raw/shoulder-concepts/shoulder-pack-formation-v1.png",
+        "request": {
+          "prompt": "Drain Damage concept-only shoulder-pack formation sheet, four stages across two rows (Tony top, Sean bottom). Use reference1 Tony and reference2 Sean actual cartoon identity, reference3 warm brown organic armor design; preserve original faces and game-cartoon proportions. Stage1 upper body in existing poop suit with open helmet, original face horrified; Stage2 two brown organic lumps rise from upper back just behind shoulders; Stage3 lumps curl into two squat downward-facing shoulder thruster pods with clear attachment to upper-back armor, not separate floating objects; Stage4 UPRIGHT full-body hovering, feet hang below hips, twin shoulder pods puff billowing BROWN FART GAS downward behind arms/body. No fire, no rocket flame, no boot propulsion, no prone flight. Right arm original BFP barrel cannon consistent; no beam or charging. Brown gas origin clearly at shoulder pods, distinct from armor. Closeups1\u20133 framed waistup, fourth fullbody. Simple clean bold black-outlined cartoon art, restrained glossy brown highlights, pale teal background, clear gutters. Labels 'FORMING','GROWING','READY','HOVER' only above stages. Both heroes recognizable, Sean bald chin beard+separate soul patch NO moustache, Tony dark spiky hair. No realistic portrait art, no unrelated hero redesign, no game HUD. This is concept staging for review, not production animation.",
+          "refs": [
+            "/tmp/dd238-refs/tony-normal.png",
+            "/tmp/dd238-refs/sean-normal.png",
+            "design/level-two-boss-suit/sprite-donors/sean-seated-shell-v1.png"
+          ]
+        },
+        "correction": "Covered exposed hands with brown gloves; movement sheet direction labels corrected to actual lean."
+      }
+    ],
+    "qa": "Both heroes upright, twin shoulder pods, downward brown clouds without flame or boot thrust; open helmets/BFP retained. Formation sequence and hover/up/down/right/left shown.",
+    "limits": "Illustrative concepts only; subsequent production must preserve actual gameplay sprites and registration. No runtime edits made."
+  },
+  "shoulder_revision_v2": {
+    "date": "2026-12-01",
+    "formation": "design/level-two-boss-suit/shoulder-pack-formation-v2.png",
+    "status": "Formation-v2 awaits concept review; runtime239 gas delivered and sampled native visual review passed",
+    "requests": [
+      {
+        "id": "formationV2",
+        "prompt": "Create new concept sheet two rows four columns, Tony top Sean bottom, using reference1 ONLY as brown suit design and refs2/3 exact cartoon hero identity. Critically make shoulder-pack stages DRAMATICALLY DISTINCT, not four repeated poses. Consistent FULL BODY scale in every cell, open face helmet and arm cannon throughout. Column1 BEGIN: NO shoulder pods; tiny wet brown tendrils crawl upward from torso toward bare shoulder tops; hero looks down disgusted, arms tucked away. Column2 BUILD: conspicuously HALF-BUILT skeletal organic pod tubes rising behind shoulders, one curled wall and open unfinished cavity, only40% final volume; hero glances backward at growth. Column3 READY: two complete large rounded shoulder pods with downward nozzle openings, absolutely NO GAS, hero steady grounded stance, feet supported. Column4 HOVER: same complete pods actively emitting soft brown gas DOWN from shoulder nozzles, feet visibly lifted, legs below hips upright body. Never boot propulsion/flames. Clear arrows between columns; labels BEGIN, BUILD, READY, HOVER. Dark outlines simple illustrated sprite shading; pale teal background. Tony spiky darkhair; Sean bald separate chinbeard and soulpatch no moustache. All limbs gloved. Show complete visible shoulders in allcells. Concepts only, NOT runtime replacement sprites.",
+        "refs": [
+          "design/level-two-boss-suit/shoulder-pack-formation-v1.png",
+          "/tmp/dd238-refs/tony-normal.png",
+          "/tmp/dd238-refs/sean-normal.png"
+        ]
+      },
+      {
+        "id": "pod",
+        "prompt": "Single isolated illustrated organic warm brown poop-suit SHOULDER THRUSTER POD, transparent background. Bold clean dark outlines and simple glossy brown shading matching reference shoulder pods. Squat rounded compact cap with one small curled organic top, oval dark DOWNWARD-facing nozzle on lower edge, nozzle centered horizontally at81.25% of full image height. Fits square canvas with clear margin, one pod only, no hero/arm/body, no gas/flame, no lettering. Designed readable at64x64. Lower nozzle center normalized(0.5,0.8125).",
+        "refs": [
+          "design/level-two-boss-suit/shoulder-pack-formation-v1.png"
+        ]
+      },
+      {
+        "id": "gas",
+        "prompt": "Single isolated soft irregular rounded BROWN GAS PUFF texture transparent background. Centered cloud with several overlapping rounded lobes, warm muted medium-brown/tan shading, soft translucent outer edge, softly illustrated game sprite matching reference gas. Not a solid poop lump: airy semi-transparent cloudy edges, no hard black outline. Square canvas, centered32,32 when reduced64x64, clear transparent margin all around. No flame, no orange/yellow glow, no nozzle, no character, no text. One puff only, useful repeated at varying scale/opacity for animated shoulder gas.",
+        "refs": [
+          "design/level-two-boss-suit/shoulder-pack-formation-v1.png"
+        ]
+      }
+    ],
+    "runtime_assets": {
+      "pod": "assets/world/ride-boss-entrance/shoulder-jets/pod.png",
+      "gas": "assets/world/ride-boss-entrance/shoulder-jets/gas.png",
+      "size": [
+        64,
+        64
+      ],
+      "nozzle": [
+        32,
+        52
+      ],
+      "gas_center": [
+        32,
+        32
+      ],
+      "lifetime_seconds": 0.7
+    },
+    "qa": "Formation visibly changes tendrils\u2192open partial pods\u2192closed unpowered pods\u2192powered upright hover. Concept only; helmet treatment is not production authority. Actual gameplay identities/poses retained by Engineering. Both textures inspected at64px/3x with alpha; runtime animated capture pending.",
+    "native_review": {
+      "package_sha256": "648185353f9d7e5960a0da991b6b3be9d11cff31bfc3935945990662b71624c4",
+      "source": "/tmp/dd239/lock",
+      "preview": "design/level-two-boss-suit/shoulder-jets-native-239.gif",
+      "frames": [
+        516,
+        525,
+        534,
+        543,
+        552,
+        561,
+        600,
+        645
+      ],
+      "heroes": [
+        "Tony Normal",
+        "Sean Normal"
+      ],
+      "finding": "Sampled consecutive native images show two shoulder-origin brown trails with changing puff positions, expansion and transparent fading tails; pods remain attached through sampled lean poses. Original faces retained, no fire/boot emission. Earlier candidates were obscured by transparent water and are superseded. Bounded sampled-frame review, not exhaustive all-mode animation acceptance."
+    },
+    "transformation_clarification": "Sean December1: ONE continuous board-to-complete-armor morph including shoulder pods. Formation-v2 is component study only, not separate cinematic approval. Pods grow during existing paused zoom/crawl; gas begins completed suit power-up. Engineering checking integration; hover gas review does not accept transformation timing.",
+    "unified_native_review": {
+      "version": 240,
+      "sha256": "18aabafeb78d39f48530ec914148853614d7b8ddcc1f07a829aa850811ee0051",
+      "preview": "design/level-two-boss-suit/unified-board-suit-native-240.gif",
+      "evidence": "BothNormal heroes336,360,384,408,432,456 sampled. Board contracts as armor/pods grow in same crawl; gas starts after completed suit. No second morph in sampled progression. Bounded visual review passed."
+    }
+  },
+  "rear_jet_correction": {
+    "status": "Integrated241; bounded native Normal hero432/534 visual review passed",
+    "asset": "assets/world/ride-boss-entrance/shoulder-jets/pod-rear.png",
+    "source": "raw/rear-jets/pod-rear-source.png",
+    "prompt": "Transparent game sprite asset, one single BACK-MOUNTED organic jet pod for brown poop armor. Reference1 actual runtime armor is authoritative PALETTE and rendering: dark chocolate brown ridged plates, caramel edge highlights, dense dark outlines. Match that exactly, not orange toy plastic. Reference2 only mounting inspiration: behind upper back, not front shoulder cap. Shape: vertically elongated squat pear-shaped segmented lobe with broad fused root on its RIGHT SIDE at midheight to connect into back armor, rounded top, layered ridges continuous with suit, downward-facing small dark oval exhaust at bottom. Shown threequarter side, designed to sit BEHIND hero torso, visible outer lobe protruding slightly beyond shoulder. No decorative poop emoji, no curl-on-top bell, no independent shoulder pad, no straps/metal. One pod only centered on square canvas, transparent exterior, readable64x64, outlet near normalized(.5,.82), body attachment near(.78,.45). No hero/arms/face, gas, flames or text. Original illustrated game shading, preserve darker suit material.",
+    "size": [
+      64,
+      64
+    ],
+    "nozzle": [
+      32,
+      52
+    ],
+    "attachment_root": [
+      46,
+      28
+    ],
+    "layering": "Behind torso and arms, root overlaps under upper-back armor. Mirror for opposite side. Same continuous morph.",
+    "qa": "Lock captures /tmp/dd241-lock show darker suit-matched rear lobes, foreground arms and outboard gas origins.6px down/outboard adjustment visible in RGB comparison. Prior crown concern retracted: crown rim is preexisting helmet. Not exhaustive all-mode motion review."
+  },
+  "visible_pauldrons_and_hood": {
+    "status": "Integrated242; bounded Normal native review completed, user review pending",
+    "date": "2026-12-01",
+    "user_direction": "Broad visible backward-canted shoulder pauldrons and enclosing open-face hood; one continuous morph",
+    "supersedes": "241 rear pods hidden too completely; user rejected visibility",
+    "pauldron": {
+      "path": "assets/world/ride-boss-entrance/shoulder-jets/pauldron-wide.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "root": [
+        1270,
+        560
+      ],
+      "outlet": [
+        440,
+        835
+      ],
+      "exhaust_direction": [
+        -0.35,
+        0.94
+      ],
+      "orientation": "root right, outlet down-left; mirror for opposite shoulder",
+      "display": "Broad cap above and outside shoulder; only root occluded, not entire shell"
+    },
+    "hood": {
+      "path": "assets/world/ride-boss-entrance/shoulder-jets/hood-open.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "aperture_crown": [
+        735,
+        470
+      ],
+      "aperture_left_temple": [
+        475,
+        600
+      ],
+      "aperture_right_temple": [
+        908,
+        600
+      ],
+      "aperture_chin": [
+        710,
+        930
+      ],
+      "orientation": "right-facing three-quarter; retain original hero face through transparent aperture"
+    },
+    "integration_owner": "Engineering",
+    "art_review": "Isolated donors inspected; match final palette to fitted armor and inspect both gameplay silhouettes before acceptance",
+    "package_sha256": "0a5cb12e4b8151c283ed36b5f1b884632033c460496d1f916fc353b3a603237d",
+    "native_review": {
+      "evidence": "native-242/",
+      "checked": "Both Normal heroes/opposite yaws, growth396\u2013432, gas onset450/456, gameplay534; six-mode static composites",
+      "finding": "Broad shoulder caps visible; hood encloses crown/sides/chin with original faces exposed; matching brown palette; exhaust emerges below caps. No blocking defect in sampled Normal frames.",
+      "limits": "Easy/Hard native motion not independently reviewed; aesthetic acceptance remains Sean\u2019s."
+    },
+    "prompts": "raw/pauldron-hood-dec01/prompts.json"
+  },
+  "arm_layering_243": {
+    "status": "Bounded Art review passed; user aesthetic review pending",
+    "evidence": "native-243/",
+    "checked": "Six-mode static composite; Tony and Sean Normal opposite-yaw native396/432/534",
+    "finding": "Forearms, hands and cannon in front of pauldrons; upper caps remain visible. Hood and exhaust retained.",
+    "limits": "Sampled frames, not exhaustive motion or Easy/Hard native review."
+  },
+  "baby_tony_bonnet_244": {
+    "status": "Definitive final432/450 plus enlarged crown reviewed: bonnet contained, inner hood gap corrected",
+    "evidence": "native-244/",
+    "preserved": "Original face and pacifier; hood and arms-over-pauldrons",
+    "limitations": "Bounded Easy Tony samples, not exhaustive every-frame visual review",
+    "capture_source": "/tmp/dd244-final",
+    "superseded": "native-244/superseded-lock had inner teal gap; not accepted"
+  },
+  "directional_flight_245": {
+    "status": "Bounded native direction/limit review passed",
+    "evidence": "native-245/",
+    "source": "/tmp/dd245-lock",
+    "hash_abbreviated": "37f239bb\u20260398f",
+    "checked": "Normal Tony and Sean opposite yaws; up/right/down/left/release and extreme left",
+    "findings": "Intact body proportions and layer registration; arms foreground, hood intact; corrected upper limit clears HUD, lower/left samples inside frame; shadows and gas follow displaced rider.",
+    "limits": "Sampled frames, not exhaustive motion or Easy/Hard; no new directional limb drawings. Initial dd245 captures superseded for HUD clipping."
+  },
+  "track_flight_246": {
+    "status": "Bounded four-corner native visual review passed",
+    "evidence": "native-246/",
+    "checked": "Normal Tony+18 and Sean-18 held corners748/988/1228/1468",
+    "finding": "Low hover reads within channel, near-bank feet clear wall rim, far-bank overlap consistent with hover perspective; no HUD/frame clipping or boss-face occlusion of hero in sampled corners. Armor layers retain alignment.",
+    "limits": "Visual samples only; collision/confinement proof owned by Engineering; Easy/Hard not independently inspected."
+  },
+  "bfp_fx": {
+    "status": "Integrated248; bounded six-mode native sample review passed",
+    "charge-ring": {
+      "size": [
+        128,
+        160
+      ],
+      "pivot": [
+        64,
+        80
+      ],
+      "usage": "muzzle center; opacity/scale ramp during charge"
+    },
+    "armed-glow": {
+      "size": [
+        128,
+        160
+      ],
+      "pivot": [
+        64,
+        80
+      ],
+      "usage": "same ring drawing, increased opacity/pulse; no baked hero"
+    },
+    "beam-body": {
+      "size": [
+        512,
+        64
+      ],
+      "pivot": [
+        0,
+        32
+      ],
+      "usage": "horizontal centerline; repeat with16px overlap or modest stretch; not mathematically seamless"
+    },
+    "beam-tip": {
+      "size": [
+        256,
+        134
+      ],
+      "join": [
+        0,
+        74
+      ],
+      "tip": [
+        245,
+        74
+      ],
+      "usage": "right-facing leading cap; left connection thickness~62px; align stream centerline, overlap join"
+    },
+    "puff": {
+      "size": [
+        64,
+        64
+      ],
+      "pivot": [
+        32,
+        32
+      ],
+      "usage": "existing brown gas, short fade/expand"
+    },
+    "sources": "design/level-two-boss-suit/raw/bfp-fx",
+    "timing_owner": "Engineering:3s charge/release/rapid extension/2s sustain/vertical shrink",
+    "asset_directory": "assets/world/ride-boss-entrance/bfp-fx",
+    "native_review": {
+      "evidence": "native-248/",
+      "checked": "Both heroes/all3 costumes puff523, charge748, sustain779 and collapse908 crops; full-frame extension772, sustain848 and earlycharge620/armed769 spot checks",
+      "finding": "Muzzle remains connected, ring grows without covering face; beam body/tip joins have no conspicuous gap in sampled frames; end reaches right screen edge, collapse stays centered.",
+      "limits": "Sampled static sequence, not exhaustive every-frame timing/hit behavior verification; Engineering owns model tests."
+    }
+  },
+  "bfp_muzzle_revision": {
+    "status": "Integrated250; both Normal native sampled flow/taper review passed",
+    "asset": "assets/world/ride-boss-entrance/bfp-fx/muzzle-flare.png",
+    "registration": {
+      "size": [
+        256,
+        64
+      ],
+      "throat": [
+        6,
+        35
+      ],
+      "exit": [
+        255,
+        32
+      ],
+      "exit_core_height": 50,
+      "direction": "right",
+      "usage": "Anchor throat slightly inside cannon; compress horizontal span to approximately2\u20133 beam thicknesses, overlap last15% with beam body. Body opaque core42px versus flare exit50px: align rendered thickness, no raw equal-height assumption. Keep throat fixed during animated flow/pulse."
+    },
+    "request": "Replace square origin with organic outward flare and animate ray",
+    "review": {
+      "evidence": "native-250/",
+      "finding": "Narrow muzzle widens organically; square start removed. Successive800/812/824/848 samples show changing ripples, stable throat; extension772 and collapse908 remain connected.",
+      "limits": "Sampled sequence, not exhaustive every-frame playback or Easy/Hard check."
+    }
+  },
+  "articulated_aim_251": {
+    "status": "Prototype 251 integrated; bounded native visual review complete",
+    "assets": "assets/world/ride-boss-entrance/sprite-suits/aim/manifest.json",
+    "source_and_preview": "design/level-two-boss-suit/native-251-controls",
+    "controls": "Native rendered keyboard/gamepad labels reviewed; Mechanics owns integration/build",
+    "level1_review": "Tony Normal backpedal and Sean Normal up samples show connected hand/weapon. Other modes and motion not independently reviewed.",
+    "review": "No detached cannon, duplicate hand, torso hole or muzzle separation observed. Left/up-left arm obscures face, especially Tony Hard; sampled stills do not prove full transition motion.",
+    "packaged_review": {
+      "version": "0.251.0",
+      "evidence": "design/level-two-boss-suit/native-251-controls/packaged",
+      "inspected": [
+        "Tony Hard left",
+        "Sean Easy up-right"
+      ],
+      "result": "Registered cannon and ray match source review; 251 badge visible. Other 46 packaged samples not independently inspected. Face occlusion at left/up-left remains; no full transition-motion acceptance inferred."
+    }
+  }
+}

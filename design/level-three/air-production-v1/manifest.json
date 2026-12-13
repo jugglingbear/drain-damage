@@ -1,0 +1,139 @@
+{
+  "status": "Production candidate frozen for first native integration; visual acceptance pending",
+  "generator": "Built-in image_gen; exact prompts retained in prompts.json",
+  "renderer": "scripts/residential_air_view.gd",
+  "reference_rainsnake": "design/level-three/monster-concepts/rainsnake-five-frames-v1/sequence.png",
+  "reference_rattlerang": "design/level-three/monster-concepts/airborne-styles-v3/game/rattlerang.png",
+  "registration": {
+    "cells": [
+      256,
+      256
+    ],
+    "frames_per_strip": 4,
+    "pivot": [
+      128,
+      240
+    ],
+    "source_scale": 0.5,
+    "rain_perch_relative_scale": 0.75,
+    "wire": {
+      "source": [
+        2900,
+        245
+      ],
+      "draw_size": [
+        180,
+        220
+      ],
+      "anchor": [
+        90,
+        27
+      ]
+    },
+    "tree": {
+      "source": [
+        5860,
+        300
+      ],
+      "draw_size": [
+        195,
+        270
+      ],
+      "anchor": [
+        180,
+        132
+      ]
+    },
+    "supports_ground_y": 438
+  },
+  "review": {
+    "completed": "Source atlases, registered fitting composites and headless prepare passed. Both supports rooted; wire and branch surface meet actor support contacts.",
+    "pending": "Native animation/shot/contact fit, both heroes, front/rear approach, wrap readability and death persistence.",
+    "limitations": [
+      "Revised silhouette recommendations require collision-fit validation; see revised-geometry.json.",
+      "Supported Rain phases use held reference poses; launch/landing/pursuit/death use four authored frames.",
+      "No audio selection by Art."
+    ]
+  },
+  "files": [
+    {
+      "path": "assets/bestiary/rattlerang/warning.png",
+      "sha256": "4c47d367c4a2f82e5d92594964bebce1d067d1e5a6ae0e9b19eee487611208a0"
+    },
+    {
+      "path": "assets/bestiary/rattlerang/recuperate.png",
+      "sha256": "4a07ad6aafab553e33f38a06072d24ae210a8debc7b1d75b715ed21c1b894106"
+    },
+    {
+      "path": "assets/bestiary/rattlerang/portrait.png",
+      "sha256": "f9d985285bb5f4144d4e4c1ef34611af7aebf86e3d8cfd6dcb17d2aadae6327f"
+    },
+    {
+      "path": "assets/bestiary/rattlerang/flight.png",
+      "sha256": "d1c013ad6f0cc0934a46019f2bb7bdae4f4c2e6d3159bbc5dc150f443a9329da"
+    },
+    {
+      "path": "assets/bestiary/rattlerang/perch.png",
+      "sha256": "2c006868696a8cc49b72317287a81ff2e13920ae97bf0b2d77af528259f9db20"
+    },
+    {
+      "path": "assets/bestiary/rattlerang/death.png",
+      "sha256": "a0a946e031ec4296f0546b45e009dcfc491db77796730ef0de63b126e68966aa"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/warning.png",
+      "sha256": "f0afc690f7cdc798d868ad133d73d4f6a77f70199f99fdc074355f384214d75f"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/portrait.png",
+      "sha256": "4fa2ef54455188a14c1030253b465b513ee8172220c1612e3450fd564fa8ffb0"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/landing.png",
+      "sha256": "7fa0e7e74e1e86c9c2bdd0191aec7729b271c130294039f60524acb43f6bf044"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/pursue.png",
+      "sha256": "00356597698b62e9e5ea36db2c07a3e1dc2d7b6c94a034063bb13ab739808742"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/perch.png",
+      "sha256": "e0c8e16e17163231035f006e54fe6c090952123db6a7dd42db8c42e003692ab9"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/death.png",
+      "sha256": "5311225648fd7d4c531f79ee1c59fc94c38b3d950c4503d80f983fb93c01adf0"
+    },
+    {
+      "path": "assets/bestiary/rainsnake/launch.png",
+      "sha256": "2d9d7ff77e8670f12c634b97aec0a355573a2ecc285fb7075651f94d914d92d7"
+    },
+    {
+      "path": "assets/world/residential/air-supports-v1/branch.png",
+      "sha256": "3fea6d431f111a784984650b908dd8ed99ac2eb97825d14069c753a43de2399f"
+    },
+    {
+      "path": "assets/world/residential/air-supports-v1/tree.png",
+      "sha256": "cb72e5b127fa961086cdcdb24a3aab6cfdc6ed0957537aebb609ec7f0043b039"
+    },
+    {
+      "path": "assets/world/residential/air-supports-v1/wire.png",
+      "sha256": "69dce1c75bf9b2e86574cfa8b285223b5a9a63fbb80ffba1c759b3617f77e022"
+    }
+  ],
+  "preserved": "All earlier concepts and sprites retained. No facade or existing species raster replaced.",
+  "revision_after_native": {
+    "reason": "Initial small Rainsnake appeared as foliage blob. Engineering requested unmistakable wide wrap and stronger launch.",
+    "perch_source": "design/level-three/monster-concepts/rainsnake-five-frames-v1/sprites/01.png",
+    "warning_source": "design/level-three/monster-concepts/rainsnake-five-frames-v1/sprites/02.png",
+    "changes": "Supported poses now84px wide at0.75, held authored wrap/open jaw poses. Separate registered branch persists after departure. Launch, landing and pursuit enlarged. Prior rasters retained in rainsnake/before-native-revision.",
+    "geometry": "rainsnake/revised-geometry.json",
+    "orientation": "Supported Rain poses stay left-authored; only detached poses mirror with facing.",
+    "native_status": "Revised capture pending; do not treat initial native as accepted."
+  },
+  "glass_overlay": {
+    "asset": "assets/bestiary/rainsnake/glass.png",
+    "manifest": "design/level-three/air-production-v1/glass-v1/manifest.json",
+    "status": "Bounded packaged323 Normal review passed; see linked manifest"
+  }
+}

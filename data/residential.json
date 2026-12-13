@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "id": "residential-first-slice",
-  "status": "Eight-encounter integration including Rattlerang/Rainsnake; new actor validation and support artwork pending.",
+  "status": "Dense Residential integration trial with 36 scheduled encounters and two fixed Downspouts.",
   "width": 7880,
   "sidewalk_back_y": 440,
   "floor_y": 456,
@@ -67,13 +67,13 @@
   ],
   "difficulty_caps": {
     "easy": {
-      "actors": 1
+      "actors": 2
     },
     "normal": {
-      "actors": 1
+      "actors": 3
     },
     "hard": {
-      "actors": 1
+      "actors": 4
     }
   },
   "encounters": [
@@ -104,6 +104,156 @@
       "design_note": "Introduce Plug Ugly alone. Prototype295 enlarges actor1.5x: feet-relative body[-27,-63,54,63], with unchanged authored anchors and movement speed. At trigger600 camera right1240, source1320 has53px collision margin or32px margin using\u00b148 visual extent. Home1200 plus48 reaches1248, so full-visibility admission may defer; Mechanics must verify. Require1.2s continuously visible locked brace, cancel/rearm on visibility loss. No teleport fallback or timeout removal of a live visible enemy."
     },
     {
+      "id": "residential-rattlerang-02",
+      "section_id": "residential-street-extended",
+      "trigger": 1000,
+      "end": 1270,
+      "owner_checkpoint": "residential-start",
+      "species": "rattlerang",
+      "arrival": {
+        "mode": "wire",
+        "source": [
+          1450,
+          245
+        ],
+        "home": [
+          1450,
+          456
+        ],
+        "duration": 1.0
+      },
+      "patrol": [
+        1340,
+        1560
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-03",
+      "section_id": "residential-street-extended",
+      "trigger": 1150,
+      "end": 1283,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          1970,
+          456
+        ],
+        "home": [
+          1660,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        1480,
+        1820
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-joint-viper-03",
+      "section_id": "residential-street-extended",
+      "trigger": 1300,
+      "end": 1640,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          1820,
+          456
+        ],
+        "home": [
+          1820,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        1660,
+        1980
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-rainsnake-02",
+      "section_id": "residential-street-extended",
+      "trigger": 1460,
+      "end": 1830,
+      "owner_checkpoint": "residential-start",
+      "species": "rainsnake",
+      "arrival": {
+        "mode": "branch",
+        "source": [
+          2010,
+          300
+        ],
+        "home": [
+          2050,
+          456
+        ],
+        "duration": 1.0
+      },
+      "patrol": [
+        1890,
+        2140
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-flying-cobra-01",
+      "section_id": "residential-street-extended",
+      "trigger": 1600,
+      "end": 1930,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          2130,
+          260
+        ],
+        "home": [
+          2130,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        2076,
+        2185
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-04",
+      "section_id": "residential-street-extended",
+      "trigger": 1780,
+      "end": 1913,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          2600,
+          456
+        ],
+        "home": [
+          2300,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        2120,
+        2460
+      ],
+      "count": 1
+    },
+    {
       "id": "residential-joint-viper-01",
       "section_id": "residential-street-extended",
       "trigger": 1960,
@@ -120,11 +270,36 @@
           2500,
           456
         ],
-        "duration": 0.75
+        "duration": 0.5
       },
       "patrol": [
         2340,
         2660
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-05",
+      "section_id": "residential-street-extended",
+      "trigger": 2160,
+      "end": 2293,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          2980,
+          456
+        ],
+        "home": [
+          2680,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        2500,
+        2840
       ],
       "count": 1
     },
@@ -155,6 +330,106 @@
       "design_note": "Visible support/perched actor from encounter record; no duplicate dormant prop. Compact patrol frozen for first native check, actual movement and Art fitting pending."
     },
     {
+      "id": "residential-joint-viper-04",
+      "section_id": "residential-street-extended",
+      "trigger": 2510,
+      "end": 2820,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          3000,
+          456
+        ],
+        "home": [
+          3000,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        2840,
+        3160
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-06",
+      "section_id": "residential-street-extended",
+      "trigger": 2660,
+      "end": 2793,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          3480,
+          456
+        ],
+        "home": [
+          3248,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        3068,
+        3408
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-flying-cobra-04",
+      "section_id": "residential-street-extended",
+      "trigger": 2810,
+      "end": 3140,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          3320,
+          260
+        ],
+        "home": [
+          3320,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        3208,
+        3432
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-07",
+      "section_id": "residential-street-extended",
+      "trigger": 2960,
+      "end": 3093,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          3780,
+          456
+        ],
+        "home": [
+          3500,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        3320,
+        3660
+      ],
+      "count": 1
+    },
+    {
       "id": "residential-hose-beast-01",
       "section_id": "residential-street-extended",
       "trigger": 3100,
@@ -180,6 +455,131 @@
       "count": 1
     },
     {
+      "id": "residential-flying-cobra-05",
+      "section_id": "residential-street-extended",
+      "trigger": 3235,
+      "end": 3590,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          3770,
+          260
+        ],
+        "home": [
+          3770,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        3658,
+        3882
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-08",
+      "section_id": "residential-street-extended",
+      "trigger": 3370,
+      "end": 3503,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          4190,
+          456
+        ],
+        "home": [
+          3890,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        3710,
+        4050
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-flying-cobra-02",
+      "section_id": "residential-street-extended",
+      "trigger": 3500,
+      "end": 3850,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          4060,
+          260
+        ],
+        "home": [
+          4060,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        3907,
+        4224
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-joint-viper-05",
+      "section_id": "residential-street-extended",
+      "trigger": 3700,
+      "end": 4030,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          4210,
+          456
+        ],
+        "home": [
+          4210,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        4050,
+        4370
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-rattlerang-03",
+      "section_id": "residential-street-extended",
+      "trigger": 3850,
+      "end": 4180,
+      "owner_checkpoint": "residential-start",
+      "species": "rattlerang",
+      "arrival": {
+        "mode": "wire",
+        "source": [
+          4360,
+          245
+        ],
+        "home": [
+          4360,
+          456
+        ],
+        "duration": 1.0
+      },
+      "patrol": [
+        4250,
+        4470
+      ],
+      "count": 1
+    },
+    {
       "id": "residential-plug-ugly-02",
       "section_id": "residential-street-extended",
       "trigger": 4000,
@@ -189,7 +589,7 @@
       "arrival": {
         "mode": "right",
         "source": [
-          4720,
+          4820,
           456
         ],
         "home": [
@@ -201,6 +601,106 @@
       "patrol": [
         4380,
         4850
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-09",
+      "section_id": "residential-street-extended",
+      "trigger": 4170,
+      "end": 4303,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          4990,
+          456
+        ],
+        "home": [
+          4700,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        4520,
+        4860
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-flying-cobra-06",
+      "section_id": "residential-street-extended",
+      "trigger": 4350,
+      "end": 4690,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          4870,
+          260
+        ],
+        "home": [
+          4870,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        4758,
+        4982
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-joint-viper-06",
+      "section_id": "residential-street-extended",
+      "trigger": 4520,
+      "end": 4850,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          5030,
+          456
+        ],
+        "home": [
+          5030,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        4870,
+        5190
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-10",
+      "section_id": "residential-street-extended",
+      "trigger": 4690,
+      "end": 4823,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          5510,
+          456
+        ],
+        "home": [
+          5220,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        5040,
+        5380
       ],
       "count": 1
     },
@@ -221,11 +721,61 @@
           5400,
           456
         ],
-        "duration": 0.75
+        "duration": 0.5
       },
       "patrol": [
         5240,
         5560
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-hose-beast-03",
+      "section_id": "residential-street-extended",
+      "trigger": 5030,
+      "end": 5290,
+      "owner_checkpoint": "residential-start",
+      "species": "hose-beast",
+      "arrival": {
+        "mode": "background",
+        "source": [
+          5550,
+          426
+        ],
+        "home": [
+          5470,
+          456
+        ],
+        "duration": 1.0
+      },
+      "patrol": [
+        5110,
+        5710
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-11",
+      "section_id": "residential-street-extended",
+      "trigger": 5190,
+      "end": 5323,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          6010,
+          456
+        ],
+        "home": [
+          5720,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        5540,
+        5880
       ],
       "count": 1
     },
@@ -256,6 +806,156 @@
       "design_note": "Visible support/perched actor from encounter record; no duplicate dormant prop. Compact patrol frozen for first native check, actual movement and Art fitting pending."
     },
     {
+      "id": "residential-flying-cobra-07",
+      "section_id": "residential-street-extended",
+      "trigger": 5520,
+      "end": 5860,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          6040,
+          260
+        ],
+        "home": [
+          6040,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        5928,
+        6152
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-joint-viper-07",
+      "section_id": "residential-street-extended",
+      "trigger": 5680,
+      "end": 5950,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          6130,
+          456
+        ],
+        "home": [
+          6130,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        5970,
+        6290
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-plug-ugly-12",
+      "section_id": "residential-street-extended",
+      "trigger": 5840,
+      "end": 5973,
+      "owner_checkpoint": "residential-start",
+      "species": "plug-ugly",
+      "arrival": {
+        "mode": "right",
+        "source": [
+          6660,
+          456
+        ],
+        "home": [
+          6380,
+          456
+        ],
+        "duration": 2.5
+      },
+      "patrol": [
+        6200,
+        6540
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-flying-cobra-03",
+      "section_id": "residential-street-extended",
+      "trigger": 6000,
+      "end": 6330,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          6510,
+          260
+        ],
+        "home": [
+          6510,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        6398,
+        6622
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-flying-cobra-08",
+      "section_id": "residential-street-extended",
+      "trigger": 6160,
+      "end": 6500,
+      "owner_checkpoint": "residential-start",
+      "species": "flying-cobra",
+      "arrival": {
+        "mode": "hover",
+        "source": [
+          6680,
+          260
+        ],
+        "home": [
+          6680,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        6568,
+        6790
+      ],
+      "count": 1
+    },
+    {
+      "id": "residential-joint-viper-08",
+      "section_id": "residential-street-extended",
+      "trigger": 6320,
+      "end": 6470,
+      "owner_checkpoint": "residential-start",
+      "species": "joint-viper",
+      "arrival": {
+        "mode": "floor",
+        "source": [
+          6650,
+          456
+        ],
+        "home": [
+          6650,
+          456
+        ],
+        "duration": 0.5
+      },
+      "patrol": [
+        6490,
+        6810
+      ],
+      "count": 1
+    },
+    {
       "id": "residential-hose-beast-02",
       "section_id": "residential-street-extended",
       "trigger": 6610,
@@ -283,12 +983,11 @@
   ],
   "endpoint": "Press Up at the apartment entrance while grounded. The preview stops outside before the planned interior.",
   "validation_pending": [
-    "Mixed-species admission, bypass/backtrack and retry",
-    "Both-hero real-host jump/retreat/shot escape",
-    "Art confirms dormant wall anchors and live source matches",
-    "Packaged native review; no claim of final balance"
+    "Mixed admissions during a fast pass and stationary fights",
+    "Both heroes through the street with pursuit, runoff and car intact or burning",
+    "Native review of the added supports and overlapping attacks"
   ],
-  "scope_note": "Extended street has six authored encounters across Plug Ugly, Joint Viper and Hose Beast. Local budget preserves bypassed actors for safe backtracking. No unselected audio. Apartment interior remains future work.",
+  "scope_note": "Six species share the street. One of four formerly inert wall coils now detaches. Admission depends on player position, local capacity and safe space. The apartment interior remains future work.",
   "arrival_validation": {
     "source": "Game Mechanics report",
     "checks_passed": 175,
@@ -387,13 +1086,13 @@
       "encounter_id": null
     },
     {
-      "id": "inert-hose-03",
+      "id": "live-hose-03",
       "species": "hose-beast",
       "feet": [
         5550,
         426
       ],
-      "encounter_id": null
+      "encounter_id": "residential-hose-beast-03"
     },
     {
       "id": "inert-hose-04",
@@ -422,5 +1121,25 @@
       ],
       "encounter_id": "residential-hose-beast-02"
     }
-  ]
+  ],
+  "downspouts": [
+    {
+      "id": "residential-downspout-01",
+      "mount": "red",
+      "outlet": [
+        1783,
+        320
+      ]
+    },
+    {
+      "id": "residential-downspout-02",
+      "mount": "blue",
+      "outlet": [
+        6210,
+        320
+      ]
+    }
+  ],
+  "mixed_pressure": true,
+  "admission_interval_seconds": 0.45
 }

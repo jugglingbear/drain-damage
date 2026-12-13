@@ -47,7 +47,7 @@ It still presents that old reading as green/LIVE. Sean identifies missing update
 The last reading could have preceded the isolation; it does not timestamp the leak, valve operation or monster.
 
 The stale reading cannot prove that the branch is currently safe, nor that BJ or the creature caused the failure.
-Sean's contribution changes the plan: no remote all-clear; inspect the real leak and verify the completed repair
+Sean's contribution changes the plan: do not trust the display; inspect the real leak and verify the completed repair
 with fresh physical evidence. Restore or flag the monitoring fault separately rather than implying that repairing
 plumbing automatically repairs the electronics.
 
@@ -60,8 +60,8 @@ The Flush Fiend is defeated; the service call remains unfinished. No new common 
 ## Pages 7–8 — Confession and diagnosis
 
 The caterer's failing tap gives the crew a practical objective. The manager volunteers that he reopened the valve,
-then tried tape when he found the leak. Tony treats the admission as useful information and promises a private
-teaching conversation later. Sean supplies the towel rather than simply watching the problem.
+then tried tape when he found the leak. Tony treats the admission as useful information and explains to Sean why preserving the manager’s
+dignity helps them learn what happened. Sean supplies the towel rather than simply watching the problem.
 
 Downstairs, Tony closes the blue valve. The real gauge drops and rushing behind the wall stops. Sean notices the
 contradictory display and explains the stale timestamp. Preserve the reviewed dialogue in the
@@ -86,38 +86,55 @@ Tony traces the damaged cupboard branch's service chase to a basement access and
 known leak reaches this space. The fresh rushing has stopped, but standing water and wet debris remain.
 Establish the dry access, drain, steps and working positions before the action needs them.
 
-Sean reports the stale telemetry to BJ. BJ treats the kitchen's recovery as sufficient reason to close the lucrative
-call quickly, despite hearing that upstairs is still isolated and the leak is unrepaired. Tony keeps the job open.
-BJ's priorities are troubling; the scene provides no proof of possession, sabotage or secret monster control.
+The monitor-report exchange now occurs at the end of page 8, directly after the stale reading is identified.
+BJ dismisses the administrative support request; Sean sighs. The completed job notes must still include the fault.
+Page 10 stays with the drainage investigation: trace the water, notice it is not draining, spot the obstruction,
+then approach silently along the dry strip. No radio interruption in the service room.
 
 ## Page 11 — Something is holding the water
 
-Tony identifies the blocked trench outlet. Sean notices old data-cable jackets and connectors mixed into the mat;
-he can distinguish discarded cable from a functioning network without declaring it the cause of the sensor fault.
+Tony identifies hair and soap scum blocking the trench outlet. Sean briefly wonders whether a partly hidden
+connector is Ethernet cable. Keep this subtle: no inventory of scrap, network diagnosis or overt technological link.
 An apparently loose strand draws itself against the direction of the draining water. End on unmistakable movement.
 
 ## Page 12 — The second creature
 
-A dense hair mass unfolds into the slightly spidery antagonist, tangled with scavenged wiring and hotel debris.
+A dense hair mass rises into a serpentine antagonist, coated in soap scum and gross plumbing debris.
+Sean visibly panics at its snake-like form but holds his ground and fights; do not explain this resolve in dialogue.
+Cable is only a minor, partly concealed detail, never the dominant design or a repeated visual clue.
 Give the reveal room. The mass blocks access to the drain and threatens the crew's route back to the dry landing.
 Its origin remains unexplained. Cables are physical material in its body, not evidence that it is controlled digitally.
 
-## Pages 13–18 — Big Bad fight
+## Page 13 onward — Big Bad fight
 
-Sean accepted the following fight progression on November 24. Allow six pages after the page 12 reveal, bringing
-this working outline to 22 story pages. Thumbnail pacing may change the allocation; exact panels and dialogue
-still need review. Each exchange must change position, damage, tool access or the heroes' understanding.
+Sean accepted the underlying fight progression on November 24. December 2's approved Page 13 interruption
+replaces the original opening attack page. Page 14 now has a separate six-panel action draft; the later capture,
+rescue, knot damage, shedding and shared-risk finish retain their functions but need fresh pagination.
+The old page numbers below from Page 15 onward are legacy planning labels, not a locked 22-page issue length.
+Each exchange must change position, damage, tool access or the heroes' understanding.
+December 1 direction: trial the fight from page 13 through its conclusion without spoken dialogue or explanatory
+captions. Sound effects may remain. Let staging, expressions, contact and consequences carry the action; assess
+clarity in layouts before deciding whether any dialogue is needed. Aftermath dialogue is outside this trial.
 
-### Page 13 — It attacks; they test its defenses
+### Page 13 — Please edit your prompt
 
-The creature moves between the trench and exposed pipework, attacking from an unexpected position. Establish its
-route in the drawing rather than teleporting it. Both heroes counterattack, but the loose outer mat absorbs or
-redirects their blows. They learn why simply hitting harder will not finish the job.
+Approved eight-panel content: Sean considers the tape, plunger and folding knife; a generic digital notice
+interrupts him and startles him into dropping the props. The heroes and creature pause for the fourth-wall joke.
+Sean recovers the ordinary plunger, which glows and becomes the approved wood/metal sword with a rubber-cup pommel.
+This page is an authorized dialogue exception. The finished color proof preserves the approved content.
+See [the Page 13 script](page-13-script.md).
 
-### Page 14 — Sean is caught
+### Page 14 — A clean cut
+
+Draft for review: the attack resumes, Sean cuts away a substantial outer hank, and the removed material stays gone.
+A brief success gives way to recognition of the rail coil threatening the stairs. Sean deliberately blocks it;
+the flexible body presses against the sword's broad flat, setting up the capture without bending the weapon.
+Six silent panels are specified in [the Page 14 script](page-14-script.md). No artwork is commissioned yet.
+
+### Following beat — Sean is caught
 
 Sean commits to keeping the creature away from Tony or their exit. It coils around his upper body and covers his
-mouth and nose. He struggles purposefully to create breathing space while Tony moves to help. Keep the suffocation
+mouth and nose. His snake fear intensifies, but he struggles purposefully to create breathing space while Tony moves to help. Keep the suffocation
 beat brief and frightening; no long speech while Sean cannot breathe. His commitment creates the opening for the
 creature, not cowardice, incompetence or forgetting how to fight.
 
@@ -136,7 +153,8 @@ record the damage and what has been stripped away. It does not reset to an intac
 
 ### Page 17 — The reversal
 
-The injured creature sheds its bulky outer mat and lunges with its denser core. Earlier movement should establish
+The injured creature sheds its bulky outer mat, exposing a thinner serpentine inner body and its dense knot.
+It lunges along its established body path; no spider limbs or detached flying core appear. Earlier movement should establish
 that the outer strands can separate, so the reversal follows from the hit rather than introducing an arbitrary
 power. The reduced mass makes it more mobile, not healed or stronger in every respect. It gets between both heroes
 and their established exit. Show a concrete immediate threat to both, with their earlier positions and tool access
@@ -144,14 +162,15 @@ accounting for why they cannot simply step away or repeat the previous attack.
 
 ### Page 18 — A shared, deliberate risk
 
-Sean deliberately catches and holds the exposed core long enough to create an opening for Tony's jetter. Tony must
+Despite his visible fear, Sean deliberately catches and holds the exposed knot within the serpentine body long
+enough to create an opening for Tony's jetter. His action conveys resolve without an explanatory speech. Tony must
 wait for Sean's positioning and a clear shot rather than simply fire harder. Sean's strength and timing and Tony's
 control are both necessary; neither could finish alone. The core breaks apart, leaving inert hair, loose cable and
 hotel debris. Preserve believable grip, contact, tool state and escape geography in the roughs.
 
 Establish the jetter's available water/charge before the fight; it cannot depend on reopening the damaged upstairs
-branch. Confirm this against approved equipment references rather than inventing an upgrade. Keep dialogue sparse
-during impacts, with fuller conversation reserved for breathing room and aftermath.
+branch. Confirm this against approved equipment references rather than inventing an upgrade. Keep the fight dialogue-free for this trial, including its breathing-room beats. Conversation may resume in
+the aftermath.
 
 ## Page 19 — Finish the actual plumbing
 
@@ -174,14 +193,13 @@ from the still-unreliable monitor. Do not quietly show green becoming trustworth
 ## Page 21 — Pay off the people
 
 Dinner service is proceeding because the kitchen recovered earlier; upstairs restoration completes the job.
-Tony takes the manager aside as promised and shows him the isolation point and what to do if a leak recurs.
-He is firm about calling for help and leaving a faulty branch isolated, without humiliating him before the staff.
-Sean sees the practical result of Tony's approach: the manager told them something they needed to know.
+No separate manager-instruction scene is planned. Keep the human relief beat brief; combine it with the
+verification or closeout if a separate page is unnecessary. Final pagination remains provisional.
 
 ## Page 22 — Closeout with an uneasy note
 
 Later, as the reception reaches its last dance, the crew finishes the paperwork and has room for a short, earned
-plumbing-service joke. BJ's generated summary calls the visit resolved but omits the monitoring defect Sean reported.
+plumbing-service joke. BJ's generated summary calls the visit resolved but omits the monitoring defect Sean included in their completed job notes.
 Sean notices and adds the defect back before signing. He preserves accurate evidence rather than silently pocketing
 an unexplained graph. BJ redirects the conversation to billing instead of answering the discrepancy.
 
@@ -194,11 +212,11 @@ The local job is resolved even though the reader has reason to distrust the comp
 - Blue valve: manager's mistaken reopening → Tony localizes and isolates the leak → controlled reopening after repair.
 - Failing kitchen tap: shared supply loses flow → kitchen recovers when upstairs is isolated → both branches tested.
 - Wall rushing: locates the leaking branch → shows the route to the trench → remains absent after repair.
-- Stale screen: Sean recognizes a discrepancy → remote reassurance rejected → physical verification and defect report.
+- Stale screen: Sean recognizes a discrepancy → display rejected as evidence → physical verification and defect report.
 - Hair and wiring: obstruction retains escaped water → creature reveal and physical fight; origin remains ambiguous.
-- Tony's empathy: manager volunteers useful facts → Tony keeps his promise to teach privately.
+- Tony's empathy: preserving the manager's dignity encourages him to share useful facts; no later lesson required.
 - Sean's skills: practical kindness, technical diagnosis, combat strength and checking the report all affect events.
-- BJ's priorities: premature closeout pressure → omission in report; suspicion, not a revealed explanation.
+- BJ's priorities: emergency-rate emphasis → dismissal of support request → omission in closeout report; suspicion, not a revealed explanation.
 
 ## Production changes and gates
 

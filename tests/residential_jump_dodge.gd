@@ -47,6 +47,8 @@ func exercise(game: Node2D, mode: String, hz: int, response: String) -> void:
 	var peak := 0.0
 	var saw_burst := false
 	for frame in hz*3:
+		# Brake on supported sidewalk before the utility trench.
+		if response == "retreat" and game.player.x <= 955: Input.action_release("left")
 		if not acted and actor.state == "brace":
 			if response == "retreat" and actor.age >= .25:
 				Input.action_press("left")

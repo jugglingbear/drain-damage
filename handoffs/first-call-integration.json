@@ -1,8 +1,63 @@
 {
   "schema_version": 1,
-  "build": "Prototype 299 / 0.299.0",
+  "build": "Prototype 308 / 0.308.0",
   "status": "Level 3 is City. Residential remains its first sector. Later sectors are tentative.",
-  "app": "builds/Release-299/Drain Damage.app",
+  "app": "builds/Prototype-308/Drain Damage.app",
+  "city_308": {
+    "pck_sha256": "77c627daa6dd5f2095903f0f1073a130ced06bb7658b54e8b4fe149d4db9f76d",
+    "evidence": "design/level-three/hose-mounts-v1/native-308/",
+    "scope": "Local Mac. Six low spigot and holder placements, mounted at 60% of active size. Both live hoses grow to full size during descent."
+  },
+  "city_307": {
+    "pck_sha256": "a945b736bfb79a2d3a62729ece15c83ae92c9176b72edac5459070478f88d7f2",
+    "evidence": "design/level-three/streetscape-v2/native-307/",
+    "checks": "Six street cases, 186 scheduler, 235 local admission, 216 mixed dodge and 54 Plug Ugly dodge cases passed.",
+    "scope": "Local Mac. Sidewalk back at 440, combat lane at 456 and wall fixtures at 390. Some tests retain a shutdown warning."
+  },
+  "city_306": {
+    "pck_sha256": "03759909acec2629fdb0f1b8ba02123d806b4b084ed99ed988f676ca25e40e9a",
+    "evidence": "design/level-three/streetscape-v2/native-306/",
+    "checks": "Both Normal jumps and fountain exits recorded. Pixel comparison at heights 0, 60 and 110 gives widths 46, 40 and 36 at sidewalk center y445.",
+    "scope": "City only. Ordinary Level 1 uses the foot-position ellipse. Local Mac build."
+  },
+  "city_305": {
+    "pck_sha256": "e55c8d3e02ba8f12d988b4c320ed91a4793c6c7c238f23fa0eaa9d666b5ef43f",
+    "evidence": "design/level-three/monster-production-v1/native-305/",
+    "checks": "Both species suites passed, plus 54 Plug Ugly and 216 mixed-species dodge/contact cases.",
+    "scope": "Local Mac build. Visual change removes overhead exclamation marks from all three City enemies."
+  },
+  "city_304": {
+    "pck_sha256": "311b957a05f253c732e5aecd0ac6ff59971045047427b64a054a26840d2c13a8",
+    "evidence": "design/level-three/monster-production-v1/native-304/",
+    "checks": "Both Normal movies complete. Six street cases, 186 scheduler, 235 local, 216 mixed dodge, 54 Plug dodge, species, launch and 31 scroll checks passed.",
+    "limits": "Local Mac only. Pending audio and canonical profiles. Shutdown warnings. Separate combat metadata suite 13/14 with launcher interval mismatch."
+  },
+  "city_303": {
+    "pck_sha256": "55e72bfbef7048ecfb272cae8b202f25cf509b39f1a375a4199a2145e02d023b",
+    "evidence": "design/level-three/extension-v1/native-303/",
+    "checks": "Both Normal recordings, six street cases, 185 scheduler checks, 54 dodge cases, launch and 31 scroll comparisons passed.",
+    "limits": "Local Mac. Repeated pavement and only Plug Ugly in this build. Street test shutdown warning."
+  },
+  "city_302": {
+    "pck_sha256": "86a861052792741aa8550eba15d3b088a6e2b2f183e9c74b0d8a906a0842cb7c",
+    "evidence": "design/level-three/sinkhole-v1/native-302/",
+    "checks": "Angled barricade. Both Normal recordings, six street cases and 11 scroll comparisons passed.",
+    "limits": "Local Mac only. Street test reports one ObjectDB shutdown warning."
+  },
+  "city_301": {
+    "pck_sha256": "254d5dc8908ebba68ce72085489d78679b413861b65d97b9f4f3c0b4b45b1981",
+    "evidence": "design/level-three/streetscape-v2/native-301/",
+    "scope": "Local City preview. Both Normal recordings show launch, safe barrier stop and return to apartment.",
+    "checks": "Six street cases, 181 scheduler checks, 54 dodge cases and City launch passed.",
+    "limits": "No apartment interior, physical controller or Windows verification. Some tests warn on shutdown."
+  },
+  "toolbox_300": {
+    "sha256": "9674609b93b22b977ba088cc884a43d6ef6ee3a632403ebc979f3147dbc177f0",
+    "evidence": "design/weapon-selection/native-300/both.png",
+    "scope": "Signed local Mac build. Card labels and highlight remain. One clickable dialogue-style OK replaces the footer.",
+    "checks": "Both heroes entered campaign and City with retained choices. Verified keyboard, simulated pad, card clicks, OK edges, Back, restart and temporary ten-item paging. Art cleared the native controller views. Engineering also checked keyboard and page changes.",
+    "limits": "Physical controllers untested. Existing headless certificate and shutdown resource diagnostics occurred."
+  },
   "release_299": {
     "source_commit": "9c05f4c17eb2f7d84d91181a8e12151571409ce3",
     "exports": "builds/Release-299",

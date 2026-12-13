@@ -176,14 +176,20 @@ October 13, 2026.
 
 ## Direct playtest targets
 
-Use `make run-targets` to list implemented destinations. Only level 1 and the Skitterling mini-boss are implemented;
-full boss targets remain unavailable. Plain `make run` still opens the normal title and selection flow.
+Use `make run-targets` to list destinations. Plain `make run` opens the normal title and selection flow.
+Use `LEVEL=X-boss` for a full boss fight, including the entrance. Level 1 starts The Clogfather and Level 2 starts
+AYCE. The City preview ends at the apartment, so `LEVEL=3-boss` reports that the fight is unavailable.
 
 ```sh
 make run LEVEL=1 HERO=tony DIFFICULTY=normal
+make run LEVEL=1-boss
+make run LEVEL=2-boss HERO=sean
 make run MINIBOSS=skitterling HERO=sean DIFFICULTY=hard SEED=42
 make run-check MINIBOSS=skitterling HERO=sean
 ```
+
+The existing `LEVEL=2-boss-entrance` alias still works. For one hit remaining, use `BOSS=clogfather-finale`
+or `LEVEL=2-last-supper`.
 
 Choose exactly one of `LEVEL`, `MINIBOSS` or `BOSS`. Optional `HERO` defaults to `tony`, `DIFFICULTY` to `normal`, and
 `SEED` to `42`; seed values range from 0 through 2147483647. Unknown, unimplemented, empty CLI or conflicting targets
@@ -209,7 +215,7 @@ initializer in `scripts/playtest_launch.gd`. Launch options do not grant agents 
 
 ## Develop
 
-From Terminal, run `cd /Users/sfoley/repos/drain_damage`, then:
+From the repository root, use these commands.
 
 | Command | What it does |
 | --- | --- |

@@ -51,7 +51,7 @@ static func _stream(canvas: Node2D, actor: Actor, offset: Vector2) -> void:
 
 # Both animations use brace time so pausing freezes the coil and its smoke together.
 static func _burnout(canvas: Node2D, actor: Actor, feet: Vector2, tint: Color) -> void:
-	var progress := clampf(actor.age / Actor.BRACE, 0.0, 1.0)
+	var progress := clampf(actor.age / Actor.HOSE_BURNOUT, 0.0, 1.0)
 	var mirror := actor.facing > 0
 	var origin := Vector2(80 if mirror else 48,56)
 	var dest := Rect2((feet-origin).round(),Vector2(-128 if mirror else 128,64))

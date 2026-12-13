@@ -2,6 +2,7 @@ extends Node
 ## Device presentation only: never changes a binding or consumes an input event.
 signal changed
 const Bindings = preload("res://scripts/input_bindings.gd")
+const GLYPH_ASCENT := 23.0
 const FAMILIES := ["auto","playstation","xbox","neutral"]
 const BUTTON_IDS := {0:"south",1:"east",2:"west",3:"north",4:"back",5:"guide",6:"start",
 	7:"left-stick",8:"right-stick",9:"left-shoulder",10:"right-shoulder",
@@ -214,7 +215,7 @@ func draw_binding(host: CanvasItem, spec: Dictionary, verb: String, point: Vecto
 	var icon := glyph(spec)
 	var cursor := point
 	if icon:
-		host.draw_texture_rect(icon,Rect2(cursor-Vector2(0,23),Vector2(32,32)),false)
+		host.draw_texture_rect(icon,Rect2(cursor-Vector2(0,GLYPH_ASCENT),Vector2(32,32)),false)
 		cursor.x += 38
 	else:
 		# Unknown/remapped keys retain their complete name in a sized keycap.

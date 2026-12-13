@@ -34,6 +34,12 @@ multiple behaviors per category. A Gratecrawler can emerge, patrol, stop to wind
 Movement and targeting are independent. A stationary monster can aim at the hero; a wandering monster can fire at
 fixed locations. “Random” should identify what varies: path, timing, count, species, lane, or attack selection.
 
+For implementation and review, follow the shared
+[monster behavior contracts and acceptance rules](agent-task-requirements.md#monster-behavior-contracts-and-acceptance).
+They distinguish admission, patrol, attack travel and pursuit limits; require readable direction changes and
+art-aligned shot/contact regions; and define real-gameplay counter tests for both heroes. The linked Level 1
+Flushfiend example is a species-specific precedent, not a universal timing prescription.
+
 ### Contact damage default
 
 Design default: touching a living, active monster damages the hero. Record each exception explicitly.

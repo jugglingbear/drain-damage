@@ -1,0 +1,117 @@
+{
+  "status": "Five-frame Rainsnake concept for review; no runtime",
+  "date": "2026-12-08",
+  "frames": [
+    {
+      "frame": "01.png",
+      "name": "Branch wrap",
+      "source_y": [
+        40,
+        335
+      ],
+      "alpha_crop": [
+        0,
+        0,
+        934,
+        295
+      ],
+      "placement": [
+        630,
+        190,
+        240,
+        76
+      ]
+    },
+    {
+      "frame": "02.png",
+      "name": "Warning",
+      "source_y": [
+        365,
+        680
+      ],
+      "alpha_crop": [
+        17,
+        0,
+        924,
+        315
+      ],
+      "placement": [
+        630,
+        178,
+        240,
+        83
+      ]
+    },
+    {
+      "frame": "03.png",
+      "name": "Toward-camera lunge",
+      "source_y": [
+        700,
+        1078
+      ],
+      "alpha_crop": [
+        25,
+        0,
+        934,
+        378
+      ],
+      "placement": [
+        410,
+        140,
+        340,
+        141
+      ]
+    },
+    {
+      "frame": "04.png",
+      "name": "Detached landing",
+      "source_y": [
+        1090,
+        1390
+      ],
+      "alpha_crop": [
+        0,
+        0,
+        922,
+        300
+      ],
+      "placement": [
+        510,
+        372,
+        210,
+        68
+      ]
+    },
+    {
+      "frame": "05.png",
+      "name": "Ground pursuit",
+      "source_y": [
+        1430,
+        1630
+      ],
+      "alpha_crop": [
+        79,
+        0,
+        934,
+        199
+      ],
+      "placement": [
+        450,
+        370,
+        300,
+        70
+      ]
+    }
+  ],
+  "sequence": "sequence.png",
+  "phone_check": "phone-review.png",
+  "prompt": "prompt.json",
+  "hero_source": "../residential-real-sprites-v1/hero-sources/tony-normal-idle-right-2x.png",
+  "background": "../airborne-styles-v3/sprites/prototype-street-960x540.png",
+  "review": "Inspected at 390px phone width. Large branch coils overlap wood front/back; warning mouth opens; lunge jaws face camera with tapering detached tail; separate landing rests on sidewalk; pursuit remains grounded. Fixed background and actual Tony pixels preserved.",
+  "limits": [
+    "Static mockup, no collision/timing validation.",
+    "Branch section included in first two sprite poses; registration is conceptual rather than runtime branch geometry.",
+    "v3 preserved."
+  ]
+}

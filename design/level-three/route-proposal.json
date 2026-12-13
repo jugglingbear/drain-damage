@@ -1,0 +1,698 @@
+{
+  "id": "level-three-route-proposal",
+  "date": "2026-12-06",
+  "status": "Residential first-slice work authorized. Sean steers outdoor pacing toward roughly one minute per section across three outdoor sections and two indoor detours; exact geometry and indoor timing remain to tune.",
+  "owner": "Level Design; Project Manager consolidates the Level 3 proposals.",
+  "direction_from_pm": [
+    "Selected solo hero returns to Earth through a manhole after The Last Supper, exhausted.",
+    "Irate BJ shows the wrecked other vans and wants the hero back to the last truck/shop. Cause remains open.",
+    "Level 1-style side-scrolling run-and-gun through residential then commercial streets.",
+    "The first detour bypasses collapsed roadway with sewage rushing below; missing road physically prevents crossing. Sewage alone is not a sufficient barrier. Later blockage designs remain proposed.",
+    "All-new monsters, including living hydrants and snake-like mains. A large commercial job is a possible later hook."
+  ],
+  "continuity": [
+    "Use the selected hero alone, in the pre-suit outfit and selected difficulty carried from Level 2.",
+    "Do not restore Shartplate, board, BFP or jet flight by implication; Level 3 loadout and health/life transfer need an explicit handoff contract before implementation.",
+    "The Main Event provisionally explains the wrecked vans through a matching photo/reveal. Do not invent a cause for the broader sewage outbreak, BJ conspiracy or portal origin.",
+    "The separate pending Level 1 Clogfather finale discussion does not make Clogfather the Level 3 boss.",
+    "Keep the accepted Last Supper sequence intact. Level 3 arrival starts after its blackout/level transition; this proposal does not replace the current Course Complete screen.",
+    "The other hero may speak by radio only; no live visual feed or unannounced second playable/onscreen hero.",
+    "Recommend a remote commercial service yard for the truck, so returning it to the shop remains a meaningful objective. If the arena is at the shop, revise BJ’s instruction to securing the truck there.",
+    "The possible commercial-job hook does not make Level 4 an Earth level; its fantastical destination and connection remain undecided."
+  ],
+  "recommendation": {
+    "shape": "One readable outward street journey with two mandatory through-building detours. The apartment replaces the house as the first interior; it is not an optional third detour.",
+    "diagram": "Manhole/BJ → residential street → APARTMENT bypass → street rejoin/checkpoint → commercial approach → LAUNDROMAT bypass → service-yard approach/checkpoint → new boss arena → last usable truck. Return to shop is a later story transition.",
+    "scale": "Three outdoor sections target roughly one minute of active play each, with two indoor detours timed separately. Earlier screen counts are provisional geometry sketches, not fixed scope; the eight-screen Residential expansion and 3–5-minute target are withdrawn.",
+    "pressure": "Keep movement and firing active, but vary one-threat introductions, short combined fights and safe doorway/checkpoint staging. Do not copy the near-continuous Wave 3 obstacle cadence into every room.",
+    "prototype_order": [
+      "One street obstruction, one enterable apartment route and its correctly positioned street exit.",
+      "Checkpoint/retry and both heroes through the complete detour.",
+      "Commercial street and laundromat route, subject to confirming the tentative location preference.",
+      "Boss arena once Monsters and Storyboarding agree identity and encounter requirements."
+    ],
+    "enemy_direction_policy": "Use varied familiar and new attack directions where natural to each creature. Preserve visible approach and escape, with no unannounced behind-player attack or assumed depth steering. Concept approval does not select placements."
+  },
+  "segments": [
+    {
+      "id": "arrival",
+      "screens": 1,
+      "location": "Residential manhole and curb",
+      "pressure": "Safe narrative staging",
+      "layout": "Manhole landing and BJ conversation share intact dry ground. The proposed photo shows vans wrapped around apparently ordinary mains, preserving details for the later reveal; no living creature is exposed yet.",
+      "exit": "Rightward view opens onto the neighborhood after control returns.",
+      "checkpoint": "Proposed initial level spawn after first-view introduction; retries skip already seen dialogue."
+    },
+    {
+      "id": "residential",
+      "screens": 8,
+      "location": "House fronts, porches and steps directly adjoining the playable sidewalk",
+      "pressure": "Solo hydrant introduction after the trench, then staggered ground, rear and overhead attacks.",
+      "layout": "House fronts, porches and steps meet the playable sidewalk, without a continuous separating fence, lawn or setback. Keep a clear walking/retreat lane, direct building access and credible background entrances. Show one living hydrant in clear ground before combining threats; supported raised options must suit both ordinary heroes.",
+      "exit": "A collapsed street/sinkhole removes the forward roadway, with sewage rushing below. The apartment entrance is visible on the approach side before the player reaches the edge.",
+      "candidate_encounters": "Use the finite mixed schedule in data/residential.json. Eight 960 px scenery panels include the arrival and apartment approach. Spawn to apartment is 7260 px."
+    },
+    {
+      "id": "apartment",
+      "screens": 3,
+      "location": "Apartment lobby → shared corridor/utility route → exit beyond the street obstruction",
+      "pressure": "Three different short room beats",
+      "layout": "Mandatory first interior replacing the house. Keep a readable through-building route, with windows matching the blocked street and a supported exit beyond the same sinkhole. Room count, vertical traversal and exact geometry remain to be authored; no new encounters selected.",
+      "exit": "Rear/side exit reconnects to a forward street coordinate beyond the SAME obstruction; shared landmark or visible collapsed-road edge makes the bypass legible.",
+      "checkpoint": "Proposed formal checkpoint immediately beyond the safe rejoin.",
+      "candidate_encounters": "No apartment encounters selected by this route change. Previously rejected apartment artwork and text-only creature alternatives remain unapproved; coordinate any later roster decision with Monsters."
+    },
+    {
+      "id": "commercial-approach",
+      "screens": 3,
+      "location": "Neighborhood edge, service alley and shopfronts",
+      "pressure": "First sustained combination",
+      "layout": "Introduce snake-main emergence in a wide visible section, then combine it with the established hydrant role. Distinct heights create jump/fire decisions without concealing floor threats behind scenery.",
+      "exit": "A second street spill blocks onward passage. The laundromat through-route is visible before the dead end.",
+      "candidate_encounters": "Possible Joint Viper solo introduction using the approved rooted erupting cobra concept; placement remains proposed. Retire the loop-cinch demonstration and loop waiting pocket. Any later Plug Ugly combination must preserve a reachable retreat/landing and visibly separate active attack reaches; exact Viper tell, reach and vulnerability follow Monsters before placement.",
+      "future_hazard": "Reserve Lawn Enforcement Officers for Commercial landscaping only. Their animated sprinkler arrays reduce traction without dealing direct damage. Leave dry ground for braking."
+    },
+    {
+      "id": "laundromat",
+      "screens": 3,
+      "location": "Front machine aisle → wash/fold room → rear service passage",
+      "pressure": "Compact denser detour",
+      "layout": "A safe entrance pocket opens onto a machine aisle with clear sightlines. The wash/fold room holds the peak encounter, then a rear service passage reconnects beyond the spill. Street-facing windows show the same blocked road throughout the route; machine banks and foreground effects must not obscure floor threats or landing surfaces.",
+      "exit": "Service passage rejoins the commercial street beyond the second spill.",
+      "checkpoint": "Proposed formal checkpoint just after rejoin, before the final approach.",
+      "candidate_encounters": "New text-only side-view proposals: Ringer spits a floor-level rolled towel to jump, then exposes its roller gap to forward shots; Off Balance telegraphs a drum hop to retreat from; Standpipe Stilt marks a drain before one geyser. Recommend Ringer alone first, with time to land and fire before Off Balance activates. Keep Stilt off required landings. No roster or artwork approval.",
+      "earlier_candidate_encounters": "Monsters proposes Short Change (jump the ankle-height tray bite), Crease Beast (stay grounded beneath the sheet snap), and Lint Pilferer (interrupt visible padding delivery). Introduce individually; finish the sheet snap before the tray bite so required jump and required grounding never overlap. Lint padding must preserve all cues. Candidate roles only, not selected roster."
+    },
+    {
+      "id": "shop-approach",
+      "screens": 2,
+      "location": "Commercial service-yard frontage and last-truck sightline",
+      "pressure": "Short final combination",
+      "layout": "Show the destination first, then present a new-monster encounter blocking access. Reuse learned enemy behaviors in a fresh geometry rather than adding another tutorial.",
+      "exit": "Safe approach pad reveals the boss arena boundaries.",
+      "checkpoint": "Proposed pre-boss checkpoint. If this falls too close to the laundromat checkpoint after actual tuning, consolidate them rather than stacking redundant stations.",
+      "candidate_encounters": "Pallet Jackrabbit introduction; Closing Time is an optional later pair if enemy count and timing support it. Do not turn the required route door into an untelegraphed monster."
+    },
+    {
+      "id": "boss-arena",
+      "screens": 2,
+      "location": "Remote commercial service yard, proposed",
+      "pressure": "The Main Event, provisionally selected; phased encounter remains a design proposal.",
+      "layout": "Broad service-yard floor kept in one active gameplay view; rooted network rises behind/from the yard with readable branches entering the play plane. Temporary pavement buckles, visible safe bays and exposed joints at ordinary firing height. Last truck stays in a protected pocket beyond all attack/collapse bounds.",
+      "exit": "After the selected boss outcome, reach the last usable truck. Returning it to the shop and the next-job hook are proposed story transitions, not an escort or driving mechanic."
+    }
+  ],
+  "door_contract": [
+    "Playable entrances have visible depth, a traversable sill, distinct frame/silhouette and a continuous opening/entry action. Color alone is insufficient.",
+    "Decorative doors remain visibly closed and use a different treatment. Do not fill the street with equally inviting unusable doors.",
+    "Show the street obstruction and bypass entrance in the same approach beat. Use architecture and the open route rather than new tutorial text or floating arrows.",
+    "Propose deliberate interaction at an entrance, with final binding checked against existing controls; ordinary movement or shooting near the sill must not trigger an accidental scene change.",
+    "Each detour entrance, interior exit and street rejoin has a stable identity and coordinate. Exiting cannot return the player to the wrong side of the blockage.",
+    "Give the arrival position clear supported ground and a visible route before combat resumes. Do not spawn an enemy on the hero, fire through a loading transition or preserve an unseen projectile already overlapping the arrival point.",
+    "Prefer reversible doors until the player reaches the next formal checkpoint. Any irreversible exit must be visually evident and cannot strand required progress behind it.",
+    "Residential house entrances connect directly to the playable sidewalk through readable porches or steps; avoid a continuous fence/lawn/setback barrier. Use airborne-styles-v3/game as spatial reference, not approved final art."
+  ],
+  "checkpoint_contract": [
+    "Use the established formal checkpoint language; no new vending-machine gag or checkpoint art is commissioned by this proposal.",
+    "Death returns to the last activated formal checkpoint, never an implicit room/encounter start.",
+    "Record exterior segment, completed detour and correct side of the blocked street. A post-apartment retry must not require repeating the apartment.",
+    "Specify any interior event state, enemy reset and collectible persistence before runtime work. Do not duplicate rewards or let a saved door strand the player.",
+    "Opening dialogue is first-view content, not repeated punishment on death. Pre-boss retry skips the cleared approach.",
+    "If encounter variants are later introduced, keep the selected route/seed stable on retry. Initial authoring should be static."
+  ],
+  "boss_arena_constraints": [
+    "New boss identity and silhouette; no Clogfather return or enlarged Level 1 creature by default.",
+    "For The Main Event, keep the complete active floor and readable limb/outlet tells in view. Six conceptual floor bays and optional low ledges support ordinary movement; no required flight or permanently lost floor. Validate reachable refuges and joint firing windows for both heroes.",
+    "Introduce a pattern alone before combining it with another. Keep entrances, projectile origins and any floor destruction readable.",
+    "Do not require firing backward, crouching, wall jumps or new controls without separate approval and implementation.",
+    "Keep the final truck/shop outside destructive attack geometry until the story outcome is chosen.",
+    "Reserve a unique defeat sequence for a later illustrated timed storyboard; no defeat or portal sequence is authored here."
+  ],
+  "optional_idea_recall": {
+    "source": "design/tony-idea-bank.json",
+    "candidates": [
+      "faucet-monsters",
+      "bathtub-monsters",
+      "annoyed-tenants",
+      "snake-boss"
+    ],
+    "status": "Optional unapproved source ideas, not selected for Level 3.",
+    "question_for_later_review": "Would Sean like Tony’s faucet, walking-bathtub or annoyed-tenant ideas developed for an interior alternate? His snake-boss suggestion also remains optional and separate from the regular Joint Viper."
+  },
+  "pending_decisions": [
+    "Confirm the tentative laundromat preference as second detour after the mandatory apartment. Salon remains an alternate.",
+    "Confirm Level 3 loadout and campaign health/life continuity after the suit is stripped away.",
+    "Review The Main Event phased encounter, arena and unique pressure-collapse finale; provisional concept selection does not authorize production.",
+    "Approve exact photo/reveal staging for the van-wreck culprit; wider sewage and monster origins remain open.",
+    "Decide whether the large commercial job is the next-level hook.",
+    "Discuss the separate Clogfather finale; do not conflate it with Level 3 production.",
+    "Discuss rejected house/apartment concept sheets and text alternatives before selecting replacement creatures; do not infer the rejection reason."
+  ],
+  "validation_before_playable_claim": [
+    "Both heroes traverse every entrance, interior and rejoin using supported movement; no impossible jump or doorway softlock.",
+    "Each checkpoint restores the correct route side, scene state and stock without repeating completed detours or duplicating rewards.",
+    "Verify enemy combinations and camera bounds with real movement/fire rates, not screen-count estimates.",
+    "Art reviews native door affordances, collision/contact, projectiles and destinations at gameplay scale.",
+    "Human playtest confirms route clarity and fatigue before finalizing interior length and encounter density.",
+    "Compare exterior approach, indoor window views and exit at matching coordinates; verify landmark order, blockage extent, parallax and combat visibility remain consistent."
+  ],
+  "related_proposals": {
+    "monsters": "design/level-three-monsters.md",
+    "story": "design/level-three-story-proposal.md",
+    "audio": "audio/sources/level-three-music-auditions-v1/manifest.json",
+    "boss_encounter": "design/level-three/main-event-proposal.json"
+  },
+  "delivery_limits": "No runtime, new artwork, build, publication, boss lore or final dialogue created by this route proposal.",
+  "boss_candidate": {
+    "selection": "The Main Event",
+    "status": "Sean provisionally selected; encounter and finale proposal pending review.",
+    "concept": "Giant living municipal pipe network erupts through service yard carrying the same BJ wrecks from the opening photo impaled on its branches.",
+    "encounter": "design/level-three/main-event-proposal.json",
+    "cause_boundary": "Reveals cause of the van wrecks; origin of the wider sewage/monster outbreak remains open.",
+    "alternatives": "The Impounder, The Deductible, Bay Mother and The Surveyor remain preserved alternatives."
+  },
+  "music": {
+    "status": "Selected by Sean, relayed through Project Manager and Audio; not integrated.",
+    "selection": "DD-S0232.2",
+    "title": "Make Funk",
+    "artist": "Holizna",
+    "source": "audio/sources/level-three-music-auditions-v1/originals/make-funk.mp3",
+    "preview": "audio/alternatives/DD-S0232/DD-S0232.2.mp3",
+    "authority": "Audio owns manifest/catalog and roadmap music sentence.",
+    "remaining": "Production loop and mix preparation remain future authorized integration work. Selection does not authorize Level 3 runtime or production."
+  },
+  "review_feedback": {
+    "date": "2026-12-06",
+    "source": "Sean feedback relayed by Project Manager",
+    "layout": "Likes the layout direction; exact geometry remains proposed.",
+    "second_detour": "Tentatively prefers laundromat replacing salon; retain salon alternate. Earlier optional-apartment status superseded by the December 8 mandatory first-interior decision.",
+    "windows": "Explicitly likes seeing the blocked street through building windows."
+  },
+  "salon_alternate": {
+    "status": "Retained alternate; superseded in preferred route by tentative laundromat choice.",
+    "segment": {
+      "id": "salon",
+      "screens": 3,
+      "location": "Reception → chair/wash-basin room → rear service passage",
+      "pressure": "Compact denser detour",
+      "layout": "Use a clearly different silhouette and enemy behavior from the apartment. Reception is a readable landing area; central room is the peak fight; service exit restores forward street orientation. Mirrors remain scenery unless a later mechanic is explicitly approved.",
+      "exit": "Service passage rejoins the commercial street beyond the second spill.",
+      "checkpoint": "Proposed formal checkpoint just after rejoin, before the final approach.",
+      "candidate_encounters": "Split End introduction, then Permanent Wave introduction with safe floor beside the mat. Combine only with a guaranteed unblocked aisle. Second Opinion is an alternate requiring a separate mechanic choice; mirrors otherwise stay scenery."
+    },
+    "side_view_candidates": "Text-only alternatives: Bangs raises its rinse above standing height, inviting a grounded approach and shots at exposed eyes; Rat Tail marks a comb-thrust reach to jump or retreat from; Double Dip uses two staggered lather arcs with a dry gap. Recommend Bangs alone first. End overhead rinse before any required jump. Prior salon candidates remain preserved."
+  },
+  "window_continuity": {
+    "intent": "The player can see why the detour is necessary and recognize progress past the blocked street while remaining focused on indoor combat.",
+    "spatial_contract": [
+      "Assign one exterior coordinate span to each building. Entrance, windows, blockage edges and exit share that span; interior scrolling must not make street landmarks reverse or jump inconsistently.",
+      "At the first window, show the near edge of the same blockage seen outside plus an identifying landmark. At a later window, show its far edge and the eventual rejoin landmark.",
+      "Use distinct fixed references such as a crooked streetlight, parked vehicle or shop sign. Their relative order and position persist when the hero returns outside.",
+      "Keep the indoor path mostly parallel to the street during windowed sections. Any turn into a rear corridor must be architecturally visible; do not pretend a rear-facing window looks through the building at the front street.",
+      "Apartment windows show the same first sinkhole and its matching landmarks; laundromat window views remain subject to the second blockage design. A safe exit sightline confirms dry ground beyond the blockage before the player commits."
+    ],
+    "readability": [
+      "Keep exterior contrast and motion subordinate to the hero, enemies, projectiles and platforms. Avoid opaque reflections, glare and foreground machines over playable landing zones.",
+      "Window scenery has no implied collision, enemy fire or interactive route. Any later exterior threat crossing into play needs explicit design and warning.",
+      "Place the clearest landmark views at approach/recovery beats; understanding the route must not require staring through a window during a dangerous jump.",
+      "Test both heroes and camera limits: the blockage and rejoin remain comprehensible without zooming away from the playable area."
+    ]
+  },
+  "boss_alternates": {
+    "status": "Retained alternatives, not current preferred design.",
+    "previous_recommendation": {
+      "recommendation": "The Impounder, from Monsters; not selected by Sean.",
+      "rationale": "Its ground scoop and towing-line pattern give the service yard a clear two-height use and a reason the truck is blocked.",
+      "cause_boundary": "Repeated paired dents on the other vans would identify this creature as the cause only if that story option is chosen. Keep van photos cause-neutral in the default proposal.",
+      "alternatives": "The Deductible, Bay Mother and The Surveyor remain in the monster proposal. Their arenas require different geometry; do not combine all four.",
+      "defeat": "Unique illustrated timed ending remains a future proposal after boss selection."
+    },
+    "source": "design/level-three-monsters.md"
+  },
+  "concept_review": {
+    "status": "Sheets 2 (house) and 3 (apartment) rejected by Sean; reason not supplied. Originals retained by Art. Other sheets and location preferences unchanged.",
+    "rejected_sheets": [
+      "design/level-three/monster-concepts/02-house.png",
+      "design/level-three/monster-concepts/03-apartment.png"
+    ],
+    "replacement_scope": "Text discussion only; no replacement artwork or roster approval.",
+    "source": "design/level-three-monsters.md"
+  },
+  "side_view_validation": "Verify both heroes and costume/pose-dependent standing muzzle bands, short/full jump clearance, turning after retreat and supported dry escape space. Existing directional aiming is optional; counters need no new input or depth movement. These are design constraints, not validated encounters.",
+  "street_creature_decisions": {
+    "source": "Sean decisions relayed by Monsters",
+    "kept": [
+      "Plug Ugly"
+    ],
+    "approved_concepts": {
+      "Joint Viper": "Rooted erupting cobra-like main; replaces mobile loop/cinch concept.",
+      "Hose Beast": "Mobile rolling creature.",
+      "Septic Tank": "Buried creature that lobs bombs.",
+      "Pop-Up Punk": "Approved concept; detailed attack contract remains with Monsters."
+    },
+    "excluded": [
+      "Post Haste"
+    ],
+    "art_request_only": [
+      "Bandit"
+    ],
+    "undecided": [
+      "Sally",
+      "Bibbler"
+    ],
+    "scope": "Use data/residential.json for current Residential placements. Unplaced concepts remain separate from the playable roster.",
+    "residential_additions": {
+      "Flying Cobra": "Eight airborne pursuers. A 0.9-second warning locks one point for three straight venom shots 0.26 seconds apart. Shift position before aiming again.",
+      "Downspout": "Two fixed, indestructible outlets. Harmless warning drips precede a damaging falling column. Cross after the trailing edge clears."
+    }
+  },
+  "residential_frontage": {
+    "status": "Explicit Sean layout requirement, relayed by Monsters on December 8; Level Design owns route planning.",
+    "requirement": "Bring house fronts, porches and steps directly up to the playable sidewalk. Avoid a continuous fence, lawn or setback separating houses from the action.",
+    "access": "Preserve direct building entrances and visible background arrival opportunities. Place entrances at credible thresholds adjoining the sidewalk; any enemy arrival must visibly reach the playable plane before its applicable attack/contact rules begin.",
+    "traversal": "Keep a readable continuous playable sidewalk and safe doorway approach. Porches and steps must have clear physical support and collision appropriate to ordinary hero movement; decorative depth must not imply an unreachable mandatory route.",
+    "variation": "Vary facade width, architecture, porch and step shapes; do not copy identical houses throughout.",
+    "spatial_reference": "design/level-three/monster-concepts/airborne-styles-v3/game/",
+    "limits": "Spatial reference only, not final artwork approval or runtime authorization.",
+    "art_direction": "Sean likes the house appearance in the supplied Plug Ugly, Joint Viper and Downspout concepts and requests these or similar houses in the game. Use distinct facade families and varied doors, windows, steps, materials and planting, rather than repeating one house. Local garden gaps are compatible; a continuous separating setback is not."
+  },
+  "residential_expansion": {
+    "status": "Extended street in play. Dense six-species encounter pass authorized after the roaming Cobra update.",
+    "geometry": {
+      "spawn_x": 180,
+      "door_x": 7440,
+      "barrier_x": 7484,
+      "sinkhole_x": 7560,
+      "width": 7880,
+      "inserted_pixels": 4800
+    },
+    "art": "Five unique960-logical-pixel panels inserted between original first and second panels; retain original three once each, no recycled scenery.",
+    "staging": "Keep the ten earlier encounters and both corner-mounted Downspouts. Add 26 opportunities on the same street. Earlier stage records below describe their respective builds.",
+    "timing": "Clear run distance rises2460 to7260px (2.95x). Measure both heroes; combat-inclusive duration is not guaranteed. Prior one-minute outdoor aim remains a tuning reference, not achieved evidence.",
+    "limits": "Apartment interior and new encounters are not implemented by this record.",
+    "stage_two_encounter_plan": {
+      "status": "Authored in runtime data for stage2 integration; actual actor/host and Art wall-registration validation pending.",
+      "sequence": [
+        {
+          "species": "plug-ugly",
+          "home_x": 1200,
+          "note": "Keep existing solo introduction."
+        },
+        {
+          "species": "joint-viper",
+          "root_x": 2500,
+          "reserved_attack_bounds": [
+            2340,
+            2660
+          ],
+          "note": "Solo rooted whip introduction."
+        },
+        {
+          "species": "hose-beast",
+          "wall_x": 3660,
+          "home_x": 3580,
+          "patrol": [
+            3200,
+            3750
+          ],
+          "note": "First live wall detachment among matching inert hoses. Art verified exposed brick at panel3 local740–855; source local780 avoids the earlier window/planter.",
+          "provisional_trigger": 3100,
+          "provisional_end": 3400,
+          "analytical_review": "Mechanics: source visual has16px right viewport margin at trigger3100; home visible with403px hero clearance. Home3580 allows380px left and170px right feet travel in patrol3200–3750. Initial350px left charge fits; rightward charge must clamp shorter without teleporting. Actual both-hero/direction escape proof pending."
+        },
+        {
+          "species": "plug-ugly",
+          "home_x": 4600,
+          "patrol": [
+            4380,
+            4850
+          ],
+          "note": "Later familiar charge beat."
+        },
+        {
+          "species": "joint-viper",
+          "root_x": 5400,
+          "reserved_attack_bounds": [
+            5240,
+            5560
+          ],
+          "note": "Later rooted encounter before original scenery rejoins."
+        },
+        {
+          "species": "hose-beast",
+          "wall_x": 6430,
+          "home_x": 6400,
+          "patrol": [
+            6120,
+            6800
+          ],
+          "note": "Later live detachment, clear of final quiet approach."
+        }
+      ],
+      "inert_hose_candidates": [
+        3290,
+        3865,
+        5550,
+        6900
+      ],
+      "hose_art_contract": "Prototype 308 mounts all six coils low on masonry using a bolted holder and brass spigot. Wall pose is 60% of full size. Live wall feet are (3660,426) and (6430,426). Both descend to the centered sidewalk at y456. See design/level-three/hose-mounts-v1/manifest.json and data/residential.json for all placements.",
+      "quiet_approach": [
+        7120,
+        7880
+      ],
+      "validation": "Mechanics must author/check triggers, visibility, source/home support, entry spacing, reach and both-hero escape. These coordinates are reservations, not proven schedule or permission for contradictory simultaneous attacks.",
+      "mechanics_validation": {
+        "source": "Game Mechanics report, final wall feet390 geometry",
+        "checks": {
+          "local_entry_lifecycle": 235,
+          "legacy_config": 186,
+          "actual_host_witnesses": 216
+        },
+        "coverage": "All six authored admissions on continuous240px/s walk, backtrack identity retention, all modes at30/60/120Hz. Both heroes and both sides: timed jump and retreat survive; standing takes hit. Reverse Hose charge clamps to patrol and remains avoidable.",
+        "result": "No placement changes required by tested cases.",
+        "limits": "Bounded model/host proof, not human balance or native visual acceptance. Engineering owns remaining packaged/native review."
+      },
+      "native_layout_review": {
+        "build": 304,
+        "evidence": "/tmp/dd304/{joint-viper0,joint-viper1,hose-beast0,hose-beast1,overview0,overview1}.jpg",
+        "result": "No blocking layout, pavement contact, fixture or approach readability issue in both hero samples.",
+        "scope": "Frame-sheet review only, not continuous playback, audio or human balance. Engineering owns final release acceptance."
+      }
+    },
+    "airborne_additions": {
+      "status": "Authored in data for first native integration; compact patrols approved by Engineering, Art registration and actual movement checks pending.",
+      "candidates": [
+        {
+          "id": "residential-rattlerang-01",
+          "species": "rattlerang",
+          "arrival_mode": "wire",
+          "source": [
+            2900,
+            245
+          ],
+          "home": [
+            2900,
+            456
+          ],
+          "patrol": [
+            2820,
+            3000
+          ],
+          "trigger": 2360,
+          "end": 2720
+        },
+        {
+          "id": "residential-rainsnake-01",
+          "species": "rainsnake",
+          "arrival_mode": "branch",
+          "source": [
+            5860,
+            300
+          ],
+          "home": [
+            5900,
+            456
+          ],
+          "patrol": [
+            5740,
+            5940
+          ],
+          "trigger": 5360,
+          "end": 5680
+        }
+      ],
+      "constraints": "Visible dormant perches and separate Art support fixtures before admission. Preserve100px separation from neighboring threat envelopes, supported floor456 homes, final quiet7120+, apartment and nonlethal barricade. Trigger/end and duration await Mechanics/Engineering. Compact attack spans require actual dodge proof; no premature acceptance.",
+      "spacing_revision": "Final conservative Rainsnake bounds ±51×91: patrol5740–5940 leaves101px gap to later Hose and103px to previous Viper. Source/home and admission window unchanged.",
+      "mechanics_validation": {
+        "source": "Game Mechanics final frozen report",
+        "admission_backtrack_checks": 255,
+        "flight_lifecycle_checks": 1764,
+        "both_hero_dodge_contact_checks": 216,
+        "result": "All pass with final bounds; no further geometry change requested.",
+        "limits": "Native Art/support review and human balance remain separate."
+      }
+    },
+    "cobra_and_runoff": {
+      "status": "Signed 342 (b6b16df4). Mechanics reports 396 Cobra and 180 Downspout cases passed. Level Design reviewed both Normal heroes at both sites per hazard in .scratch/dd342/final/. Both gutter connections held across camera offsets and both dives kept their warned direction. Staged captures isolated the encounters. Combined street balance remains open.",
+      "hover_x": [
+        2130,
+        4060
+      ],
+      "approach": "Introduce the first dive on flat pavement before the first Joint Viper. Test the second from both the sidewalk and the first scaffold deck. Preserve retreat space on each side.",
+      "outlet_x": [
+        1783,
+        6210
+      ],
+      "mounts": "Run each pipe from the right end of the porch gutter down the outside corner post. Show the gutter joint, wall straps and outlet elbow. Keep pipes off the middle of the facade and clear of doors, windows and steps. Leave all 32 px of falling water visible from the outlet at y320 to the sidewalk at y456.",
+      "corner_reference": "Red house on panel 2 and blue house on panel 7. Follow each existing upper roof drain to the porch roof, then check the lower gutter connection and post alignment in the running street. If a house changes, refit the mount and water together.",
+      "checks": "Test waiting dry and crossing in both directions with both heroes, including pursuit from the first hydrant and Rainsnake. Verify the later Hose Beast still admits and the quiet approach from x7120 remains clear."
+    },
+    "mixed_pressure": {
+      "status": "Signed 344 (73ef36da). All 12 packaged traversal checks passed. Human difficulty and visibility review remain open.",
+      "comparison": {
+        "source": "levels/first-call/campaign-encounters.json",
+        "normal_slots": 80,
+        "width_px": 15200,
+        "per_960_px": 5.05,
+        "residential_active_span": [
+          520,
+          7120
+        ],
+        "before": 10,
+        "after": 36,
+        "per_active_960_px": 5.24,
+        "per_full_960_px": 4.39,
+        "interpretation": "Opportunities per distance. Actual on-screen pressure varies with admissions, pursuit, stops and kills. Level 1 opening averaged 1.79–2.01 visible creatures in the historical runs in handoffs/normal-density-refinement-delivery.json."
+      },
+      "roster": {
+        "plug-ugly": 12,
+        "joint-viper": 8,
+        "flying-cobra": 8,
+        "rattlerang": 3,
+        "rainsnake": 2,
+        "hose-beast": 3
+      },
+      "cadence": "At least 0.45 s between admissions. Local caps of 2/3/4 for Easy/Normal/Hard apply to nearby arrivals. Pursuers can converge from different blocks.",
+      "route": [
+        "Keep the first trench takeoff clear. Start with the original Plug Ugly, then use the wire by the left porch bay and the branch between the two houses.",
+        "Follow the first runoff with overhead pressure and a rear ambush. Keep the supporting tree clear of the drain.",
+        "Stagger the second wire dive and sidewalk attackers around the buckle at x3040. Use the decks as alternate firing heights.",
+        "Use the service alley for the second added wire. Let the hose at x5550 detach beyond the second scaffold. Keep the coils at 3290, 3865 and 6900 inert.",
+        "Keep a dry approach to the blue outlet. End fresh admissions before the car and preserve the apartment approach."
+      ],
+      "checks": "Static Godot source frames checked at ten camera positions. The porch stairs, split-level entrance, downspouts, two scaffolds and alley remain readable. Check both fast traversal and a slower player stopping to fight, especially pursuit near the car.",
+      "admission_check": "Kept the original ten IDs. Plug Ugly 02 enters from x4820 to preserve its arrival window during a sprint. All 36 admitted in nine uninterrupted scheduler passes at 235, 240 and 311 px/s in each mode.",
+      "pressure_probe": {
+        "scope": "60 Hz Normal scheduler, no shots, fixed travel through the active stretch. Count unsuspended living actor footprints intersecting the viewport, including entries. This skips player physics and differs from Level 1 combat telemetry.",
+        "speed_px_s": [
+          235,
+          311
+        ],
+        "baseline_mean": [
+          1.1,
+          1.09
+        ],
+        "dense_mean": [
+          4.06,
+          3.88
+        ],
+        "baseline_percent_two_or_more": [
+          21,
+          19
+        ],
+        "dense_percent_two_or_more": [
+          88,
+          89
+        ],
+        "pursuit": "Stopping at x6600 for six seconds after skipping every fight peaked at five visible actors at either speed after the pursuit adjustment. Earlier peak at 235 px/s was eleven."
+      },
+      "source_routes": {
+        "test": "tests/residential_pressure.gd",
+        "passes": 12,
+        "coverage": "Both heroes, all modes, sidewalk and both scaffolds. Each run admitted all 36 and killed one enemy. Tony paused before the wire dives and took three hits. Sean took three via the scaffolds or four on the sidewalk. These are traversal routes, not full clears.",
+        "stationary": "Separate Normal spot checks at six locations per hero survived three-second stops with one or two hits. Local starts omit earlier pursuers."
+      },
+      "native_review": "Sampled both Normal routes in .scratch/dd344/final/hero0.mp4 and hero1.mp4. All 36 admitted. Tony finished via the decks with one health remaining, Sean via the sidewalk with two. Check whether successive glass cracks obscure threats or the apartment doorway. Separate Cobra sequences show patrol, a committed miss, turn and renewed pursuit."
+    }
+  },
+  "production_handoff": {
+    "authorized": "First Residential slice preparation/integration, house production art, first monster animation sheets and Audio sound proposals; no approval of unselected sounds or expanded exact length.",
+    "owners": {
+      "layout": "Level Design",
+      "runtime_build_and_asset_contract": "Engineering",
+      "scheduler": "Game Mechanics, file scope coordinated with Engineering",
+      "creature_spec": "Monsters",
+      "environment_and_sprite_art": "Art",
+      "sound_proposals": "Audio"
+    },
+    "first_enemy": "Plug Ugly; use latest Monsters contract, not older concept-sheet attack text.",
+    "delivery": "Initial street proof ended at the sewage/house doorway. Current planning replaces that endpoint with the mandatory apartment entrance; Engineering owns runtime integration. Full indoor traversal and later districts remain separate."
+  },
+  "level_pacing": {
+    "outdoor_sections": 3,
+    "indoor_sections": 2,
+    "outdoor_target_seconds_each": 60,
+    "outdoor_sections_named": [
+      "Residential",
+      "Commercial (likely, not locked)",
+      "Industrial (likely, not locked)"
+    ],
+    "indoor_detours": [
+      "Apartment (mandatory first interior; replaces house)",
+      "Laundromat (tentative preference)"
+    ],
+    "indoor_timing": "Separate pacing decision; no one-minute or three-screen duration guarantee.",
+    "boss_timing": "Separate from outdoor travel targets.",
+    "measurement": "Measure both heroes in normal active play, excluding dialogue/retries; avoid padding with forced waits or high enemy HP.",
+    "naming_limit": "Three outdoor sections remain the pacing direction; Commercial and Industrial are likely labels, not locked sector scope or a replacement for pending layout decisions."
+  },
+  "level_name": "City",
+  "sector_naming": {
+    "opening": "Residential",
+    "likely_later": [
+      "Commercial",
+      "Industrial"
+    ],
+    "status": "City named by Sean; later sector names and scope remain provisional.",
+    "selectors": "Engineering owns LEVEL=3 canonical, with 3-city and 3-residential aliases."
+  },
+  "first_interior": {
+    "status": "Mandatory apartment, replacing the house per Sean; Engineering relayed the decision on December 8, 2026.",
+    "placement": "First detour from Residential, exiting beyond the same collapsed street/sinkhole.",
+    "layout": "Lobby and shared circulation route; precise room layout and any stairs remain proposed, not implemented.",
+    "scope": "Two indoor detours remain planned. This replacement does not add a third interior, approve monsters or fix indoor duration.",
+    "prior_proposal": "Apartment was previously optional. The house bypass is superseded; prior concept rejections remain in force.",
+    "blockage_decision": {
+      "status": "Approved by Sean, relayed by Storyboarding December 10, 2026.",
+      "reason": "Missing roadway prevents crossing; heroes are not afraid to walk in sewage. Sewage rushes below the collapse.",
+      "continuity": "Exterior approach, apartment windows and rejoin show the same sinkhole edges and fixed landmarks.",
+      "approved_tony_line": "The road’s gone. Hang on—that apartment building goes around it. I’ll try through there.",
+      "limits": "Exact geometry remains to be authored and tested against ordinary hero movement. This record does not commission art or implement runtime changes. Earlier flood-only dialogue is superseded.",
+      "edge_behavior": "Sean explicitly confirms no death. A road-closed wooden sawhorse-style barricade with yellow/amber warning lights marks a nonlethal impassable boundary before the missing pavement. Keep the apartment entrance accessible on supported ground."
+    }
+  },
+  "residential_platforming": {
+    "status": "326 implementation geometry authored under Engineering contract; previous feature sketches superseded. Both-hero and pursuit/terrain validation pending.",
+    "features": [
+      {
+        "id": "utility-trench-01",
+        "x_span": [
+          800,
+          904
+        ],
+        "intent": "Single104px teaching trench before first encounter; flat takeoff and176px to initial Plug patrol start. Actual body/approach margin needs proof."
+      },
+      {
+        "id": "scaffold-01",
+        "rect": [
+          3900,
+          392,
+          256,
+          12
+        ],
+        "intent": "Playable64px raised deck, within provisional Sean jump height; both-hero landing verification required."
+      },
+      {
+        "id": "scaffold-02",
+        "rect": [
+          4900,
+          392,
+          256,
+          12
+        ],
+        "intent": "Playable64px raised deck, within provisional Sean jump height; both-hero landing verification required."
+      },
+      {
+        "id": "buckles",
+        "left_edges": [
+          400,
+          3040
+        ],
+        "width": 192,
+        "rise": 18,
+        "intent": "Continuous gentle raised pavement."
+      },
+      {
+        "id": "battery-car-01",
+        "x_span": [
+          6840,
+          7090.04
+        ],
+        "roof_height": 93.1,
+        "intent": "Unbadged hybrid hatchback. Both starters ignite the battery on the ninth landed hit.",
+        "damage_stages": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "constraints": "The roof supports traversal until ignition. Arcs warn from hit four. Retreat or wait out seven seconds of damaging fire before crossing the debris. Keep the quiet approach from x7120 clear."
+      }
+    ],
+    "general_fairness": [
+      "Preserve existing encounters unless evidence requires a coordinated change; distinguish patrol from real pursuit.",
+      "Check continuous approach, takeoff, crossing, landing and recovery for both heroes/costumes; do not accept a single frame-perfect witness.",
+      "Scenery feet/decks/rims must match collision and remain readable; scaffolding supports must not obscure the hero.",
+      "Keep apartment approach and final barricaded sinkhole nonlethal and unobstructed.",
+      "Both heroes can cross the intact roof or wait for the fire to expire. Human difficulty feedback remains open."
+    ],
+    "shelved": [
+      "Porch and awning routes",
+      "Pickup incentive for those routes"
+    ],
+    "future_only": [
+      "Potential buckled sidewalk reuse in Commercial/Industrial.",
+      "Future Commercial flaming dumpster near a fictional action-camera company as an Easter egg; absolutely no GoPro name or logos. Not part of this Residential integration."
+    ],
+    "implementation_geometry": {
+      "pits": [
+        [
+          800,
+          904
+        ]
+      ],
+      "one_way": [
+        [
+          3900,
+          392,
+          256,
+          12
+        ],
+        [
+          4900,
+          392,
+          256,
+          12
+        ]
+      ],
+      "buckles": [
+        400,
+        3040
+      ],
+      "buckle_size": [
+        192,
+        18
+      ],
+      "car_x": 6840,
+      "car_width": 250.04,
+      "car_roof_height": 93.1,
+      "floor_y": 456
+    },
+    "validation_326": {
+      "source": "Engineering final signed326 report",
+      "whole_route": "Both heroes/all three modes:8 kills and apartment door passed.",
+      "works_checks": 412,
+      "works_scope": "Both heroes Normal at30/60/120Hz",
+      "monster_terrain_checks": 291240,
+      "limits": "Automated evidence and bounded native frame review; human platforming balance remains open.",
+      "native_ld_review": {
+        "evidence": [
+          "/tmp/dd326/final/sheet0.jpg",
+          "/tmp/dd326/final/sheet1.jpg"
+        ],
+        "result": "No blocking sampled layout/contact issue for both heroes: trench, decks, buckles, car roof/fire/wreck readable. Lane path in front of scaffold.",
+        "limits": "Frame sheets only; not continuous motion or independently timed7s burn."
+      }
+    }
+  }
+}

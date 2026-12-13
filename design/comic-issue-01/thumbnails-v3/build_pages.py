@@ -20,13 +20,13 @@ INK = HexColor('#282521')
 WHITE = HexColor('#fffef8')
 
 
-def wrap(text: str, maximum: float) -> list[str]:
+def wrap(text: str, maximum: float, font: str = 'Comic') -> list[str]:
     """Find balanced lines within the requested width without changing the type size."""
     words = text.split()
 
     @lru_cache(None)
     def width(start: int, stop: int) -> float:
-        return pdfmetrics.stringWidth(' '.join(words[start:stop]), 'Comic', SIZE)
+        return pdfmetrics.stringWidth(' '.join(words[start:stop]), font, SIZE)
 
     for count in range(max(1, math.ceil(width(0, len(words)) / maximum)), len(words) + 1):
         target = width(0, len(words)) / count
@@ -55,8 +55,9 @@ def wrap(text: str, maximum: float) -> list[str]:
 
 def speech(canvas: Canvas, text: str, item: dict, previous: list[float] | None) -> dict:
     """Draw a close-fitting balloon whose optional tail stops above the designated head."""
-    lines = wrap(text, item['width'])
-    w = max(pdfmetrics.stringWidth(line, 'Comic', SIZE) for line in lines) + 34
+    font = 'Courier-Bold' if item.get('radio') else 'Comic'
+    lines = wrap(text, item['width'], font)
+    w = max(pdfmetrics.stringWidth(line, font, SIZE) for line in lines) + 34
     h = len(lines) * LEADING + item.get('padding', 18)
     x, top = item['center'] - w / 2, item['top']
     y = HEIGHT - top - h
@@ -88,6 +89,12 @@ def speech(canvas: Canvas, text: str, item: dict, previous: list[float] | None) 
                   (x, mid - 5), (x - 30, mid - 5), (x - 24, mid + 1),
                   (tip_x, HEIGHT - tip_top), (x - 16, mid + 9), (x - 22, mid + 3),
                   (x, mid + 6), (x, y + h - 10)]
+        if item.get('radio_tail_edge') == 'bottom':
+            anchor = max(x + 25, min(tip_x, x + w - 25))
+            points = [(x + 10, y + h), (x + w - 10, y + h), (x + w, y + h - 10),
+                      (x + w, y + 10), (x + w - 10, y), (anchor + 10, y),
+                      (tip_x, HEIGHT - tip_top), (anchor - 10, y),
+                      (x + 10, y), (x, y + 10), (x, y + h - 10)]
         p.moveTo(*points[0])
         for point in points[1:]:
             p.lineTo(*point)
@@ -138,7 +145,7 @@ def speech(canvas: Canvas, text: str, item: dict, previous: list[float] | None) 
     p.close()
     canvas.drawPath(p, fill=1, stroke=1)
     canvas.setFillColor(INK)
-    canvas.setFont('Comic', SIZE)
+    canvas.setFont(font, SIZE)
     for index, line in enumerate(lines):
         canvas.drawCentredString(item['center'], HEIGHT - top - 23 - index * LEADING, line)
     return {'text': text, 'lines': lines, 'bounds': [x, top, w, h], 'target': item.get('target')}

@@ -75,6 +75,94 @@ exceptions and reflected-shot behavior remain undecided. No gameplay or balance 
 with 25 representative examples, existing/proposed markers, and distinct absorption, reflection and targeting diagrams.
 Visual reference only; no runtime changes.</p>
 </section>
+<h2>Prototype 346 · Flying Cobra venom volleys</h2>
+<p>All eight <a href="bestiary/flying-cobra/preview.json">Flying Cobras</a> stay aloft to spit.
+Watch the throat turn green during the 0.9-second hiss warning. Move sideways and three globs
+will fly toward your old position. They leave no puddles. The Cobra shifts sideways,
+turns if needed and takes fresh aim. It still has 72 HP. Rattlerangs keep their wire dives.</p>
+<p>Each release plays <a href="audio/alternatives/DD-S0257/DD-S0257.1.wav">a short spit</a>
+over the existing hiss and shared rotor. Both recorded Normal runs admitted all 36 enemies.
+Each recorded 24 releases along the route and nine in a separate dodge and contact sequence.
+Audio review matched every release to a single cue without clipping.
+Art reviewed both directions, the turn and the return volley. Glass briefly obscures a release
+in Sean’s run, though the moving shots remain visible.</p>
+<p>The signed Mac build passed all 18 street runs and
+<a href="tests/residential_cobra_counters.gd">1,260 movement, contact and counterfire cases</a>
+across both heroes, all difficulties and 30, 60 and 120 Hz.
+<a href="tests/flying_cobra_venom.gd">Projectile checks</a> cover pause, interruption, ground,
+death and retry. Judge visibility through cracked glass and the spit volume in crowded play.</p>
+<h2>Prototype 345 · Flying Cobra sounds</h2>
+<p>Visible active Cobras share one <a href="audio/alternatives/DD-S0254/DD-S0254.1.wav">four-second rotor</a>.
+Each attack starts a <a href="audio/alternatives/DD-S0255/DD-S0255.3.wav">1.75-second hiss</a>
+at the end of aiming, as the Cobra draws back. The rotor drops 9 dB under the warning.
+Overlapping hisses share the volume. Hit and death sounds remain auditions.</p>
+<p>The <a href="tests/flying_cobra_audio.gd">audio checks</a> cover overlap, cancellation, pause, mute,
+offscreen silence, death and retry. All 18 street runs passed. Both recorded Normal routes
+matched the previous build’s movement and attack logs. Two warnings overlapped in each mix without clipping.
+Listen for the balance between the warnings, weapons and music during crowded fights.</p>
+<h2>Prototype 344 · Residential pursuit and crowds</h2>
+<p>The <a href="data/residential.json">street</a> now has 36 monster slots, up from ten.
+There are twelve Plug Uglies, eight Joint Vipers, eight Flying Cobras, three Rattlerangs,
+two Rainsnakes and three Hose Beasts. Three hose mounts remain decoys. The two corner Downspouts
+are separate hazards. Entrances can still expire if the hero outruns a safe opportunity.</p>
+<p><a href="scripts/flying_cobra.gd">Flying Cobras</a> patrol in two dimensions and give chase once they spot you.
+They pull back for 0.9 seconds, down from 1.2, and hold a minimum hover of 0.1875 seconds, down from 0.25.
+Move past the locked aim point to dodge. The Cobra recoils, turns and can dive again beyond its original patrol.
+Warnings start at least 0.65 seconds apart. Fully offscreen Cobras wait for backtracking with their health intact.</p>
+<p>Signed local Mac checks cover both heroes on all difficulties. The
+<a href="tests/residential_pressure.gd">full street test</a> passed 18 runs covering the decks, sidewalk and starter fire in crowds.
+All slots activated in every run. When stopping to fight, Tony killed three and Sean killed two.
+Their starters damaged 10–12 distinct enemies while multiple species were active onscreen.
+The <a href="tests/residential_street.gd">ten-kill accuracy test</a> retains the original subset.
+Normal recordings show all 36 admissions on each route, with one kill before timed escapes.
+Tony finished with one health point and Sean with two. Review the challenge and how much of the street
+the two ten-second Rainsnake fractures obscure during fast runs. The preview still ends at the apartment.</p>
+<h2>Prototype 343 · Porch gutter connections</h2>
+<p>Each Residential Downspout now connects to its own porch gutter. The tall red porch
+has a strapped riser and the lower blue porch has a shorter elbow. The front rim covers
+the start of the stream. Outlet locations, warning time and damage are unchanged.</p>
+<p>For future houses, choose a mount in the <a href="data/residential.json">street layout</a>.
+Fit the gutter and fasteners to the actual corner post. Register the mount and its matching
+front rim relative to the outlet in the <a href="scripts/residential_sky_view.gd">renderer</a>.</p>
+<h2>Prototype 342 · Flying Cobras and corner Downspouts</h2>
+<p>Two Flying Cobras hover above the Residential street, one over the first scaffold.
+Each draws back for 1.2 seconds before diving at the spot it picked. Sidestep after the
+windup begins or fire upward. A Cobra takes six Pressure Gun hits or four Heavy Plunger hits.</p>
+<p>Two porch corners drain onto the sidewalk. Watch for 1.2 seconds of harmless drips,
+then move clear of the falling water. Shots pass through. The pipes stay in place and
+the dry interval gives both heroes time to cross.</p>
+<p>Both heroes cleared all ten enemies and reached the apartment on all three difficulties
+in the signed Mac build. The <a href="tests/residential_cobra_counters.gd">Cobra checks</a> and
+<a href="tests/residential_downspout_counters.gd">Downspout checks</a> cover both approaches
+at 30, 60 and 120 Hz. Cobra audio auditions still await selection.</p>
+<h2>Prototype 341 · Yellow scaffold trial</h2>
+<p>Both Residential scaffolds now have a solid yellow landing edge with short black marks at the ends.
+Chipped yellow posts, rusty joints and charcoal braces support worn wood planks. The decks remain
+64 pixels above the sidewalk. Tony and Sean can still jump onto either deck or walk past it at street level.</p>
+<h2>Prototype 340 · Joint Viper ambush timing</h2>
+<p>Both City Vipers keep the two seconds of cracking pavement before each ambush. Once the Viper
+appears, it rises for half a second and winds up for half a second before striking. This shortens
+the time from first appearance to attack from 1.95 seconds to 1 second. The water whip still lasts
+0.42 seconds. Hose Beast keeps its 1.2-second burnout.</p>
+<h2>Prototype 339 · Straight shots against Rainsnake</h2>
+<p>Tony and Sean can hit the slithering Rainsnake with level shots while standing or running.
+Only the incoming shot target over the coil reaches higher during pursuit and turns. Jump clearance,
+contact damage, health and the glass impact are unchanged. The
+<a href="tests/rainsnake_starter_shots.gd">shot checks</a> cover both directions and all three difficulties.</p>
+<h2>Prototype 338 · Numbered boss shortcuts</h2>
+<p><code>make run LEVEL=1-boss</code> starts The Clogfather at full health with his introduction.
+<code>make run LEVEL=2-boss</code> starts the AYCE entrance and suit transformation with all 12 hits remaining.
+The existing one-hit finale shortcuts still work. <code>LEVEL=3-boss</code> is reserved until City has
+a playable boss. <code>make run LEVEL=city</code> reaches the apartment entrance.</p>
+<h2>Prototype 337 · Tony’s running animation</h2>
+<p>Tony’s hair now keeps its idle color when he starts running. All six running poses were
+checked facing left and right in the Service Entrance on Easy, Normal and Hard. The correction
+preserves the original shading, silhouettes, animation timing and HUD portraits.</p>
+<h2>Prototype 336 · Dialogue spacing</h2>
+<p>BJ’s subtitle now sits beside his name. Each speaker has the same space for dialogue above the
+Continue and Skip controls. The four-line report on page 3 of Service Entrance keeps its original
+wording, line breaks and type size. Both heroes’ opening and ending pages were checked at 960×540
+with keyboard, Xbox, PlayStation and generic controller prompts.</p>
 <h2>Prototype 335 · Loading and download size</h2>
 <p>On the M3 Max, three scripted runs per build put median first-job preparation at 9.56 seconds,
 down from 11.17. The ride card took 5.13 seconds, down from 9.00. Preparing the HUD behind the card
@@ -812,7 +900,7 @@ approved mechanics, validation limits and prior concept iterations. The existing
 Concept approval never authorizes replacing gameplay heroes with painted illustrations.
 The entrance retains three seconds of clear travel, the approved howl, panic, paused zoom, unified morph and head reveal.
 </p>
-<p>The direct Residential preview spans eight illustrated blocks with six encounters. The campaign still ends
+<p>The direct Residential preview spans eight illustrated blocks. The campaign still ends
 after The Last Supper. The apartment interior and full outdoor pacing remain future work.</p>
 <p><strong>City loading artwork (deferred).</strong> Keep the current street scenes for now. Once several City monsters are fully designed and playable, have Art illustrate Tony and Sean facing those monsters in the style of the Level 1 and Level 2 loading screens.</p>
 <p><strong>Residential extension delivered.</strong> The preserved 303 build triples uninterrupted travel
@@ -844,9 +932,13 @@ Hose Beast has three double-rev/tire-squeal windup auditions DD-S0248.1–.3, ea
 with a clean launch cutoff; selection remains pending and no cue is integrated.
 All enemies are new. Sean keeps Plug Ugly and approves the rooted erupting cobra Joint Viper, mobile rolling
 Hose Beast, buried bomb-lobbing Septic Tank and Pop-Up Punk as concepts. The old Viper loop/cinch and waiting-pocket
-proposal is superseded. Lawn Enforcement Officer remains provisional; Post Haste is out.
+proposal is superseded. Post Haste is out.
+<strong>Residential trial in local Mac Prototype 346.</strong> Eight Flying Cobras patrol and pursue with three-shot volleys. Two Downspouts warn
+with harmless drips before pouring damaging runoff onto the sidewalk.
+<strong>When Commercial work begins, add Lawn Enforcement Officers.</strong> Place the animated sprinkler
+arrays along commercial landscaping. Their spray reduces traction without inflicting direct damage.
 <a href="design/level-three/monster-concepts/backflow-bandit-gameplay-v1.png">Bandit’s review concept</a>
-is delivered; the creature remains undecided. Downspout, Sally and Bibbler also remain undecided. Natural variation in familiar and new attack directions
+is delivered; the creature remains undecided. Sally remains undecided and Hose Bibbler was dropped. Natural variation in familiar and new attack directions
 is desired; no placement, route length, miniboss rank or runtime approval is inferred. Sean provisionally selected <strong>The Main Event</strong>, a giant rooted municipal pipe network
 carrying BJ’s wrecked vans. The opening photo shows those vans around apparently ordinary mains; matching
 wrecks and pipe contacts reveal the culprit when the network erupts in the service yard. Earlier boss alternatives
@@ -893,7 +985,20 @@ Sean likes the exposed hiss/rattle direction; action auditions DD-S0243.5 (hit) 
 now await selection, with no runtime integration;
 Rainsnake’s DD-S0245.1–DD-S0246.1 remain available.
 These remain unselected and unintegrated; death cues fit the provisional 0.65-second animation.
-Rainsnake lunge hiss auditions DD-S0247.1–.3 are ready for selection; final attack timing and integration remain pending.
+<strong>December 12 · Snake audio auditions.</strong> Sean rejected the first three Rainsnake hisses.
+The <a href="audio/drain-damage-sound-auditions.html">audition catalog</a> has three new recordings of the approach
+(DD-S0247.4–.6). Two start at launch and one starts during the warning. All end at glass contact.
+Flying Cobra has a hit (DD-S0252.1) and a death (DD-S0253.1) with a slowing tail and a body drop at 0.48 seconds.
+All five await selection before gameplay integration.
+See the <a href="audio/sources/residential-snake-auditions-v2/manifest.json">cue timings and sources</a>.
+<strong>Flying Cobra flight and attack audio.</strong>
+Sean rejected both initial warnings. The revised
+<a href="audio/alternatives/DD-S0255/DD-S0255.3.wav">1.75-second hiss</a> uses one continuous snake recording
+at 92% of the natural Rainsnake take’s speed. It starts at the 0.9-second windup and continues through all three venom shots. The
+<a href="audio/alternatives/DD-S0256/DD-S0256.3.wav">paired preview</a> lowers the existing helicopter loop
+by another 9 dB under the hiss. The game plays the
+<a href="audio/sources/flying-cobra-flight-v2/manifest.json">two selected recordings</a>
+separately so one rotor can serve the whole group. The combined preview stays in the audition catalog. Each release now adds DD-S0257.1 in the game.
 <strong>Rainsnake review:</strong>
 <a href="design/level-three/monster-concepts/rainsnake-five-frames-v1/sequence.png">Five-frame concept sequence</a>
 shows a larger branch wrap and camera-facing attack. These are five static review frames, not a runtime animation
@@ -1925,7 +2030,7 @@ Bright retro pixels. Adult humor. Forgiving action. One playable milestone at a 
 <p>Prototype 228 keeps both S.E.D. blood trails visible through waiting and inspection, fading as the skis submerge.</p>
 <p>Prototype 227 animates Life Lost and Game Over with dripping menu plates and a red cross drawn over the latest lost life.</p>
 <p>Prototype 226 shows SPACE or B at the bottom right of skippable dialogue according to the last input device. Direct Level 2.1 runs return to the landing after a lost life.</p>
-<p class="meta">Updated December 12, 2026 · Current build: Prototype 335 / 0.335.0 · Primary target: Apple Silicon macOS</p>
+<p class="meta">Updated December 12, 2026 · Current build: Prototype 346 / 0.346.0 · Primary target: Apple Silicon macOS</p>
 <p><strong>Prototype 135 — faster fidget and smoother ride transitions:</strong> Fresh fidget presses work
 at half-second intervals, including audio retriggers. Jumping fidgets leave a brown cloud anchored above its release
 point until fully offscreen. Encounter graphics are prepared and rendered offscreen during startup, then reused;
@@ -2582,7 +2687,7 @@ keep investigating. See the <a href="handoffs/hero-run-cycle-revision.json">revi
 <p><strong>Gnatastrophe — sewer-fly swarm:</strong> October 16: Sean selected <em>Gnatastrophe</em> as the working swarm name. Revised aviation-themed lore is drafted; Gnatastrophe is saved as a possible future boss name only; <a href="handoffs/sewer-fly-story.json">editorial handoff</a> ready.  Tight, slow random swarm with no pursuit; contact harms heroes and monsters. Asymmetric swarm revision2 includes hover, four movement directions and death source frames for review. Prototype 39 integrates initial 12 HP tuning with corrected v3 slicing; live animation readability and balance remain pending. <a href="bestiary/sewer-flies/preview.html">Preview</a>.</p>
 <p class="meta">Repository baseline: curated Prototype 52 source is organized into subsystem commits, with Git LFS for retained binary assets. Obsolete publication drafts and rejected artwork remain local; the game version is unchanged.</p>
 <p class="meta">Magazine publishing: GitHub Pages workflow renders the stable current PDF into a mobile-friendly HTML reader with an original PDF download. The initial GitHub Pages deployment succeeded and the public reader is live. Subsequent updates publish after the generated PDF is committed and pushed to main.</p>
-<p class="meta">October 16, 2026: local repository moved to /Users/sfoley/repos/drain_damage. Documentation, asset-reference paths, local cache references, and clean-build tool shortcuts updated; game version unchanged.</p>
+<p class="meta">October 16, 2026: local repository moved to the local project directory. Documentation, asset-reference paths, local cache references, and clean-build tool shortcuts updated; game version unchanged.</p>
 <p class="meta">Making-of book: Storyboarding curates generous early/middle/late development coverage, including milestone screenshots, comparisons, funny failures, and design changes. Engineering preserves builds and supplies authorized captures. Keep earlier chapters intact and track missing screenshots for a future approved session. New captures and making-of artifacts use YYYYmmdd-HHMMSS timestamps in America/Los_Angeles, with timezone/offset metadata. Historical exact times are retained only where known, never guessed.</p>
 <p class="meta">Making-of album planning: Marketing is assigned a Day 01, Day 02, and onward editorial/production plan, grouping actual dated screenshots and features added. Proposed look: an old photo album with taped Polaroid-style prints and handwritten black-marker captions. Coordinate with Storyboarding and Art; planning only, layout and publication await review.</p>
 <p class="meta">October 17: Sputtervalve name and pressure-valve design basis are approved (recovered user decision at 13:31 PDT); backstory remains pending. Body readability remains pending with Art. Target body scale is 1.5× around its foot anchor, with matching muzzle and body collision scaling; high-contrast repaint and clearance validation remain separate from the delivered Prototype 56 projectile correction.</p>

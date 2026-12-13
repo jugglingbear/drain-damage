@@ -6,8 +6,8 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import secrets
 import plistlib
+import secrets
 import subprocess
 import sys
 from pathlib import Path
@@ -41,6 +41,8 @@ def launch_arguments(environment: dict[str, str]) -> list[str]:
         raise ValueError("Choose exactly one LEVEL, MINIBOSS or BOSS selector.")
     kind = selected[0]
     target = environment[kind]
+    if kind == "LEVEL" and target in REGISTRY["unavailable_levels"]:
+        raise ValueError(f"LEVEL={target}: {REGISTRY['unavailable_levels'][target]}")
     if not any(
         item["kind"] == kind.lower() and (item["id"] == target or target in item.get("aliases", []))
         for item in REGISTRY["targets"]
@@ -88,8 +90,12 @@ def main() -> int:
     args = parser.parse_args()
     if args.list:
         for target in REGISTRY["targets"]:
-            print(f"{target['kind'].upper()}={target['id']}  {target['name']}")
-        print("No full BOSS target is implemented. HERO=tony|sean DIFFICULTY=easy|normal|hard SEED=0..2147483647")
+            for selector in [target["id"], *target.get("aliases", [])]:
+                print(f"{target['kind'].upper()}={selector}  {target['name']}")
+        for selector, reason in REGISTRY["unavailable_levels"].items():
+            print(f"LEVEL={selector}  Unavailable: {reason}")
+        print("HERO=tony|sean DIFFICULTY=easy|normal|hard SEED=0..2147483647")
+        print("SCREENSHOT_MODE=1 freezes on Y, HP=N sets starting health, INVINCIBLE=1 protects HP")
         return 0
     try:
         return subprocess.run(command(dict(os.environ), args.preview, args.check), cwd=ROOT, check=False).returncode

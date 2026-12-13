@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-11",
+  "status": "Sean rejected these three processed breath auditions. Retained for reference only.",
+  "replacement_auditions": "audio/sources/residential-snake-auditions-v2/manifest.json",
+  "candidates": [
+    {
+      "id": "DD-S0247.1",
+      "name": "Sharp open-mouth hiss",
+      "path": "audio/alternatives/DD-S0247/DD-S0247.1.wav",
+      "duration_seconds": 1.1973242630385488,
+      "filters": "aresample=44100,asetrate=44100,aresample=44100,highpass=f=1800,lowpass=f=11000",
+      "sha256": "2bfc9129aed7f4baec7140b97bc52bb39d906234cc0ce38f0ebb532818572e10"
+    },
+    {
+      "id": "DD-S0247.2",
+      "name": "Deep broad hiss",
+      "path": "audio/alternatives/DD-S0247/DD-S0247.2.wav",
+      "duration_seconds": 1.396281179138322,
+      "filters": "aresample=44100,asetrate=31752,aresample=44100,highpass=f=700,lowpass=f=8000",
+      "sha256": "4d659d37ae0ab232149e4d4b59b76fb74c0093c4f1745bebd337f098956b73c2"
+    },
+    {
+      "id": "DD-S0247.3",
+      "name": "Long rising hiss",
+      "path": "audio/alternatives/DD-S0247/DD-S0247.3.wav",
+      "duration_seconds": 1.7940816326530613,
+      "filters": "aresample=44100,asetrate=39690,aresample=44100,highpass=f=1200,lowpass=f=10500",
+      "sha256": "4bc1d89a191f5eb012b09b2a962914488e8a56e6bf3b80b6a51f21b3440dbadb"
+    }
+  ],
+  "source_path": "audio/sources/recorded-creatures-cc0-v1/rubberduck/breath.ogg",
+  "source_sha256": "d6ecfd092c261059701fe81581957ce6e67c1737978449bbd98ec6d4f30abb7f",
+  "author": "rubberduck; Audio processing",
+  "license": "CC0-1.0",
+  "provenance_manifest": "audio/sources/recorded-creatures-cc0-v1/manifest.json",
+  "description": "Designed hisses from recorded breath, not field recordings of a real snake.",
+  "lifecycle": "Fit selected hiss to lunge timing; stop on interrupted attack/death/reset, pause with action. No constant idle hiss.",
+  "validation": "All files decode as mono44100Hz PCM16, nonempty and without full-scale clipping."
+}

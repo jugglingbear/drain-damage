@@ -1,0 +1,58 @@
+{
+  "status": "Build314 ship captures: bounded independent visual review passed for both Normal heroes/front and rear warnings",
+  "asset": "assets/bestiary/hose-beast/burnout-smoke.png",
+  "generator": "Built-in image_gen",
+  "prompt": "Transparent pixel-game VFX sprite strip for burning rubber warning. EXACTLY FOUR equal landscape cells in one horizontal row, each256wide128high. No creature, no wheel, no lettering, no ground/background. In EVERY cell the smoke origin/contact point is pixel(96,112); a tight charcoal-gray scuff at that point emits several clearly readable curling RUBBER SMOKE puffs that drift RIGHT and UP to x220,y28. Progressively changing loop shapes, compact turbulent clusters, dark charcoal outlines and soft medium-gray to pale-gray interiors, mostly opaque readable core with translucent wispy outer tips. Strong silhouette at gameplay display half-size128x64. Lower contact cloud small, clouds behind/to right, keep left half clear for green coil actor. Not brown dust, not water, not fire or sparks. Crisp outlined detailed pixel-art effect matching a gritty colorful 2D side-scroller. Four distinct but smoothly related looping frames, all inside own cell, transparent gutters, true alpha background. Canvas1024x128 proportion or larger exact proportional.",
+  "source": "source.png",
+  "cell": [
+    256,
+    128
+  ],
+  "frames": 4,
+  "source_scale": 0.5,
+  "contact_anchor": [
+    96,
+    112
+  ],
+  "logical_draw_offset": [
+    -48,
+    -56
+  ],
+  "direction": "Source drifts right/up behind left-facing coil. Mirror horizontally around contact anchor for right-facing coil.",
+  "layer": "Behind actor; root at actual sidewalk contact feet, not nozzle.",
+  "playback": "Loop frames0..3 at12fps during brace. Fade in over first0.12s, sustain visible core through warning, stop emission at charge; optional brief0.15s fade-out. Keep smoke opacity near1; original faint puff remains superseded for this cue.",
+  "processing": "Generated alpha cleaned below32; four cells cropped to opaque plume, fitted140x96 max, lowest dense contact centroid aligned to96,112.",
+  "review": "Inspected native-contact.png with actual rolling hose pixels; gray curls remain visible behind coil and rooted at floor. Native package pending.",
+  "preserved": "Original puff and existing hose sprite strips untouched.",
+  "sha256": "d311e86cc62515dfc03eaf67f61d0822854fd4b88bb425c2f81130a6f41578de",
+  "native_review": {
+    "evidence": [
+      "/tmp/dd314/ship/encounters0.mp4",
+      "/tmp/dd314/ship/encounters1.mp4"
+    ],
+    "sample_windows_seconds": {
+      "tony": [
+        [
+          1.2,
+          2.25
+        ],
+        [
+          8.3,
+          9.35
+        ]
+      ],
+      "sean": [
+        [
+          1.2,
+          2.3
+        ],
+        [
+          9.65,
+          10.75
+        ]
+      ]
+    },
+    "result": "Gray rubber smoke distinct behind coil, floor-rooted emission, spin-in-place readable and cutoff at charge. Both facings mirror trail behind movement direction. Coil and lane remain visible.",
+    "limits": "4fps visual samples; not every frame, audio listening, controller playtest or all costumes."
+  }
+}

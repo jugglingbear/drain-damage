@@ -4,12 +4,12 @@
   "status": "Eleven independent pencil roughs delivered for Comic composition and lettering review; not finished artwork or publication.",
   "method": "Built-in image_gen",
   "references": {
-    "models": "/Users/sfoley/repos/drain_damage/design/comic-model-sheets-v1/lineup-heads-candidate.png",
-    "gear": "/Users/sfoley/repos/drain_damage/design/comic-issue-01/restroom-closure/p3p5.png",
-    "manager": "/Users/sfoley/repos/drain_damage/design/comic-issue-01/restroom-closure/p3p4.png",
-    "kitchen": "/Users/sfoley/repos/drain_damage/design/comic-issue-01/pages-7-8/references/kitchen.png",
-    "stairs": "/Users/sfoley/repos/drain_damage/design/comic-issue-01/pages-7-8/references/stairs.png",
-    "mechanical": "/Users/sfoley/repos/drain_damage/design/comic-issue-01/pages-7-8/references/mechanical-room.png"
+    "models": "design/comic-model-sheets-v1/lineup-heads-candidate.png",
+    "gear": "design/comic-issue-01/restroom-closure/p3p5.png",
+    "manager": "design/comic-issue-01/manager-model-v1/manager-model-candidate.png",
+    "kitchen": "design/comic-issue-01/pages-7-8/references/kitchen.png",
+    "stairs": "design/comic-issue-01/pages-7-8/references/stairs.png",
+    "mechanical": "design/comic-issue-01/pages-7-8/references/mechanical-room.png"
   },
   "clarifications": [
     "Kitchen doors lead to service corridor; ballroom is separate across corridor.",
@@ -102,5 +102,623 @@
     "reference": "https://www.swagelok.com/downloads/webcatalogs/en/ms-05-69.pdf",
     "mechanics": "Fixed vertical stem; handle quarter-turns horizontally. Open/high unchanged; closed/low retained.",
     "qa": "Inspected all replacements. Close-up hand partly occludes pivot; Comic to verify matched-shot readability."
+  },
+  "finish_pass": {
+    "date": "2026-11-26",
+    "status": "Eleven independent ink/color candidates delivered and self-reviewed; Comic assembly and final page QA pending.",
+    "style_base": "../restroom-closure/p3p5.png",
+    "identity_base": "design/comic-model-sheets-v1/lineup-heads-candidate.png",
+    "staging_review": "Comic November26: corrected P7P2 elbow/towel and P8 horizontal valve rotation accepted for finishing; final page acceptance separate.",
+    "prompts": "finished/prompts.json",
+    "limitations": [
+      "No publication.",
+      "P7P1 corridor outside ballroom; kitchen reached separately in P7P2.",
+      "All lettering supplied separately by Comic."
+    ],
+    "panels": [
+      {
+        "id": "p7p1",
+        "path": "finished/p7p1.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p7p2",
+        "path": "finished/p7p2.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p7p3",
+        "path": "finished/p7p3.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p7p4",
+        "path": "finished/p7p4.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p7p5",
+        "path": "finished/p7p5.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p8p1",
+        "path": "finished/p8p1.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p8p2",
+        "path": "finished/p8p2.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p8p3",
+        "path": "finished/p8p3.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p8p4",
+        "path": "finished/p8p4.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p8p5",
+        "path": "finished/p8p5.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      },
+      {
+        "id": "p8p6",
+        "path": "finished/p8p6.png",
+        "status": "Art inspected; Comic final acceptance pending"
+      }
+    ],
+    "corrections": [
+      "P7P2: back carrier restored; thin faucet stream reaches soapy palm.",
+      "P7P4: single porthole doorway matches P7P3; flashlight removed.",
+      "P7P5: duplicate held nozzle removed; single connected nozzle remains stowed.",
+      "P8P2: horizontal pipe color matched to P8P3.",
+      "P8P4: closed handle narrowed to flat foreshortened blade.",
+      "P8P6: back-stowed plunger cup restored.",
+      "P8P1: fresh rough-based finish restores canonical shoulder-to-opposite-hip baldric direction."
+    ],
+    "remaining": [
+      "Comic assembled-page acceptance, cropping and editable lettering.",
+      "Pages9\u201312 remain gated on reference review; jetter independent water supply unresolved."
+    ],
+    "self_review": "All11 images visually inspected. Matched open/high and closed/low valve pair; corrected nozzle count, stowage, water contact, doorway and flat lever. Latest P8P1 has darker concrete; compare assembled-page palette before final acceptance."
+  },
+  "manager_continuity": {
+    "date": "2026-11-26",
+    "model_approved": true,
+    "status": "P7P3/P4/P5 and P8P1 corrected and self-reviewed; Comic assembly QA pending",
+    "outputs": {
+      "p7p3": "exec-934f1d55-648c-4b4c-abe0-aec396dcdbfc.png",
+      "p7p4": "exec-df538943-dde2-478a-a045-449426f35837.png",
+      "p7p5": "exec-b3ef3fe6-8ebb-4831-b785-17725c1ba4c7.png",
+      "p8p1": "exec-d2fe913c-9ef1-4e31-8c88-b63cf6549e8c.png"
+    },
+    "preserved_originals": "raw/manager-continuity-before",
+    "scope": "Manager only; P5 folder removed; P8P1 near/right chest left plain with badge/square on occluded far/left chest."
+  },
+  "radio_relocation_roughs": {
+    "date": "2026-11-26",
+    "status": "Inspected roughs delivered; Comic lettering and assembled review pending.",
+    "sources": {
+      "p8p7": "exec-545d87f0-8515-4c88-bac9-a8325c1ffd82.png",
+      "p8p8": "exec-abecd456-fad3-4e19-8a69-1e10d8bbe579.png"
+    },
+    "qa": [
+      "P8P7 has upper wall for report/reply and lower-right space for BJ overlay; Tony hair begins around35%, face lower. Balloon fit must avoid hair; no additional variants generated.",
+      "P8P8 weary exhale, separate soul patch/chin beard, no baked lettering.",
+      "P10P3 no radio; both on dry landing look toward mat. Sean indicates mat while Tony looks; script does not require Tony pointing.",
+      "P10P4 attentive step with arms relaxed; sigh puff removed, dry footing and equipment retained."
+    ],
+    "method": "Built-in imagegen, one image per panel; P10P4 local puff removal follow-up."
+  },
+  "dec01_finished_delivery": {
+    "p8p7": {
+      "path": "design/comic-issue-01/pages-7-8/finished/p8p7.png",
+      "source": "generated-image:exec-44f8496c-3c0e-4963-bf46-83cbd89f4a27.png",
+      "prompt": "Finish ONE standalone unlettered comic panel p8p7. Input1 is CURRENT APPROVED rough pose/composition: preserve exact framing/aspect, positions, scale, geometry, props and all dialogue space. Input2 is definitive finished STYLE/COLOR master: match its controlled faded vintage comic color, clean detailed ink contours, fine hatching and subtle paper grain. Convert pencil/wash to finished ink/color, not photoreal/oil/anime, no intense orange wash or oversaturation. Remaining references are IDENTITY/GEOMETRY/PROP only, never copy their layouts or text. Mechanical-room radio report. Preserve upper wall/BJ overlay space, radio in Sean hand; no rendered BJ or text. Canonical heroes if present: Tony taller lean dark spiky hair navy shirt khaki trousers red jetter backpack ONE hose-connected nozzle; Sean shorter strong adult bald orange shirt blue overalls, chin beard PLUS separate soul patch, NO moustache/cheek beard. White ankle shoe covers where feet visible. Back plunger cup up secure on diagonal carrier until drawn; no duplicate tool. Preserve normal anatomy and hand contact. No new water supply, no weapon firing, no added characters, no text/balloons/bands. Keep approved room architecture and palette consistent. Deliver only this single image, same composition and ratio as first reference.",
+      "references": [
+        "design/comic-issue-01/pages-7-8/roughs/p8p7.png",
+        "design/comic-issue-01/restroom-closure/p3p5.png",
+        "design/comic-model-sheets-v1/lineup-heads-candidate.png",
+        "design/comic-model-sheets-v1/sean-carrier-mechanics-candidate.png"
+      ],
+      "dimensions": [
+        1859,
+        846
+      ],
+      "status": "Finished candidate delivered; Art full-source/contact-sheet and exact-crop review complete; Comic independent acceptance pending.",
+      "qa_note": "No blocker identified in bounded Art crop review; assembled lettering/palette acceptance remains Comic-owned."
+    },
+    "p8p8": {
+      "path": "design/comic-issue-01/pages-7-8/finished/p8p8.png",
+      "source": "generated-image:exec-762457c0-de32-420b-a1d3-2b521d36ff59.png",
+      "prompt": "Finish ONE standalone unlettered comic panel p8p8. Input1 is CURRENT APPROVED rough pose/composition: preserve exact framing/aspect, positions, scale, geometry, props and all dialogue space. Input2 is definitive finished STYLE/COLOR master: match its controlled faded vintage comic color, clean detailed ink contours, fine hatching and subtle paper grain. Convert pencil/wash to finished ink/color, not photoreal/oil/anime, no intense orange wash or oversaturation. Remaining references are IDENTITY/GEOMETRY/PROP only, never copy their layouts or text. Sean weary exhale close-up, canonical facial likeness from identity master, separate soul patch and chin beard. No sigh text. Canonical heroes if present: Tony taller lean dark spiky hair navy shirt khaki trousers red jetter backpack ONE hose-connected nozzle; Sean shorter strong adult bald orange shirt blue overalls, chin beard PLUS separate soul patch, NO moustache/cheek beard. White ankle shoe covers where feet visible. Back plunger cup up secure on diagonal carrier until drawn; no duplicate tool. Preserve normal anatomy and hand contact. No new water supply, no weapon firing, no added characters, no text/balloons/bands. Keep approved room architecture and palette consistent. Deliver only this single image, same composition and ratio as first reference.",
+      "references": [
+        "design/comic-issue-01/pages-7-8/roughs/p8p8.png",
+        "design/comic-issue-01/restroom-closure/p3p5.png",
+        "design/comic-model-sheets-v1/lineup-heads-candidate.png",
+        "design/comic-model-sheets-v1/sean-carrier-mechanics-candidate.png"
+      ],
+      "dimensions": [
+        1009,
+        1558
+      ],
+      "status": "Finished candidate delivered; Art full-source/contact-sheet and exact-crop review complete; Comic independent acceptance pending.",
+      "qa_note": "No blocker identified in bounded Art crop review; assembled lettering/palette acceptance remains Comic-owned."
+    }
+  },
+  "bj_radio_left": {
+    "path": "design/comic-issue-01/pages-7-8/finished/bj-radio-left.png",
+    "source": "generated-image:exec-49e1ea30-0ada-44e0-9d7c-11bc35368b54.png",
+    "request": {
+      "prompt": "Transparent cutout of the SAME illustrated BJ server-rack character in reference, vintage comic ink and faded warm beige steel cabinet, green square eyes and flat green mouth on dark CRT, black lower equipment racks. Turn cabinet three-quarter FRONT so CRT/face looks toward viewer LEFT (left-facing front plane, right side cabinet visible). Preserve large readable normal unmirrored letters BJ on visible side. This is a remote radio portrait, no room, no blue rectangle, no floor, no shadow, no balloons, no text except BJ, no checkerboard. Single intact server cabinet silhouette, genuinely transparent background and empty outside contour. Keep mechanical proportions and restrained detail of source, not humanoid robot. Comic will apply opacity later; cabinet itself fully opaque.",
+      "refs": [
+        "/tmp/dd-bj-reference.png"
+      ]
+    },
+    "qa": "RGBA alpha0..255; left-facing front with right cabinet side, unmirrored BJ, no rectangle/floor/shadow. Comic controls opacity/size; independent review pending."
+  },
+  "dec01_human_review_corrections": {
+    "p8p4": {
+      "id": "p8p4",
+      "folder": "pages-7-8",
+      "prompt": "Background-only precise edit image1. Image2 existing SAME room geometry authority. Restore upper horizontal thin electrical conduit, overhead fluorescent fixture and short LEFT drop to small junction box as established in image2. Controller top stub must visibly join this upper electrical run continuously. Preserve exact canvas/aspect camera and EVERY hero, pose, gear, water pipe, closed blue valve, gauge, sensor and lower controller cable. No new plumbing, no extra fittings beyond existing reference, no text. Match existing vintage ink palette. Keep upper wall usable for dialogue, but do not hide unfinished ends.",
+      "refs": [
+        "design/comic-issue-01/pages-7-8/finished/p8p4.png",
+        "design/comic-issue-01/pages-7-8/finished/p8p1.png"
+      ],
+      "source": "generated-image:exec-b24aac63-7156-42ee-a9d6-8e1d185f6692.png",
+      "path": "design/comic-issue-01/pages-7-8/finished/p8p4.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "status": "Native and actual assembler crop inspected by Art; delivered for Comic independent acceptance."
+    },
+    "p8p6": {
+      "id": "p8p6",
+      "folder": "pages-7-8",
+      "prompt": "Edit this SINGLE target image only, same1672x941 canvas and exact composition. Tiny background correction ONLY upper-right: the electrical conduit rising from top of monitor currently stops above thin horizontal overhead wall conduit. Make its upper end bend LEFT into a T/connection with that existing horizontal run, physically continuous; remove any leftover unsupported stub above join. Preserve EVERY other pixel/character/pose: two heroes only, Tony arms crossed handonchin, Sean pointing screen, no manager, closed valve, low gauge, roomlight, all colors. No new scene. No text.",
+      "refs": [
+        "design/comic-issue-01/pages-7-8/finished/p8p6.png"
+      ],
+      "source": "generated-image:exec-f9b67b3b-751c-4352-92a6-659bf8fde065.png",
+      "path": "design/comic-issue-01/pages-7-8/finished/p8p6.png",
+      "dimensions": [
+        1672,
+        941
+      ],
+      "status": "Native and actual assembler crop inspected by Art; delivered for Comic independent acceptance."
+    },
+    "p8p7": {
+      "id": "p8p7",
+      "folder": "pages-7-8",
+      "prompt": "Background-only localized edit image1. Controller top electrical conduit must continue UP to existing room's thin horizontal upper electrical run, shown continuously across visible upper wall. Image2 room authority for height/routing; account for closer camera. No unsupported stub stopping in blank wall. Preserve exact canvas, every hero/face/radio/gear/controller/lower conduit and palette. No new fittings or water pipes, no light unless actually within this close crop, no text.",
+      "refs": [
+        "design/comic-issue-01/pages-7-8/finished/p8p7.png",
+        "design/comic-issue-01/pages-7-8/finished/p8p1.png"
+      ],
+      "source": "generated-image:exec-e9c10542-d4e7-4707-912f-29b015e815ba.png",
+      "path": "design/comic-issue-01/pages-7-8/finished/p8p7.png",
+      "dimensions": [
+        1859,
+        846
+      ],
+      "status": "Native and actual assembler crop inspected by Art; delivered for Comic independent acceptance."
+    }
+  },
+  "controller_screen_unity_dec01": {
+    "status": "delivered for Comic independent assembly review",
+    "method": "built-in imagegen localized edits",
+    "panels": [
+      {
+        "id": "p8p1",
+        "folder": "pages-7-8",
+        "prompt": "Precise localized edit of selected comic panel p8p1. Change ONLY the interior pixels of the small wall-mounted controller DISPLAY. Keep original exact canvas/aspect, all people/faces/hands/pointing finger, device housing/buttons, conduits, water pipes, lighting and everything outside glass unchanged. Screen locked design: dark charcoal background; small green status light in UPPER LEFT; LEFT68% below light completely blank dark for later editable timestamp typography; RIGHT32% contains SIX narrow green pressure bars aligned at same lower baseline, heights left-to-right 15%,28%,42%,57%,72%,87% of available chart height. Chart occupies lower70% screenheight, no bar overlaps left timestamp area. Same muted lime green as existing status, no glow outside screen. No words/digits/labels, no grey row boxes, no new buttons. Match screen perspective and natural finger occlusion (finger stays ON TOP of display). If screen partly outside frame, apply only visible portion, do not enlarge/reposition controller. This is persistent same UI not a mode switch. No scene redraw.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p1.png"
+        ],
+        "source": "generated-image:exec-cd8fa68f-006f-46b7-baf8-120105e03f75.png"
+      },
+      {
+        "id": "p8p4",
+        "folder": "pages-7-8",
+        "prompt": "Precise localized edit of selected comic panel p8p4. Change ONLY the interior pixels of the small wall-mounted controller DISPLAY. Keep original exact canvas/aspect, all people/faces/hands/pointing finger, device housing/buttons, conduits, water pipes, lighting and everything outside glass unchanged. Screen locked design: dark charcoal background; small green status light in UPPER LEFT; LEFT68% below light completely blank dark for later editable timestamp typography; RIGHT32% contains SIX narrow green pressure bars aligned at same lower baseline, heights left-to-right 15%,28%,42%,57%,72%,87% of available chart height. Chart occupies lower70% screenheight, no bar overlaps left timestamp area. Same muted lime green as existing status, no glow outside screen. No words/digits/labels, no grey row boxes, no new buttons. Match screen perspective and natural finger occlusion (finger stays ON TOP of display). If screen partly outside frame, apply only visible portion, do not enlarge/reposition controller. This is persistent same UI not a mode switch. No scene redraw.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p4.png"
+        ],
+        "source": "generated-image:exec-f7e66b9d-2d37-456f-a9b8-bab50373d12e.png"
+      },
+      {
+        "id": "p8p5",
+        "folder": "pages-7-8",
+        "prompt": "Precise localized edit of selected comic panel p8p5. Change ONLY the interior pixels of the small wall-mounted controller DISPLAY. Keep original exact canvas/aspect, all people/faces/hands/pointing finger, device housing/buttons, conduits, water pipes, lighting and everything outside glass unchanged. Screen locked design: dark charcoal background; small green status light in UPPER LEFT; LEFT68% below light completely blank dark for later editable timestamp typography; RIGHT32% contains SIX narrow green pressure bars aligned at same lower baseline, heights left-to-right 15%,28%,42%,57%,72%,87% of available chart height. Chart occupies lower70% screenheight, no bar overlaps left timestamp area. Same muted lime green as existing status, no glow outside screen. No words/digits/labels, no grey row boxes, no new buttons. Match screen perspective and natural finger occlusion (finger stays ON TOP of display). If screen partly outside frame, apply only visible portion, do not enlarge/reposition controller. This is persistent same UI not a mode switch. No scene redraw.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p5.png"
+        ],
+        "source": "generated-image:exec-8c53b747-9003-4087-849e-774c0b516a6b.png"
+      },
+      {
+        "id": "p8p6",
+        "folder": "pages-7-8",
+        "prompt": "Precise localized edit of selected comic panel p8p6. Change ONLY the interior pixels of the small wall-mounted controller DISPLAY. Keep original exact canvas/aspect, all people/faces/hands/pointing finger, device housing/buttons, conduits, water pipes, lighting and everything outside glass unchanged. Screen locked design: dark charcoal background; small green status light in UPPER LEFT; LEFT68% below light completely blank dark for later editable timestamp typography; RIGHT32% contains SIX narrow green pressure bars aligned at same lower baseline, heights left-to-right 15%,28%,42%,57%,72%,87% of available chart height. Chart occupies lower70% screenheight, no bar overlaps left timestamp area. Same muted lime green as existing status, no glow outside screen. No words/digits/labels, no grey row boxes, no new buttons. Match screen perspective and natural finger occlusion (finger stays ON TOP of display). If screen partly outside frame, apply only visible portion, do not enlarge/reposition controller. This is persistent same UI not a mode switch. No scene redraw.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p6.png"
+        ],
+        "source": "generated-image:exec-de838a86-6bcb-460b-bd51-8776abb6eda3.png"
+      },
+      {
+        "id": "p8p7",
+        "folder": "pages-7-8",
+        "prompt": "Precise localized edit of selected comic panel p8p7. Change ONLY the interior pixels of the small wall-mounted controller DISPLAY. Keep original exact canvas/aspect, all people/faces/hands/pointing finger, device housing/buttons, conduits, water pipes, lighting and everything outside glass unchanged. Screen locked design: dark charcoal background; small green status light in UPPER LEFT; LEFT68% below light completely blank dark for later editable timestamp typography; RIGHT32% contains SIX narrow green pressure bars aligned at same lower baseline, heights left-to-right 15%,28%,42%,57%,72%,87% of available chart height. Chart occupies lower70% screenheight, no bar overlaps left timestamp area. Same muted lime green as existing status, no glow outside screen. No words/digits/labels, no grey row boxes, no new buttons. Match screen perspective and natural finger occlusion (finger stays ON TOP of display). If screen partly outside frame, apply only visible portion, do not enlarge/reposition controller. This is persistent same UI not a mode switch. No scene redraw.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p7.png"
+        ],
+        "source": "generated-image:exec-f6ef2cd2-c1be-431c-b2cd-21b18c87ba85.png"
+      }
+    ],
+    "qa": "Canvas dimensions preserved; full-panel contact and enlarged screen crops inspected. Dark screen, left timestamp space and right ascending green chart present throughout. Fine chart bar counts and status-light shape vary across generated views; not exact frozen-UI registration. Comic should assess at page size before acceptance. P9P4 additionally has sweaty tentative relief, lowered chin and uncrossed natural hands.",
+    "typography": "Comic owns editable timestamps; P8P5 compact labels 7\u20138 and values 9\u201310 design units per agreed plan."
+  },
+  "room_anchor_pass_dec01": {
+    "status": "Scoped P1/P4/P6 artwork corrections selected; Comic assembled-page review pending",
+    "jobs": [
+      {
+        "id": "p8p1",
+        "prompt": "Localized Tony-only reblock in reference1. Move Tony (dark spiky hair navy shirt red backpack) LEFT of blue valve and pressure gauge, between manager at LEFT doorway and valve, facing RIGHT toward those fixtures. Manager stays exactly atdoorway LEFT and Sean staysRIGHT. Tony slightly foreground overlapping lower manager sleeve acceptable, full adult taller thanSean, natural listening/examining pose. Keep single attached jetter nozzle/gear and shoe covers. Most critical: do NOT move wall fixtures, door, junction, light, controller or pipe. Existing blue lever OPEN horizontal/high gauge remains. Preserve exact canvas, upper balloonwall space and all other pixels as closely aspossible. No new equipment, duplicated Tony, or mirrored room. Use reference2 only identity ifneeded.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p1.png",
+          "design/comic-model-sheets-v1/lineup-heads-candidate.png"
+        ],
+        "source": "generated-image:exec-50f45e4f-c00a-41dc-bd02-b1cd15350f5f.png"
+      },
+      {
+        "id": "p8p4",
+        "prompt": "Bounded background plumbing-continuity edit reference1, preserve exact actors/camera/canvas/door/light/junction/controller and fresh screen. Reference2 establishes fixed wall anchors. Restore BLUE VALVE and GAUGE to corresponding wall position shown inreference2 relative to doorway/light/junction/controller: valve sits below left portion of overhead light, gauge downstream RIGHT ofvalve, left ofsensor belowcontroller. Current reference1 valve/gauge displaced too farRIGHT; move this pair LEFT along SAME horizontal pipe, with credible seamless rigid pipe and retained relative valve-to-gauge spacing fromapprovedreference3. Keep CLOSED foreshortened flat bluehandle and LOWneedle. Do not move sensor/controller or alter electricalconduits, actors, hands or faces. Natural actorocclusion allowed. No extra tee/equipment, no duplicates. Exact canvas and upperdialoguearea retained.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p4.png",
+          "design/comic-issue-01/pages-7-8/finished/p8p1.png",
+          "design/comic-issue-01/pages-7-8/finished/p8p3.png"
+        ],
+        "source": "generated-image:exec-00a02e44-763c-4d72-80d3-5aa2696d25c2.png"
+      },
+      {
+        "id": "p8p6",
+        "prompt": "Bounded background plumbing-continuity edit reference1, preserve exact actors/camera/canvas/door/light/junction/controller/screen. Reference2 fixes wall anchors. Current valve+gauge incorrectly immediately beside doorway LEFT ofTony. Relocate pair RIGHT along same horizontalpipe to corresponding physical wall segment under overheadlight: valve then gauge downstreamRIGHT, bothleft ofsensor/controller. Tony/Sean foreground may naturally occlude part ofvalve or gauge: draw hardware BEHIND actors, never on their bodies. Keep relativevalve/gaugespacing authority reference3. CLOSED flat foreshortenedbluelever, LOWgaugeneedle. Remove old duplicated pair atdoorway replacewithstraightpipe, no inventedtees. Preserve all actors/props/phone/handpointing/controller/conduits and upperdialogue space EXACTLY. No fullscene reblock.",
+        "refs": [
+          "design/comic-issue-01/pages-7-8/finished/p8p6.png",
+          "design/comic-issue-01/pages-7-8/finished/p8p1.png",
+          "design/comic-issue-01/pages-7-8/finished/p8p3.png"
+        ],
+        "source": "generated-image:exec-57b0ead4-6df8-48a4-9f88-68382fe8d158.png"
+      }
+    ],
+    "findings": {
+      "p8p1": "Tony moved left successfully, but gauge enlarged/raised and valve housing changed; candidate only",
+      "p8p4": "Valve reopened; anchors not sufficiently corrected; rejected",
+      "p8p6": "Copied reference1 scene/manager instead of preserving target actors; rejected"
+    },
+    "mapped_plan": {
+      "coordinate_system": "native source pixels, origin upper-left; visible centers measured to about\u00b15px, obscured features approximate",
+      "anchors": {
+        "p8p1": {
+          "canvas": [
+            1670,
+            941
+          ],
+          "door_right_jamb": [
+            208,
+            600
+          ],
+          "junction_center": [
+            425,
+            472
+          ],
+          "light_center": [
+            650,
+            300
+          ],
+          "valve_stem": [
+            590,
+            620
+          ],
+          "gauge_center": [
+            745,
+            522
+          ],
+          "sensor": [
+            1095,
+            623
+          ],
+          "controller_center": [
+            1190,
+            420
+          ],
+          "water_axis_y": 655
+        },
+        "p8p4": {
+          "canvas": [
+            1672,
+            941
+          ],
+          "door_right_jamb": [
+            192,
+            580
+          ],
+          "junction_center": [
+            300,
+            290
+          ],
+          "light_center": [
+            575,
+            158
+          ],
+          "valve_stem": [
+            682,
+            610
+          ],
+          "gauge_center": [
+            827,
+            518
+          ],
+          "sensor": [
+            970,
+            615
+          ],
+          "controller_center": [
+            1040,
+            402
+          ],
+          "water_axis_y": 645
+        },
+        "p8p6": {
+          "canvas": [
+            1672,
+            941
+          ],
+          "door_right_jamb": [
+            174,
+            660
+          ],
+          "junction_center": [
+            327,
+            575
+          ],
+          "light_center": [
+            688,
+            450
+          ],
+          "valve_stem": [
+            225,
+            815
+          ],
+          "gauge_center": [
+            330,
+            743
+          ],
+          "sensor": [
+            1383,
+            823
+          ],
+          "controller_center": [
+            1488,
+            550
+          ],
+          "water_axis_y": 855
+        }
+      },
+      "proposed_targets": {
+        "method": "Piecewise wall-anchor interpolation between junction/light/controller; planning targets, not calibrated3D projection. Existing controller/sensor stay fixed. Actor silhouettes occlude hardware.",
+        "p8p4": {
+          "valve_stem": [
+            502,
+            610
+          ],
+          "gauge_center": [
+            657,
+            518
+          ],
+          "sensor_unchanged": [
+            970,
+            615
+          ],
+          "remove_regions": [
+            [
+              645,
+              590,
+              720,
+              668
+            ],
+            [
+              766,
+              458,
+              887,
+              665
+            ]
+          ],
+          "target_regions": [
+            [
+              465,
+              590,
+              540,
+              668
+            ],
+            [
+              596,
+              458,
+              717,
+              665
+            ]
+          ],
+          "occlusion": "Valve behind Tony lower torso; gauge may be partly behind right forearm. Exclude all actor pixels from target mask."
+        },
+        "p8p6": {
+          "valve_stem": [
+            592,
+            815
+          ],
+          "gauge_center": [
+            829,
+            743
+          ],
+          "sensor_unchanged": [
+            1383,
+            823
+          ],
+          "remove_regions": [
+            [
+              185,
+              790,
+              278,
+              887
+            ],
+            [
+              268,
+              673,
+              395,
+              889
+            ]
+          ],
+          "target_regions": [
+            [
+              550,
+              790,
+              645,
+              887
+            ],
+            [
+              765,
+              673,
+              892,
+              889
+            ]
+          ],
+          "occlusion": "Valve substantially hidden behind Tony torso; gauge behind Tony arm/Sean left edge. Do not force visibility or paint over actors."
+        }
+      },
+      "p1_restoration": {
+        "source": "finished/p8p1.png",
+        "candidate": "raw/room-anchor-pass-dec01/p8p1-candidate.png",
+        "output": "raw/room-anchor-pass-dec01/p8p1-restored-fixtures.png",
+        "mask": "raw/room-anchor-pass-dec01/p8p1-restoration-mask.png",
+        "rectangles": [
+          [
+            683,
+            458,
+            809,
+            686
+          ],
+          [
+            566,
+            592,
+            696,
+            685
+          ]
+        ],
+        "edge_feather_px": 2,
+        "qa": "Original raster valve/gauge restored in place; actor boundary clear at native detail and980x280crop. No drawn hardware. Current selected file unchanged pending Comic independent selection. Earlier size/position concern was visual comparison; exact original pixels now restored."
+      }
+    },
+    "p1_selection": {
+      "status": "Selected after Comic independent crop acceptance",
+      "date": "2026-12-01",
+      "selected": "finished/p8p1.png",
+      "source": "raw/room-anchor-pass-dec01/p8p1-restored-fixtures.png",
+      "previous": "raw/room-anchor-pass-dec01/p8p1-before-selection.png",
+      "qa": "Tony left of original fixed valve/gauge; original fixture raster restored; Comic accepted980x280crop."
+    },
+    "target_only_pass": {
+      "jobs": [
+        {
+          "id": "p8p4",
+          "prompt": "Edit ONLY plumbing pair on horizontal pipe in THIS image, exact1672x941 canvas. Preserve every actor, pose, face, clothing, gear, doorway, light, electricalconduits and controller/screen. Move bluevalve from current stem(682,610) to(502,610) behind Tony's pants: it should be naturally hidden by his foreground body, NOT drawn on his pants. Move gauge center from(827,518) to(657,518), remaining downstreamRIGHT ofvalve. Gauge low needle, existingappearance. Remove old gauge/valve and restore plaincontinuouspipe/wall atoldlocations. Closed valve blade points towardviewer if any visible; NEVER horizontalopenlever. Sensor(970,615) unchanged. Only edit background areas x465..887,y458..668, always preserving foreground actor pixels. No new fittings or duplicates, no reframe, no other changes.",
+          "refs": [
+            "design/comic-issue-01/pages-7-8/finished/p8p4.png"
+          ],
+          "source": "generated-image:exec-31dabeb5-5832-4306-b408-36bbc6d23e24.png"
+        },
+        {
+          "id": "p8p6",
+          "prompt": "Edit ONLY background waterpipe hardware in THIS image, exact1672x941canvas. Preserve Tony and Sean completely, all faces/poses/gear/handpointing, controller/screen/electricalconduits/door/light. Existing bluevalve at(225,815) and gaugecenter(330,743) are wrongly atdoorway: remove them, replace their areas with plaincontinuoussamehorizontalpipe and matching wall. Correct new valve stem is(592,815), naturally FULLY HIDDEN behind Tony's torso; DO NOT draw it over hisbody. Correct gaugecenter(829,743), mostly occluded behind Tony forearm/Sean shoulder; show only genuinely visible edge in backgroundgap if any, LOWneedle. Gauge tube connects to horizontalpipe at samex behindactors. Sensor(1383,823) untouched. Do not force hardware into view, do not duplicate oldpair, do not change any actor silhouette. No newperson or equipment. Same exactcamera/canvas/upperballoonspace.",
+          "refs": [
+            "design/comic-issue-01/pages-7-8/finished/p8p6.png"
+          ],
+          "source": "generated-image:exec-7ee7ffd3-43de-4a9e-8746-e4d0603f9140.png"
+        }
+      ],
+      "status": "Candidates only; not selected",
+      "qa": {
+        "p8p4": "Reject: gauge moved left but blue valve reappeared at sensor, altering sensor hardware. No further generation.",
+        "p8p6": "Actors/room preserved, old doorway pair removed, valve hidden behind Tony, low gauge partly visible between actors; center nearer(835,780) than planned(829,743). Candidate for Comic crop review, not exact registration."
+      }
+    },
+    "p6_selection": {
+      "status": "Selected after Comic independent crop review",
+      "selected": "finished/p8p6.png",
+      "source": "raw/room-anchor-target-only/p8p6-candidate.png",
+      "limitation": "Gauge vertical center not independently calibrated; assembled crop does not force visibility."
+    },
+    "p4_sensor_restoration": {
+      "status": "Selected after Comic independent native acceptance; assembled-page review pending",
+      "source": "raw/room-anchor-target-only/p8p4-restored-sensor.png",
+      "mask": "raw/room-anchor-target-only/p8p4-sensor-mask.png",
+      "crop": "raw/room-anchor-target-only/p8p4-restored-crop.png",
+      "original_pixels": "finished/p8p4.png",
+      "rectangle": [
+        930,
+        581,
+        1009,
+        677
+      ],
+      "feather_px": 2,
+      "qa": "Original sensor/pipe connection restored, misplaced blue valve fully removed. Intended valve region465..540x590..668 falls behind Tony trousers; visible run has one low gauge and original sensor, no duplicate valve. Native detail and980x320crop inspected.",
+      "selected": "finished/p8p4.png",
+      "previous": "raw/room-anchor-target-only/p8p4-before-selection.png",
+      "selection_date": "2026-12-01"
+    }
+  },
+  "p8p7_phone_correction": {
+    "status": "Delivered selected for Comic review",
+    "source": "generated-image:exec-55b6f7dc-7e29-43d3-a1a5-8e5b0685487e.png",
+    "prompt": "Precise localized prop replacement ONLY in this comic panel. Replace Sean's handheld antenna walkie-talkie with one recognizable slim dark smartphone held naturally near his mouth for speakerphone conversation. Rectangular glass-front smartphone, thin rounded corners, no antenna, no radio knobs, no physical keypad. Preserve Sean's hand/pose as much as feasible, anatomically natural fingers grip phone sides; small adjustment ONLY hand/phone region. Remove antenna and restore wall behind it. Preserve exact1859x846 canvas, Sean face/chinbeard/soulpatch, Tony, all gear, plunger, controller screen and conduit, wall/upperdialogue space and faded ink palette unchanged. No BJ portrait, text or other edits.",
+    "qa": "Slim smartphone, no antenna; native reviewed. P8P8 has no visible device and remains unchanged. BJ overlay remains separate."
+  },
+  "tendril_sample_dec01": {
+    "status": "Candidate only; selected original unchanged; awaiting amount review",
+    "panel": "P8P1",
+    "candidate": "raw/tendril-sample-dec01/p8p1-candidate.png",
+    "crop": "raw/tendril-sample-dec01/p8p1-crop.png",
+    "prompt": "raw/tendril-sample-dec01/prompt.txt",
+    "self_review": "Restrained wraps on main pipe, overhead runs, vertical drops, lower sensor cable; actors and fixtures preserved. No propagation authorized."
+  },
+  "tendrils_dec01": {
+    "status": "Delivered for Comic independent assembled review",
+    "approved_sample": "P8P1; Sean approved amount December1",
+    "selected_panels": [
+      "p8p1",
+      "p8p2",
+      "p8p3",
+      "p8p4",
+      "p8p5",
+      "p8p6",
+      "p8p7"
+    ],
+    "unchanged": [
+      "P8P8: no visible pipe",
+      "P9P1: kitchen excluded by Comic scope"
+    ],
+    "originals": "raw/before-tendrils-dec01/",
+    "sources_prompts_crops": "raw/tendrils-dec01/",
+    "self_review": "Native compositions and actual page crops inspected; smartphone, manager acting/phone, screen interiors and fixture states retained. P8P2/P3 same strand groups and fixture-relative positions; needle and hand states remain different.",
+    "limitations": [
+      "Individual strand contours are not pixel-identical across generated views; P8P2/P3 placement matches at page size but free-tip curvature varies slightly.",
+      "P9P2 lower cluster remains farther upstream than P8 closeup cluster; requires Comic continuity judgment before final acceptance.",
+      "P8P4 generated width1671 restored to original1672 by extending rightmost one pixel, without stretching."
+    ],
+    "completion": "All eleven mechanical-room panels delivered; no publication or final page acceptance claimed."
   }
 }

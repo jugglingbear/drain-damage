@@ -32,6 +32,12 @@
     },
     {
       "kind": "level",
+      "id": "1-boss",
+      "name": "Level 1: The Clogfather (full fight)",
+      "initializer": "clogfather-entrance"
+    },
+    {
+      "kind": "level",
       "id": "2",
       "name": "The Flush",
       "initializer": "level-two-flush"
@@ -87,7 +93,8 @@
     {
       "kind": "level",
       "id": "2-boss-entrance",
-      "name": "After Wave 3: Boss entrance and suit transformation",
+      "aliases": ["2-boss"],
+      "name": "Level 2: AYCE entrance and suit transformation (full fight)",
       "initializer": "ride-boss-entrance"
     },
     {
@@ -110,6 +117,9 @@
       "initializer": "clogfather-final-hit"
     }
   ],
+  "unavailable_levels": {
+    "3-boss": "The City boss is not playable yet. LEVEL=city opens the street preview up to the apartment."
+  },
   "heroes": [
     "tony",
     "sean"

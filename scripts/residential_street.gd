@@ -12,7 +12,12 @@ var next_hit: Dictionary = {}
 const MonsterView = preload("res://scripts/plug_ugly_view.gd")
 const StreetActor = preload("res://scripts/residential_monster.gd")
 const AirActor = preload("res://scripts/residential_air_actor.gd")
+const Cobra = preload("res://scripts/flying_cobra.gd")
+var flight := preload("res://scripts/flying_cobra_audio.gd").new()
+const Downspout = preload("res://scripts/downspout.gd")
+var spouts: Array[Downspout] = []
 const AirView = preload("res://scripts/residential_air_view.gd")
+const SkyView = preload("res://scripts/residential_sky_view.gd")
 const StreetView = preload("res://scripts/residential_monster_view.gd")
 # Full replacement strips include room for lifted concrete above the ordinary rear edge.
 const RAISED_BACK := 24
@@ -66,6 +71,19 @@ static func pavement_path(panel: int) -> String:
 
 func configure(host: Node2D) -> bool:
 	layout = JSON.parse_string(FileAccess.get_file_as_string("res://data/residential.json"))
+	spouts.clear()
+	var outlets := {}
+	for spec: Dictionary in layout.get("downspouts",[]):
+		if spec.get("id","").is_empty() or outlets.has(spec.id) or spec.get("outlet",[]).size() != 2:
+			return false
+		var spout := Downspout.new(spec,layout.floor_y)
+		if not SkyView.MOUNTS.has(spout.mount): return false
+		if spout.outlet.y < 80 or spout.outlet.y >= layout.floor_y: return false
+		for interval in layout.quiet_ranges:
+			if spout.outlet.x+Downspout.WIDTH/2 > interval[0] and spout.outlet.x-Downspout.WIDTH/2 < interval[1]:
+				return false
+		outlets[spec.id] = true
+		spouts.append(spout)
 	# A live hose must replace exactly one matching fixture without shifting on admission.
 	var sources := {}
 	for spec in layout.encounters:
@@ -80,7 +98,7 @@ func configure(host: Node2D) -> bool:
 func prepare(host: Node2D, yield_frame := Callable()) -> bool:
 	if not configure(host): return false
 	if not await prepare_street(host,yield_frame): return false
-	return works.prepare() and MonsterView.prepare() and StreetView.prepare() and AirView.prepare()
+	return works.prepare() and MonsterView.prepare() and StreetView.prepare() and AirView.prepare() and SkyView.prepare()
 
 func prepare_street(host: Node2D, yield_frame := Callable()) -> bool:
 	var extension: float = layout.width-layout.street_panels.size()*SCREEN
@@ -149,6 +167,7 @@ func _metal_hit(host: Node, actor: PlugUgly) -> void:
 	metal_voice.play()
 
 func set_audio_paused(value: bool) -> void:
+	flight.set_paused(value)
 	works.set_paused(value)
 	if is_instance_valid(metal_voice):
 		if AudioServer.is_bus_mute(0): metal_voice.stop()
@@ -162,6 +181,7 @@ func set_audio_paused(value: bool) -> void:
 		geyser_voice.stream_paused = value
 
 func stop_audio() -> void:
+	flight.stop()
 	works.stop()
 	next_hit.clear()
 	if is_instance_valid(metal_voice):
@@ -176,6 +196,7 @@ func stop_audio() -> void:
 		geyser_voice.stream_paused = false
 
 func dispose_audio() -> void:
+	flight.dispose()
 	works.dispose()
 	if is_instance_valid(metal_voice): metal_voice.queue_free()
 	metal_voice = null
@@ -201,6 +222,7 @@ func _advance_geyser_audio(host: Node, previous: float) -> void:
 func start(host: Node2D, retry := false) -> void:
 	stop_audio()
 	encounters.reset()
+	for spout in spouts: spout.reset()
 	works.reset()
 	host.pit_falling = false
 	_fall_duration = 0
@@ -293,6 +315,7 @@ func tick(host: Node2D, delta: float) -> void:
 	works.advance(delta)
 	host.step_player(delta)
 	if host.pit_falling:
+		flight.stop()
 		_fall_into_trench(host)
 		return
 	var hero := Rect2(host.player,host.PLAYER_SIZE)
@@ -309,10 +332,20 @@ func tick(host: Node2D, delta: float) -> void:
 			actor.struck_glass = false
 	advance_shots(host,delta)
 	if works.burns(layout,hero): host.hurt_player()
+	for spout in spouts:
+		spout.step(delta,host.camera_x)
+		if spout.hurts(hero): host.hurt_player()
 	for actor in encounters.actors:
-		if actor.hurts(hero):
-			host.hurt_player()
-			break
+		if actor is Cobra:
+			# The scaffolds stand behind the lane. Only raised concrete and
+			# the car interrupt shots before they reach street level.
+			for i in range(actor.globs.size()-1,-1,-1):
+				var pos: Vector2 = actor.globs[i].pos
+				var ground := Works.floor_at(layout.geometry,pos.x,layout.floor_y)
+				if pos.y+actor.RADIUS >= ground-works.car_height(layout,pos.x):
+					actor.globs.remove_at(i)
+			if actor.consume_hit(hero): host.hurt_player()
+		if actor.hurts(hero): host.hurt_player()
 	# Pursuers can meet. Keep each rev tied to its own burnout and launch cutoff.
 	for actor in encounters.actors:
 		if actor is StreetActor and actor.species == StreetActor.HOSE:
@@ -320,8 +353,11 @@ func tick(host: Node2D, delta: float) -> void:
 			var sound: Burnout = burnout_voices[actor.id]
 			if host.life_state == "alive": sound.observe(host,[actor])
 			else: sound.stop()
+	if host.life_state == "alive": flight.observe(host,encounters.actors,host.camera_x)
+	else: flight.stop()
 	if pressed_here and host.life_state == "alive" and _at_door(host):
 		for sound in burnout_voices.values(): sound.stop()
+		flight.stop()
 		doorway_time = delta
 		host.velocity = Vector2.ZERO
 		host.animation_state = "idle"
@@ -431,11 +467,15 @@ func draw(host: Node2D) -> void:
 		if absf(spec.arrival.source[0]-camera-SCREEN*.5) > SCREEN*.5+240: continue
 		AirView.draw_perch(host,spec,encounters.ledger[spec.id] in ["pending","expired","excluded"])
 		host.draw_set_transform(Vector2(-camera,0))
+	for spout in spouts:
+		if SkyView.mount_rect(spout).intersects(Rect2(camera,0,SCREEN,540)):
+			SkyView.draw_spout(host,spout)
 	works.draw_car(host,layout)
 	draw_fountain(host,opening.get_center())
 	for actor in encounters.actors:
 		if actor is AirActor and actor.in_foreground(): continue
 		if actor is AirActor: AirView.draw(host,actor)
+		elif actor is Cobra: SkyView.draw_cobra(host,actor)
 		elif actor is StreetActor: StreetView.draw(host,actor)
 		else: MonsterView.draw(host,actor,Vector2.ZERO)
 		host.draw_set_transform(Vector2(-camera,0))
@@ -448,6 +488,8 @@ func draw(host: Node2D) -> void:
 	elif host.invulnerable <= 0 or int(host.elapsed*12)%2 == 0:
 		host.draw_sean(host.player,false)
 	host.draw_player_shots()
+	for actor in encounters.actors:
+		if actor is Cobra: SkyView.draw_globs(host,actor)
 	host.draw_set_transform(Vector2.ZERO)
 	for actor in encounters.actors:
 		if actor is AirActor and actor.in_foreground(): AirView.draw_foreground(host,actor,camera)

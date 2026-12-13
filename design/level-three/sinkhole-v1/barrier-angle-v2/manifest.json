@@ -1,0 +1,36 @@
+{
+  "status": "Signed 302 bounded angled-barricade visual review passed",
+  "prompt": "Use case: precise-object-edit. Redesign ONLY the perspective of the wooden striped sawhorse barricade in image1, with image2 giving game style/context. Produce a transparent TWO FRAME sheet, off then on, equal cells side by side. Each cell336x400, sheet672x400. Same registered geometry both. The approaching player comes from screen LEFT; the barricade spans the sidewalk DEPTH, so its long striped plank must run diagonally from screen UPPER LEFT (far end) to LOWER RIGHT (near end), NOT horizontal. This is a pronounced three-quarter view, front broad orange/white striped face turned toward left, visible right thickness and supporting triangular trestles. Far set of feet at local y272, near set at y392, all feet inside local x25..320. Top lamps around y70 at far end and y150 at near end following perspective. Board end positions approx(75,150) and(255,235), visibly angled down-right. Four structurally connected feet on these two ground-depth levels, no detached leg. Preserve weathered wood, diagonal orange-white reflective stripes, hardware, TWO amber warning lamps. First frame lights off amber glass, second lights on with restrained amber halo. No labels/text/scene/ground plane/people. True alpha background, no cast rectangle. Fixed game-pixel materials and silhouette. Do not copy the old frontal camera; perspective is the requested change. Full silhouette and lamp halos within cells.",
+  "source": "source.png",
+  "registration": {
+    "source_size": [
+      168,
+      200
+    ],
+    "world_rect": [
+      2676,
+      372,
+      84,
+      100
+    ],
+    "rear_feet_world_y": 440.5,
+    "near_feet_world_y": 470,
+    "stop_x": 2684,
+    "gap_x": 2760
+  },
+  "method": "Generated two-frame perspective replacement, extracted and registered; edge low-alpha debris removed. On-state changes restricted to lamp patches over identical off-state sawhorse. Original frontal assets and manifest retained here.",
+  "review": "Source alpha and960x540 composite inspected; striped face aims left, board spans depth, feet on supported sidewalk; apartment doorway clear. Source composite omits Engineering runtime backdrop seam fix.",
+  "sha256": {
+    "barrier-off.png": "ef55b7eae74db2ae7d3daaf00e6cb9412c98bd53a835264d7ce5bc0b17dafbd1",
+    "barrier-on.png": "55e5737ad6964458558aa7539fdaba5a5fe38841a6f83d95049608c6e22922eb"
+  },
+  "barrier_native_review": {
+    "evidence": [
+      "/tmp/dd302/0-605.png",
+      "/tmp/dd302/gap0.jpg",
+      "/tmp/dd302/gap1.jpg"
+    ],
+    "result": "Both Normal approaches: angled striped face readable, distinct depth footing on intact sidewalk, no foot over collapse, door clear; sampled amber phases change without sawhorse jump.",
+    "limits": "Native still and ordered-sheet review, not every-frame, controller, audio or Easy/Hard verification."
+  }
+}

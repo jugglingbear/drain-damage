@@ -7,7 +7,8 @@ const SITE_LOCK := 0.35
 const REAR_OFFSET := 116.0
 const VIPER := "joint-viper"
 const HOSE := "hose-beast"
-const BRACE := 1.2
+const VIPER_BRACE := 0.5
+const HOSE_BURNOUT := 1.2
 const RECOVER := 0.55
 const DEATH := 0.65
 const STRIKE := 0.42
@@ -65,12 +66,15 @@ func footprint_rect() -> Rect2:
 	var box := body_bounds(species)
 	return Rect2(feet+box.position,box.size)
 
+func brace_duration() -> float:
+	return VIPER_BRACE if species == VIPER else HOSE_BURNOUT
+
 func pose() -> int:
 	match state:
 		"rise": return mini(3,int(age*4/duration))
 		"burrow": return 3-mini(3,int(age*4/BURROW))
 		"entry": return mini(3,int(age*4/duration))
-		"brace": return mini(3,int(age*4/BRACE))
+		"brace": return mini(3,int(age*4/brace_duration()))
 		"attack":
 			if species == HOSE: return int(age*16)%4
 			return mini(3,int(age*4/STRIKE))
@@ -251,7 +255,7 @@ func step(delta: float, target: Vector2, limits: Vector2, camera_left := NAN) ->
 		var span := duration
 		match state:
 			"burrow": span = BURROW
-			"brace": span = BRACE
+			"brace": span = brace_duration()
 			"attack": span = STRIKE if species == VIPER else ROLL
 			"recover": span = RECOVER
 		var dt := minf(left,span-age)
@@ -269,7 +273,8 @@ func step(delta: float, target: Vector2, limits: Vector2, camera_left := NAN) ->
 				var b := minf(age,SKID)
 				travel = SPEED*(b-a)*(1.0-(a+b)/(2.0*SKID))
 			feet.x = clampf(feet.x+facing*travel,limits.x,limits.y)
-		if age < span: return
+		# Avoid an extra frame when half a second sums to just under 0.5.
+		if age < span and not (species == VIPER and state in ["rise","brace"] and span-age < 0.000001): return
 		match state:
 			"entry":
 				feet = home

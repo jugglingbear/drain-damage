@@ -1,0 +1,291 @@
+{
+  "generator": "built-in image_gen",
+  "status": "Registered production assets; native animation review pending",
+  "cell_size": [
+    256,
+    256
+  ],
+  "scale": 0.5,
+  "feet_pivot": [
+    128,
+    240
+  ],
+  "facing": "left",
+  "states": {
+    "idle": 2,
+    "brace": 4,
+    "attack": 4,
+    "recover": 3,
+    "death": 4,
+    "entry": 4
+  },
+  "notes": [
+    "Death final frame remains as inert wreck",
+    "No audio selection or runtime changes",
+    "Original concept sources and generated candidates preserved"
+  ],
+  "species": "joint-viper",
+  "prompt": "Production transparent pixel-game sprite atlas for Joint Viper from reference. Reference is appearance only: rusty red cobra-shaped plumbing head with fangs, connected dark steel articulated pipe neck and bolted round floor flange. Ignore background, hero, text and water attack in reference. Exactly FOUR columns by SIX rows, equal square cells, no text or separators. Every pose faces LEFT. Row1: two idle upright S-neck poses in columns1,2; columns3,4 EMPTY. Row2: four anticipation poses, progressively coil lower and tense before attack. Row3: four attacking poses, root stays fixed, cobra mouth open facing left at SAME height/location each frame, small pressure recoil only; no water baked in. Row4: three recovery poses retracting to upright, column4 EMPTY. Row5: four death poses collapsing into inert disconnected pipe wreck on ground, final wreck persists. Row6: four emergence poses, pavement crack and flange, half risen, mostly risen, fully upright. All live sprites same scale, body approximately104px wide and168px tall in a256px square cell, flange feet-center at(128,240), silhouette x76..180 y72..240, leave large clear padding. Keep mouth attack at approximately(78,158) all four attack frames. Floor flange never slides. No ground/background except small broken stones in emergence and remains. Crisp detailed game pixel shading, not soft concept paint, no humans, no arrows, no words, no extra snake tails. True alpha transparent background. Canvas1024x1536 or exact proportional higher res.",
+  "attack_correction": "Precise game sprite pose correction. Reference is Joint Viper identity: rusty red cobra head with open fanged mouth, dark steel pipe neck, round bolted flange root. Make FOUR animation frames side by side on true transparent background, equal square cells. Compact rooted attack pose, NOT long horizontal snake. Each body fits approximately104px wide and130px high in256px cell, rootcenter(128,240), open mouth outlet(78,158). Flange centered directly beneath short S-bent neck. Head points LEFT, mouth agape, neck rises vertically from flange then curves left ONLY slightly; NO extended horizontal length. Keep same scale and exact mouth/root locations across all4frames, tiny throat/pressure recoil differences only. No water effect, no scenery, no labels/grid, no matte or ground shadow. Detailed crisp game sprite, same canonical metal and face, preserve enough dark outline. 4columns1row canvas1024x256 or proportional larger.",
+  "transition_correction": "Production Joint Viper animation correction. Image1 defines compact attack proportions and rusty cobra-pipe identity; image2 defines upright idle silhouette. Exactly4columns by2rows square equal cells, transparent background. Row1 FOUR compact anticipation poses: upright closed-mouth idle, neck tenses, short neck coils lower, closed-mouth lean ready to spit. Row2 THREE recovery poses incolumns1..3: open-mouth compact attack, mouth closes as neck rises, upright closed-mouth idle; column4 EMPTY. Keep flange root at same center and bottom in everycell. NO long horizontal neck; head never reaches more than one flange-width left of root center. Same body size as reference, one continuous articulated pipe connected to flange, compact104px wide silhouette,130\u2013168px tall within256px cell, root128,240. No effects, ground, shadows, labels or lines. Do not stretch or flatten head. True transparency, crisp pixel-game rendering.",
+  "jet_prompt": "Transparent game VFX sprite atlas, TWO horizontal water-whip animation frames stacked vertically. Each frame is a narrow256x40 proportion. Root is RIGHT end, water shoots LEFT. Bright white foamy high-pressure water with subtle pale blue interior, tapering and breaking into droplets at left tip; coherent curved whipping stream, slight wave-phase change between twoframes. No pipe, snake, character, backdrop, shadow, text, grid, glow rectangle. Clear alpha around natural liquid silhouette. Stream root centered at right edge each frame. Pixel-game detailed shading, readable at128x20 final size. Exactly2rows, no extra examples.",
+  "mouth": [
+    78,
+    140
+  ],
+  "jet": {
+    "cell_size": [
+      256,
+      40
+    ],
+    "frames": 2,
+    "root": [
+      256,
+      20
+    ]
+  },
+  "rejected": "Original atlas long-neck attack/recovery exceeded desired reach; recover first candidate clipped at left. Replaced with compact attack and transitions.",
+  "portrait": "Derived from authentic selected idle sprite; enlarged with nearest-neighbor and centered on transparent256-square.",
+  "files": [
+    {
+      "path": "assets/bestiary/joint-viper/attack.png",
+      "size": [
+        1024,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          61,
+          100,
+          173,
+          240
+        ],
+        [
+          61,
+          105,
+          173,
+          240
+        ],
+        [
+          63,
+          100,
+          172,
+          240
+        ],
+        [
+          61,
+          101,
+          173,
+          240
+        ]
+      ],
+      "sha256": "99e66f37351675bf448ae2cef094a675fd70f7b4c1575edf02bb1954107978e2"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/brace.png",
+      "size": [
+        1024,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          82,
+          77,
+          179,
+          240
+        ],
+        [
+          73,
+          91,
+          180,
+          240
+        ],
+        [
+          68,
+          118,
+          183,
+          240
+        ],
+        [
+          55,
+          139,
+          182,
+          240
+        ]
+      ],
+      "sha256": "2a641d4fb46cffdd53bb60945b97acea60a2e36a78fbcdc0700052ccef048dd6"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/death.png",
+      "size": [
+        1024,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          35,
+          111,
+          175,
+          239
+        ],
+        [
+          19,
+          158,
+          212,
+          240
+        ],
+        [
+          18,
+          174,
+          213,
+          239
+        ],
+        [
+          18,
+          174,
+          215,
+          239
+        ]
+      ],
+      "sha256": "880a07eef7a96e52f72e1fc523bd7557bcf230fad7ddfc31a84ed7f46c51f2c3"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/entry.png",
+      "size": [
+        1024,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          66,
+          200,
+          197,
+          240
+        ],
+        [
+          47,
+          156,
+          201,
+          240
+        ],
+        [
+          58,
+          108,
+          197,
+          239
+        ],
+        [
+          62,
+          74,
+          194,
+          240
+        ]
+      ],
+      "sha256": "0a8e82697d97f562cf95ecda4b3a225aeb350d42854e374694c191732d2dbec6"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/idle.png",
+      "size": [
+        512,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          77,
+          77,
+          175,
+          240
+        ],
+        [
+          72,
+          88,
+          172,
+          240
+        ]
+      ],
+      "sha256": "a8ee1f59286aed181313e141689bbd01e0dc0081633b60786f1cae86a113a82a"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/jet.png",
+      "size": [
+        512,
+        40
+      ],
+      "alpha_bounds": [
+        [
+          8,
+          1,
+          256,
+          37
+        ],
+        [
+          2,
+          2,
+          256,
+          36
+        ]
+      ],
+      "sha256": "7df1df342a450cc3bd8e5606211416e612234ec631f83678ce5f8ef70974fc75"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/portrait.png",
+      "size": [
+        256,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          79,
+          46,
+          177,
+          209
+        ]
+      ],
+      "sha256": "07387b9d13f25145a8eb06c672f9993bab657e54ff1b91ade5bb486999b82534"
+    },
+    {
+      "path": "assets/bestiary/joint-viper/recover.png",
+      "size": [
+        768,
+        256
+      ],
+      "alpha_bounds": [
+        [
+          73,
+          118,
+          183,
+          240
+        ],
+        [
+          73,
+          98,
+          183,
+          240
+        ],
+        [
+          82,
+          76,
+          180,
+          240
+        ]
+      ],
+      "sha256": "e553de04024739979be4997ebbed83f6e75c8bdb7b4e6d3b8213de611586d8d2"
+    }
+  ],
+  "burrow_warning": {
+    "manifest": "design/level-three/monster-production-v1/joint-viper/burrow-v1/manifest.json",
+    "asset": "assets/bestiary/joint-viper/burrow.png",
+    "cell_size": [
+      256,
+      128
+    ],
+    "frames": 8,
+    "scale": 0.5,
+    "anchor": [
+      128,
+      64
+    ],
+    "duration": 2.0,
+    "status": "Bounded packaged Prototype321 visual review passed; see linked manifest"
+  }
+}

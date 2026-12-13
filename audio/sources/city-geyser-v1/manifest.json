@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-11",
+  "status": "Best-fit production cue requested; Engineering integration pending",
+  "path": "assets/audio/sfx/city-geyser-v1/geyser.wav",
+  "gain_db": -3,
+  "duration_seconds": 4.57,
+  "sha256": "c404cf687b3819a99976e31d9408d76dcc20b64412b88bd1baf988eab62a478b",
+  "sources": [
+    {
+      "name": "water",
+      "path": "audio/sources/player-death-flush-v1/toilet_01.ogg",
+      "sha256": "502393b0cf4ef7be08eee5955d0c451e42f9b192b181fecd1f28ada0329c2257",
+      "filters": "aresample=44100,asetrate=35280,aresample=44100,highpass=f=65,lowpass=f=7000"
+    },
+    {
+      "name": "splash",
+      "path": "audio/sources/starter-specials-auditions-v1/originals/splash_01.ogg",
+      "sha256": "8d48e8da680fbdfd3c885aa2f69d8e83ad16717bae43d178861d7af08d142849",
+      "filters": "aresample=44100,asetrate=37485,aresample=44100,highpass=f=100,lowpass=f=9500"
+    },
+    {
+      "name": "weight",
+      "path": "audio/sources/starter-specials-auditions-v1/originals/splash_02.ogg",
+      "sha256": "e515b7da00b2a268263824dbea9b7bc0c2e972fbd189fe3c02576d2e29af3aa5",
+      "filters": "aresample=44100,asetrate=30870,aresample=44100,highpass=f=60,lowpass=f=4500"
+    }
+  ],
+  "license": "CC0-1.0",
+  "author": "rubberduck; Audio arrangement",
+  "provenance_manifests": [
+    "audio/sources/player-death-flush-v1/manifest.json",
+    "audio/sources/starter-specials-auditions-v1/manifest.json"
+  ],
+  "timing": {
+    "street_start": 0.28,
+    "local_full_pressure": 0.44,
+    "local_hold_end": 2.97,
+    "local_dry": 4.57
+  },
+  "lifecycle": "Single nonloop cue at first visible water. Stop on skip/reset/title/dispose; pause with street clock. Master SFX mute, independent music.",
+  "validation": {
+    "frames": 201537,
+    "peak_pcm": 20675,
+    "last_sample": 0,
+    "no_clipping": true
+  },
+  "limitation": "Technical synchronization and waveform checks do not establish subjective listening approval.",
+  "candidate": "DD-S0249.1"
+}

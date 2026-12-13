@@ -1,0 +1,59 @@
+{
+  "status": "Frozen artwork; bounded packaged323 Normal visual review passed",
+  "asset": "assets/bestiary/rainsnake/glass.png",
+  "size": [
+    960,
+    720
+  ],
+  "draw_size": [
+    480,
+    360
+  ],
+  "source_anchor": [
+    480,
+    360
+  ],
+  "screen_impact": [
+    480,
+    260
+  ],
+  "destination": [
+    240,
+    80,
+    480,
+    360
+  ],
+  "generator": "built-in image_gen",
+  "processing": "Whole-canvas resize to960x720, original generated transparency retained",
+  "sha256": "12d777d43b42ca553a8070744095c961ade3340448a2661e4b3516f0bf2e3894",
+  "alpha_coverage_above_32": 0.0143,
+  "source": "source.png",
+  "preview": "contrast-preview.png",
+  "runtime_changes": false,
+  "review": "Bright centered rosette and sparse cracks readable on dark and pale backgrounds at480x360. No opaque pane. Native impact/jaw integration not yet reviewed.",
+  "packaged_review": {
+    "build": 323,
+    "evidence": [
+      "builds/Prototype-323/playtest/hero0.mp4",
+      "builds/Prototype-323/playtest/hero1.mp4"
+    ],
+    "sampling": "Both1.2\u20132.2s at4fps, Tony1.5s native-size impact, both3/5/7/9s pursuit/fade samples; completed logs",
+    "findings": "Centered impact over enlarged jaws; screen-fixed cracks during camera motion; sparse mild obstruction; readable leap-back, grounded landing and pursuit. Fine branches remain subtle on busy scenery.",
+    "limits": "Sampled Normal visuals, not full-frame motion, audio, physical controller or collision proof. Logs report fade reaches zero atframe280."
+  },
+  "launch_sliver_cleanup": {
+    "status": "Final323 packaged impact-frame cleanup verified for both heroes",
+    "asset": "assets/bestiary/rainsnake/launch.png",
+    "frame": 2,
+    "local_clear_rect": [
+      210,
+      126,
+      9,
+      30
+    ],
+    "preserved_source": "launch-before-sliver-cleanup.png",
+    "validation": "Only specified rectangle cleared; all other pixels byte-identical",
+    "sha256": "e2014734a58eb833d6aa34a3caca53084480361580a0879e248570ff425d51da",
+    "native_review": "Tony final/edge.png and Sean final/hero1.avi frame45 independently inspected: detached right-side sliver absent, jaw and centered glass retained. Scoped still-frame check only."
+  }
+}

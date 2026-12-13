@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-11",
+  "status": "Action auditions awaiting selection; not integrated",
+  "source_manifest": "audio/sources/rattlerang-angry-v2/manifest.json",
+  "candidates": [
+    {
+      "id": "DD-S0243.5",
+      "title": "Hit \u2014 sharp defensive rattle",
+      "path": "audio/alternatives/DD-S0243/DD-S0243.5.wav",
+      "duration_seconds": 0.2,
+      "source_path": "audio/alternatives/DD-S0243/DD-S0243.4.wav",
+      "source_sha256": "f2c97f769000c5259a2d48f9fa6df089a0c9242dfeb3742c16de54a45b6a6e9b",
+      "sha256": "40defddbffc4d9554faf8167a955608f5b51cdbc629095a106a84bac329771f8",
+      "command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-ss",
+        "0.12",
+        "-i",
+        "audio/alternatives/DD-S0243/DD-S0243.4.wav",
+        "-t",
+        "0.2",
+        "-af",
+        "afade=t=in:d=0.004,afade=t=out:st=0.14:d=0.06",
+        "-ar",
+        "44100",
+        "-ac",
+        "1",
+        "-c:a",
+        "pcm_s16le",
+        "audio/alternatives/DD-S0243/DD-S0243.5.wav"
+      ],
+      "validation": "Decoded nonempty PCM, no clipped samples; faded endpoint."
+    },
+    {
+      "id": "DD-S0244.2",
+      "title": "Death \u2014 weakening hiss and rattle",
+      "path": "audio/alternatives/DD-S0244/DD-S0244.2.wav",
+      "duration_seconds": 0.65,
+      "source_path": "audio/alternatives/DD-S0243/DD-S0243.3.wav",
+      "source_sha256": "382243d674df7f27b54edc51b2bef6e73bafba7a9923b8dbc2c5da4197c4ba76",
+      "sha256": "d3adceadc5735567c6b6c6a4bfc64b73a29fe2db8fd36ef99b4d8a72f9c023af",
+      "command": [
+        "ffmpeg",
+        "-v",
+        "error",
+        "-n",
+        "-ss",
+        "0.18",
+        "-i",
+        "audio/alternatives/DD-S0243/DD-S0243.3.wav",
+        "-t",
+        "0.65",
+        "-af",
+        "lowpass=f=7500,afade=t=in:d=0.006,afade=t=out:st=0.20:d=0.45",
+        "-ar",
+        "44100",
+        "-ac",
+        "1",
+        "-c:a",
+        "pcm_s16le",
+        "audio/alternatives/DD-S0244/DD-S0244.2.wav"
+      ],
+      "validation": "Decoded nonempty PCM, no clipped samples; faded endpoint."
+    }
+  ],
+  "lifecycle": "Nonlethal hit only, throttle per creature; lethal death only, once, silence after .65s. No hit stun implied."
+}

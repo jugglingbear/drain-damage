@@ -1,0 +1,124 @@
+{
+  "status": "Signed 301 bounded packaged visual review passed",
+  "owner": "Art assets/provenance; Engineering runtime/build/roadmap",
+  "assets": [
+    {
+      "path": "assets/world/residential/fountain/frame-0.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "d01f85de7f464d623993e96ef5b8e03eb158a956476ae71ea2fb8039bbe071d2"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-1.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "1bb573947633f4ead8e9d66f68045ef6315879ee4ab79ead9ee390804c3dd8ff"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-2.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "b4c0cacca68675bb765a7b8909f9c07446a6eb1ecbf8616b79f937010034d65d"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-3.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "c53d32ac249203bc7c0786bdb526b81e11d08ea06c92f4e9e038e07a8c439341"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-4.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "363d4fc62703fec0da76c815396349edf9efb7445da515a72a707ccd58fa4afa"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-5.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "9a229b30eb00774f5c3830260d2f2a5b80e33f6223cbe2385486259217502db3"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-6.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "442834482bb0bc7a784f8f992cfe48160b631c1e595383c5d2ec4fe24528e6cf"
+    },
+    {
+      "path": "assets/world/residential/fountain/frame-7.png",
+      "size": [
+        288,
+        320
+      ],
+      "mode": "RGBA",
+      "sha256": "ebf61c3bfa0e8ce60c7a2c712f1d77517d6ca43d3630578a9da267fca3145e23"
+    }
+  ],
+  "generated_with": "built-in imagegen",
+  "originals": "Generated source images retained in this design directory; existing street, manhole, lid and spill originals untouched.",
+  "review": "Source and signed301 bounded native review passed.",
+  "registration": {
+    "source_size": [
+      288,
+      320
+    ],
+    "logical_size": [
+      144,
+      160
+    ],
+    "source_base": [
+      144,
+      296
+    ],
+    "logical_base": [
+      72,
+      148
+    ],
+    "world_manhole_center": [
+      108,
+      456
+    ]
+  },
+  "animation": {
+    "frames": 8,
+    "fps": 12,
+    "pressure": "full-height loop; runtime scales/decays over time and places hero above crown",
+    "layer": "behind hero; existing iron rim/lid retained"
+  },
+  "extraction": "Regular4x2 generated atlas. Edge-connected pale neutral background removed by flood fill (alpha<100 or minRGB>145 and range<48), preserving enclosed foam. Each frame fitted within260x286 source pixels and aligned bottom296, center144. No generated hero.",
+  "prompt": "Use case: stylized-concept. Transparent production animation sprite sheet for a side-on arcade game sewage geyser physically lifting a hero from a manhole. EXACTLY EIGHT frames arranged FOUR columns by TWO rows in a clean regular grid, no labels or borders. Canvas1152x640, each cell288x320. Every frame same fixed base center at local(144,296), a narrow 55px wide vertically UPWARD jet rises to localy20, with forceful broad foamy pressure crown at top suitable for supporting feet. Dirty brown olive sewer water, teal shadow, ivory/yellow dirty foam, illustrated pixel arcade style matching reference. No people/manhole/ground/iron/objects. Root stays identical center every cell. Full-pressure loop: frame to frame foam globules and upward stretch streaks travel visibly UP from base toward top, crown splashes outward and droplets fall beside stream; no movement of whole jet root. Eight distinct consecutive phases, equal maximum height and similar silhouette, final phase smoothly returns to first. Entire outside jet and spray truly transparent. No text. Keep generous cell padding so neighboring frames never touch. Do not include background.",
+  "native_review": {
+    "evidence": [
+      "/tmp/dd301/gap0.jpg",
+      "/tmp/dd301/gap1.jpg",
+      "/tmp/dd301/rise0.jpg",
+      "/tmp/dd301/rise1.jpg",
+      "/tmp/dd301/0-28.png",
+      "/tmp/dd301/0-605.png",
+      "/tmp/dd301/1-28.png"
+    ],
+    "result": "Both Normal heroes: supported barricade and clear apartment access, missing roadway with sewage below, no blue ground seam; jet rooted inside manhole lifts hero at crown, remains after landing, decays before lid closure. No visual blocker in sampled ordered frames.",
+    "limits": "Ordered-frame/contact-sheet and native still review, not every-frame playback, audio listening, physical-controller testing, or Easy/Hard acceptance."
+  }
+}

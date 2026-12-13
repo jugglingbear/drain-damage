@@ -63,6 +63,14 @@ func run() -> void:
 			game.reset_game()
 			var street = Street.new()
 			check(street.configure(game),"Street configuration")
+			# Keep the original ten-kill precision course. The pressure suite
+			# exercises the complete live roster without isolating encounters.
+			street.layout = street.layout.duplicate(true)
+			street.layout.encounters = street.layout.encounters.filter(func(spec):
+				var count := 1 if spec.species in ["rattlerang","rainsnake"] else 2
+				return int(spec.id.right(2)) <= count)
+			check(street.layout.encounters.size() == 10,"Original precision course")
+			check(street.encounters.configure(street.layout,mode,42),"Precision course configuration")
 			game.residential = street
 			street.start(game)
 			game.set_paused(true)
@@ -118,15 +126,34 @@ func run() -> void:
 				Input.action_release("move_up")
 				Input.action_release("aim_up_right_stationary")
 				Input.action_release("move_down")
+				Input.action_release("plant_aim")
 				var advance := true
 				var face_left := false
 				var retreat := false
 				for enemy in street.encounters.actors:
 					var ahead: float = enemy.feet.x-game.player.x
+					if enemy is Street.Cobra:
+						if enemy.dead: continue
+						# Follow the moving hood. Plant the muzzle below its current position.
+						var dx: float = ahead-13
+						if dx >= 156 and dx <= 205:
+							advance = false
+							Input.action_press("aim_up_right_stationary")
+							continue
+						advance = dx > 14
+						retreat = dx < -14
+						face_left = game.facing < 0
+						if not advance and not retreat:
+							Input.action_press("plant_aim")
+							Input.action_press("move_up")
+						continue
 					if enemy is Street.AirActor:
 						if enemy.dead: continue
 						if enemy.species == "rattlerang":
-							if game.player.x+13 >= enemy.source.x-hero.move_speed*hero.move_speed/3800.0-2:
+							if ahead >= 190 and ahead <= 232:
+								advance = false
+								Input.action_press("aim_up_right_stationary")
+							elif game.player.x+13 >= enemy.source.x-hero.move_speed*hero.move_speed/3800.0-2:
 								advance = false
 								Input.action_press("move_up")
 							continue
@@ -151,11 +178,16 @@ func run() -> void:
 						advance = enemy.state == "crack" and enemy.age >= 1.66
 						face_left = game.facing < 0 if enemy.state == "crack" else ahead < 0
 						continue
-					var spacing := 345 if "hose-beast" in enemy.id else 220
+					var spacing := 410 if "hose-beast" in enemy.id else 220
 					if not enemy.dead and ahead > 0 and ahead < spacing: advance = false
 					if enemy.id == "residential-hose-beast-02" and not enemy.dead:
 						advance = false
 						face_left = ahead < 0
+				# Brake before the outlet if the stream could arrive during the crossing.
+				for spout in street.spouts:
+					var distance: float = spout.outlet.x-game.player.x-13
+					if distance > 40 and distance < 120 and spout.state in ["drip","pour","drain"]:
+						advance = false
 				if retreat or (face_left and game.facing > 0): Input.action_press("left")
 				else: Input.action_release("left")
 				if not retreat and (advance or (not face_left and game.facing < 0)): Input.action_press("right")
@@ -184,7 +216,7 @@ func run() -> void:
 			check(street.encounters.actors.size() == expected,"Retain every defeated actor")
 			for enemy in street.encounters.actors:
 				check(enemy.dead and not enemy.body_rect().has_area(),"Persistent harmless remains")
-				if enemy is Street.AirActor:
+				if enemy is Street.AirActor or enemy is Street.Cobra:
 					var hp: int = 96 if enemy.species == "rattlerang" else 72
 					check(enemy.max_hp == hp,"Air encounter health")
 					check(landed_hits.get(enemy.id,0) == ceili(float(hp)/game.weapon.damage),

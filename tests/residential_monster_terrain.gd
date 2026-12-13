@@ -38,7 +38,7 @@ func run() -> void:
 			while x < 7440:
 				step(scheduler,x,hz)
 				x += 240.0/hz
-			require(scheduler.actors.size() == 8,"All eight terrain admissions "+mode+str(hz))
+			require(scheduler.actors.size() == data.encounters.size(),"All terrain admissions "+mode+str(hz))
 			while x > 180:
 				step(scheduler,x,hz)
 				x -= 240.0/hz
@@ -54,7 +54,8 @@ func run() -> void:
 	# Hold the hero across each barrier long enough for a real pursuer to reach its boundary.
 	for hz in [30,60,120]:
 		var single: Dictionary = data.duplicate(true)
-		var hose_spec: Dictionary = data.encounters[-1].duplicate(true)
+		var hose_spec: Dictionary = data.encounters.filter(
+			func(spec): return spec.id == "residential-hose-beast-02")[0].duplicate(true)
 		single.encounters = [hose_spec]
 		var chase = Scheduler.new()
 		require(chase.configure(single,"normal",42),"Barrier chase configuration")

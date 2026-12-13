@@ -24,7 +24,7 @@ func check_retry(game: Node2D, label: String) -> void:
 	require(ride.encounter_scroll > scroll,label+" retained the title delay")
 
 func checks() -> void:
-	var options := Launch.parse(PackedStringArray(["--level=2-boss-entrance","--seed=17"]))
+	var options := Launch.parse(PackedStringArray(["--level=2-boss","--seed=17"]))
 	if options.has("error"):
 		print(JSON.stringify({"failures":[options.error]}))
 		quit(1)

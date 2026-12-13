@@ -75,6 +75,18 @@ def build() -> None:
         canvas = Canvas(str(ROOT / f'page-{number}.pdf'), pagesize=(477, 738))
         canvas.scale(477 / 1000, 738 / HEIGHT)
         retained(canvas, number, (0, 0, 1000, HEIGHT))
+        if number == 3:
+            # Match the retained full-page transform; the current P3P2 inset overlays this crop below.
+            source = ROOT.parent / 'continuity-pass-v1/page-03-art.png'
+            with Image.open(source) as original:
+                original_width, original_height = original.size
+            scale = min(1000 / original_width, HEIGHT / original_height)
+            replacement = ROOT.parent / 'manager-model-v1/corrections/p3p1.png'
+            with Image.open(replacement) as corrected:
+                width, height = corrected.size
+            canvas.drawImage(str(replacement), (1000 - original_width * scale) / 2,
+                             (HEIGHT + original_height * scale) / 2 - height * scale,
+                             width * scale, height * scale)
         ids = range(1, 6) if number < 3 else range(2, 6)
         for index, box in zip(ids, BOXES[number]):
             pad = {(2, 2): 50}.get((number, index), 0)

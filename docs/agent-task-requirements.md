@@ -65,6 +65,97 @@ Read the relevant sections before work in that area. These remain mandatory proj
   sprite leaves the current viewport. Pause, retry and scene teardown still follow their normal lifecycle rules.
 - Check motion in the running build. A single frame or a headless animation-state assertion is not visual acceptance.
 
+### Monster behavior contracts and acceptance
+
+Use the [mechanics vocabulary](attack-and-hazard-mechanics.md#how-to-describe-a-monster) in the creature's existing
+profile and encounter metadata. These requirements apply when creating a monster or revising its behavior;
+they do not make every species chase, turn, or attack in the same way.
+
+**Define the behavior before fitting the encounter.** Record entrance, movement, targeting, warning, active attack,
+recovery, incoming-shot vulnerability, outgoing contact, death, and retry behavior. Identify the supported surfaces
+and the intended player response. Keep proposed behavior separate from playable and verified behavior. Follow the
+[Bestiary](#bestiary-maintenance) and [combat metadata](#combat-metadata-maintenance) rules for assets and statistics.
+
+**Separate the different kinds of range.** An admission window, an initial patrol, an attack's travel limits,
+a pursuit boundary, and an offscreen activity budget serve different purposes. Name them separately in the contract.
+Do not silently reuse a short spawn reservation as the permanent leash of an enemy described as pursuing the hero.
+For each phase, specify whether the enemy stays rooted, commits to a path, follows on connected supported ground,
+returns to a perch, or disengages. A genuine leash needs a visible boundary or an intelligible return behavior.
+Respect walls, gaps, level endpoints and authored quiet areas; pursuit is not permission to cross unsupported space.
+
+**Give turns a readable physical transition.** For a ground pursuer, distinguish travel direction, facing, and the
+side on which the hero currently stands. Crossing behind the enemy must not automatically flip its velocity and
+damaging shape beneath a jumping hero. Use the species-appropriate commitment, braking, overshoot, turn pose and
+acceleration. Decide when the new target side becomes locked and what happens if the hero crosses again mid-turn.
+Avoid repeatedly restarting the turn or oscillating near the hero. Choose distances and timings from actual speed,
+body size, jump trajectories and encounter space; there is no universal turn timer or mandatory invulnerability.
+
+**Make the art and damage tell the same story.** Register feet, head, muzzle and other attack origins to the drawn
+pose. Walking, rolling, flight, turns and recoveries need coherent motion and support; a horizontal sprite flip alone
+does not establish a readable turn. Separate incoming-shot regions from outgoing contact regions and animation
+footprints. A monster may be shootable during a harmless entrance, as with the horizontal Plug Ugly arrival.
+Record such phase exceptions explicitly. Use pose-aware regions where a single box would include large empty areas;
+do not compensate for a mismatched collider with unexplained immunity. Check both orientations and transitions,
+not just a representative frame. Art supplies new assets under the existing collaboration rules.
+
+**Design counters that survive the whole action.** Name a deliberate response, such as a moving jump over a ground
+pursuer, retreat during a windup, or sidestepping a committed dive. Verify the approach, attack, crossing, landing
+and recovery together. Clearing a body at the apex is not enough if it reverses into the unavoidable landing point.
+An aerial enemy may punish jumping into its flight; that is distinct from a ground pursuer defeating its intended
+jump-over counter. Record which responses are intended, which are unsafe, and why. Tune a useful reaction window
+with both heroes rather than accepting one precisely scripted successful frame.
+
+**Preserve identity across visibility changes.** State how pursuit and attacks behave while partly visible, fully
+offscreen, suspended and returning. Do not teleport a visible monster, restore its HP on camera reentry, or respawn
+its corpse. A resumed attack needs the appropriate visible warning or return transition. Local admission budgets
+must consider the moving threat's actual occupied area and reachable attack area; a stale spawn anchor must not
+freeze a nearby pursuer or suppress unrelated later encounters. This does not require every species to use the same
+offscreen policy. Pause, death and retry must clear or preserve state according to the encounter's documented rules.
+
+#### Level 1 precedent: Flushfiend
+
+Source review on December 11, 2026 found that the Level 1 Flushfiend already separates home-relative patrol from
+persistent pursuit. In [the combat loop and pursuit helper](../scripts/game.gd), patrol clamping applies before
+aggro; an alerted enemy uses pursuit velocity instead. The [canonical profile](../bestiary/flushfiend/monster.json)
+defines no chase leash, a stop-distance dead zone, braking, a stopped turn and acceleration. The current example
+uses 0.35 seconds of braking, 0.65 seconds stopped, and 0.2 seconds of acceleration. Retargeting occurs at turn
+completion without restarting the timer for every crossover; ordinary contact remains active. These are this
+species' values, not defaults to copy into every creature. Physical navigation still constrains its movement.
+
+This is a source finding, not a new claim that every Level 1 monster shares this behavior or that all jump-over
+placements are validated. See [pursuit tests](../tests/pursuit.gd), [turnaround tests](../tests/turnaround.gd) and
+[navigation checks](../tests/flushfiend_checkpoint_navigation.gd) for existing executable examples.
+
+#### Required acceptance evidence
+
+- Exercise the real hero controller, actual actor state and actual damage path. Test Tony and Sean, supported
+  difficulties, both approach directions, and relevant frame rates. Do not replace real movement with a teleport
+  during the action being measured. Test fixtures may position an initial scene, but must identify that setup.
+- For a ground pursuit or turn change, include a normal running jump across the enemy, continued movement through
+  landing, repeated crossovers, a stationary overlap that proves contact still hurts, and pursuit beyond the initial
+  spawn reservation. Check obstacle edges and supported-ground limits. Verify a usable range of response timings.
+- For committed attacks, prove the intended target lock and recovery. Include a failed response or stationary
+  target that actually takes damage, so a harmless attack cannot make every dodge test pass. Do not label a retreat
+  or jump-away witness as proof that jumping over the enemy is safe.
+- For shot vulnerability changes, emit real hero projectiles and measure geometric intersections, consumed shots,
+  HP changes and lethal credit. The [Plug Ugly approach fixture](../tests/plug_ugly_approach_shots.gd) is an example.
+  [Rattlerang reacquisition](../tests/rattlerang_reacquire.gd) demonstrates phase-specific targeting and reentry checks.
+- Check pause, death, reset/checkpoint retry and offscreen reentry. Preserve the appropriate HP, identity and remains;
+  ensure a reset does not retain old attack targets, velocities or timers.
+- Run the focused fixtures against the delivered package, then inspect actual gameplay motion for both heroes
+  and approach directions. Verify support, turns, visible warnings, collider contact and a safe completed landing.
+  Follow the native launch and independent Art-review requirements below. Report exact build provenance, observed
+  counters, failures and remaining timing or hardware gaps. Passing headless states is not motion acceptance.
+
+The [Rainsnake ground-pursuit fixture](../tests/rainsnake_ground_pursuit.gd) provides a concrete regression example:
+start with the authored branch encounter, let it land, then use actual hero movement for a running jump from either
+side. Check continued movement and release 0.09 seconds after crossover separately, including landing health and
+separation. This does not establish that releasing exactly at crossover is safe.
+Its extended-chase and stationary-contact cases distinguish a useful counter from a monster that simply stops
+chasing or cannot hurt the hero. This fixture currently selects Normal; do not describe its results as covering
+all difficulties. Its presence is not proof of a passing packaged build or native motion review; Engineering owns
+the fix, measurements and delivery record.
+
 ## 2.5D water and object support
 
 - Use artwork suited to the 2.5D view; coordinate replacements with Art when existing assets are unsuitable.
@@ -80,6 +171,12 @@ Read the relevant sections before work in that area. These remain mandatory proj
 
 ## Native macOS agent test launches
 
+- Keep graphical tests windowed at 960 × 540 from startup. Use headless checks when rendering is unnecessary.
+  MovieWriter and custom scripts must keep the native window and render size aligned. Never resize a maximized
+  root. For older builds, use a small isolated startup configuration or skip graphical capture and report the gap.
+  Background launch flags alone do not guarantee a hidden or small window. Stop if the native window is oversized
+  or flashes. Ordinary interactive launches maximize from the title scene.
+
 - Launch graphical Godot tests outside the execution sandbox using the tool's escalation mechanism, subject to
   its approval review and the existing foreground-window permission rules. Keep headless checks sandboxed when possible.
 - Do not first attempt a sandboxed graphical launch: on this Mac, it can abort in AppKit `_RegisterApplication`
@@ -88,6 +185,8 @@ Read the relevant sections before work in that area. These remain mandatory proj
   by launch time and stack before attributing a popup to shutdown. Do not disable macOS crash reporting.
 
 ## Visual acceptance and physical plausibility
+
+- Show enemy attack warnings through their animation. Add an overhead exclamation mark only when Sean explicitly asks.
 
 - Judge the rendered result at normal gameplay size before consulting implementation details. Having a mesh,
   thickness value, passing physics test or technically connected support does not establish visual acceptance.
@@ -201,6 +300,18 @@ new artwork, new bosses, new levels, and comparable major updates.
 - Keep weapon mechanics in `weapons/<weapon-id>/weapon.json` and register each weapon in `weapons/catalog.json`.
 - Bestiary owns each weapon's `game-art.json`; Marketing owns its `marketing-art.json`. Preserve versioned originals,
   exact generation prompts, dimensions, and implementation status. Store game art under `assets/weapons/`.
+
+## Illustrated creative exploration
+
+- Give every boss a unique defeat sequence. Prepare an illustrated, timed
+  storyboard for review before production.
+- Sean prefers illustrated, timed storyboard sheets like **The Last Supper** when exploring future boss endings
+  and fantasy levels (December 5, 2026). Show concrete action, readable beat labels, timing and transitions rather
+  than delivering only prose. Pair alternative visual designs with numbered names when a choice is needed.
+- Treat concept approval separately from runtime or animation authorization. Preserve earlier boards and record
+  changed continuity explicitly. Use actual selected hero and costume references; alternative heroes appear in
+  separate versions unless the scene calls for both.
+- Reference: [The Last Supper concept records](../design/level-two-boss-suit/last-supper-v1/manifest.json).
 
 ## Writing Style: Avoid Formulaic AI Copy
 

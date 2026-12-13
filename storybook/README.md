@@ -1,6 +1,6 @@
 # Drain Damage — In pictures
 
-Concept art and playable experiments. Gameplay captures through v0.235.0.
+Concept art and playable experiments. Gameplay captures through v0.342.0.
 
 ## Concept art
 
@@ -409,6 +409,201 @@ v0.235.0 · November 25, 2026 · Final-package scripted review.
 One last opening precedes the grounded finish.
 v0.235.0 · November 25, 2026 · Final-package scripted review.
 
+![The board wraps around Tony without changing his pose.][entrance-236-tony-crawl]
+
+The board wraps around Tony without changing his pose.
+v0.238.0 · December 1, 2026 · Entrance prototype; scripted review.
+
+![Sean keeps his Easy Mode costume as the suit forms.][entrance-236-sean-suit]
+
+Sean keeps his Easy Mode costume as the suit forms.
+v0.238.0 · December 1, 2026 · Entrance prototype; scripted review.
+
+![Sean faces the Hungry Head in his completed suit.][entrance-237-head-reveal]
+
+Sean faces the Hungry Head in his completed suit.
+v0.238.0 · December 1, 2026 · Entrance prototype; scripted review.
+
+![The board becomes armor and shoulder jets in one transformation.][entrance-240-morph]
+
+The board becomes armor and shoulder jets in one transformation.
+v0.240.0 · December 1, 2026 · Unified morph; cropped native animation.
+
+![Movement and weapon aim become independent.][aiming-251-level1-backpedal]
+
+Movement and weapon aim become independent.
+v0.251.0 · December 1, 2026 · Packaged aiming trial.
+
+![Tony aims the Shartplate cannon upward.][aiming-251-tony-aim]
+
+Tony aims the Shartplate cannon upward.
+v0.251.0 · December 1, 2026 · Packaged aiming trial.
+
+![Sean aims downward while facing AYCE.][aiming-251-sean-aim]
+
+Sean aims downward while facing AYCE.
+v0.251.0 · December 1, 2026 · Packaged aiming trial.
+
+![The controls guide shows PlayStation button symbols.][controller-252-controls]
+
+The controls guide shows PlayStation button symbols.
+v0.252.0 · December 2, 2026 · Simulated controller state.
+
+![Dialogue prompts use the selected controller’s buttons.][controller-252-dialogue]
+
+Dialogue prompts use the selected controller’s buttons.
+v0.252.0 · December 2, 2026 · Simulated controller state.
+
+![The selected Porcelain Throne controller joins the controls guide.][controller-253-throne]
+
+The selected Porcelain Throne controller joins the controls guide.
+v0.253.0 · December 2, 2026 · Simulated PlayStation state.
+
+![Shartplate gains a rocket jump while the cannon stays aimed.][suit-260-jump]
+
+Shartplate gains a rocket jump while the cannon stays aimed.
+v0.260.0 · December 2, 2026 · Scripted native jump trial.
+
+![AYCE drives his tongue into the channel during Taste Your Fear.][ayce-262-strike]
+
+AYCE drives his tongue into the channel during Taste Your Fear.
+v0.262.0 · December 2, 2026 · Scripted native combat sample.
+
+![Tony struggles as AYCE pulls him into his mouth.][capture-274-tony]
+
+Tony struggles as AYCE pulls him into his mouth.
+v0.274.0 · December 4, 2026 · Native capture sequence.
+
+![Sean’s capture follows the opposite approach.][capture-274-sean]
+
+Sean’s capture follows the opposite approach.
+v0.274.0 · December 4, 2026 · Native capture sequence.
+
+![Sean in Shartplate firing B.F.P. into AYCE’s mouth.][playtest-277]
+
+Sean in Shartplate firing B.F.P. into AYCE’s mouth.
+Prototype 277 · December 4, 2026 · Sean’s playtest.
+
+![Tony faces AYCE’s final damage stage.][damage-279-tony]
+
+Tony faces AYCE’s final damage stage.
+v0.279.0 · December 4, 2026 · Live shot; seven prior hits staged.
+
+![Sean faces AYCE’s final damage stage.][damage-279-sean]
+
+Sean faces AYCE’s final damage stage.
+v0.279.0 · December 4, 2026 · Live shot; seven prior hits staged.
+
+![Tony faces AYCE’s overhead barrage as debris breaks through the channel.][barrage-282-tony]
+
+Tony faces AYCE’s overhead barrage as debris breaks through the channel.
+v0.282.0 · Archived December 4, 2026 · Automated native sample.
+
+![Sean faces AYCE’s overhead barrage as debris breaks through the channel.][barrage-282-sean]
+
+Sean faces AYCE’s overhead barrage as debris breaks through the channel.
+v0.282.0 · Archived December 4, 2026 · Automated native sample.
+
+![AYCE reaches his breaking point.][last-supper-283-pressure]
+
+AYCE reaches his breaking point.
+v0.283.0 · December 5, 2026 · Scripted finale; eleven prior hits credited.
+
+![The portal strips Shartplate away from Tony.][last-supper-283-peel]
+
+The portal strips Shartplate away from Tony.
+v0.283.0 · December 5, 2026 · Scripted finale; eleven prior hits credited.
+
+![Sean floats unsupported before the portal takes him.][last-supper-283-float]
+
+Sean floats unsupported before the portal takes him.
+v0.283.0 · December 5, 2026 · Scripted finale; eleven prior hits credited.
+
+![The Clogfather springs leaks as the blockage gives way.][unclogging-286-pressure]
+
+The Clogfather springs leaks as the blockage gives way.
+v0.286.0 · Archived December 6, 2026 · Scripted native ending sample.
+
+![One last wipe lands beside the exposed portal.][unclogging-286-wipe]
+
+One last wipe lands beside the exposed portal.
+v0.286.0 · Archived December 6, 2026 · Scripted native ending sample.
+
+![The released water sweeps Sean into the portal.][unclogging-286-pull]
+
+The released water sweeps Sean into the portal.
+v0.286.0 · Archived December 6, 2026 · Scripted native ending sample.
+
+![Tony meets a living hydrant on City’s residential street.][city-294-street]
+
+Tony meets a living hydrant on City’s residential street.
+v0.294.0 · December 8, 2026 · Automated interim preview.
+
+![Sean reaches the house where the City preview ends.][city-294-door]
+
+Sean reaches the house where the City preview ends.
+v0.294.0 · December 8, 2026 · Automated interim preview.
+
+![City’s residential street gains yards, alleys and neighborhood detail.][city-296-street]
+
+City’s residential street gains yards, alleys and neighborhood detail.
+v0.296.0 · December 8, 2026 · Automated interim preview.
+
+![Sean approaches the house through the revised neighborhood.][city-296-door]
+
+Sean approaches the house through the revised neighborhood.
+v0.296.0 · December 8, 2026 · Automated interim preview.
+
+![Tony reaches the apartment steps, the new endpoint of the City preview.][city-297-tony]
+
+Tony reaches the apartment steps, the new endpoint of the City preview. v0.297.0 · December 8, 2026 · Automated interim preview.
+
+![Sean reaches the apartment steps, the new endpoint of the City preview.][city-297-sean]
+
+Sean reaches the apartment steps, the new endpoint of the City preview. v0.297.0 · December 8, 2026 · Automated interim preview.
+
+![A taller fountain launches Tony onto City’s extended street.][city-304-fountain]
+
+A taller fountain launches Tony onto City’s extended street. v0.304.0 · Automated Normal preview.
+
+![Tony faces a Joint Viper along the longer residential route.][city-304-viper]
+
+Tony faces a Joint Viper along the longer residential route. v0.304.0 · Automated Normal preview.
+
+![Sean encounters a Hose Beast farther along the neighborhood.][city-304-hose]
+
+Sean encounters a Hose Beast farther along the neighborhood. v0.304.0 · Automated Normal preview.
+
+![Rainsnake strikes the screen in front of Tony.][rainsnake-323-impact]
+
+Rainsnake strikes the screen in front of Tony. v0.323.0 · Scripted Normal encounter.
+
+![Cracked glass lingers as Rainsnake pursues Sean.][rainsnake-323-pursuit]
+
+Cracked glass lingers as Rainsnake pursues Sean. v0.323.0 · Scripted Normal encounter.
+
+![Tony jumps across an open street trench.][city-326-trench]
+
+Tony jumps across an open street trench. v0.326.0 · Staged Normal segment.
+
+![Sean takes the raised scaffold route.][city-326-scaffold]
+
+Sean takes the raised scaffold route. v0.326.0 · Staged Normal segment.
+
+![An electrical blast erupts from an abandoned car.][city-326-car]
+
+An electrical blast erupts from an abandoned car. v0.326.0 · Staged Normal segment.
+
+December 12, 2026 · v0.342.0 · Staged Normal encounters. Cobra audio selection is pending.
+
+![A Flying Cobra dives behind Tony.][city-342-cobra]
+
+A Flying Cobra dives behind Tony.
+
+![Sean waits for a corner Downspout to run dry.][city-342-downspout]
+
+Sean waits for a corner Downspout to run dry.
+
 ## Final game images
 
 To come. These images document development, not a finished game.
@@ -504,3 +699,44 @@ To come. These images document development, not a finished game.
 [wave-three-235-extension-gate]: 233-full-wave-three/20261125-213402-235-archived-extension-gate.png
 [wave-three-235-extension-landing]: 233-full-wave-three/20261125-213402-235-archived-extension-landing.png
 [wave-three-235-final-jump]: 233-full-wave-three/20261125-213402-235-archived-final-jump.png
+[entrance-236-tony-crawl]: 236-boss-entrance/20261201-161048-238-archived-tony-crawl.png
+[entrance-236-sean-suit]: 236-boss-entrance/20261201-161048-238-archived-sean-suit.png
+[entrance-237-head-reveal]: 236-boss-entrance/20261201-161048-238-archived-head-reveal.png
+[entrance-240-morph]: 236-boss-entrance/240-board-to-shoulder-jets.gif
+[aiming-251-level1-backpedal]: 251-independent-aiming/20261201-214414-level1-backpedal.png
+[aiming-251-tony-aim]: 251-independent-aiming/20261201-214458-tony-aim.png
+[aiming-251-sean-aim]: 251-independent-aiming/20261201-214505-sean-aim.png
+[controller-252-controls]: 252-controller-prompts/20261202-084540-controls.png
+[controller-252-dialogue]: 252-controller-prompts/20261202-084540-dialogue.png
+[controller-253-throne]: 252-controller-prompts/20261202-095756-253-porcelain-throne.png
+[suit-260-jump]: 236-boss-entrance/20261202-161440-260-rocket-jump.png
+[ayce-262-strike]: 262-ayce-combat/20261202-175033-archived-ship-taste-strike.png
+[capture-274-tony]: 274-ayce-capture/20261204-193312-archived-tony-struggle.png
+[capture-274-sean]: 274-ayce-capture/20261204-193312-archived-sean-struggle.png
+[playtest-277]: 277-sean-playtest/20261204-204412-sean-shartplate-bfp-ayce.png
+[damage-279-tony]: 279-ayce-damage-stages/20261204-205643-archived-tony-eighth-hit.png
+[damage-279-sean]: 279-ayce-damage-stages/20261204-205643-archived-sean-eighth-hit.png
+[barrage-282-tony]: 282-overhead-barrage/20261204-212323-archived-tony-barrage.png
+[barrage-282-sean]: 282-overhead-barrage/20261204-212323-archived-sean-barrage.png
+[last-supper-283-pressure]: 283-last-supper/20261205-123032-archived-pressure.png
+[last-supper-283-peel]: 283-last-supper/20261205-123032-archived-peel.png
+[last-supper-283-float]: 283-last-supper/20261205-123032-archived-float.png
+[unclogging-286-pressure]: 286-catastrophic-unclogging/20261206-161300-archived-pressure.png
+[unclogging-286-wipe]: 286-catastrophic-unclogging/20261206-161300-archived-wipe.png
+[unclogging-286-pull]: 286-catastrophic-unclogging/20261206-161300-archived-pull.png
+[city-294-street]: 294-city-residential/20261208-131515-archived-street.png
+[city-294-door]: 294-city-residential/20261208-131515-archived-door.png
+[city-296-street]: 296-city-neighborhood/20261208-133504-archived-street.png
+[city-296-door]: 296-city-neighborhood/20261208-133504-archived-door.png
+[city-297-tony]: 297-city-apartment/20261208-143743-archived-tony-apartment.png
+[city-297-sean]: 297-city-apartment/20261208-143743-archived-sean-apartment.png
+[city-304-fountain]: 304-city-street/20261210-180916-archived-fountain.png
+[city-304-viper]: 304-city-street/20261210-180916-archived-viper.png
+[city-304-hose]: 304-city-street/20261210-180916-archived-hose.png
+[rainsnake-323-impact]: 323-rainsnake-impact/20261211-195559-archived-impact.png
+[rainsnake-323-pursuit]: 323-rainsnake-impact/20261211-195559-archived-pursuit.png
+[city-326-trench]: 326-city-street-works/20261211-204010-archived-trench.png
+[city-326-scaffold]: 326-city-street-works/20261211-204010-archived-scaffold.png
+[city-326-car]: 326-city-street-works/20261211-204010-archived-car.png
+[city-342-cobra]: 342-city-cobras-downspouts/20261212-160717-archived-cobra0-site0.png
+[city-342-downspout]: 342-city-cobras-downspouts/20261212-160717-archived-water1-site0.png

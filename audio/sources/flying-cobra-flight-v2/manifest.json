@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-12",
+  "creature": "flying-cobra",
+  "status": "Sean selected DD-S0254.1 and DD-S0255.3 for build 345. DD-S0256.3 remains a preview.",
+  "license": "CC0-1.0",
+  "format": "44.1 kHz mono PCM16",
+  "source": {
+    "author": "JesterWhoo",
+    "title": "Angry snake hissing. OWI.wav",
+    "source_url": "https://freesound.org/people/JesterWhoo/sounds/706977/",
+    "license": "CC0-1.0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "retrieved": "2026-12-12",
+    "public_hq_preview": "https://cdn.freesound.org/previews/706/706977_14781925-hq.mp3",
+    "path": "audio/sources/residential-snake-auditions-v2/originals/706977.mp3",
+    "sha256": "c0f4147e951c5d739e097d5a9ee504cded302a30d4a5e6d6c2708d6f7d872697"
+  },
+  "rotor": {
+    "id": "DD-S0254.1",
+    "path": "audio/alternatives/DD-S0254/DD-S0254.1.wav",
+    "sha256": "5d550aba0b02881e82bd41185d1cd34e53383bd2f7e4eea6c777277a69de3277",
+    "manifest": "audio/sources/flying-cobra-flight-v1/manifest.json"
+  },
+  "cues": [
+    {
+      "id": "DD-S0255.3",
+      "path": "audio/alternatives/DD-S0255/DD-S0255.3.wav",
+      "name": "Sustained snake hiss",
+      "generation_prompt": "One long airy hiss just below natural Rainsnake pitch, without a growl.",
+      "review_status": "Selected by Sean for build 345.",
+      "duration_seconds": 1.75,
+      "frames": 77175,
+      "loop": false,
+      "peak_dbfs": -5.0,
+      "sha256": "b50dfa27d433825a1c70c569332f71e17e8495f7a0dc4b1056a5f365f2433908",
+      "sources": [
+        "706977"
+      ]
+    },
+    {
+      "id": "DD-S0256.3",
+      "path": "audio/alternatives/DD-S0256/DD-S0256.3.wav",
+      "name": "Sustained hiss over helicopter",
+      "generation_prompt": "Keep the existing rotor low under the sustained hiss.",
+      "review_status": "Listening copy only. Gameplay uses the rotor and hiss separately.",
+      "duration_seconds": 4.65,
+      "frames": 205065,
+      "loop": false,
+      "peak_dbfs": -4.94,
+      "sha256": "a65dccea476acbb6c3300394bed9a5347be80c3cd637c0e2e6373b54ce130f90",
+      "sources": [
+        "DD-S0254.1",
+        "DD-S0255.3"
+      ]
+    }
+  ],
+  "recipe": "python3 audio/sources/flying-cobra-flight-v2/render.py <fresh-output-directory>",
+  "process": {
+    "source_start_seconds": 3.64,
+    "rate_ratio": 0.92,
+    "reference": "DD-S0247.4 at original speed",
+    "filters": "900 Hz high-pass and +1.5 dB at 5700 Hz. One uninterrupted animal recording.",
+    "attack_ms": 45,
+    "release_ms": 300
+  },
+  "timing_authority": "scripts/flying_cobra.gd",
+  "preview_seconds": {
+    "hover": 0,
+    "brace": 1.8,
+    "dive": 2.7,
+    "recoil": 3.25,
+    "hiss_end": 3.55,
+    "loop_wrap": 4.0,
+    "end": 4.65
+  },
+  "preview_gain_db": {
+    "rotor": -3,
+    "additional_duck": -9,
+    "hiss": 0
+  },
+  "scope": "Preview measurements cover one Cobra in isolation. The runtime balances concurrent hisses separately.",
+  "checks": {
+    "sustained_window_seconds": [
+      0.045,
+      1.45
+    ],
+    "minimum_20ms_rms_dbfs": -23.71,
+    "hiss_above_rotor_rms_db": 17.9,
+    "mean_spectral_centroid_hz": {
+      "DD-S0247.4": 10667,
+      "DD-S0247.6": 9998,
+      "DD-S0255.3": 9710
+    },
+    "method": "FFmpeg aspectralstats, 2048 sample window with 50% overlap. No listening signoff."
+  },
+  "selection": {
+    "date": "2026-12-12",
+    "build": 345,
+    "preview_only": "DD-S0256.3",
+    "flight": {
+      "candidate": "DD-S0254.1",
+      "original": "audio/alternatives/DD-S0254/DD-S0254.1.wav",
+      "path": "assets/audio/sfx/flying-cobra-flight-v1/rotor.wav",
+      "sha256": "5d550aba0b02881e82bd41185d1cd34e53383bd2f7e4eea6c777277a69de3277",
+      "gain_db": -3,
+      "loop": true,
+      "duration_seconds": 4.0,
+      "ducked_gain_db": -12,
+      "voices": 1
+    },
+    "warning": {
+      "candidate": "DD-S0255.3",
+      "original": "audio/alternatives/DD-S0255/DD-S0255.3.wav",
+      "path": "assets/audio/sfx/flying-cobra-flight-v1/hiss.wav",
+      "sha256": "b50dfa27d433825a1c70c569332f71e17e8495f7a0dc4b1056a5f365f2433908",
+      "gain_db": 0,
+      "loop": false,
+      "duration_seconds": 1.75
+    }
+  }
+}

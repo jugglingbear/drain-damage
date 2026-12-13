@@ -17,5 +17,15 @@
   ],
   "evidence": "handoffs/release-299/",
   "native_windows_tested": false,
-  "uninterrupted_human_campaign": false
+  "uninterrupted_human_campaign": false,
+  "mac_architecture_check": {
+    "date": "2026-12-10",
+    "method": "lipo -archs on the executable extracted from the checksum-matched release ZIP",
+    "architectures": [
+      "x86_64",
+      "arm64"
+    ],
+    "native_intel_tested": false,
+    "follow_up": "Optional external tester follow-up if Intel hardware becomes available. Sean has no assigned action."
+  }
 }

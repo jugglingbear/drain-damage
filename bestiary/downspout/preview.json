@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "downspout",
+  "name": "Downspout",
+  "status": "Residential trial introduced in Prototype 342. Individual porch mounts in Prototype 343.",
+  "description": "A broken gutter drips onto the sidewalk before it dumps a heavy column of runoff.",
+  "backstory": {
+    "status": "pending",
+    "text": ""
+  },
+  "placement": {
+    "layout": "data/residential.json",
+    "collection": "downspouts",
+    "fixtures": [
+      "residential-downspout-01",
+      "residential-downspout-02"
+    ]
+  },
+  "contract": {
+    "entrance": "Permanent fixture above supported sidewalk. Dry for 1.5 seconds.",
+    "movement": "Fixed to a gutter. No pursuit or target tracking.",
+    "warning": "Harmless drips mark the fall line for 1.2 seconds.",
+    "attack": "Pour for 1.1 seconds including 0.36 seconds of descent. Only the visible 32-pixel stream hurts.",
+    "recovery": "The trailing edge falls for 0.36 seconds. Water still in the lane can hurt until it clears. Cross during the dry interval.",
+    "contact": "The pipe and drips are safe. Shots pass through. The fixture has no health, kill credit or death state.",
+    "visibility": "Require a fresh warning after leaving view.",
+    "retry": "Restart dry with the stream cleared."
+  },
+  "behavior": "scripts/downspout.gd",
+  "art": {
+    "concept": "design/level-three/monster-concepts/residential-real-sprites-v1/downspout.png",
+    "portrait": "assets/bestiary/downspout/portrait.png",
+    "portrait_pixels": [
+      256,
+      256
+    ],
+    "marketing": "bestiary/downspout/portrait-v1.png",
+    "marketing_pixels": [
+      1254,
+      1254
+    ],
+    "sprites": [
+      "assets/bestiary/downspout/mounts-v2/red.png",
+      "assets/bestiary/downspout/mounts-v2/red-lip.png",
+      "assets/bestiary/downspout/mounts-v2/blue.png",
+      "assets/bestiary/downspout/mounts-v2/blue-lip.png",
+      "assets/bestiary/downspout/pour.png",
+      "assets/bestiary/downspout/drop.png"
+    ],
+    "manifest": "bestiary/downspout/art-manifest.json"
+  },
+  "animation": "scripts/residential_sky_view.gd"
+}

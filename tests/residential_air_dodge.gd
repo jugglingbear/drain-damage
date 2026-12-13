@@ -23,7 +23,9 @@ func exercise(game: Node2D, mode: String, hz: int, species: String, response: St
 	var fixture: Dictionary = street.layout.duplicate(true)
 	var spec: Dictionary = {}
 	for candidate: Dictionary in fixture.encounters:
-		if candidate.species == species:
+		# Use the original open runouts. The new sites put the trench or a
+		# gutter in the path of the three-second unbroken retreat input.
+		if candidate.species == species and candidate.id.ends_with("-01"):
 			spec = candidate.duplicate(true)
 			break
 	require(not spec.is_empty(),"Missing authored "+species)

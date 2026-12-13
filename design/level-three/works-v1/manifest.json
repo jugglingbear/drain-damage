@@ -1,0 +1,126 @@
+{
+  "status": "Frozen Art production delivery for326; contact-sheet inspected, native integration pending",
+  "generator": "built-in image_gen",
+  "scale": 0.5,
+  "prompts": "prompts.json",
+  "files": "files.json",
+  "preview": "contact.png",
+  "registration": {
+    "car": {
+      "logical_size": [
+        188,
+        96
+      ],
+      "ground_y": 88,
+      "roof_top": 18,
+      "visible_width": 176,
+      "facing": "left"
+    },
+    "wreck": {
+      "logical_size": [
+        188,
+        96
+      ],
+      "ground_y": 88,
+      "top_approx": 35,
+      "notes": "Same wheel registration as intact; crushed top is not uniformly flat"
+    },
+    "scaffold-1": {
+      "logical_size": [
+        256,
+        120
+      ],
+      "deck_top": 48,
+      "feet": 112,
+      "rise": 64
+    },
+    "scaffold-2": {
+      "logical_size": [
+        256,
+        120
+      ],
+      "deck_top": 48,
+      "feet": 112,
+      "rise": 64
+    },
+    "buckle": {
+      "logical_size": [
+        192,
+        64
+      ],
+      "baseline": 36,
+      "apex": 18,
+      "notes": "Two linear slopes; thin front material extends~2px below support baseline"
+    },
+    "trench": {
+      "logical_size": [
+        136,
+        112
+      ],
+      "world_y": 428,
+      "opening_x": [
+        16,
+        120
+      ],
+      "art_top_y": 12,
+      "notes": "Lips and cavity piecewise fitted to exact104px opening; native sidewalk/lip alignment requires review"
+    },
+    "blast": {
+      "source_cell": [
+        512,
+        448
+      ],
+      "frames": 6,
+      "logical_cell": [
+        256,
+        224
+      ],
+      "ground_anchor": [
+        128,
+        208
+      ],
+      "fps": 12,
+      "playback": "one-shot0.5s"
+    },
+    "fire": {
+      "source_cell": [
+        512,
+        448
+      ],
+      "frames": 6,
+      "logical_cell": [
+        256,
+        224
+      ],
+      "ground_anchor": [
+        128,
+        208
+      ],
+      "fps": 10,
+      "playback": "loop during runtime7s hazard, then fade"
+    },
+    "aftermath": {
+      "logical_size": [
+        188,
+        96
+      ],
+      "baseline": 88,
+      "top": 76,
+      "maximum_height": 12,
+      "processing": "Alpha>32 bounding crop then352x24 source footprint at(12,152); alpha retained",
+      "source_crop": [
+        33,
+        933,
+        1488,
+        1008
+      ],
+      "status": "Frozen for native integration"
+    }
+  },
+  "review": {
+    "checked": "All8assets on contact sheet; props atlogicalsize, effects scaledpreview. Material, transparency, silhouette and consistent effectroot inspected.",
+    "pending": "Native motion, collision/support registration, bothhero traversal, effect/hazard envelope and escape route.",
+    "limitations": "Generated effects include soft faint glow within central envelope; no authored outside-envelope arcs. Rearrails must be drawn behind rider. Underdeck beam/brackets visually thicker near ends."
+  },
+  "processing": "Sources preserved; equalcell extraction and registered raster resampling. Exactscript retained for reproducibility. No runtime edits."
+}

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Source and exported games share the same implemented-target registry and initialization.
 const REGISTRY_PATH := "res://data/playtest-targets.json"
+const CLOGFATHER_TARGETS := ["clogfather-entrance","clogfather-final-hit"]
 
 static func maximize_window(engine_args: PackedStringArray, user_args: PackedStringArray, movie: String) -> bool:
 	return movie.is_empty() and "--agent-test" not in user_args and "--script" not in engine_args and "-s" not in engine_args
@@ -52,9 +53,11 @@ static func parse(arguments: PackedStringArray) -> Dictionary:
 		return options
 	if selectors.size() != 1: return {"error":"Choose exactly one level, miniboss or boss selector."}
 	var data := registry()
+	var requested: String = values[selectors[0]]
+	if selectors[0] == "level" and data.unavailable_levels.has(requested):
+		return {"error":"LEVEL="+requested+": "+data.unavailable_levels[requested]}
 	var target: Dictionary = {}
 	for candidate in data.targets:
-		var requested: String = values[selectors[0]]
 		if candidate.kind == selectors[0] and (candidate.id == requested or requested in candidate.get("aliases",[])):
 			target = candidate
 	if target.is_empty():
@@ -70,8 +73,12 @@ static func parse(arguments: PackedStringArray) -> Dictionary:
 
 static func listing() -> String:
 	var lines: PackedStringArray = ["Implemented playtest targets:"]
-	for target in registry().targets:
-		lines.append("  --%s=%s  %s" % [target.kind,target.id,target.name])
+	var data := registry()
+	for target in data.targets:
+		for selector in [target.id]+target.get("aliases",[]):
+			lines.append("  --%s=%s  %s" % [target.kind,selector,target.name])
+	for selector in data.unavailable_levels:
+		lines.append("  --level=%s  Unavailable: %s" % [selector,data.unavailable_levels[selector]])
 	lines.append("HERO=tony|sean; DIFFICULTY=easy|normal|hard; SEED=0..2147483647.")
 	return "\n".join(lines)
 
@@ -98,29 +105,33 @@ static func initialize(game: Node2D, target: Dictionary) -> void:
 			if target.initializer == "ride-checkpoint":
 				game.flush.checkpoint_launch = true
 				game.flush.ride.checkpoint.stage(game.flush.ride,game)
-	if target.initializer == "clogfather-final-hit":
-		# Enter through the ordinary room adapter, then stage a low final-hit opening.
-		game.boss_intro.seen["clogfather"] = true
-		game.skitterling.restore_completed()
+	if target.initializer in CLOGFATHER_TARGETS:
+		# Both shortcuts enter the real room. Only the finale skips the introduction and weakens the boss.
+		var finale: bool = target.initializer == "clogfather-final-hit"
+		if finale: game.boss_intro.seen["clogfather"] = true
 		game.checkpoint_active = true
 		game.checkpoint_index = 1
-		game.respawn_point = Vector2(game.ClogfatherRoom.CHECKPOINT,394)
+		var floor_y: float = game.FLOOR_Y-game.PLAYER_SIZE.y
+		game.respawn_point = Vector2(game.ClogfatherRoom.CHECKPOINT,floor_y)
 		game.respawn_origin = int(game.ClogfatherRoom.CHECKPOINT)
 		game.reset_observation()
 		game.dialogue.awaiting_release = false
-		game.player = Vector2(game.ClogfatherRoom.START+480,394)
+		game.player = Vector2(game.ClogfatherRoom.START+480 if finale else game.ClogfatherRoom.COMMIT,floor_y)
 		game.velocity = Vector2.ZERO
 		game.grounded = true
 		game.facing = 1
 		game.current_aim = Vector2.RIGHT
 		game.clogfather.advance(game,0)
-		var boss = game.clogfather.encounter
-		boss.hp = 1
-		boss.phase = 3
-		boss.recovery_index = 0
-		boss._enter("recovery")
-		boss.hazards.clear()
-		game.clogfather.flush_events(game)
+		if finale:
+			var boss = game.clogfather.encounter
+			boss.hp = 1
+			boss.phase = 3
+			boss.recovery_index = 0
+			boss._enter("recovery")
+			boss.hazards.clear()
+			game.clogfather.flush_events(game)
+		else:
+			game.begin_pending_boss_intro()
 	if target.initializer == "skitterling-approach":
 		# Rebuild checkpoint ownership before placing the hero at the real walk-in approach.
 		game.checkpoint_active = true
@@ -154,10 +165,15 @@ static func summary(game: Node2D, options: Dictionary) -> Dictionary:
 		return {"target":options.target.id,"kind":"level","hero":game.employee.id,"difficulty":game.difficulty,
 			"seed":game.run_seed,"player":[game.player.x,game.player.y],"health":game.health,"lives":game.lives,
 			"weapon":game.weapon.id,"street_width":game.residential.layout.width}
-	if options.target.initializer == "clogfather-final-hit":
-		return {"target":options.target.id,"kind":"boss","hero":game.employee.id,
+	if options.target.initializer in CLOGFATHER_TARGETS:
+		return {"target":options.target.id,"kind":options.target.kind,"hero":game.employee.id,
 			"difficulty":game.difficulty,"seed":game.run_seed,"boss_state":game.clogfather.encounter.state,
 			"boss_hp":game.clogfather.encounter.hp,"player":[game.player.x,game.player.y]}
+	if options.target.initializer == "ride-boss-entrance":
+		var ride = game.flush.ride
+		return {"target":options.target.id,"kind":"level","hero":game.employee.id,"difficulty":game.difficulty,
+			"seed":game.run_seed,"flush_state":game.flush.state,"ride_phase":ride.phase,
+			"boss_state":ride.ayce.phase,"boss_hp":ride.ayce.max_hits-ride.ayce.hits}
 	if options.target.initializer in ["three-screen-trial","section-one-two"]:
 		return {"target":options.target.id,"kind":"level","hero":game.employee.id,
 			"difficulty":game.difficulty,"seed":game.run_seed,"player":[game.player.x,game.player.y],

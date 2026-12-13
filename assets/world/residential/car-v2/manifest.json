@@ -1,0 +1,93 @@
+{
+  "status": "333 784b09d4 passed sampled packaged visual review",
+  "generator": "image_gen",
+  "reference": "assets/world/residential/works-v1/car.png",
+  "scale": 0.665,
+  "damage": {
+    "hits": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "size": [
+      376,
+      192
+    ],
+    "anchor": [
+      188,
+      176
+    ],
+    "alpha32_y": [
+      38,
+      174
+    ]
+  },
+  "effects": {
+    "cell": [
+      512,
+      448
+    ],
+    "anchor": [
+      256,
+      416
+    ],
+    "arcs": [
+      6,
+      1
+    ],
+    "fire": [
+      6,
+      2
+    ],
+    "order": "row major",
+    "recommended_fps": {
+      "arcs": 12,
+      "fire": 12
+    }
+  },
+  "source_archive": "concept-art-archive/assets/world/residential/car-v2",
+  "source_sheets": [
+    {
+      "name": "damage-source.png",
+      "prompt": "Edit the supplied game sprite into a 2x2 uniform grid of FOUR progressive damage states of this EXACT unbadged silver left-facing hybrid car. Wide 2:1 transparent full sheet, two cars across, two rows. Identical wheel positions, door details, window outline, roofline height, side-on view and proportions every time. Precisely aligned same-size copies. Retro detailed inked 2D sprite rendering. Order row-major. Top left: light scuffs and one visible new scraped dent in front door and fender, windows still intact. Top right: same plus deeper buckling in front door, a starburst fracture in front window, broken headlight. Bottom left: both doors severely crumpled, both windows spiderweb cracked, charred black streaks around seams, hood kinked. Bottom right: badly torn smoky black scorch marks, windows smashed out revealing black interior, dented side panels peeling with exposed orange electrical wiring, headlights destroyed, car just about to fail. Roof and wheels MUST stay in same positions. No fire, smoke clouds, sparks or external FX, no floor shadows. Transparent background, each whole car fully visible including tires and bumpers. No logos, text, badges or grid lines.",
+      "registration_filters": [
+        "crop=887:440:0:0,scale=356:172:flags=lanczos,pad=376:192:6:13:color=black@0",
+        "crop=887:440:887:0,scale=356:172:flags=lanczos,pad=376:192:6:13:color=black@0",
+        "crop=887:440:0:444,scale=356:172:flags=lanczos,pad=376:192:6:13:color=black@0",
+        "crop=887:440:887:444,scale=356:172:flags=lanczos,pad=376:192:6:13:color=black@0"
+      ]
+    },
+    {
+      "name": "arcs-source.png",
+      "prompt": "Create a transparent VFX sprite sheet of exactly SIX separate animated electricity frames, three columns two rows, aspect ratio 12:7. Every cell shows a complete WIDE wreath of erratic electric blue branching lightning arcing over an invisible car. The car is NOT drawn. Only electricity on transparent alpha. Each frame is a distinct irregular arch of bolts bridging from lower left quarter to lower right quarter, with additional forked arms that travel up and sideways. Large sharp jagged branching zigzag blue-white arcs, brilliant white cores, cobalt and cyan outlines, some small spark fragments; strong readable strokes, crisp outlined 2D arcade game pixel art FX. Each frame changes the lightning shape radically, snaking across different paths. No closed loops, no orbs. All cells same size. Leave empty transparent gutters, silhouettes never touch, frame content fully inside each cell. No words, no background, no vehicle, no explosion, no sheet dividers.",
+      "registration_filters": [
+        "crop=546:438:0:0,scale=392:350:flags=lanczos,format=rgba,geq=r=r(X\\,Y):g=g(X\\,Y):b=b(X\\,Y):a=alpha(X\\,Y)*clip(min(X\\,391-X)/16\\,0\\,1)*clip(min(Y\\,349-Y)/10\\,0\\,1):interpolation=nearest,pad=512:448:60:30:color=black@0",
+        "crop=546:438:547:0,scale=392:350:flags=lanczos,format=rgba,geq=r=r(X\\,Y):g=g(X\\,Y):b=b(X\\,Y):a=alpha(X\\,Y)*clip(min(X\\,391-X)/16\\,0\\,1)*clip(min(Y\\,349-Y)/10\\,0\\,1):interpolation=nearest,pad=512:448:60:30:color=black@0",
+        "crop=546:438:1094:0,scale=392:350:flags=lanczos,format=rgba,geq=r=r(X\\,Y):g=g(X\\,Y):b=b(X\\,Y):a=alpha(X\\,Y)*clip(min(X\\,391-X)/16\\,0\\,1)*clip(min(Y\\,349-Y)/10\\,0\\,1):interpolation=nearest,pad=512:448:60:30:color=black@0",
+        "crop=546:438:0:465,scale=392:350:flags=lanczos,format=rgba,geq=r=r(X\\,Y):g=g(X\\,Y):b=b(X\\,Y):a=alpha(X\\,Y)*clip(min(X\\,391-X)/16\\,0\\,1)*clip(min(Y\\,349-Y)/10\\,0\\,1):interpolation=nearest,pad=512:448:60:30:color=black@0",
+        "crop=546:438:547:465,scale=392:350:flags=lanczos,format=rgba,geq=r=r(X\\,Y):g=g(X\\,Y):b=b(X\\,Y):a=alpha(X\\,Y)*clip(min(X\\,391-X)/16\\,0\\,1)*clip(min(Y\\,349-Y)/10\\,0\\,1):interpolation=nearest,pad=512:448:60:30:color=black@0",
+        "crop=546:438:1094:465,scale=392:350:flags=lanczos,format=rgba,geq=r=r(X\\,Y):g=g(X\\,Y):b=b(X\\,Y):a=alpha(X\\,Y)*clip(min(X\\,391-X)/16\\,0\\,1)*clip(min(Y\\,349-Y)/10\\,0\\,1):interpolation=nearest,pad=512:448:60:30:color=black@0"
+      ]
+    },
+    {
+      "name": "fire-source.png",
+      "prompt": "Create an animation sprite atlas with EXACTLY 12 unique frames of a raging, broad multi-source gasoline fire in a continuous loop. Exactly 4 columns and 3 rows in a wide 3:2 image, every frame occupying its own equal cell with clear transparent margins on all sides. Each cell shows a single complete wide bed of intense high yellow-orange flames rising and billowing from a horizontal baseline over an invisible car wreck. ONLY fire on transparent background. Detailed hand drawn retro arcade game sprite effects, sharp layered red-orange contour, luminous golden yellow flames and bright near white hot core, detached embers drifting above. Animate in reading order: turbulent rising flames swell, lean sideways and split into multiple long curling tongues, breaking away in smaller plumes sucked upward. LARGELY DIFFERENT silhouettes, irregular shifting heights, tallest flame travels from LEFT through CENTER to RIGHT then back. Some frames two high peaks and a dip in middle, others leaning in wind with low left and tall right. NO repetition of centered triangular campfire shape. Consistent broad hot baseline. Overall fire about as wide as tall. No car, no objects, no logs, no floor, no lettering, no grid lines, no smoke background, no overlapping frames.",
+      "registration_filters": [
+        "crop=384:323:0:0,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:384:0,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:768:0,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:1152:0,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:0:342,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:384:342,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:768:342,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:1152:342,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:0:683,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:384:683,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:768:683,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0",
+        "crop=384:323:1152:683,scale=360:374:flags=lanczos,pad=512:448:76:56:color=black@0"
+      ]
+    }
+  ],
+  "review": "Compared intact, four damage states, wreck, six arc frames and twelve flame frames at gameplay scale. Prototype-333 playtest stages, motion, riding sheets and sampled movie frames for both heroes show grounded tires and roof contact, four damage stages, attached arcs, shifting flame peaks and clear walkover after burnout. Initial scrape subtle. Visual review only."
+}

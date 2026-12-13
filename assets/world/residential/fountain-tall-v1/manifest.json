@@ -1,0 +1,48 @@
+{
+  "status": "Integrated303; bounded sampled native visual review passed",
+  "generator": "built-in image_gen",
+  "prompt": "Use case: stylized-concept. Transparent sprite animation atlas, eight separate tall narrow sewage fountain frames in ONE horizontal row, evenly spaced. Match reference existing gold-olive sewage, cream foam, pixel game rendering. Each frame is a tall pressured upward column about 3.3 times taller than wide, with turbulent narrow shaft, distinct little side droplets, foamy mushroom crown at top, small rooted splash at bottom. Full pressure with subtle traveling foam variations across eight successive frames; same exact crown height and root baseline all frames, flowing continuously upward, no height changes. No manhole, no background, no text/grid/border. True alpha transparency. Total atlas wide landscape, each cell approximately288x944, eight cells. Preserve two-tone olive/gold liquid and foamy cream crown from reference, not blue water. Need long visible column, not an elongated single flat tube.",
+  "source": "design/level-three/fountain-tall-v1/atlas-source.png",
+  "frames": 8,
+  "rate_fps": 12,
+  "source_size": [
+    288,
+    944
+  ],
+  "scale": 0.5,
+  "root": [
+    144,
+    912
+  ],
+  "logical_root": [
+    72,
+    456
+  ],
+  "logical_size": [
+    144,
+    472
+  ],
+  "crown_y": 12,
+  "notes": [
+    "Eight alpha-tight atlas cells fit to264x900 centered with12px margins",
+    "Root stays at world manhole108,456; crown near screen top",
+    "Runtime owns hero separation halfway up and unchanged landing arc",
+    "Original short fountain retained"
+  ],
+  "native_review": {
+    "build": 303,
+    "result": "Bounded sampled native review passed",
+    "evidence": [
+      "/tmp/dd303/street0.jpg",
+      "/tmp/dd303/street1.jpg",
+      "/tmp/dd303/join0-0.png",
+      "/tmp/dd303/join0-5.png",
+      "/tmp/dd303/rise0.jpg",
+      "/tmp/dd303/rise1.jpg",
+      "/tmp/dd303/gap0.jpg",
+      "/tmp/dd303/gap1.jpg"
+    ],
+    "scope": "Both Normal heroes, ordered sampled frames and two full native boundary stills; not every frame, audio or physical controller",
+    "remaining": "Unique pavement in subsequent species build"
+  }
+}

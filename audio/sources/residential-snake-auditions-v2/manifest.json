@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-12",
+  "status": "Audition only. Awaiting selection. No runtime integration.",
+  "license": "CC0-1.0",
+  "sources": {
+    "706977": {
+      "author": "JesterWhoo",
+      "title": "Angry snake hissing. OWI.wav",
+      "source_url": "https://freesound.org/people/JesterWhoo/sounds/706977/",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "public_hq_preview": "https://cdn.freesound.org/previews/706/706977_14781925-hq.mp3",
+      "path": "audio/sources/residential-snake-auditions-v2/originals/706977.mp3",
+      "sha256": "c0f4147e951c5d739e097d5a9ee504cded302a30d4a5e6d6c2708d6f7d872697"
+    },
+    "540162": {
+      "author": "schreibsel",
+      "title": "Snake hissing.mp3",
+      "source_url": "https://freesound.org/people/schreibsel/sounds/540162/",
+      "license": "CC0-1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrieved": "2026-12-12",
+      "public_hq_preview": "https://cdn.freesound.org/previews/540/540162_7898982-hq.mp3",
+      "path": "audio/sources/residential-snake-auditions-v2/originals/540162.mp3",
+      "sha256": "2666f5949ed34aa6b963b86e4bfbc1b73faeaa360be1224bbaf6dfe7ffed7b50"
+    },
+    "body": {
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "archive": "audio/sources/menu-navigation-candidates-v1/kenney-impact-sounds.zip",
+      "member": "Audio/impactSoft_heavy_000.ogg",
+      "path": "audio/sources/residential-air-auditions-v1/originals/soft-impact.ogg",
+      "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+      "provenance": "audio/sources/residential-air-auditions-v1/manifest.json"
+    }
+  },
+  "recipe": "python3 audio/sources/residential-snake-auditions-v2/render.py <fresh-output-directory>",
+  "format": "Mono 44100 Hz PCM16. Freesound sources are retained public HQ MP3 previews.",
+  "timing": {
+    "flying-cobra": "scripts/flying_cobra.gd uses 0.08 s flash, 0.48 s fall and 0.65 s death.",
+    "rainsnake": "scripts/residential_air_actor.gd sets launch to glass contact at 0.30 / 0.67 s."
+  },
+  "proposed_playback": [
+    "One throttled reaction per Cobra. Lethal damage interrupts hit and plays death once.",
+    "Leave remains silent. Stop an interrupted approach. Keep the glass thud separate.",
+    "Respect pause, mute, retry and disposal."
+  ],
+  "supersedes": "DD-S0247.1 through .3 were rejected and retained.",
+  "cues": [
+    {
+      "id": "DD-S0252.1",
+      "creature": "flying-cobra",
+      "role": "hit",
+      "name": "Scale slap and clipped hiss",
+      "path": "audio/alternatives/DD-S0252/DD-S0252.1.wav",
+      "generation_prompt": "Short organic contact with a sharp hiss and a flutter of the spinning tail. Peak during the 80 ms flash.",
+      "sources": [
+        "540162",
+        "706977",
+        "body"
+      ],
+      "trigger_offset_seconds": 0.0,
+      "duration_seconds": 0.14498866213151929,
+      "loop": false,
+      "peak_dbfs": -9.0,
+      "frames": 6394,
+      "sha256": "db75d125ef7c4db2169dcdbb6eeefa92938bdde21846094110a8263ac9c460c2"
+    },
+    {
+      "id": "DD-S0253.1",
+      "creature": "flying-cobra",
+      "role": "death",
+      "name": "Tail spins down and body drops",
+      "path": "audio/alternatives/DD-S0253/DD-S0253.1.wav",
+      "generation_prompt": "Let the hiss drain away as the tail slows. Land at 0.48 s, then fade to silence by 0.65 s.",
+      "sources": [
+        "540162",
+        "706977",
+        "body"
+      ],
+      "trigger_offset_seconds": 0.0,
+      "duration_seconds": 0.65,
+      "loop": false,
+      "peak_dbfs": -6.0,
+      "frames": 28665,
+      "sha256": "1c47739051dc136ee4f1b385a375f03c101c681674b5ee5e26c93704d9f25b14"
+    },
+    {
+      "id": "DD-S0247.4",
+      "creature": "rainsnake",
+      "role": "lunge",
+      "name": "Natural pitch at launch",
+      "path": "audio/alternatives/DD-S0247/DD-S0247.4.wav",
+      "generation_prompt": "Bring forward the angry snake hiss at native pitch as the snake flies at the viewer.",
+      "sources": [
+        "706977"
+      ],
+      "trigger_offset_seconds": 0.0,
+      "duration_seconds": 0.4477551020408163,
+      "loop": false,
+      "peak_dbfs": -6.0,
+      "frames": 19746,
+      "sha256": "dcc00de9ae78ef7b42009bdeae5f831ea2651246a9cb3c8ca903dd420215341a"
+    },
+    {
+      "id": "DD-S0247.5",
+      "creature": "rainsnake",
+      "role": "lunge",
+      "name": "Lower and broader at launch",
+      "path": "audio/alternatives/DD-S0247/DD-S0247.5.wav",
+      "generation_prompt": "Use a deeper section of the snake recording pitched down to 69% speed with a fast approach.",
+      "sources": [
+        "706977"
+      ],
+      "trigger_offset_seconds": 0.0,
+      "duration_seconds": 0.4477551020408163,
+      "loop": false,
+      "peak_dbfs": -6.0,
+      "frames": 19746,
+      "sha256": "d43ab24bc1cb0fb6fb55e97c0069a67c32b248af601305665f2694950c7167a9"
+    },
+    {
+      "id": "DD-S0247.6",
+      "creature": "rainsnake",
+      "role": "lunge",
+      "name": "Long hiss from warning through flight",
+      "path": "audio/alternatives/DD-S0247/DD-S0247.6.wav",
+      "generation_prompt": "Start softly in the final 0.55 s of the warning and swell through launch until contact.",
+      "sources": [
+        "706977"
+      ],
+      "trigger_offset_seconds": -0.55,
+      "duration_seconds": 0.9977551020408163,
+      "loop": false,
+      "peak_dbfs": -6.0,
+      "frames": 44001,
+      "sha256": "56451081c005c88f427635aa5816f6a51b205454fa51c99d9106050664485b05"
+    }
+  ]
+}

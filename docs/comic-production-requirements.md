@@ -38,6 +38,8 @@ Before generating story panels or pages for a new issue:
    recurring designs and hope to repair drift afterward.
 4. Keep permanent character identity sheets separate from per-issue costumes, style/color, props and settings.
    Character sheets should show front, three-quarter and profile faces, expressions and full-body relative scale.
+   Recurring supporting characters, including the hotel manager, also need a fixed identity/costume sheet.
+   Check their clothing and accessories across scenes as strictly as the heroes.
    Label each image's role: identity, style/color, geometry, costume, prop mechanics or composition. One image may
    serve several roles only when it actually satisfies each. A construction diagram must not redefine the palette.
 5. Review the proposed pack for likeness, proportions, practical construction and consistency. Record accepted,
@@ -79,12 +81,18 @@ These are the current reusable rules; issue costumes and visual treatment do not
   make him a universal secret genius or experienced plumber. Do not invent degrees, employers or personal history.
 - Tony is kind, patient, caring and a confident fourth-generation master plumber with decades of experience; he
   tolerates no unnecessary BS. He can be firm, playful and funny, not merely a straight man or omniscient authority.
+  His everyday replies are conversational: prefer “Yeah” to a stiff “Yes” when casually acknowledging someone.
 - Both are tough and capable in a fight. Tony teaches plumbing, not basic courage or physical competence. Neither
   has encountered monster toilets before the opening encounter. Show shared surprise and determination.
 - Professional conduct means careful equipment handling and shoe covers, not proof Sean knows the trade.
 - Let traits emerge naturally; do not force biographies, technical surprises or a punchline into every scene.
 - Normal Sean source costume is orange shirt and blue overalls. Game Easy/Hard-mode costumes and stylized game
   proportions are separate designs; do not import them into a comic without an explicit issue decision.
+- BJ is soulless corporate management, not the crew's helpful investigative assistant. A request for support can
+  expose his indifference through procedural dismissal; do not turn him into a cooperative diagnostic service.
+  His voice is emotionally disconnected and bureaucratic, not personally irritated, spiteful or snarky.
+- All BJ dialogue uses a consistent monospace face (currently Courier Bold), measured and wrapped with that font.
+  Keep his electronic balloon treatment; human dialogue retains the comic lettering face.
 - BJ is the established AI/server-rack character, in the same illustration style as the comic. A remote radio
   portrait inset does not put him physically in the room. Preserve who is speaking by phone, radio or in person.
 
@@ -255,6 +263,9 @@ above; the linked research is optional explanation, not homework needed to under
   Rectangles remain useful. Irregular shapes are not a quota and must not obscure reading order.
 - Make one coherent page with narrow, deliberate gutters and an intentional outer margin. Avoid disconnected
   postage-stamp illustrations, accidental half-empty panels and arbitrary blank bands added by automatic fitting.
+- Never manufacture balloon space with blank bands above cropped artwork. Reserve space within the illustrated
+  scene. Rebalance the entire page after enlarging a panel; check that neighboring scenes retain their acting
+  and geography rather than inheriting the same cropping defect.
 - Compose for the panel's actual aspect ratio. If a crop cuts off faces, tool contact or the action being discussed,
   change the layout or request a suitable composition. Do not stretch the image or blindly center-crop it to fit.
 - Preserve angled views, depth and expressive staging. Use fixed scene geometry to support the camera, not to force
@@ -276,6 +287,8 @@ above; the linked research is optional explanation, not homework needed to under
   above it with visible clearance. A tip floating between two people is ambiguous even if it touches neither.
 - Tail placement is tied to the final image transform. Recheck it after cropping, resizing or moving the panel.
   Coordinates called `head_top` are not evidence that the real drawing's head is there.
+  The tip must also extend visibly beyond its balloon; a tip inside or barely below the outline can disappear.
+  When a side approach is requested, aim toward the speaker with a clear gap beside the face, not upward past the head.
 - Avoid tails through faces, hands, important action or other balloons. Do not route a tail behind another speaker's
   balloon so that it appears to emerge from that balloon. Long angular detours are a layout warning, not a solution.
 - Join balloons only when they carry the same speaker's continuing thought. A join must be visually intentional;

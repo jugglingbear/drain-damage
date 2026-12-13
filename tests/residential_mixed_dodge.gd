@@ -67,7 +67,7 @@ func exercise(game: Node2D, mode: String, hz: int, species: String, response: St
 			if response == "retreat" and actor.age >= .25:
 				Input.action_press("left" if side < 0 else "right")
 				acted = true
-			elif response == "jump" and actor.age >= (1.05 if species == "joint-viper" else 1.15):
+			elif response == "jump" and actor.age >= (0.35 if species == "joint-viper" else 1.15):
 				game.jump_buffer = .14
 				Input.action_press("jump")
 				acted = true
