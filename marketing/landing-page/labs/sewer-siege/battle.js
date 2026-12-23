@@ -1,0 +1,239 @@
+// Lab units are metres. The stationary camera replaces the moving hero with a fixed attack target.
+export const waves = [
+  [[0,'toilet',-.35],[2.4,'toilet',.45]],
+  [[0,'spider',.55],[2.8,'toilet',-.55]],
+  [[0,'toilet',.6],[1.1,'toilet',-.48],[2.1,'spider',.35],[5,'toilet',-.15]],
+];
+const clamp = (n, max) => Math.max(-max, Math.min(max, n));
+export class Battle {
+  constructor(rules, emit, aim, aspect) {
+    this.rules = rules;
+    this.emit = emit;
+    this.aim = aim;
+    this.aspect = aspect;
+    this.reset();
+  }
+
+  reset() {
+    this.wave = this.score = this.cooldown = this.immunity = this.switchTime = 0;
+    this.hp = 6;
+    this.over = this.won = false;
+    this.hero = 'sean';
+    this.power = null;
+    this.charges = Object.fromEntries(Object.entries(this.rules.weapons).map(([id,w]) => [id,w.charges]));
+    this.actors = [];
+    this.shots = [];
+    this.enterWave();
+  }
+
+  enterWave() {
+    this.clock = -.8;
+    this.next = 0;
+    this.breakTime = 0;
+    this.emit('notice', 'Wave ' + (this.wave + 1) + ' / ' + waves.length);
+  }
+
+  equip(id) {
+    if (this.over || this.power || this.hero === id || !this.rules.weapons[id]) return;
+    this.hero = id;
+    this.switchTime = .29;
+  }
+
+  special() {
+    if (this.power || this.over || this.switchTime) return;
+    if (!this.charges[this.hero]) return this.emit('sound','hud-empty');
+    this.charges[this.hero]--;
+    const weapon = this.rules.weapons[this.hero];
+    this.power = {id:this.hero, age:-weapon.intro.duration, tick:0};
+    this.emit('notice',weapon.special);
+    this.emit('intro',this.hero);
+  }
+
+  advancePower(dt) {
+    const p = this.power;
+    const w = this.rules.weapons[p.id];
+    const previous = p.age;
+    p.age = Math.min(w.duration, p.age + dt);
+    for (const event of w.intro.events) {
+      const at = event.time - w.intro.duration;
+      if (previous < at && p.age >= at) this.emit('sound',event.cue);
+    }
+    for (const event of w.sound.events) {
+      if (previous < event.time && p.age >= event.time) this.emit('sound', event.cue);
+    }
+    this.emit('sustain', p);
+    while ((p.tick + 1) * w.tick <= p.age + 1e-8) {
+      p.tick++;
+      if (p.id === 'sean') {
+        for (const actor of this.actors) this.hit(actor,w.power);
+      } else this.fire(true);
+    }
+    if (p.age >= w.duration) {
+      this.power = null;
+      this.emit('endPower');
+    }
+    return previous < 0;
+  }
+
+  enter(a, state, duration, cue) {
+    a.state = state;
+    a.age = 0;
+    a.duration = duration;
+    a.beat = 0;
+    a.origin = {...a.pos};
+    if (cue) this.emit('sound',a.kind + '-' + cue);
+    this.emit('pose', a);
+  }
+
+  spawn([,kind,lane]) {
+    const hp = this.rules.roster[kind].hp;
+    const a = {kind, lane, hp, max:hp, age:0, clock:0, pos:{x:lane*4.7,y:0,z:-9}, hurt:0};
+    this.actors.push(a);
+    this.emit('spawn', a);
+    if (kind === 'toilet') this.enter(a,'Walk',2,'arrival');
+    if (kind === 'spider') {
+      a.pos.y = 2.25;
+      this.enter(a,'Flight',1.7,'arrival');
+    }
+  }
+
+  hit(a, damage) {
+    if (!a.hp) return;
+    a.hp = Math.max(0,a.hp-damage);
+    a.hurt = .12;
+    this.emit('sound',a.kind + (a.hp ? '-hit' : '-death'));
+    if (a.hp) return;
+    this.score += Math.ceil(a.max / 10) * 10;
+    this.enter(a, a.pos.y > .01 ? 'Fall' : 'Death', 1.4);
+    this.emit('kill', a);
+  }
+
+  get suppressFire() {
+    return !!this.power && (this.power.id === 'tony' || this.power.age < 0);
+  }
+
+  fire(jet = false) {
+    if (this.over || (!jet && (this.cooldown || this.switchTime || this.suppressFire))) return;
+    const weapon = this.rules.weapons[this.hero];
+    if (!jet) {
+      this.cooldown = weapon.interval;
+      this.emit('sound',this.hero);
+    }
+    const result = this.aim(jet);
+    this.emit('shot',result);
+    if (result.actor) this.hit(result.actor,jet ? weapon.power : weapon.damage);
+  }
+
+  hurt(a) {
+    if (this.immunity || this.over) return;
+    this.immunity = 1;
+    this.hp--;
+    this.emit('hurt', a);
+    if (this.hp === 0) this.over = true;
+  }
+
+  stepActor(a,dt) {
+    a.age += dt;
+    a.clock += dt;
+    a.hurt = Math.max(0,a.hurt-dt);
+    const p = a.pos, o = a.origin;
+    const t = Math.min(1,a.age / a.duration);
+    const beat = (name, period) => {
+      if (a.age < a.beat) return;
+      this.emit('sound',a.kind + '-' + name);
+      a.beat += period;
+    };
+    if (!a.hp) {
+      if (a.state === 'Fall') {
+        p.y = Math.max(0, o.y - 6*a.age*a.age);
+        if (!p.y) this.enter(a,'Death',1.4);
+      } else if (a.state === 'Death' && t === 1) this.enter(a,'Remains',1.7);
+      return;
+    }
+    if (a.kind === 'toilet') {
+      switch (a.state) {
+        case 'Walk':
+          beat('step',.38);
+          p.z += dt * 2.3;
+          if (p.z >= 2.65) this.enter(a,'Attack',.8);
+          else if (t === 1) this.enter(a,'Jump',1,'hop');
+          break;
+        case 'Jump':
+          p.y = 4 * t * (1-t);
+          p.z += dt * 2.3;
+          if (t === 1) this.enter(a,'Walk',3,'land');
+          break;
+        case 'Attack':
+          p.z = o.z + .55 * Math.sin(Math.PI*t);
+          if (t === 1) {
+            this.hurt(a);
+            this.enter(a,'Idle',1.15);
+          }
+          break;
+        case 'Idle': if (t === 1) this.enter(a,'Attack',.8); break;
+      }
+    } else if (a.kind === 'spider') {
+      if (['Flight','Dive','Recovery'].includes(a.state)) beat('wingbeat',.25);
+      switch (a.state) {
+        case 'Flight':
+          p.z = o.z + 3 * t;
+          if (t === 1) this.enter(a,'Warning',.65,'warning');
+          break;
+        case 'Warning': if (t === 1) this.enter(a,'Dive',.8,'attack'); break;
+        case 'Dive':
+          p.z = o.z + (2-o.z)*t;
+          p.y = o.y * (1-t) + .2*t;
+          p.x = o.x*(1-t);
+          if (t === 1) {
+            this.hurt(a);
+            this.enter(a,'Land',.125,'contact');
+          }
+          break;
+        case 'Land':
+          p.y = .2*(1-t);
+          if (t === 1) this.enter(a,'Scuttle',1.2,'land');
+          break;
+        case 'Scuttle':
+          beat('scuttle',.25);
+          p.x = -.95*Math.sign(a.lane)*t;
+          if (t === 1) this.enter(a,'Takeoff',.2,'takeoff');
+          break;
+        case 'Takeoff': if (t === 1) this.enter(a,'Recovery',1); break;
+        case 'Recovery':
+          p.x = o.x - a.lane * 2 * t;
+          p.z = o.z - 11*t;
+          p.y = 2.25*t;
+          if (t === 1) {
+            a.lane *= -1;
+            this.enter(a,'Hover',1);
+          }
+          break;
+        case 'Hover': if (t === 1) this.enter(a,'Flight',1.7); break;
+      }
+    }
+    // Keep the full attack lane within a narrow phone's view as the monster closes.
+    p.x = clamp(p.x, Math.min(5, (6-p.z) * this.aspect() * .4));
+  }
+
+  step(dt, held) {
+    if (this.over) return;
+    this.switchTime = Math.max(0,this.switchTime-dt);
+    this.cooldown = Math.max(0,this.cooldown-dt);
+    if (this.power && this.advancePower(dt)) return;
+    this.immunity = Math.max(0,this.immunity-dt);
+    this.clock += dt;
+    const plan = waves[this.wave];
+    if (this.next < plan.length && this.clock >= plan[this.next][0]) this.spawn(plan[this.next++]);
+    if (held) this.fire();
+    for (const a of this.actors) this.stepActor(a,dt);
+    this.actors = this.actors.filter(a => a.state !== 'Remains' || a.age < a.duration);
+    if (!this.over && this.next === plan.length && !this.actors.some(a=>a.hp) && !this.power) {
+      if (!this.breakTime) this.emit('notice','Wave clear');
+      this.breakTime += dt;
+      if (this.breakTime >= 2.25) {
+        if (this.wave + 1 === waves.length) this.won = this.over = true;
+        else { this.wave++; this.enterWave(); }
+      }
+    }
+  }
+}

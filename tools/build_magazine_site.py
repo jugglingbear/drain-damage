@@ -10,6 +10,11 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+if __package__:
+    from . import sewer_siege
+else:
+    import sewer_siege
+
 WIDOW_AUDIO = {
     name: f'assets/audio/sfx/creature-materials-v1/DD-S{number:04d}.1.wav'
     for name, number in (
@@ -24,6 +29,7 @@ LANDING_FILES = (
     'comic/issue-01-cover-v5.png', 'comic/issue-01/index.html',
     'comic/issue-01/drain-damage-issue-01-preview.pdf',
     'labs/index.html', 'labs/labs.css', 'labs/flushfiend.png',
+    *(f'labs/sewer-siege/{name}' for name in sewer_siege.FILES),
     *(f'labs/hallowed-widow/{name}' for name in (
         'index.html', 'style.css', 'game.js', 'cycle.js', 'widow.glb', 'preview.png',
     )),
@@ -122,6 +128,7 @@ def assemble_landings(destination: Path) -> None:
         if data[:4] != b'RIFF' or data[8:12] != b'WAVE':
             raise ValueError(f'Invalid or unresolved Widow audio: {name}')
         (audio / f'{cue}.wav').write_bytes(data)
+    sewer_siege.assemble(ROOT, destination / 'labs/sewer-siege')
     routes = {
         '../magazine/current.pdf': 'magazine/',
         '../../dist/': 'dist/',

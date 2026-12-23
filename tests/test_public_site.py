@@ -24,7 +24,8 @@ class PublicSiteTests(unittest.TestCase):
                 target = source / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(site.ROOT / 'marketing/landing-page' / name, target)
-            for name in site.WIDOW_AUDIO.values():
+            rules, sources = site.sewer_siege.inventory(site.ROOT)
+            for name in (*site.WIDOW_AUDIO.values(), *site.sewer_siege.INPUTS, *sources.values()):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(site.ROOT / name, root / name)
             preview = 'comic/issue-01/drain-damage-issue-01-preview.pdf'
@@ -45,6 +46,12 @@ class PublicSiteTests(unittest.TestCase):
             self.assertIn('href="labs/"', desk)
             self.assertIn('href="flushfiend/"', (output / 'labs/index.html').read_text())
             self.assertIn('href="hallowed-widow/"', (output / 'labs/index.html').read_text())
+            siege = output / 'labs/sewer-siege'
+            self.assertIn('href="sewer-siege/"', (output / 'labs/index.html').read_text())
+            for path, _ in rules['cues'].values():
+                self.assertEqual((siege / path).read_bytes()[:4], b'RIFF')
+            for name in site.sewer_siege.MODELS:
+                self.assertEqual((siege / 'models' / f'{name}.glb').read_bytes()[:4], b'glTF')
             widow = output / 'labs/hallowed-widow'
             self.assertEqual((widow / 'widow.glb').read_bytes()[:4], b'glTF')
             self.assertEqual(len(list((widow / 'audio').iterdir())), 11)

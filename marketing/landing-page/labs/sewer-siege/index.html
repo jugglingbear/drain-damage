@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sewer Siege · Drain Damage Labs</title>
+  <meta name="theme-color" content="#081416">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"../flushfiend/vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../">← Labs</a><h1>Sewer Siege</h1>
+      <button id="pause" disabled>Pause</button>
+      <button id="sound" aria-pressed="true" aria-label="Sound">Sound on</button>
+    </header>
+    <section id="view" tabindex="0" aria-label="Pump room. Move mouse, drag or use arrow keys to aim. Space to fire.">
+      <div id="vignette"></div>
+      <div id="hud">
+        <span>HP <b id="hp">6</b><progress max="6" value="6" aria-label="Health"></progress></span>
+        <span>Wave <b id="wave">…</b></span>
+        <span>Score <b id="score">0</b></span>
+      </div>
+      <div id="aim" hidden></div>
+      <div id="alert" role="status"></div>
+      <div id="cover">
+        <div>
+          <small>Drain Damage &nbsp; / &nbsp; Lab 03</small>
+          <h2 id="title">Sewer Siege</h2>
+          <p id="brief">Hold the pump room. Lead with plungers, switch to fast water fire and save your specials for crowds.</p>
+          <button id="start" disabled>Loading…</button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript and WebGL 2 to run Sewer Siege.</noscript>
+    </section>
+    <nav aria-label="Weapons">
+      <button id="sean" aria-pressed="true"><kbd>1</kbd> Plunger Gun</button>
+      <button id="tony" aria-pressed="false"><kbd>2</kbd> Pressure Gun</button>
+      <button id="special"><kbd>K</kbd> <span>Main Break</span> <b>2</b></button>
+      <button id="fire">Fire</button>
+    </nav>
+    <footer>Mouse or arrows to aim · Click or hold Space to fire · 1 / 2 switch · K special · P pause</footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
