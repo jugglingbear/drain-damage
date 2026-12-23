@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1e21">
+  <title>First Call · Below Ground — Drain Damage Labs</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"../flushfiend/vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main id="view">
+    <div id="hud" hidden>
+      <div id="vitals"><div id="life"></div><div id="health"></div></div>
+      <div id="task"><strong id="zone"></strong><span id="objective"></span></div>
+      <button id="pause" aria-label="Pause">Ⅱ</button>
+      <div id="needle"><span id="bearing">▲</span><b id="meters"></b></div>
+      <div id="aim"></div>
+      <div id="notice" role="status"></div>
+      <div id="joystick" class="touch"><i></i></div>
+      <div id="weapons">
+        <button id="switch"></button>
+        <button id="special"></button>
+      </div>
+      <button id="use" hidden>Turn valve</button>
+      <button id="jump" class="touch">Jump</button>
+      <button id="fire" class="touch">Fire</button>
+    </div>
+    <section id="cover">
+      <article>
+        <a href="../">← Drain Damage Labs</a>
+        <small>First Call &nbsp; / &nbsp; Work order 04</small>
+        <h1 id="title">Below Ground</h1>
+        <p id="brief">A water main has split beneath the city. Clear the pump house, find the bypass and seal the main before you leave.</p>
+        <div id="keys">
+          <kbd>WASD</kbd> Move · <kbd>Space</kbd> Jump · <kbd>E</kbd> Turn valve<br>
+          Mouse or drag to aim · Click or hold <kbd>F</kbd> to fire<br>
+          <kbd>1</kbd> Plunger · <kbd>2</kbd> Pressure · <kbd>K</kbd> Special · <kbd>P</kbd> Pause
+        </div>
+        <p class="touch">Move with the left stick. Swipe on the right to look around. Hold Fire and tap the gun to switch.</p>
+        <div class="settings">
+          <label>Look speed <input id="speed" aria-label="Look speed" type="range" min="40" max="200" value="100"></label>
+          <button id="sound" aria-pressed="true">Sound on</button>
+          <label id="lock"><input id="capture" type="checkbox" checked> Lock mouse</label>
+        </div>
+        <div class="actions">
+          <button id="start" disabled>Loading…</button>
+          <button id="restart" hidden>Restart</button>
+        </div>
+        <noscript>JavaScript and WebGL 2 are required.</noscript>
+      </article>
+    </section>
+    <aside>Rotate your phone to landscape to enter the pump house.</aside>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

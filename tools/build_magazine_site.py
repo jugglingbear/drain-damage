@@ -23,7 +23,18 @@ WIDOW_AUDIO = {
     )
 }
 WIDOW_AUDIO['fire'] = 'assets/audio/sfx/starter-weapons-v1/sean-suction-pop.wav'
+MAIN_AUDIO = {
+    'gate': 'sliding-progress-door-v1/motor-slide', 'latch': 'sliding-progress-door-v1/latch',
+    'wet': 'basement-platforms-v1/pressure-tank-water', 'flow': 'basement-platforms-v1/water-heater-gush',
+    'steam': 'basement-platforms-v1/cast-iron-boiler-steam', 'room': 'level-two-flush-v1/current-loop',
+}
+MAIN_AUDIO = {key: f'assets/audio/sfx/{value}.wav' for key, value in MAIN_AUDIO.items()}
 LANDING_FILES = (
+    *(f'labs/below-ground/{name}' for name in (
+        'index.html', 'style.css', 'game.js', 'controls.js', 'mission.js', 'scene.js', 'space.js', 'threats.js',
+        'sound.js', 'layout.json', 'health.webp', 'sean.webp', 'tony.webp', 'preview.png',
+        'models/pump.glb', 'models/junction.glb', 'models/vault.glb',
+    )),
     'index.html', 'landing.css', 'landing.js', 'desk-interaction-geometry-v1.json',
     'concepts-v1/01-service-desk-v5.png', 'comic/index.html', 'comic/comic-shop-shelf-v1.png',
     'comic/issue-01-cover-v5.png', 'comic/issue-01/index.html',
@@ -110,6 +121,16 @@ footer{color:#bac3c9} @media(max-width:600px){main{padding:16px 0}header,footer{
     print(f'Published {count} pages to {destination}')
 
 
+def copy_cues(audio: Path, sources: dict[str, str]) -> None:
+    """Publish only named, hydrated game sounds in a Lab's audio folder."""
+    audio.mkdir(exist_ok=True)
+    for cue, name in sources.items():
+        data = (ROOT / name).read_bytes()
+        if data[:4] != b'RIFF' or data[8:12] != b'WAVE':
+            raise ValueError(f'Invalid or unresolved audio: {name}')
+        (audio / f'{cue}.wav').write_bytes(data)
+
+
 def assemble_landings(destination: Path) -> None:
     """Copy only approved public assets and translate preview routes for the site root."""
     source = ROOT / 'marketing/landing-page'
@@ -121,13 +142,8 @@ def assemble_landings(destination: Path) -> None:
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, target)
-    audio = destination / 'labs/hallowed-widow/audio'
-    audio.mkdir(exist_ok=True)
-    for cue, name in WIDOW_AUDIO.items():
-        data = (ROOT / name).read_bytes()
-        if data[:4] != b'RIFF' or data[8:12] != b'WAVE':
-            raise ValueError(f'Invalid or unresolved Widow audio: {name}')
-        (audio / f'{cue}.wav').write_bytes(data)
+    copy_cues(destination / 'labs/hallowed-widow/audio', WIDOW_AUDIO)
+    copy_cues(destination / 'labs/below-ground/audio', MAIN_AUDIO)
     sewer_siege.assemble(ROOT, destination / 'labs/sewer-siege')
     routes = {
         '../magazine/current.pdf': 'magazine/',

@@ -25,7 +25,8 @@ class PublicSiteTests(unittest.TestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(site.ROOT / 'marketing/landing-page' / name, target)
             rules, sources = site.sewer_siege.inventory(site.ROOT)
-            for name in (*site.WIDOW_AUDIO.values(), *site.sewer_siege.INPUTS, *sources.values()):
+            audio = (*site.WIDOW_AUDIO.values(), *site.MAIN_AUDIO.values(), *sources.values())
+            for name in (*site.sewer_siege.INPUTS, *audio):
                 (root / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(site.ROOT / name, root / name)
             preview = 'comic/issue-01/drain-damage-issue-01-preview.pdf'
@@ -46,6 +47,12 @@ class PublicSiteTests(unittest.TestCase):
             self.assertIn('href="labs/"', desk)
             self.assertIn('href="flushfiend/"', (output / 'labs/index.html').read_text())
             self.assertIn('href="hallowed-widow/"', (output / 'labs/index.html').read_text())
+            below = output / 'labs/below-ground'
+            self.assertIn('href="below-ground/"', (output / 'labs/index.html').read_text())
+            for name in site.MAIN_AUDIO:
+                self.assertEqual((below / f'audio/{name}.wav').read_bytes()[:4], b'RIFF')
+            for room in ('pump', 'junction', 'vault'):
+                self.assertEqual((below / f'models/{room}.glb').read_bytes()[:4], b'glTF')
             siege = output / 'labs/sewer-siege'
             self.assertIn('href="sewer-siege/"', (output / 'labs/index.html').read_text())
             for path, _ in rules['cues'].values():
