@@ -76,7 +76,7 @@ world.addContactMaterial(new CANNON.ContactMaterial(physMat,floorPhys,{friction:
 world.addContactMaterial(new CANNON.ContactMaterial(physMat,physMat,{friction:.35,restitution:.12}));
 const ground=new CANNON.Body({mass:0,shape:new CANNON.Plane(),material:floorPhys});ground.quaternion.setFromEuler(-Math.PI/2,0,0);world.addBody(ground);
 const actor=new THREE.Group();scene.add(actor);
-let live=null,fragmentTemplate=null,mixer=null,actions={},active=null,mode='idle',health=3,dead=false,patrolTime=0,transient=0,pending=false,shots=[],particles=[],fragments=[],elapsed=0,ready=false;
+let live=null,fragmentTemplate=null,mixer=null,actions={},active=null,mode='patrol',health=3,dead=false,patrolTime=0,transient=0,pending=false,shots=[],particles=[],fragments=[],elapsed=0,ready=false;
 const clock=new THREE.Clock();
 const loader=new GLTFLoader();
 const initialCam=()=>{const w=container.clientWidth||innerWidth,h=container.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
@@ -89,7 +89,11 @@ function refreshHUD(){
  $('health-label').textContent=health+' / 3';[...document.querySelectorAll('.health i')].forEach((x,i)=>x.classList.toggle('gone',i>=health));
  status.textContent=dead?'DESTROYED':mode.toUpperCase();
  $('stats').textContent=dead?fragments.length+' dynamic fragments · gravity & collisions':'7-bone rig · 5 animation clips';
- $('patrol').classList.toggle('active',mode==='patrol'&&!dead);$('idle').classList.toggle('active',mode==='idle'&&!dead);
+ for (const id of ['patrol', 'idle']) {
+   const selected = mode === id && !dead;
+   $(id).classList.toggle('active', selected);
+   $(id).setAttribute('aria-pressed', String(selected));
+ }
  for(const id of ['patrol','idle','jump','attack','fire'])$(id).disabled=!ready||dead;
  $('reset').disabled=!ready;
 }
@@ -104,8 +108,38 @@ function play(name,once=false){
 function setMode(m){if(dead||!ready)return;mode=m;transient=0;play(m==='patrol'?'Walk':'Idle');refreshHUD();}
 function special(name,seconds){if(dead||!ready)return;transient=seconds;play(name,true);status.textContent=name.toUpperCase();}
 $('patrol').onclick=()=>setMode('patrol');$('idle').onclick=()=>setMode('idle');$('jump').onclick=()=>special('Jump',1.0);$('attack').onclick=()=>special('Attack',.8);
-let audioCtx=null,sound=false;
-$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'🔊':'🔇';$('sound').setAttribute('aria-pressed',String(sound));if(sound){try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();}catch{sound=false;}}};
+let audioCtx = null;
+const soundButton = $('sound');
+let sound = soundButton.getAttribute('aria-pressed') === 'true';
+
+function setSound(enabled) {
+  sound = enabled;
+  soundButton.textContent = sound ? '🔊' : '🔇';
+  soundButton.setAttribute('aria-pressed', String(sound));
+}
+
+function unlockAudio() {
+  if (!sound || audioCtx?.state === 'running') return;
+  try {
+    audioCtx ||= new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume().catch(() => {
+      if (audioCtx.state !== 'running') setSound(false);
+    });
+  } catch {
+    setSound(false);
+  }
+}
+
+// Touch activation arrives on release. Capture it before the canvas fires its first shot.
+for (const type of ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']) {
+  window.addEventListener(type, event => {
+    if (event.target !== soundButton && (type !== 'pointerdown' || event.pointerType === 'mouse')) unlockAudio();
+  }, {capture: true, passive: true});
+}
+soundButton.onclick = () => {
+  setSound(!sound);
+  if (sound) unlockAudio();
+};
 function sfx(kind){if(!sound||!audioCtx)return;const c=audioCtx,t=c.currentTime;
  if(kind==='shoot'){
   const osc=c.createOscillator(),gain=c.createGain();osc.type='triangle';osc.frequency.setValueAtTime(250,t);osc.frequency.exponentialRampToValueAtTime(90,t+.15);gain.gain.setValueAtTime(.09,t);gain.gain.exponentialRampToValueAtTime(.001,t+.17);osc.connect(gain).connect(c.destination);osc.start(t);osc.stop(t+.18);
@@ -166,14 +200,14 @@ function destroy(impactPoint){
 function reset(){
  for(const f of fragments){world.removeBody(f.rb);scene.remove(f.node);}fragments=[];
  for(const s of shots)scene.remove(s.mesh);shots=[];for(const p of particles){scene.remove(p.m);p.m.material.dispose();}particles=[];
- pending=false;dead=false;health=3;actor.position.set(0,0,0);actor.rotation.set(0,0,0);live.visible=true;mixer.stopAllAction();active=null;patrolTime=0;setMode('idle');say('Flushfiend reassembled');refreshHUD();
+ pending=false;dead=false;health=3;actor.position.set(0,0,0);actor.rotation.set(0,0,0);live.visible=true;mixer.stopAllAction();active=null;patrolTime=0;setMode('patrol');say('Flushfiend reassembled');refreshHUD();
 }
 $('reset').onclick=reset;
-window.addEventListener('keydown',e=>{if(!ready)return;if(e.code==='Space'){e.preventDefault();shoot(actor.position.clone().add(new THREE.Vector3(0,2,0)));}if(e.key.toLowerCase()==='r')reset();if(e.key.toLowerCase()==='j')special('Jump',1);});
+window.addEventListener('keydown',e=>{if(!ready)return;if(e.code==='Space' && !(e.target instanceof HTMLButtonElement)){e.preventDefault();shoot(actor.position.clone().add(new THREE.Vector3(0,2,0)));}if(e.key.toLowerCase()==='r')reset();if(e.key.toLowerCase()==='j')special('Jump',1);});
 Promise.all([loader.loadAsync('./flushfiend-rigged.glb'),loader.loadAsync('./flushfiend-fractured.glb')]).then(([g,f])=>{
  live=g.scene;actor.add(live);live.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;}});
  fragmentTemplate=f.scene;mixer=new THREE.AnimationMixer(live);for(const clip of g.animations)actions[clip.name]=mixer.clipAction(clip);
- ready=true;$('loading').classList.add('hidden');setMode('idle');say('Tap the Flushfiend to fire',2600);refreshHUD();
+ ready=true;$('loading').classList.add('hidden');setMode('patrol');say('Tap the Flushfiend to fire',2600);refreshHUD();
 }).catch(e=>{$('load-status').textContent='Could not load the test chamber. Reload the page to retry.';console.error(e);});
 let fpsClock=0,fpsCount=0,lowFPS=0;
 let lastDraw=0;
