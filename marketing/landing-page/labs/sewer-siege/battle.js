@@ -26,6 +26,7 @@ export class Battle {
     this.hp = 6;
     this.over = this.won = false;
     this.hero = 'sean';
+    this.queuedSpecial = false;
     this.power = null;
     this.charges = Object.fromEntries(Object.entries(this.rules.weapons).map(([id,w]) => [id,w.charges]));
     this.actors = [];
@@ -43,17 +44,26 @@ export class Battle {
 
   equip(id) {
     if (this.over || this.power || this.hero === id || !this.rules.weapons[id]) return;
+    this.queuedSpecial = false;
     this.hero = id;
     this.switchTime = .29;
   }
 
   special() {
-    if (this.power || this.over || this.switchTime || this.web) return;
-    if (!this.charges[this.hero]) return this.emit('sound','hud-empty');
-    this.charges[this.hero]--;
+    if (this.power || this.over || this.queuedSpecial) return;
+    if (this.web) return this.emit('notice','Webbed! Tap Tear × '+this.web.left);
     const weapon = this.rules.weapons[this.hero];
+    if (!this.charges[this.hero]) {
+      this.emit('notice',weapon.special+' · No charges left');
+      return this.emit('sound','hud-empty');
+    }
+    if (this.switchTime) {
+      this.queuedSpecial = true;
+      return;
+    }
+    this.charges[this.hero]--;
     this.power = {id:this.hero, age:-weapon.intro.duration, tick:0};
-    this.emit('notice',weapon.special);
+    this.emit('notice','Priming '+weapon.special);
     this.emit('intro',this.hero);
   }
 
@@ -61,7 +71,11 @@ export class Battle {
     const p = this.power;
     const w = this.rules.weapons[p.id];
     const previous = p.age;
-    p.age = Math.min(w.duration, p.age + dt);
+    p.age += dt;
+    if (w.duration-p.age < 1e-8) p.age = w.duration;
+    if (previous < 0 && p.age >= 0) {
+      this.emit('notice',p.id==='tony'?'Jet active · Aim to spray':'Rain active · Keep firing');
+    }
     for (const event of w.intro.events) {
       const at = event.time - w.intro.duration;
       if (previous < at && p.age >= at) this.emit('sound',event.cue);
@@ -153,7 +167,7 @@ export class Battle {
     this.immunity = 1;
     this.hp--;
     this.emit('hurt', a);
-    if (this.hp === 0) this.over = true;
+    if (this.hp === 0) { this.over = true; this.queuedSpecial = false; }
   }
 
   stepActor(a,dt) {
@@ -248,9 +262,15 @@ export class Battle {
     this.clock += dt;
     const plan = waves[this.wave];
     if (this.next < plan.length && this.clock >= plan[this.next][0]) this.spawn(plan[this.next++]);
-    if (held) this.fire();
+    if (held && !this.queuedSpecial) this.fire();
     for (const a of this.actors) this.stepActor(a,dt);
     advanceShots(this,dt);
+    // Honour one press at the end of this switch, after resolving capture and lethal hits.
+    if (this.web || this.over) this.queuedSpecial = false;
+    if (this.queuedSpecial && !this.switchTime) {
+      this.queuedSpecial = false;
+      this.special();
+    }
     this.actors = this.actors.filter(a => a.state !== 'Remains' || a.age < a.duration);
     if (!this.over && this.next === plan.length && !this.actors.some(a=>a.hp) && !this.power && !this.shots.length) {
       if (!this.breakTime) this.emit('notice','Wave clear');

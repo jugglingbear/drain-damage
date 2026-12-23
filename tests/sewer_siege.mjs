@@ -161,3 +161,70 @@ test('Both Sputtervalves launch warned bursts from the correct surface',()=>{
     assert.equal(game.hp,5);
   }
 });
+
+test('One fresh special press survives a switch without spending early or carrying across interruptions',()=>{
+  for (const hz of [30,60,120]) {
+    for (const id of ['tony','sean']) {
+      const {game,events}=fixture();
+      game.equip('tony');
+      game.equip(id);
+      game.special();
+      game.special();
+      assert.equal(game.queuedSpecial,true);
+      for (let i=0;i<hz && game.switchTime>0;i++) {
+        assert.equal(game.charges[id],2);
+        assert.equal(game.power,null);
+        game.step(1/hz,true);
+      }
+      assert.ok(!events.some(([type])=>type==='shot'));
+      assert.equal(game.power.id,id);
+      assert.equal(game.charges[id],1);
+      assert.equal(game.queuedSpecial,false);
+      assert.equal(events.filter(([type])=>type==='intro').length,1);
+    }
+  }
+  for (const cancel of ['switch','reset','web','death']) {
+    const {game,run,events}=fixture();
+    game.equip('tony');
+    run(.25);
+    game.special();
+    if (cancel==='switch') game.equip('sean');
+    if (cancel==='reset') game.reset();
+    if (cancel==='web') game.web={left:6};
+    if (cancel==='death') { game.hp=1; game.hurt(); }
+    run(.5);
+    if (cancel==='web') {
+      game.special();
+      assert.match(events.at(-1)[1],/Webbed/);
+      game.web=null;
+    }
+    assert.equal(game.queuedSpecial,false);
+    run(.5);
+    assert.equal(game.power,null);
+    assert.deepEqual(game.charges,{sean:2,tony:2});
+  }
+});
+
+test('Overdrive follows aim for all 75 ticks, including first and last, without normal fire',()=>{
+  for (const hz of [30,60,120]) {
+    const {game,events}=fixture();
+    game.clock=-60;
+    game.equip('tony');
+    game.special();
+    const targets=[{hp:2000},{hp:2000}];
+    let ticks=0;
+    game.aim=boost=>{
+      assert.ok(boost);
+      ticks++;
+      return {actor:ticks===1 || ticks===75?targets[0]:ticks%2===0?targets[1]:null};
+    };
+    for (let i=0;i<4*hz && (!game.power || game.power.age<0);i++) game.step(1/hz,false);
+    assert.ok(game.power?.age>=0);
+    assert.equal(ticks,0);
+    for (let i=0;i<8*hz && game.power;i++) game.step(1/hz,false);
+    assert.equal(game.power,null);
+    assert.equal(ticks,75);
+    assert.deepEqual(targets.map(a=>a.hp),[2000-2*24,2000-37*24]);
+    assert.ok(events.some(([kind,text])=>kind==='notice' && text.startsWith('Jet active')));
+  }
+});

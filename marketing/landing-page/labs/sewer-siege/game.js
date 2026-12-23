@@ -57,16 +57,25 @@ async function load() {
     }
     const w = rules.weapons[battle.hero];
     const p = battle.power;
-    $('special').querySelector('span').textContent = p ? (p.age<0?'Priming':w.special) : w.special;
-    $('special').querySelector('b').textContent = p ? Math.abs(p.age<0?p.age:w.duration-p.age).toFixed(1) : battle.charges[battle.hero];
-    $('special').disabled = !live || !!p || !!battle.web;
+    let label = w.special;
+    if (p?.age<0) label = 'Priming';
+    else if (!p && battle.web) label = 'Webbed';
+    else if (battle.queuedSpecial) label = 'Queued';
+    else if (!p && !battle.charges[battle.hero]) label = 'Empty';
+    $('special').querySelector('span').textContent = label;
+    const left = p && (p.age<0 ? -p.age : w.duration-p.age);
+    $('special').querySelector('b').textContent = p ? (Math.ceil(left*10)/10).toFixed(1) : battle.charges[battle.hero];
+    $('special').classList.toggle('pending',battle.queuedSpecial);
+    $('special').disabled = !live || !!p || battle.queuedSpecial;
     $('fire').textContent = battle.web?'Tear':'Fire';
-    $('fire').disabled = !live || battle.suppressFire;
+    $('fire').disabled = !live || (!battle.web && battle.suppressFire);
     $('pause').disabled = !live;
   }
 
   function stop() {
     live = pressed = false;
+    battle.queuedSpecial = false;
+    drag = null;
     keys.clear();
     sound?.pause();
     $('cover').hidden = false;
@@ -100,8 +109,15 @@ async function load() {
   };
   $('start').onclick = start;
   $('pause').onclick = stop;
-  for (const id of ['sean','tony']) $(id).onclick = ()=>battle.equip(id);
-  $('special').onclick = ()=>battle.special();
+  function select(id) {
+    if (!live) return;
+    if (id) battle.equip(id);
+    else battle.special();
+    display();
+    $('view').focus({preventScroll:true});
+  }
+  for (const id of ['sean','tony']) $(id).onclick = ()=>select(id);
+  $('special').onclick = ()=>select();
   let drag;
   function move(e) {
     if (!live) return;
@@ -150,8 +166,8 @@ async function load() {
     if (key===' ' || key.startsWith('arrow')) e.preventDefault();
     if (e.repeat) return;
     keys.add(key);
-    if (key==='1' || key==='2') battle.equip(key==='1'?'sean':'tony');
-    if (key==='k') battle.special();
+    if (key==='1' || key==='2') select(key==='1'?'sean':'tony');
+    if (key==='k') select();
     if (key===' ') battle.trigger();
   });
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
