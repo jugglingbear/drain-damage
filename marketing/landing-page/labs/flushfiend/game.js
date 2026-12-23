@@ -76,7 +76,7 @@ world.addContactMaterial(new CANNON.ContactMaterial(physMat,floorPhys,{friction:
 world.addContactMaterial(new CANNON.ContactMaterial(physMat,physMat,{friction:.35,restitution:.12}));
 const ground=new CANNON.Body({mass:0,shape:new CANNON.Plane(),material:floorPhys});ground.quaternion.setFromEuler(-Math.PI/2,0,0);world.addBody(ground);
 const actor=new THREE.Group();scene.add(actor);
-let live=null,fragmentTemplate=null,mixer=null,actions={},active=null,mode='patrol',health=3,dead=false,patrolTime=0,transient=0,pending=false,shots=[],particles=[],fragments=[],elapsed=0,ready=false;
+let live=null,fragmentTemplate=null,mixer=null,actions={},active=null,mode='patrol',health=3,dead=false,patrolTime=0,transient=0,shot=null,particles=[],fragments=[],elapsed=0,ready=false;
 const clock=new THREE.Clock();
 const loader=new GLTFLoader();
 const initialCam=()=>{const w=container.clientWidth||innerWidth,h=container.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
@@ -147,29 +147,65 @@ function sfx(kind){if(!sound||!audioCtx)return;const c=audioCtx,t=c.currentTime;
  const duration=kind==='shatter'?.55:.13,b=c.createBuffer(1,Math.floor(c.sampleRate*duration),c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/a.length,3)*(kind==='shatter'?(1+.4*Math.sin(i*.045)):1);
  const src=c.createBufferSource(),fil=c.createBiquadFilter(),g=c.createGain();src.buffer=b;fil.type='highpass';fil.frequency.value=kind==='shatter'?1100:270;g.gain.value=.15;src.connect(fil).connect(g).connect(c.destination);src.start(t);
  }}
-const plungerMat=makeMat(0x9c331b,.08,.48),wood=makeMat(0xa7783a,.07,.58);
-function makePlunger(){const g=new THREE.Group();const handle=new THREE.Mesh(new THREE.CylinderGeometry(.039,.039,.54,10),wood);handle.position.y=-.26;g.add(handle);
- const cup=new THREE.Mesh(new THREE.CylinderGeometry(.17,.29,.23,24,1,true),plungerMat);cup.position.y=.12;g.add(cup);const lip=new THREE.Mesh(new THREE.TorusGeometry(.17,.028,8,24),plungerMat);lip.rotation.x=Math.PI/2;lip.position.y=.24;g.add(lip);g.scale.setScalar(.87);return g;}
+// One shot at a time. Reuse the loaded model with its cup rim at the point of impact.
+const plunger = new THREE.Group();
+const cupAxis = new THREE.Vector3(0, 1, 0);
+const flightSeconds = .46;
+
 let pointer=null;
 renderer.domElement.addEventListener('pointerdown',e=>{pointer={x:e.clientX,y:e.clientY,id:e.pointerId};});
 renderer.domElement.addEventListener('pointerup',e=>{if(!pointer||pointer.id!==e.pointerId)return;const dist=Math.hypot(e.clientX-pointer.x,e.clientY-pointer.y);pointer=null;if(dist>10||!ready||dead)return;
  const rect=renderer.domElement.getBoundingClientRect();const mouse=new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
  const ray=new THREE.Raycaster();ray.setFromCamera(mouse,camera);const hits=ray.intersectObject(actor,true);if(hits.length) shoot(hits[0].point);});
 renderer.domElement.addEventListener('pointercancel',()=>{pointer=null;});
-$('fire').onclick=()=>shoot(actor.position.clone().add(new THREE.Vector3(0,2.0,0)));
-function shoot(target){
- if(!ready||dead||pending)return;pending=true;sfx('shoot');
- const g=makePlunger(); const from=camera.position.clone(); const dir=target.clone().sub(from).normalize();from.addScaledVector(dir,.8);
- g.position.copy(from);g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);scene.add(g);
- shots.push({mesh:g,from,to:target.clone(),t:0,duration:.16});
+$('fire').onclick = () => shoot();
+function shoot(target) {
+  if (!ready || dead || shot) return;
+  sfx('shoot');
+  // Pointer shots already supply a surface point. Aim button and keyboard shots
+  // at the visible ceramic instead of carrying the cup into the body.
+  if (!target) {
+    const center = actor.position.clone().add(new THREE.Vector3(0, 2, 0));
+    const ray = new THREE.Raycaster(camera.position, center.clone().sub(camera.position).normalize());
+    target = ray.intersectObject(actor, true)[0]?.point ?? center;
+  }
+  // Place the cup inside the frustum, leaving room for the grip on narrow phones.
+  const depth = -camera.worldToLocal(target.clone()).z;
+  const portrait = Math.min(1, camera.aspect);
+  const distance = depth * (.93 - .24 * portrait);
+  const halfHeight = distance * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+  const from = camera.localToWorld(new THREE.Vector3(.52 * portrait * halfHeight, -.12 * halfHeight, -distance));
+  plunger.scale.setScalar(Math.min(1.65, halfHeight * portrait * .76));
+  scene.add(plunger);
+  shot = {
+    from, offset: target.clone().sub(actor.position), age: 0,
+    arc: new THREE.Vector3(0, halfHeight * .09, 0).applyQuaternion(camera.quaternion),
+  };
 }
+
+function advanceShot(dt) {
+  if (!shot) return;
+  shot.age += dt;
+  const t = Math.min(1, shot.age / flightSeconds);
+  // Keep the originally selected impact offset as the patrolling rig moves.
+  const target = actor.position.clone().add(shot.offset);
+  plunger.position.lerpVectors(shot.from, target, t).addScaledVector(shot.arc, 4 * t * (1 - t));
+  const direction = target.sub(shot.from).addScaledVector(shot.arc, 4 - 8 * t).normalize();
+  plunger.quaternion.setFromUnitVectors(cupAxis, direction);
+  if (t === 1) {
+    scene.remove(plunger);
+    shot = null;
+    impact(plunger.position.clone());
+  }
+}
+
 const puffGeom=new THREE.IcosahedronGeometry(.075,0), dustMat=new THREE.MeshBasicMaterial({color:0xdde5d8,transparent:true,opacity:.9});
 function burst(p,count,large=false){
  for(let i=0;i<count;i++){let mat=dustMat.clone();if(large&&i%3===0)mat.color.set(0x7fbac8);
  const m=new THREE.Mesh(puffGeom,mat);m.position.copy(p);m.scale.setScalar(.4+Math.random()*1.4);scene.add(m);
  particles.push({m,v:new THREE.Vector3((Math.random()-.5)*5,Math.random()*4+1,(Math.random()-.5)*5),life:large?1.15:.55,max:large?1.15:.55});}
 }
-function impact(p){pending=false;if(dead)return;health-=1;burst(p,health?14:45,!health);
+function impact(p){if(dead)return;health-=1;burst(p,health?14:45,!health);
  if(health){sfx('hit');special('Hit',.54);say('CRACK · '+health+' hit'+(health===1?'':'s')+' remaining');}
  else{destroy(p);say('KA-CRUNCH! · Ceramic catastrophic failure',3000);}refreshHUD();}
 function destroy(impactPoint){
@@ -199,12 +235,18 @@ function destroy(impactPoint){
 }
 function reset(){
  for(const f of fragments){world.removeBody(f.rb);scene.remove(f.node);}fragments=[];
- for(const s of shots)scene.remove(s.mesh);shots=[];for(const p of particles){scene.remove(p.m);p.m.material.dispose();}particles=[];
- pending=false;dead=false;health=3;actor.position.set(0,0,0);actor.rotation.set(0,0,0);live.visible=true;mixer.stopAllAction();active=null;patrolTime=0;setMode('patrol');say('Flushfiend reassembled');refreshHUD();
+ scene.remove(plunger);shot=null;for(const p of particles){scene.remove(p.m);p.m.material.dispose();}particles=[];
+ dead=false;health=3;actor.position.set(0,0,0);actor.rotation.set(0,0,0);live.visible=true;mixer.stopAllAction();active=null;patrolTime=0;setMode('patrol');say('Flushfiend reassembled');refreshHUD();
 }
 $('reset').onclick=reset;
-window.addEventListener('keydown',e=>{if(!ready)return;if(e.code==='Space' && !(e.target instanceof HTMLButtonElement)){e.preventDefault();shoot(actor.position.clone().add(new THREE.Vector3(0,2,0)));}if(e.key.toLowerCase()==='r')reset();if(e.key.toLowerCase()==='j')special('Jump',1);});
-Promise.all([loader.loadAsync('./flushfiend-rigged.glb'),loader.loadAsync('./flushfiend-fractured.glb')]).then(([g,f])=>{
+window.addEventListener('keydown',e=>{if(!ready)return;if(e.code==='Space' && !(e.target instanceof HTMLButtonElement)){e.preventDefault();shoot();}if(e.key.toLowerCase()==='r')reset();if(e.key.toLowerCase()==='j')special('Jump',1);});
+Promise.all([
+  loader.loadAsync('./flushfiend-rigged.glb'),
+  loader.loadAsync('./flushfiend-fractured.glb'),
+  loader.loadAsync('./plunger.glb'),
+]).then(([g, f, projectile]) => {
+ projectile.scene.position.y = -.26;
+ plunger.add(projectile.scene);
  live=g.scene;actor.add(live);live.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;}});
  fragmentTemplate=f.scene;mixer=new THREE.AnimationMixer(live);for(const clip of g.animations)actions[clip.name]=mixer.clipAction(clip);
  ready=true;$('loading').classList.add('hidden');setMode('patrol');say('Tap the Flushfiend to fire',2600);refreshHUD();
@@ -223,7 +265,7 @@ function animate(now=0){
   }
   mixer.update(dt);
  }
- for(let i=shots.length-1;i>=0;i--){let sh=shots[i];sh.t+=dt;const p=Math.min(1,sh.t/sh.duration);sh.mesh.position.lerpVectors(sh.from,sh.to,p);if(p>=1){scene.remove(sh.mesh);shots.splice(i,1);impact(sh.to);}}
+ advanceShot(dt);
  if(fragments.length){world.step(1/60,dt,4);for(const f of fragments){f.node.position.copy(f.rb.position);f.node.quaternion.copy(f.rb.quaternion);}}
  for(let i=particles.length-1;i>=0;i--){let p=particles[i];p.life-=dt;if(p.life<=0){scene.remove(p.m);p.m.material.dispose();particles.splice(i,1);continue;}p.v.y-=8*dt;p.m.position.addScaledVector(p.v,dt);p.m.material.opacity=Math.min(1,p.life/p.max);}
  // Follow the action while preserving orbit gestures, keeping the character in the phone's viewport.

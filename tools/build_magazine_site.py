@@ -17,7 +17,7 @@ LANDING_FILES = (
     'comic/issue-01/drain-damage-issue-01-preview.pdf',
     'labs/index.html', 'labs/labs.css', 'labs/flushfiend.png',
     *(f'labs/flushfiend/{name}' for name in (
-        'index.html', 'style.css', 'game.js', 'flushfiend-rigged.glb', 'flushfiend-fractured.glb',
+        'index.html', 'style.css', 'game.js', 'flushfiend-rigged.glb', 'flushfiend-fractured.glb', 'plunger.glb',
         'vendor/THREE-LICENSE.txt', 'vendor/CANNON-LICENSE.txt', 'vendor/three.module.js', 'vendor/three.core.js',
         'vendor/cannon-es.js', 'vendor/OrbitControls.js', 'vendor/RoomEnvironment.js',
         'vendor/loaders/GLTFLoader.js', 'vendor/utils/BufferGeometryUtils.js',

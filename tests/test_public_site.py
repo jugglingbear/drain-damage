@@ -43,6 +43,9 @@ class PublicSiteTests(unittest.TestCase):
             self.assertIn('href="flushfiend/"', (output / 'labs/index.html').read_text())
             for model in ('rigged', 'fractured'):
                 self.assertEqual((output / f'labs/flushfiend/flushfiend-{model}.glb').read_bytes()[:4], b'glTF')
+            lab = output / 'labs/flushfiend'
+            self.assertEqual((lab / 'plunger.glb').read_bytes()[:4], b'glTF')
+            self.assertEqual((lab / 'game.js').read_text().count("loadAsync('./plunger.glb')"), 1)
             self.assertFalse((output / 'labs/flushfiend/private.blend').exists())
             self.assertIn("game: 'dist/'", script)
             self.assertNotIn('../', script)
