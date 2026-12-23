@@ -7,9 +7,11 @@ INPUTS = (
     'data/combat.json', 'data/creature-action-audio.json', 'data/starter-special-audio.json',
     'data/starter-cinematic-audio.json', 'assets/bestiary/sewer-flies/weapon-formations-v3.json',
 )
-ROSTER = {'toilet': 'runner', 'spider': 'flyer'}
-MODELS = ('room', 'pressure-gun', 'plunger-gun', 'hydro-jetter', 'main-break')
-FILES = ('index.html', 'style.css', 'game.js', 'battle.js', 'sound.js', 'scene.js', 'preview.png',
+ROSTER = {'toilet': 'runner', 'spider': 'flyer', 'sputtervalve': 'shooter',
+          'devil-spider': None, 'sewer-fly-swarm': None}
+MODELS = ('room', 'pressure-gun', 'plunger-gun', 'hydro-jetter', 'main-break', 'bolt', 'web',
+          'sputtervalve', 'sputtervalve-ceiling', 'cuddlebug', 'gnatastrophe')
+FILES = ('index.html', 'style.css', 'game.js', 'battle.js', 'opponents.js', 'sound.js', 'scene.js', 'preview.png',
          *(f'models/{name}.glb' for name in MODELS))
 
 
@@ -54,7 +56,9 @@ def inventory(root: Path) -> tuple[dict, dict[str, str]]:
     for name, clip in {**specials['cues'], **intro['cues']}.items():
         if name != 'sean-core':
             cue(name, clip['path'], clip['gain_db'])
-    return dict(roster=roster, weapons=weapons, cues=cues), sources
+    cue('buzz', 'assets/audio/sfx/gnatastrophe-recorded-v5/swarm-loop.wav', -8)
+    formations = {name: entry['anchors'] for name, entry in swarm['formations'].items()}
+    return dict(roster=roster, weapons=weapons, cues=cues, formations=formations), sources
 
 
 def assemble(root: Path, destination: Path) -> None:

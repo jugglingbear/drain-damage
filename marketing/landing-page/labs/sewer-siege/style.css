@@ -39,7 +39,7 @@ progress { display: inline-block; width: 9vw; height: .86em; margin-left: .45em;
 #aim:after { content: ''; position:absolute; inset:8px; background: #ffb23f; border-radius: 100%; }
 #aim.hit { border-color: #ffb43c; transform: translate(-50%,-50%) scale(1.35); }
 #alert {
-  position: absolute; left: 50%; transform: translateX(-50%); top: 14%; max-width: 92%; width: max-content;
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: 6%; max-width: 92%; width: max-content;
   font: bold clamp(13px,1.7vw,20px) monospace; text-align: center; color: #ffce6d;
 }
 #alert:empty { display:none; }
@@ -71,7 +71,7 @@ footer { color: #a3bfbd; font: 13px/1.4 system-ui; text-align:center; }
   #fire { font-size: 16px; }
   #special b { display: inline-block; }
   #hud span { padding: 5px; }
-  #alert { top: 17%; }
+  #alert { bottom: 5%; }
   p { font-size: 14px; margin: 10px 0; }
 }
 @media (max-height:460px) {

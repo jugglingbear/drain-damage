@@ -10,7 +10,7 @@ async function load() {
   const rules = await (await fetch('rules.json')).json();
   const [sound,room] = await Promise.all([
     soundBank(rules.cues).catch(()=>null),
-    chamber($('view'), pointer, id=>sound?.play(id)),
+    chamber($('view'), pointer, id=>sound?.play(id), rules),
   ]);
   if (!sound) {
     $('sound').textContent = 'No audio';
@@ -24,6 +24,7 @@ async function load() {
   }
   function event(type,data) {
     switch (type) {
+      case 'launch': room.launch(data); break;
       case 'spawn': room.spawn(data); break;
       case 'pose': room.pose(data); break;
       case 'shot':
@@ -58,7 +59,8 @@ async function load() {
     const p = battle.power;
     $('special').querySelector('span').textContent = p ? (p.age<0?'Priming':w.special) : w.special;
     $('special').querySelector('b').textContent = p ? Math.abs(p.age<0?p.age:w.duration-p.age).toFixed(1) : battle.charges[battle.hero];
-    $('special').disabled = !live || !!p;
+    $('special').disabled = !live || !!p || !!battle.web;
+    $('fire').textContent = battle.web?'Tear':'Fire';
     $('fire').disabled = !live || battle.suppressFire;
     $('pause').disabled = !live;
   }
@@ -122,8 +124,8 @@ async function load() {
       }
       move(e);
     }
-    pressed = true;
-    battle.fire();
+    pressed = !battle.web;
+    battle.trigger();
   }
   function release(e) {
     if (drag?.id===e.pointerId) drag = null;
@@ -135,7 +137,7 @@ async function load() {
     element.onpointerup = element.onpointercancel = release;
     element.oncontextmenu = e=>e.preventDefault();
   }
-  $('fire').onclick = e=>{if (!e.detail && live) battle.fire();};
+  $('fire').onclick = e=>{if (!e.detail && live) battle.trigger();};
   window.addEventListener('keydown',e=>{
     if (e.ctrlKey || e.altKey || e.metaKey) return;
     const key = e.key.toLowerCase();
@@ -150,7 +152,7 @@ async function load() {
     keys.add(key);
     if (key==='1' || key==='2') battle.equip(key==='1'?'sean':'tony');
     if (key==='k') battle.special();
-    if (key===' ') battle.fire();
+    if (key===' ') battle.trigger();
   });
   window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
   window.addEventListener('blur',()=>{if (live) stop();});
@@ -163,7 +165,8 @@ async function load() {
   $('start').disabled = false;
   $('alert').textContent = '';
   display();
-  let previous = 0, slow = 0;
+  const viewSize = ()=>room.canvas.width + ':' + room.canvas.height;
+  let previousFrame, previous = 0, slow = 0;
   function animate(now) {
     const elapsed = Math.min(.1,(now-previous)/1000);
     previous = now;
@@ -181,10 +184,19 @@ async function load() {
         battle.step(dt,pressed || keys.has(' '));
         left -= dt;
       }
+      sound?.sustain('buzz',battle.actors.some(a=>a.hp && a.kind==='sewer-fly-swarm')?1:0);
+      if (battle.web) tell('Webbed! Tap Tear × '+battle.web.left);
+      else if ($('alert').textContent.startsWith('Webbed!')) tell('Released');
+      if (alertTime<=0) {
+        const threat = battle.actors.find(a=>a.hp && ['Attack','Charge','Aim','Warning'].includes(a.state));
+        if (threat) $('alert').textContent = rules.roster[threat.kind].name+' · '+
+          ({Charge:'Shoot the bolts',Aim:'Shoot the web',Warning:threat.form?.replace('_',' ') || 'Dive',Attack:'Incoming'})[threat.state];
+      }
       display();
       if (battle.over) stop();
     }
-    room.render(battle,live?elapsed:0);
+    if (live || previousFrame !== viewSize()) room.render(battle,live?elapsed:0);
+    previousFrame = viewSize();
     requestAnimationFrame(animate);
   }
   requestAnimationFrame(animate);

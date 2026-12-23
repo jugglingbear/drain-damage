@@ -1,8 +1,15 @@
+import { advanceOpponent, advanceShots, bug, fly, mount, struggle, valve } from './opponents.js';
+
 // Lab units are metres. The stationary camera replaces the moving hero with a fixed attack target.
 export const waves = [
   [[0,'toilet',-.35],[2.4,'toilet',.45]],
   [[0,'spider',.55],[2.8,'toilet',-.55]],
   [[0,'toilet',.6],[1.1,'toilet',-.48],[2.1,'spider',.35],[5,'toilet',-.15]],
+  [[0,valve,-.59],[1.3,valve,.52,'ceiling'],[2.5,'toilet',.1]],
+  [[0,fly,-.4,'sword'],[1.9,fly,.5,'arrow'],[4,fly,-.5,'spear'],[6,fly,.45,'spiked_mace']],
+  [[0,bug,-.4],[1.5,'toilet',.54],[3.5,valve,.68]],
+  [[0,valve,.45,'ceiling'],[1,'spider',-.57],[2.8,fly,.45,'arrow'],[4.4,'toilet',-.3]],
+  [[0,bug,.5],[1,valve,-.55],[2,'toilet',.35],[3.8,fly,-.32,'spiked_mace'],[5,'spider',.47]],
 ];
 const clamp = (n, max) => Math.max(-max, Math.min(max, n));
 export class Battle {
@@ -22,6 +29,7 @@ export class Battle {
     this.power = null;
     this.charges = Object.fromEntries(Object.entries(this.rules.weapons).map(([id,w]) => [id,w.charges]));
     this.actors = [];
+    this.web = null;
     this.shots = [];
     this.enterWave();
   }
@@ -40,7 +48,7 @@ export class Battle {
   }
 
   special() {
-    if (this.power || this.over || this.switchTime) return;
+    if (this.power || this.over || this.switchTime || this.web) return;
     if (!this.charges[this.hero]) return this.emit('sound','hud-empty');
     this.charges[this.hero]--;
     const weapon = this.rules.weapons[this.hero];
@@ -85,11 +93,13 @@ export class Battle {
     this.emit('pose', a);
   }
 
-  spawn([,kind,lane]) {
+  spawn([,kind,lane,variant]) {
     const hp = this.rules.roster[kind].hp;
     const a = {kind, lane, hp, max:hp, age:0, clock:0, pos:{x:lane*4.7,y:0,z:-9}, hurt:0};
+    a.ceiling = variant==='ceiling';
     this.actors.push(a);
     this.emit('spawn', a);
+    mount(this,a,variant);
     if (kind === 'toilet') this.enter(a,'Walk',2,'arrival');
     if (kind === 'spider') {
       a.pos.y = 2.25;
@@ -104,7 +114,11 @@ export class Battle {
     this.emit('sound',a.kind + (a.hp ? '-hit' : '-death'));
     if (a.hp) return;
     this.score += Math.ceil(a.max / 10) * 10;
-    this.enter(a, a.pos.y > .01 ? 'Fall' : 'Death', 1.4);
+    if (this.web?.owner===a) this.web = null;
+    if (a.kind===bug) this.shots = this.shots.filter(s=>s.owner!==a);
+    a.deathDuration = a.kind===bug ? .83 : a.kind===valve ? .79 : a.kind===fly ? .64 : 1.4;
+    const falls = a.pos.y > .01 && a.kind!==fly && a.kind!==valve;
+    this.enter(a, falls ? 'Fall' : 'Death', a.deathDuration);
     this.emit('kill', a);
   }
 
@@ -112,7 +126,13 @@ export class Battle {
     return !!this.power && (this.power.id === 'tony' || this.power.age < 0);
   }
 
+  trigger() {
+    if (this.web) struggle(this);
+    else this.fire();
+  }
+
   fire(jet = false) {
+    if (this.web && !jet) return;
     if (this.over || (!jet && (this.cooldown || this.switchTime || this.suppressFire))) return;
     const weapon = this.rules.weapons[this.hero];
     if (!jet) {
@@ -121,6 +141,10 @@ export class Battle {
     }
     const result = this.aim(jet);
     this.emit('shot',result);
+    if (result.projectile) {
+      result.projectile.dead = true;
+      this.emit('sound',result.projectile.web ? 'devil-spider-tear':'sputtervalve-impact');
+    }
     if (result.actor) this.hit(result.actor,jet ? weapon.power : weapon.damage);
   }
 
@@ -146,7 +170,7 @@ export class Battle {
     if (!a.hp) {
       if (a.state === 'Fall') {
         p.y = Math.max(0, o.y - 6*a.age*a.age);
-        if (!p.y) this.enter(a,'Death',1.4);
+        if (!p.y) this.enter(a,'Death',a.deathDuration);
       } else if (a.state === 'Death' && t === 1) this.enter(a,'Remains',1.7);
       return;
     }
@@ -210,7 +234,7 @@ export class Battle {
           break;
         case 'Hover': if (t === 1) this.enter(a,'Flight',1.7); break;
       }
-    }
+    } else advanceOpponent(this,a,dt);
     // Keep the full attack lane within a narrow phone's view as the monster closes.
     p.x = clamp(p.x, Math.min(5, (6-p.z) * this.aspect() * .4));
   }
@@ -226,8 +250,9 @@ export class Battle {
     if (this.next < plan.length && this.clock >= plan[this.next][0]) this.spawn(plan[this.next++]);
     if (held) this.fire();
     for (const a of this.actors) this.stepActor(a,dt);
+    advanceShots(this,dt);
     this.actors = this.actors.filter(a => a.state !== 'Remains' || a.age < a.duration);
-    if (!this.over && this.next === plan.length && !this.actors.some(a=>a.hp) && !this.power) {
+    if (!this.over && this.next === plan.length && !this.actors.some(a=>a.hp) && !this.power && !this.shots.length) {
       if (!this.breakTime) this.emit('notice','Wave clear');
       this.breakTime += dt;
       if (this.breakTime >= 2.25) {

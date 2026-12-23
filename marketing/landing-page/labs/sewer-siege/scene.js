@@ -1,3 +1,4 @@
+import { bug, fly, valve } from './opponents.js';
 import * as T from 'three';
 import { GLTFLoader } from '../flushfiend/vendor/loaders/GLTFLoader.js';
 import { RoomEnvironment } from '../flushfiend/vendor/RoomEnvironment.js';
@@ -9,7 +10,8 @@ const paths = {
   toilet:shared+'flushfiend-rigged.glb', shards:shared+'flushfiend-fractured.glb',
   plunger:shared+'plunger.glb', spider:'../hallowed-widow/widow.glb',
 };
-for (const key of ['room','main-break',...Object.keys(guns)]) paths[key] = 'models/'+key+'.glb';
+for (const key of ['room','main-break','bolt','web','sputtervalve','sputtervalve-ceiling',
+                   'cuddlebug','gnatastrophe',...Object.keys(guns)]) paths[key] = 'models/'+key+'.glb';
 
 function rig(model) {
   // A normal scene clone retains the original skin's bones. Rebind each actor to its own hierarchy.
@@ -56,7 +58,7 @@ function rig(model) {
   };
 }
 
-export async function chamber(view, pointer, play) {
+export async function chamber(view, pointer, play, rules) {
   const renderer = new T.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
   renderer.toneMapping = T.ACESFilmicToneMapping;
   view.prepend(renderer.domElement);
@@ -115,17 +117,33 @@ export async function chamber(view, pointer, play) {
   const shadowMap = new T.MeshBasicMaterial({color:0x001010,transparent:true,opacity:.55,depthWrite:false});
   const disc = new T.CircleGeometry(1,32);
   function spawn(a) {
-    const model = rig(assets[a.kind]);
+    const name = a.ceiling?'sputtervalve-ceiling':a.kind===bug?'cuddlebug':a.kind===fly?'gnatastrophe':a.kind;
+    const model = rig(assets[name]);
+    if (a.kind===fly) {
+      // Sample the articulated wing rig once, then instance its moving parts across the 32 anchors.
+      model.swarm = [];
+      model.source = model.root;
+      model.root = new T.Group();
+      model.source.traverse(part=>{
+        if (!part.isMesh) return;
+        const mesh = new T.InstancedMesh(part.geometry,part.material,rules.formations.cloud.length);
+        mesh.frustumCulled = false;
+        part.material.transparent = true;
+        model.root.add(mesh);
+        model.swarm.push({part,mesh});
+      });
+    }
     const shadow = new T.Mesh(disc,shadowMap);
     shadow.rotation.x = -Math.PI/2;
     model.shadow = shadow;
-    model.root.scale.setScalar(a.kind==='spider'?.47:.59);
+    model.root.scale.setScalar(a.kind==='spider'?.47:a.kind==='toilet'?.59:1);
     model.parts = [];
     scene.add(model.root,shadow);
     actors.set(a,model);
   }
   function pose(a) {
     const model = actors.get(a);
+    if (a.kind===fly && a.state==='Warning') model.facing = a.pos.x > 0 ? Math.PI : 0;
     if (a.kind==='toilet' && a.state==='Death') {
       model.root.visible = false;
       const batch = assets.shards.scene.clone();
@@ -138,14 +156,45 @@ export async function chamber(view, pointer, play) {
         model.parts.push({part,velocity});
       }
     }
-    const loop = ['Idle','Walk','Flight','Scuttle','Hover','Remains'].includes(a.state);
-    model.play(a.state==='Fall'?'Hurt':a.state,loop?0:a.duration);
+    const clip = a.state==='Fall'?'Hurt':a.state==='Reform'?'Move':a.state;
+    const loop = ['Idle','Walk','Flight','Scuttle','Hover','Remains','Crawl','Haul','Move','Attack'].includes(clip);
+    model.play(clip,loop && a.kind!=='toilet'?0:a.duration);
   }
   function remove(model) {
     scene.remove(model.root,model.shadow);
     if (model.batch) scene.remove(model.batch);
+    if (model.flames) { scene.remove(model.flames); model.flames.dispose(); }
+    model.swarm?.forEach(({mesh})=>mesh.dispose());
     model.dispose();
   }
+  function updateFlies(a,model) {
+    const dead = !a.hp, fade = dead ? Math.min(1,a.age/.64) : 0;
+    if (a.state==='Remains') { model.root.visible = false; return; }
+    model.source.updateMatrixWorld(true);
+    const anchors = rules.formations;
+    const shape = anchors[a.form];
+    const t = a.morph, width = .024*(1+.5*t);
+    for (let i=0;i<shape.length;i++) {
+      const phase = 2.399963*i;
+      const angle = phase + (i%7+6)*a.clock;
+      const x = anchors.cloud[i][0]*(1-t)+shape[i][0]*t - 64;
+      const y = anchors.cloud[i][1]*(1-t)+shape[i][1]*t - 64;
+      dummy.position.set((x+Math.cos(angle))*width + Math.cos(phase)*fade,
+        -(y+Math.sin(angle))*width + Math.sin(phase)*fade - fade*fade*.8,
+        .24*Math.sin(phase)*(1-t)+.03*Math.sin(angle));
+      dummy.rotation.set(0,Math.sin(angle)*.3,0);
+      dummy.scale.setScalar(.58+.22*t);
+      dummy.updateMatrix();
+      for (const {part,mesh} of model.swarm) {
+        mesh.setMatrixAt(i,tmp.multiplyMatrices(dummy.matrix,part.matrixWorld));
+      }
+    }
+    for (const {mesh} of model.swarm) {
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.material.opacity = 1-fade;
+    }
+  }
+  const tmp = new T.Matrix4();
   function updateActors(battle,dt) {
     for (const [a,model] of actors) {
       if (!battle.actors.includes(a)) {
@@ -155,20 +204,30 @@ export async function chamber(view, pointer, play) {
       }
       const {root,shadow} = model;
       root.position.copy(a.pos);
-      if (a.hp) root.rotation.y = Math.atan2(-a.pos.x,6-a.pos.z);
+      if (a.kind===bug) root.rotation.z = a.state==='Fall'?Math.PI*Math.min(1,a.pos.y/6.5):a.hp?Math.PI:0;
+      if (a.kind===fly) {
+        root.rotation.z = model.facing || 0;
+        shadow.visible = false;
+      }
+      if (a.kind===valve && a.ceiling) shadow.visible = false;
+      if (a.hp && a.kind!==fly) root.rotation.y = Math.atan2(-a.pos.x,6-a.pos.z);
+      if (a.state==='Takeoff') root.rotation.y = Math.PI*a.age/a.duration;
       if (a.state==='Recovery') root.rotation.y = Math.PI;
       if (a.state==='Hover') root.rotation.y = Math.PI*(1-a.age);
       shadow.position.set(a.pos.x,.018,a.pos.z);
       shadow.scale.set(.77,.61,1).multiplyScalar(a.hp ? 1/(1+a.pos.y*.3) : .78);
       for (const [src,mat] of model.tones) {
         mat.emissive.copy(src.emissive);
+        if (a.kind===fly && a.morph>0) mat.emissive.setRGB(.36*a.morph,.14*a.morph,.01);
         if (a.hurt>0) mat.emissive.setHex(0xb02609);
       }
       for (const part of model.wear) {
         const threshold = [.75,.5,.25,.1][Number(part.name[4])-1] || 0;
-        part.visible = a.hp/a.max > threshold;
+        part.visible = a.kind==='spider' ? a.hp/a.max > threshold : a.hp/a.max <= threshold;
       }
       model.mixer.update(dt);
+      if (model.swarm) updateFlies(a,model);
+      if (a.kind===bug && !a.hp) burn(a,model);
       for (const {part,velocity} of model.parts) {
         if (velocity.lengthSq()===0) continue;
         velocity.y -= 15*dt;
@@ -257,7 +316,70 @@ export async function chamber(view, pointer, play) {
   scene.add(rain);
   const drops = Array.from({length:340},()=>new V(Math.random()*14-7,Math.random()*6.5,Math.random()*15-10));
   let clock = 0, gunId, recoil = 0, currentPower;
+  const coal = new T.ConeGeometry(1,1,6);
+  const heat = new T.MeshBasicMaterial({toneMapped:false});
+  function burn(a,model) {
+    // Keep the flame front on the viewer side as the ceiling spider rolls onto its feet.
+    const falling = a.state==='Fall';
+    const intensity = falling ? Math.min(1,a.age*6) : a.state==='Death' ? Math.max(0,1-a.age*3) : 0;
+    if (!model.flames) {
+      const flames = model.flames = new T.InstancedMesh(coal,heat,48);
+      flames.frustumCulled = false;
+      for (let i=0;i<flames.count;i++) flames.setColorAt(i,new T.Color([0xff5010,0xffb519,0xffed78][i%3]));
+      scene.add(flames);
+    }
+    const flames = model.flames;
+    flames.visible = intensity>0;
+    if (!flames.visible) return;
+    flames.position.copy(a.pos);
+    flames.position.z += 1.16;
+    flames.position.y += .58*Math.cos(Math.PI*a.pos.y/6.5);
+    for (let i=0;i<flames.count;i++) {
+      const t = (a.age*2.9+i*.618)%1;
+      const r = (.035+.12*(1-t))*intensity;
+      dummy.position.set(.85*Math.sin(i*43+t*.4),t*t*1.6,.25*Math.cos(i*17));
+      dummy.rotation.set(0,0,.35*Math.sin(i+t*5));
+      dummy.scale.set(r,r*(3+i%4),r);
+      dummy.updateMatrix();
+      flames.setMatrixAt(i,dummy.matrix);
+    }
+    dummy.rotation.set(0,0,0);
+    flames.instanceMatrix.needsUpdate = true;
+  }
+  const incoming = new Map();
+  const silk = new T.Mesh(tube,new T.MeshBasicMaterial({color:0xffefce,transparent:true,opacity:.72}));
+  scene.add(silk);
+  function launch(s) {
+    const model = actors.get(s.owner);
+    const origin = new V();
+    if (s.web) model.root.localToWorld(origin.set(0,.65,.93));
+    else model.root.getObjectByName('Muzzle').localToWorld(origin.set(0,0,.567));
+    Object.assign(s.origin,origin);
+    const mesh = assets[s.web?'web':'bolt'].scene.clone();
+    mesh.position.copy(origin);
+    mesh.lookAt(camera.position);
+    incoming.set(s,mesh);
+    scene.add(mesh);
+  }
+  function projectiles(battle,dt) {
+    for (const [s,mesh] of incoming) {
+      if (!battle.shots.includes(s)) {
+        scene.remove(mesh);
+        incoming.delete(s);
+      } else {
+        mesh.position.copy(s.pos);
+        mesh.rotateZ(dt*5);
+        mesh.scale.setScalar(Math.min(1.5,(1-s.age/s.duration)*8));
+      }
+    }
+    silk.visible = !!battle.web;
+    if (battle.web) {
+      const source = actors.get(battle.web.owner).root.localToWorld(new V(0,.65,.93));
+      connect(silk,source,camera.localToWorld(new V(.05,-.14,-.4)),.023);
+    }
+  }
   function aim(boost=false) {
+    aimCamera();
     ray.setFromCamera(pointer,camera);
     const end = ray.ray.at(18,new V());
     let distance = 18, actor, object;
@@ -269,7 +391,8 @@ export async function chamber(view, pointer, play) {
     }
     for (const [a,model] of actors) {
       if (!a.hp) continue;
-      const center = model.root.position.clone().add(new V(0,a.kind==='spider'?.88:.93,0));
+      const y = a.kind===fly?0:a.kind===bug?-.72:a.ceiling?-1.08:.93;
+      const center = model.root.position.clone().add(new V(0,y,0));
       const radius = (a.kind==='spider'?1.04:.82) + (boost?.3:0);
       const point = ray.ray.intersectSphere(new T.Sphere(center,radius),new V());
       if (!point || point.distanceTo(camera.position)>=distance) continue;
@@ -278,7 +401,17 @@ export async function chamber(view, pointer, play) {
       object = null;
       end.copy(point);
     }
-    return {actor,object,end,boost};
+    let projectile;
+    for (const [shot,mesh] of incoming) {
+      if (shot.dead) continue;
+      const point = ray.ray.intersectSphere(new T.Sphere(mesh.position,boost?.68:.38),new V());
+      if (!point || point.distanceTo(camera.position)>=distance) continue;
+      distance = point.distanceTo(camera.position);
+      projectile = shot;
+      actor = object = null;
+      end.copy(point);
+    }
+    return {actor,object,projectile,end,boost};
   }
   function muzzle() {
     return arms[gunId].root.localToWorld(new V(0,.105,-guns[gunId]));
@@ -412,14 +545,17 @@ export async function chamber(view, pointer, play) {
     spray.count = droplets.length;
     spray.instanceMatrix.needsUpdate = true;
   }
-  function render(battle,dt) {
-    clock += dt;
-    const p = battle.power;
+  function aimCamera() {
     const turn = Math.max(.12,1.09-Math.atan(camera.aspect*Math.tan(camera.fov*Math.PI/360)));
     camera.rotation.order = 'YXZ';
     camera.rotation.y = -turn*pointer.x**3;
     camera.rotation.x = .10*pointer.y;
     camera.updateMatrixWorld();
+  }
+  function render(battle,dt) {
+    clock += dt;
+    const p = battle.power;
+    aimCamera();
     const desired = battle.hero==='sean'?'plunger-gun':p?'hydro-jetter':'pressure-gun';
     if (!gunId || battle.switchTime<=.145) gunId = desired;
     for (const id in arms) arms[id].root.visible = id===gunId;
@@ -432,12 +568,16 @@ export async function chamber(view, pointer, play) {
     arm.root.position.set(Math.min(.32,.28*camera.aspect),-.54*slope-drop,-.43+recoil*.33);
     arm.root.rotation.set(pointer.y*slope*.57+recoil*.45,.28-pointer.x*.45,-drop*.75);
     arm.mixer.update(dt);
-    updateActors(battle,dt);
+    const worldDt = p?.age<0 ? 0 : dt;
+    updateActors(battle,worldDt);
+    projectiles(battle,worldDt);
     effects(dt,p);
     renderer.render(scene,camera);
   }
   function reset() {
     for (const model of actors.values()) remove(model);
+    for (const mesh of incoming.values()) scene.remove(mesh);
+    incoming.clear();
     actors.clear();
     for (const prop of [...props,...lamps]) {
       prop.visible = true;
@@ -449,6 +589,6 @@ export async function chamber(view, pointer, play) {
     trails.length = ripples.length = droplets.length = 0;
     recoil = clock = 0;
   }
-  return {render,reset,spawn,pose,shoot,aim,canvas:renderer.domElement,aspect:()=>camera.aspect,
+  return {render,reset,spawn,pose,launch,shoot,aim,canvas:renderer.domElement,aspect:()=>camera.aspect,
     reduce() { if (density>.68) { density *= .82; resize(); } }};
 }
