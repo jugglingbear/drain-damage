@@ -24,6 +24,9 @@ class PublicSiteTests(unittest.TestCase):
                 target = source / name
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(site.ROOT / 'marketing/landing-page' / name, target)
+            for name in site.WIDOW_AUDIO.values():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(site.ROOT / name, root / name)
             preview = 'comic/issue-01/drain-damage-issue-01-preview.pdf'
             (source / preview).write_bytes(b'%PDF-1.7\nFixture publication bytes')
             (source / 'comic/issue-01/private-notes.txt').write_text('Not approved for publication')
@@ -41,6 +44,12 @@ class PublicSiteTests(unittest.TestCase):
             self.assertIn('href="storybook/storybook.html"', desk)
             self.assertIn('href="labs/"', desk)
             self.assertIn('href="flushfiend/"', (output / 'labs/index.html').read_text())
+            self.assertIn('href="hallowed-widow/"', (output / 'labs/index.html').read_text())
+            widow = output / 'labs/hallowed-widow'
+            self.assertEqual((widow / 'widow.glb').read_bytes()[:4], b'glTF')
+            self.assertEqual(len(list((widow / 'audio').iterdir())), 11)
+            for cue, name in site.WIDOW_AUDIO.items():
+                self.assertEqual((widow / 'audio' / f'{cue}.wav').read_bytes(), (site.ROOT / name).read_bytes())
             for model in ('rigged', 'fractured'):
                 self.assertEqual((output / f'labs/flushfiend/flushfiend-{model}.glb').read_bytes()[:4], b'glTF')
             lab = output / 'labs/flushfiend'

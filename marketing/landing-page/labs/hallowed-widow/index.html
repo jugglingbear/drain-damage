@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e25">
+  <title>The Hallowed Widow · Drain Damage Labs</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"../flushfiend/vendor/three.module.js"}}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="../">← Labs</a>
+      <h1>The Hallowed Widow</h1>
+      <button id="sound" aria-label="Sound" aria-pressed="true">Sound on</button>
+    </header>
+    <section id="view" aria-label="3D flight chamber. Drag to orbit, pinch to zoom or tap the Widow to shoot." tabindex="0">
+      <div id="state">Preparing…</div>
+      <div id="readout"><span id="hp" aria-live="polite"></span><progress max="101.25" value="101.25" aria-label="Health"></progress></div>
+      <div id="message" role="status">Loading the flight chamber…</div>
+      <noscript>Enable JavaScript and WebGL 2 to run the lab.</noscript>
+    </section>
+    <fieldset disabled>
+      <legend>Experiment 02 · Flight tests</legend>
+      <div class="actions">
+        <button id="fire">Fire plunger</button>
+        <button id="reset">Respawn</button>
+        <button id="camera">Reset view</button>
+      </div>
+      <div id="moves" role="group" aria-label="Animation selection"></div>
+    </fieldset>
+    <footer>Drag or use arrow keys to orbit · Pinch or + / − to zoom · Tap the Widow or press Space in the scene to fire</footer>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

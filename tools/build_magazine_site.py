@@ -10,12 +10,23 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+WIDOW_AUDIO = {
+    name: f'assets/audio/sfx/creature-materials-v1/DD-S{number:04d}.1.wav'
+    for name, number in (
+        ('arrival', 166), ('wingbeat', 167), ('attack', 168), ('contact', 169), ('warning', 187),
+        ('land', 188), ('scuttle', 189), ('takeoff', 190), ('hit', 13), ('death', 14),
+    )
+}
+WIDOW_AUDIO['fire'] = 'assets/audio/sfx/starter-weapons-v1/sean-suction-pop.wav'
 LANDING_FILES = (
     'index.html', 'landing.css', 'landing.js', 'desk-interaction-geometry-v1.json',
     'concepts-v1/01-service-desk-v5.png', 'comic/index.html', 'comic/comic-shop-shelf-v1.png',
     'comic/issue-01-cover-v5.png', 'comic/issue-01/index.html',
     'comic/issue-01/drain-damage-issue-01-preview.pdf',
     'labs/index.html', 'labs/labs.css', 'labs/flushfiend.png',
+    *(f'labs/hallowed-widow/{name}' for name in (
+        'index.html', 'style.css', 'game.js', 'cycle.js', 'widow.glb', 'preview.png',
+    )),
     *(f'labs/flushfiend/{name}' for name in (
         'index.html', 'style.css', 'game.js', 'flushfiend-rigged.glb', 'flushfiend-fractured.glb', 'plunger.glb',
         'vendor/THREE-LICENSE.txt', 'vendor/CANNON-LICENSE.txt', 'vendor/three.module.js', 'vendor/three.core.js',
@@ -104,6 +115,13 @@ def assemble_landings(destination: Path) -> None:
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / name, target)
+    audio = destination / 'labs/hallowed-widow/audio'
+    audio.mkdir(exist_ok=True)
+    for cue, name in WIDOW_AUDIO.items():
+        data = (ROOT / name).read_bytes()
+        if data[:4] != b'RIFF' or data[8:12] != b'WAVE':
+            raise ValueError(f'Invalid or unresolved Widow audio: {name}')
+        (audio / f'{cue}.wav').write_bytes(data)
     routes = {
         '../magazine/current.pdf': 'magazine/',
         '../../dist/': 'dist/',

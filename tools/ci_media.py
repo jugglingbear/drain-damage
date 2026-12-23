@@ -7,7 +7,7 @@ import os
 import subprocess
 from pathlib import Path
 
-from build_magazine_site import LANDING_FILES
+from build_magazine_site import LANDING_FILES, WIDOW_AUDIO
 
 CATALOG = "audio/drain-damage-sound-auditions.html"
 REGISTRY = "audio/sound-registry.json"
@@ -50,6 +50,7 @@ def media(job: str) -> dict[str, str]:
         wanted = audio_files()
     else:
         wanted = {f"marketing/landing-page/{name}" for name in LANDING_FILES}
+        wanted.update(WIDOW_AUDIO.values())
         wanted.update({CATALOG, "marketing/magazine/current.pdf"})
     objects = {}
     inventory = subprocess.check_output(["git", "lfs", "ls-files", "--json", "HEAD"])
