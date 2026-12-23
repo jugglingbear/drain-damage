@@ -1,13 +1,13 @@
 const routes = {
   comic: 'comic/',
   magazine: '../magazine/current.pdf',
-  journey: '../../storybook/storybook.html',
+  labs: 'labs/',
   game: '../../dist/',
 };
 const subtitles = {
   comic: 'The comic book',
   magazine: 'Discharge Quarterly',
-  journey: 'Making-of storybook',
+  labs: 'Interactive experiments',
   game: 'Download the game',
 };
 const mobile = window.matchMedia('(max-width: 600px)');
@@ -20,7 +20,7 @@ function svgElement(name, attributes) {
 }
 
 async function buildDesk() {
-  const response = await fetch('desk-interaction-geometry-v1.json');
+  const response = await fetch('desk-interaction-geometry-v1.json?labs=1');
   if (!response.ok) throw new Error('Could not load the desk interaction geometry.');
   const geometry = await response.json();
   const views = [];
@@ -68,9 +68,10 @@ async function buildDesk() {
   }
   mobile.addEventListener('change', updateViews);
   updateViews();
+  document.getElementById('fallback').remove();
 }
 
 buildDesk().catch(error => {
-  document.querySelector('.preview-note').textContent = 'The preview could not load. Please reload the page.';
+  document.querySelector('.preview-note').textContent = 'The preview could not load. Use the links below.';
   console.error(error);
 });

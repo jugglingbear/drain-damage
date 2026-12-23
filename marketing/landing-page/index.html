@@ -6,25 +6,28 @@
   <meta name="color-scheme" content="dark">
   <title>Drain Damage — Service Desk</title>
   <link rel="stylesheet" href="landing.css">
-  <script src="landing.js" defer></script>
+  <script src="landing.js?labs=1" defer></script>
 </head>
 <body>
   <main>
     <h1 class="sr-only">Drain Damage</h1>
     <nav class="desk" aria-label="Explore Drain Damage">
-      <div class="scene-frame"><img class="scene" src="concepts-v1/01-service-desk-v4.png" width="1487" height="1058"
-        alt="Drain Damage workshop desk with a comic, glossy magazine, development scrapbook and boxed game."></div>
+      <div class="scene-frame"><img class="scene" src="concepts-v1/01-service-desk-v5.png" width="1487" height="1058"
+        alt="Drain Damage workshop desk with a comic, glossy magazine, Labs notebook and boxed game."></div>
       <div id="destinations"></div>
     </nav>
     <nav class="site-links" aria-label="Downloads and project links">
       <a href="../../marketing/magazine/current.pdf">Open magazine PDF</a>
       <a href="../../marketing/magazine/current.pdf" download>Download magazine</a>
       <a href="../../audio/drain-damage-sound-auditions.html">Sound auditions</a>
+      <a href="../../storybook/storybook.html">Developer’s Journey</a>
       <a href="https://github.com/jugglingbear/drain-damage">GitHub ↗</a>
     </nav>
     <p class="preview-note">Interactive preview · Choose an item to explore.</p>
-    <noscript><p><a href="comic/">Comic</a> · <a href="../magazine/current.pdf">Magazine</a> ·
-      <a href="../../storybook/storybook.html">Journey</a> · <a href="../../dist/">Game downloads</a></p></noscript>
+    <nav class="site-links" id="fallback" aria-label="Explore Drain Damage links">
+      <a href="comic/">Comic</a> · <a href="../magazine/current.pdf">Magazine</a> ·
+      <a href="labs/">Labs</a> · <a href="../../dist/">Game downloads</a>
+    </nav>
   </main>
 </body>
 </html>

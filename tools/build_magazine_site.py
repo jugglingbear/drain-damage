@@ -12,9 +12,16 @@ from pathlib import Path
 
 LANDING_FILES = (
     'index.html', 'landing.css', 'landing.js', 'desk-interaction-geometry-v1.json',
-    'concepts-v1/01-service-desk-v4.png', 'comic/index.html', 'comic/comic-shop-shelf-v1.png',
+    'concepts-v1/01-service-desk-v5.png', 'comic/index.html', 'comic/comic-shop-shelf-v1.png',
     'comic/issue-01-cover-v5.png', 'comic/issue-01/index.html',
     'comic/issue-01/drain-damage-issue-01-preview.pdf',
+    'labs/index.html', 'labs/labs.css', 'labs/flushfiend.png',
+    *(f'labs/flushfiend/{name}' for name in (
+        'index.html', 'style.css', 'game.js', 'flushfiend-rigged.glb', 'flushfiend-fractured.glb',
+        'vendor/THREE-LICENSE.txt', 'vendor/CANNON-LICENSE.txt', 'vendor/three.module.js', 'vendor/three.core.js',
+        'vendor/cannon-es.js', 'vendor/OrbitControls.js', 'vendor/RoomEnvironment.js',
+        'vendor/loaders/GLTFLoader.js', 'vendor/utils/BufferGeometryUtils.js',
+    )),
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,13 +106,13 @@ def assemble_landings(destination: Path) -> None:
         shutil.copyfile(source / name, target)
     routes = {
         '../magazine/current.pdf': 'magazine/',
-        '../../storybook/storybook.html': 'storybook/storybook.html',
         '../../dist/': 'dist/',
     }
     for name in ('index.html', 'landing.js'):
         path = destination / name
         content = path.read_text()
         if name == 'index.html':
+            content = content.replace('../../storybook/storybook.html', 'storybook/storybook.html')
             content = content.replace('../../marketing/magazine/current.pdf', 'magazine.pdf')
             content = content.replace('../../audio/drain-damage-sound-auditions.html',
                                       'audio/drain-damage-sound-auditions.html')
